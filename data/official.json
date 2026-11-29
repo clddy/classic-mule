@@ -1,8 +1,8 @@
 {
- "collectedAt": "2026-11-29 04:57",
+ "collectedAt": "2026-11-29 18:09",
  "heldNoOrigin": 2,
  "sourceCount": 91,
- "okCount": 83,
+ "okCount": 90,
  "instTotal": 75,
  "sources": [
   {
@@ -11,9 +11,10 @@
    "layer": "A",
    "poll": "daily",
    "ok": true,
-   "raw": 0,
+   "raw": 1,
    "kept": 0,
    "drop": {
+    "비음악": 1,
     "만료": 0,
     "오래됨": 0
    }
@@ -67,9 +68,15 @@
    "name": "기독정보넷(교회 반주)",
    "layer": "C",
    "poll": "daily",
-   "ok": false,
+   "ok": true,
+   "raw": 23,
    "kept": 7,
-   "error": "HTTPError: 403 Forbidden"
+   "carried": 1,
+   "drop": {
+    "무관": 3,
+    "만료": 14,
+    "오래됨": 0
+   }
   },
   {
    "id": "gne",
@@ -118,9 +125,15 @@
    "name": "대구문화예술회관(시향)",
    "layer": "B",
    "poll": "daily",
-   "ok": false,
+   "ok": true,
+   "raw": 12,
    "kept": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='daeguartscenter.or.kr', port=443): Max retries exceeded with url: /index.do?menu_id=00001528 ("
+   "drop": {
+    "무관": 9,
+    "비음악": 3,
+    "만료": 0,
+    "오래됨": 0
+   }
   },
   {
    "id": "bscc",
@@ -158,9 +171,11 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 0,
+   "raw": 10,
    "kept": 0,
    "drop": {
+    "비음악": 4,
+    "무관": 6,
     "만료": 0,
     "오래됨": 0
    }
@@ -185,10 +200,12 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 0,
+   "raw": 23,
    "kept": 0,
    "drop": {
-    "만료": 0,
+    "비음악": 2,
+    "무관": 20,
+    "만료": 1,
     "오래됨": 0
    }
   },
@@ -449,10 +466,10 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 0,
+   "raw": 4,
    "kept": 0,
    "drop": {
-    "만료": 0,
+    "만료": 4,
     "오래됨": 0
    }
   },
@@ -475,7 +492,7 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 0,
+   "raw": 1,
    "kept": 1,
    "drop": {
     "만료": 0,
@@ -575,9 +592,13 @@
    "name": "고양문화재단",
    "layer": "B",
    "poll": "daily",
-   "ok": false,
+   "ok": true,
+   "raw": 0,
    "kept": 0,
-   "error": "TimeoutError: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.artgy.or.kr/CU/CU0101M.aspx\", waiting unti"
+   "drop": {
+    "만료": 0,
+    "오래됨": 0
+   }
   },
   {
    "id": "g_gfac",
@@ -800,9 +821,13 @@
    "name": "순천시립합창단",
    "layer": "B",
    "poll": "daily",
-   "ok": false,
+   "ok": true,
+   "raw": 0,
    "kept": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.suncheon.go.kr', port=443): Max retries exceeded with url: /scart/community/0001 (Caused b"
+   "drop": {
+    "만료": 0,
+    "오래됨": 0
+   }
   },
   {
    "id": "g_i_andonggokr",
@@ -889,9 +914,13 @@
    "name": "동해문화관광재단",
    "layer": "B",
    "poll": "daily",
-   "ok": false,
+   "ok": true,
+   "raw": 0,
    "kept": 0,
-   "error": "HTTPError: 403 Forbidden"
+   "drop": {
+    "만료": 0,
+    "오래됨": 0
+   }
   },
   {
    "id": "g_i_cfscorkr",
@@ -1056,9 +1085,15 @@
    "name": "대구문화예술회관 공지(시립합창단)",
    "layer": "B",
    "poll": "daily",
-   "ok": false,
+   "ok": true,
+   "raw": 5,
    "kept": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.daeguartscenter.or.kr', port=443): Max retries exceeded with url: /index.do?menu_id=000015"
+   "drop": {
+    "무관": 3,
+    "비음악": 2,
+    "만료": 0,
+    "오래됨": 0
+   }
   },
   {
    "id": "g_ansanarts",
@@ -1079,9 +1114,13 @@
    "name": "파주문화재단",
    "layer": "B",
    "poll": "daily",
-   "ok": false,
+   "ok": true,
+   "raw": 0,
    "kept": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.pajucf.or.kr', port=443): Max retries exceeded with url: /community/notice.php (Caused by "
+   "drop": {
+    "만료": 0,
+    "오래됨": 0
+   }
   },
   {
    "id": "g_timfensemble",
@@ -1197,8 +1236,10 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 0,
-   "kept": 12,
+   "raw": 18,
+   "kept": 20,
+   "carried": 2,
+   "declared": 18,
    "drop": {
     "만료": 0,
     "오래됨": 0
@@ -1269,6 +1310,7 @@
    "bodyExcerpt": "원서접수기간: ’26. · 2차 전형: ’27. · 계약 기간 : 임용일로부터 1년 · 접수방법: conductor@seoulphil.or.kr(이메일 접수)- 위 내용을 참고하여 국/영문 이력서 각 1부와 동영상 링크를 함께 제출",
    "deadline": "2026-12-15",
    "deadlineFrom": "raw",
+   "personnel": "부지휘자(비상근 계약직) 1명",
    "firstSeen": "2026-11-29",
    "isNew": true,
    "extVer": 124
@@ -1298,40 +1340,6 @@
    "channel": "artinfo",
    "layer": "A",
    "dlHint": null,
-   "firstSeen": "2026-11-28",
-   "isNew": true,
-   "extVer": 124
-  },
-  {
-   "id": "074ac4ee53738655",
-   "org": "동명대학교",
-   "region": "부산",
-   "source": "hibrain.net",
-   "title": "[동명대학교] 1학기 정년트랙 전임교원, 산학협력중점교수, 외국인 초빙",
-   "nonMusic": null,
-   "url": "https://www.hibrain.net/recruitment/recruits/3607316",
-   "date": null,
-   "deadline": "2026-12-10",
-   "kind": "교수",
-   "tier": "교육 — 대학",
-   "obri": false,
-   "certReq": "아니오",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [],
-   "personnel": null,
-   "subject": null,
-   "deadlineFrom": "hibrain",
-   "officialUrl": "https://hrp.tu.ac.kr/",
-   "channel": "hibrain",
-   "layer": "B",
-   "musicUnverified": true,
-   "addr": "부산광역시 남구 신선로 428",
-   "lat": 35.1219955,
-   "lng": 129.1017248,
-   "addrFrom": "geo",
    "firstSeen": "2026-11-28",
    "isNew": true,
    "extVer": 124
@@ -1709,51 +1717,17 @@
    "channel": "hibrain",
    "layer": "B",
    "subjectFrom": "attach",
+   "contact": "042-821-8516",
+   "duty": "다만, 다음의 어느 하나에",
+   "pay": "1시수 기준, 본교 지침에 따름)(ex: 1학기 동안 이론 3시수 강의를 하는 경우 1학기 강사료 = 3시수x15주(1학기)x106,000원",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "bodyExcerpt": "각 채용분야별 지원 서류는 공고문에 명시된 모든 서류가 포함되어야 함",
    "addr": "대전광역시 유성구 대학로",
    "lat": 36.369879,
    "lng": 127.3448303,
    "addrFrom": "geo",
    "firstSeen": "2026-11-25",
    "isNew": false,
-   "contact": "042-821-8516",
-   "duty": "다만, 다음의 어느 하나에",
-   "pay": "1시수 기준, 본교 지침에 따름)(ex: 1학기 동안 이론 3시수 강의를 하는 경우 1학기 강사료 = 3시수x15주(1학기)x106,000원",
-   "workPeriod": "2027.03.01 ~ 2028.02.29",
-   "bodyExcerpt": "각 채용분야별 지원 서류는 공고문에 명시된 모든 서류가 포함되어야 함",
-   "extVer": 124
-  },
-  {
-   "id": "bbd6b26c86f44336",
-   "org": "호원대학교",
-   "region": "전북",
-   "source": "hibrain.net",
-   "title": "[호원대학교] 교수 초빙",
-   "nonMusic": null,
-   "url": "https://www.hibrain.net/recruitment/recruits/3607203",
-   "date": "2026-11-25",
-   "deadline": "2026-12-10",
-   "kind": "교수",
-   "tier": "교육 — 대학",
-   "obri": false,
-   "certReq": "아니오",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "성악",
-   "instDetails": [
-    "베이스(성악)"
-   ],
-   "deadlineFrom": "hibrain",
-   "officialUrl": "https://intra.howon.ac.kr/RECRUIT/",
-   "channel": "hibrain",
-   "layer": "B",
-   "musicUnverified": true,
-   "email": "hwupkhj@howon.ac.kr",
-   "addr": "전북 군산시 임피면 호원대3길 64",
-   "firstSeen": "2026-11-28",
-   "isNew": false,
-   "qualification": "교육공무원법 및 사립학교법, 우리대학 교원임용에 결격사유가 없는 자 ※ 모든",
-   "bodyExcerpt": "14:00 ~ 2026.12.10(목) 14:00 까지(접수기간외에는 접수 및 수정불가) 1. · 지원자격 : 교육공무원법 및 사립학교법, 우리대학 교원임용에 결격사유가 없는 자 · 모든 전형 2027년 2월 학위취득예정자 지원가능 3. · 전형방법, 구비서류 및 지원서 작성방법은 본 대학 홈페이지 접속하여 분야별 모집 공고문에서 확인",
    "extVer": 124
   },
   {
@@ -1821,19 +1795,19 @@
      "count": "1"
     }
    ],
+   "qualification": "전문대 이상의 예 ‧ 체능 관련학과 졸업자 · 직무 수행의 결격사유나 유아 지도 시 건강에 이상이 없는 자",
+   "contact": "044-320-4325",
    "addr": "세종특별자치시 한누리대로 2154",
    "addrFrom": "postal",
    "email": "2017@naver.com",
-   "orgAffil": "세종교육청",
-   "firstSeen": "2026-11-24",
-   "isNew": false,
-   "qualification": "전문대 이상의 예 ‧ 체능 관련학과 졸업자 · 직무 수행의 결격사유나 유아 지도 시 건강에 이상이 없는 자",
-   "contact": "044-320-4325",
    "pay": "1회(40분 이내) 당 40,000원",
    "workPeriod": "2027.03 ~ 2028.02",
    "bodyExcerpt": "특성화 프로그램(음악) 강사 모집 공고 학교명 여울유치원 과목 유치원 모집상태 모집중 접수마감일 2026/11/30 작성자 여울유치원 등록일 2026.11.23. · 3.(목) 13 시 30 분 ~(13:20 까지 등록)(면접 및 수업 시연은 접수 인원에 따라 조정될 수 있음, 시작 10 분 전까지 도착) · 면접 및 수업시연 장소 : 2 층 여유로이 · 교원자격증 또는 특성화 프로그램 관련 자격증 사본 1부(원본대조필) 5",
    "deadline": "2026-11-30",
    "deadlineFrom": "raw",
+   "orgAffil": "세종교육청",
+   "firstSeen": "2026-11-24",
+   "isNew": false,
    "extVer": 124
   },
   {
@@ -1860,16 +1834,16 @@
    "channel": "hibrain",
    "layer": "B",
    "subjectFrom": "attach",
+   "qualification": "고등교육법시행령 제7조에 따라 겸임교원의 자격기준을 충족한 자 - 현재 원소속(본직) 기관에서 상시적으로 근무하고 있는 자",
    "email": "wise95@silla.ac.kr",
+   "personnel": "15명",
+   "bodyExcerpt": "채용총괄표(겸임교원) 다운로드 2. · 채용인원 : 15명(상세 분야, 인원 및 학위기준 등은 [첨부1. · 지원마감일 기준 으로 채용분야별 해당학위 이상인 자(졸업예정자는 지원 불가)· 접수기간 : 2026.11.23.(월)～12.04.(금) 11시까지",
    "addr": "부산광역시 사상구 괘법동 트랙",
    "lat": 35.1672753,
    "lng": 128.9966121,
    "addrFrom": "geo",
    "firstSeen": "2026-11-24",
    "isNew": false,
-   "qualification": "고등교육법시행령 제7조에 따라 겸임교원의 자격기준을 충족한 자 - 현재 원소속(본직) 기관에서 상시적으로 근무하고 있는 자",
-   "personnel": "15명",
-   "bodyExcerpt": "채용총괄표(겸임교원) 다운로드 2. · 채용인원 : 15명(상세 분야, 인원 및 학위기준 등은 [첨부1. · 지원마감일 기준 으로 채용분야별 해당학위 이상인 자(졸업예정자는 지원 불가)· 접수기간 : 2026.11.23.(월)～12.04.(금) 11시까지",
    "extVer": 124
   },
   {
@@ -1896,13 +1870,13 @@
    "channel": "hibrain",
    "layer": "B",
    "musicUnverified": true,
+   "bodyExcerpt": "전북대학교 채용시스템",
    "addr": "전북특별자치도 전주시 덕진구 백제대로 567",
    "lat": 35.8466752,
    "lng": 127.1337209,
    "addrFrom": "geo",
    "firstSeen": "2026-11-23",
    "isNew": false,
-   "bodyExcerpt": "전북대학교 채용시스템",
    "extVer": 124
   },
   {
@@ -2076,13 +2050,13 @@
    "channel": "hibrain",
    "layer": "B",
    "subjectFrom": "attach",
+   "contact": "02-393-2502",
    "addr": "서울특별시 서대문구 북아현로11가길",
    "lat": 37.5626968,
    "lng": 126.9541023,
    "addrFrom": "geo",
    "firstSeen": "2026-11-20",
    "isNew": false,
-   "contact": "02-393-2502",
    "extVer": 124
   },
   {
@@ -2112,17 +2086,17 @@
    "layer": "B",
    "deadlineFrom": "origin",
    "subjectFrom": "attach",
+   "qualification": "><> <><><> <구 분><자격기준> <공통사항><1. 교육 또는 연구(현장실무) 경력이 4년 이상인 자(실제 경력이 아닌 환산경력)",
+   "contact": "054-420-4201",
    "email": "bucksup@gimcheon.ac.kr",
+   "pay": "시간당 30,000원",
+   "bodyExcerpt": "채용분야, 자격기준 및 일정 등 자세한 내용은 첨부한 문서를 확인하시기 바랍니다",
    "addr": "경상북도 김천시 대학로 214",
    "lat": 36.1398256,
    "lng": 128.0812634,
    "addrFrom": "geo",
    "firstSeen": "2026-11-20",
    "isNew": false,
-   "qualification": "><> <><><> <구 분><자격기준> <공통사항><1. 교육 또는 연구(현장실무) 경력이 4년 이상인 자(실제 경력이 아닌 환산경력)",
-   "contact": "054-420-4201",
-   "pay": "시간당 30,000원",
-   "bodyExcerpt": "채용분야, 자격기준 및 일정 등 자세한 내용은 첨부한 문서를 확인하시기 바랍니다",
    "extVer": 124
   },
   {
@@ -2151,11 +2125,11 @@
    "deadlineFrom": "cjob-남은기간",
    "addr": "서울특별시 송파구 성내천로 261 구본빌딩 3층",
    "denomination": "예장 백석",
-   "firstSeen": "2026-11-19",
-   "isNew": false,
    "personnel": "반주자",
    "bodyExcerpt": "문자로 보내주셔도 됨) 사례비",
    "pay": "월 50만원",
+   "firstSeen": "2026-11-19",
+   "isNew": false,
    "extVer": 124
   },
   {
@@ -2182,11 +2156,11 @@
    "channel": "hibrain",
    "layer": "B",
    "subjectFrom": "attach",
+   "qualification": "1. 공통자격",
    "addr": "전남광주통합특별시 무안군 청계면 영산로 1666",
    "addrFrom": "postal",
    "firstSeen": "2026-11-18",
    "isNew": false,
-   "qualification": "1. 공통자격",
    "extVer": 124
   },
   {
@@ -2315,7 +2289,7 @@
    "org": "늘소망교회",
    "region": "광주·전남",
    "source": "cjob.co.kr",
-   "title": "[늘소망교회] 피아노 반주자 구합니다",
+   "title": "[늘소망교회] 교회 피아노 반주자 구합니다",
    "nonMusic": null,
    "url": "https://www.cjob.co.kr/bbs/board.php?bo_table=offerIG&wr_id=7821&c_jikjong=2&page=1",
    "date": "2026-11-08",
@@ -2336,10 +2310,10 @@
    "deadlineFrom": "cjob-남은기간",
    "addr": "전남광주통합특별시 목포시 호남동 544 늘소망교회",
    "denomination": "대한예수교장로회",
-   "firstSeen": "2026-11-08",
-   "isNew": false,
    "personnel": "반주자",
    "pay": "월 50만원",
+   "firstSeen": "2026-11-08",
+   "isNew": false,
    "extVer": 124
   },
   {
@@ -2570,14 +2544,14 @@
    "deadlineFrom": "cjob-남은기간",
    "denomination": "합동총회",
    "documents": "이력서,자기소개서",
+   "personnel": "반주자",
+   "pay": "협의",
    "addr": "경기도 부천시 고강로",
    "lat": 37.5303937,
    "lng": 126.8165665,
    "addrFrom": "geo",
    "firstSeen": "2026-10-14",
    "isNew": false,
-   "personnel": "반주자",
-   "pay": "협의",
    "extVer": 124
   },
   {
@@ -2769,13 +2743,13 @@
    "deadlineFrom": "cjob-남은기간",
    "denomination": "예장 합동",
    "documents": "이력서",
-   "addr": "전북 김제시 황산면 남산로 334",
-   "regionBoard": "기타",
-   "firstSeen": "2026-08-08",
-   "isNew": false,
    "personnel": "반주자",
    "pay": "20만원",
+   "addr": "전북 김제시 황산면 남산로 334",
+   "regionBoard": "기타",
    "deadlineNote": "상시",
+   "firstSeen": "2026-08-08",
+   "isNew": false,
    "extVer": 124
   },
   {
@@ -2805,11 +2779,11 @@
    "addr": "경기 의왕시 경수대로 262 (오전동, 의왕서해그랑블(블루스퀘어))",
    "denomination": "순복음",
    "documents": "간단한 이력서",
-   "firstSeen": "2026-08-08",
-   "isNew": false,
    "personnel": "반주자",
    "pay": "협의",
    "deadlineNote": "상시",
+   "firstSeen": "2026-08-08",
+   "isNew": false,
    "extVer": 124
   }
  ]
