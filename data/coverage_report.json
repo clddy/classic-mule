@@ -362,12 +362,12 @@
  ],
  "master": {
   "total": 604,
-  "covered": 5,
-  "gapCount": 599,
+  "covered": 6,
+  "gapCount": 598,
   "byCategory": {
    "대학": {
     "total": 77,
-    "covered": 1
+    "covered": 2
    },
    "교육대": {
     "total": 10,
@@ -485,11 +485,6 @@
    },
    {
     "name": "총신대학교",
-    "cat": "대학",
-    "region": "서울"
-   },
-   {
-    "name": "장로회신학대학교",
     "cat": "대학",
     "region": "서울"
    },
