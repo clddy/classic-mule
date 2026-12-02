@@ -1,5 +1,5 @@
 window.YEYAK_ROOMS = {
- "fetched": "2026-12-01",
+ "fetched": "2026-12-02",
  "items": [
   {
    "name": "중랑생활문화센터 다목적연습실",
@@ -27,7 +27,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.30 23:00",
    "eligibility": "",
    "hours": "2026.12.01 ~ 2026.12.31",
-   "phone": "성동구 / 02-2204-7554",
+   "phone": "성동구 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260806135726859011",
    "src": "yeyak.seoul.go.kr"
   },
@@ -72,7 +72,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.30 23:00",
    "eligibility": "",
    "hours": "2026.12.01 ~ 2026.12.31",
-   "phone": "성동문화재단 / 02-2204-7554",
+   "phone": "성동문화재단 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260508170539798720",
    "src": "yeyak.seoul.go.kr"
   },
@@ -87,7 +87,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:30 ~ 2026.12.31 14:00",
    "eligibility": "",
    "hours": "2027.01.01 ~ 2027.01.31",
-   "phone": "성동문화재단 / 02-2204-7554",
+   "phone": "성동문화재단 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260826104919549762",
    "src": "yeyak.seoul.go.kr"
   },
@@ -102,7 +102,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:30 ~ 2026.12.31 14:00",
    "eligibility": "",
    "hours": "2027.01.01 ~ 2027.01.31",
-   "phone": "성동문화재단 / 02-2204-7554",
+   "phone": "성동문화재단 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260826114654729034",
    "src": "yeyak.seoul.go.kr"
   },
@@ -117,7 +117,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.31 14:00",
    "eligibility": "",
    "hours": "2027.01.01 ~ 2027.01.31",
-   "phone": "성동문화재단 / 02-2204-7554",
+   "phone": "성동문화재단 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260828085058044992",
    "src": "yeyak.seoul.go.kr"
   },
@@ -132,7 +132,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.31 14:00",
    "eligibility": "",
    "hours": "2027.01.01 ~ 2027.01.31",
-   "phone": "성동문화재단 / 02-2204-7554",
+   "phone": "성동문화재단 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260828085402115018",
    "src": "yeyak.seoul.go.kr"
   },
@@ -147,7 +147,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.31 14:00",
    "eligibility": "",
    "hours": "2027.01.01 ~ 2027.01.31",
-   "phone": "성동문화재단 / 02-2204-7554",
+   "phone": "성동문화재단 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260828085751810592",
    "src": "yeyak.seoul.go.kr"
   },
@@ -162,7 +162,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.31 14:00",
    "eligibility": "",
    "hours": "2027.01.01 ~ 2027.01.31",
-   "phone": "성동문화재단 / 02-2204-7554",
+   "phone": "성동문화재단 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260828090531556129",
    "src": "yeyak.seoul.go.kr"
   },
@@ -177,7 +177,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.31 14:00",
    "eligibility": "",
    "hours": "2027.01.01 ~ 2027.01.31",
-   "phone": "성동문화재단 / 02-2204-7554",
+   "phone": "성동문화재단 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260828091426147835",
    "src": "yeyak.seoul.go.kr"
   },
@@ -192,7 +192,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.31 14:00",
    "eligibility": "",
    "hours": "2027.01.01 ~ 2027.01.31",
-   "phone": "성동문화재단 / 02-2204-7554",
+   "phone": "성동문화재단 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260828091807190355",
    "src": "yeyak.seoul.go.kr"
   },
@@ -207,7 +207,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.30 23:00",
    "eligibility": "",
    "hours": "2026.12.01 ~ 2026.12.31",
-   "phone": "성동구 / 02-2204-7554",
+   "phone": "성동구 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260728090854199233",
    "src": "yeyak.seoul.go.kr"
   },
@@ -222,7 +222,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.30 23:00",
    "eligibility": "",
    "hours": "2026.12.01 ~ 2026.12.31",
-   "phone": "성동구 / 02-2204-7554",
+   "phone": "성동구 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260806095830949546",
    "src": "yeyak.seoul.go.kr"
   },
@@ -237,7 +237,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.30 23:00",
    "eligibility": "",
    "hours": "2026.12.01 ~ 2026.12.31",
-   "phone": "성동구 / 02-2204-7554",
+   "phone": "성동구 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260806101844420527",
    "src": "yeyak.seoul.go.kr"
   },
@@ -252,7 +252,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.30 23:01",
    "eligibility": "",
    "hours": "2026.12.01 ~ 2026.12.31",
-   "phone": "성동구 / 02-2204-7554",
+   "phone": "성동구 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260806112708865022",
    "src": "yeyak.seoul.go.kr"
   },
@@ -267,7 +267,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.30 23:00",
    "eligibility": "",
    "hours": "2026.12.01 ~ 2026.12.31",
-   "phone": "성동구 / 02-2204-7554",
+   "phone": "성동구 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260806114002899920",
    "src": "yeyak.seoul.go.kr"
   },
@@ -282,7 +282,7 @@ window.YEYAK_ROOMS = {
    "apply_timing": "2026.12.01 09:00 ~ 2026.12.30 23:00",
    "eligibility": "",
    "hours": "2026.12.01 ~ 2026.12.31",
-   "phone": "성동구 / 02-2204-7554",
+   "phone": "성동구 / 02-2204-6469",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260806115050437472",
    "src": "yeyak.seoul.go.kr"
   },
