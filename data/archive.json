@@ -46782,7 +46782,7 @@
    "lastSeen": "2026-12-05",
    "days": 8,
    "deadline": "2027-01-30",
-   "deadlineFrom": "deep",
+   "deadlineFrom": "raw",
    "qualification": "지휘전공학사, 석사이상학위를취득한쟈",
    "contact": "02-549-0046",
    "email": "concert@symphonysong.com"
@@ -47592,13 +47592,14 @@
    "title": "통영시립소년소녀합창단 지휘자-합창지도자 모집",
    "url": "https://www.timf.org/kr/sub/timf/notice.asp?mode=view&bid=1&s_type=&s_keyword=&s_cate=&idx=3854&page=1",
    "date": "2026-11-30",
-   "deadline": "2026-12-21",
+   "deadline": "2026-12-17",
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "연주",
    "inst": "지휘",
    "instDetails": [
-    "지휘"
+    "지휘",
+    "성악"
    ],
    "ageGroup": "성인",
    "obri": false,

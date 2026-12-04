@@ -113,14 +113,19 @@ def _same_position(a, b):
     # 둘 다 '합창' 표식뿐이라 한 장으로 합쳐졌다 (2026-12-04). 양쪽 다 이름이 있고 겹치지 않을 때만 가른다.
     # 같은 단체를 달리 쓰는 일은 흔하다('광주광역시립교향악단'·'광주시립교향악단') — 행정구역 꼬리를
     # 떼고, 한쪽 이름이 다른 쪽에 들어 있으면 같은 단체로 본다 (A/B 에서 광주시향 3건이 갈릴 뻔했다).
-    ea, eb = _ensembles(a), _ensembles(b)
-    if ea and eb and not any(x in y or y in x for x in ea for y in eb):
+    if _ensembles_differ(a, b):
         return False
     da, db = _discriminators(a), _discriminators(b)
     return not (da and db and da != db)
 
 
 _ENSEMBLE = re.compile(r"[가-힣]{2,14}(?:합창단|교향악단|관현악단|오케스트라|필하모닉|앙상블|예술단)")
+
+
+def _ensembles_differ(a, b):
+    """양쪽 제목이 모두 단체 이름을 대는데 서로 다른 단체인가."""
+    ea, eb = _ensembles(a), _ensembles(b)
+    return bool(ea and eb and not any(x in y or y in x for x in ea for y in eb))
 
 
 def _ensembles(it):
@@ -173,7 +178,10 @@ def dedup(items):
         group.sort(key=lambda x: len(x.get("instDetails") or []), reverse=True)
         for i, small in enumerate(group[1:], 1):
             s = set(small.get("instDetails") or [])
-            if s and any(s < set(big.get("instDetails") or []) for big in group[:i]):
+            # 이름이 다른 단체끼리는 재공고가 아니다 — 통영국제음악재단 게시판의 소년소녀합창단
+            # {지휘} 가 시민합창단 {피아노, 지휘} 의 부분집합이라 '악기 추가 재공고'로 지워졌다 (2026-12-05).
+            if s and any(s < set(big.get("instDetails") or []) and not _ensembles_differ(small, big)
+                         for big in group[:i]):
                 drop.add(small["id"])
     return [it for it in out if it["id"] not in drop]
 
@@ -322,7 +330,7 @@ def find_attachments(soup, base_url):
                     cands.append((full, el.get_text(" ", strip=True)))
     return cands[:4]
 
-EXT_VER = 125         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
+EXT_VER = 126         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
                      # v32(2026-08-02): 모집분야 구획 악기 추출(insts_from_recruit_text) + 원문 보관층
                      # 24: work.sen 등록일(게시일) 추출 추가 — date=None이던 승계분을 다시 뽑게
                      # 25: body_text 도입 — 본문을 <header>에 넣는 사이트(대전교육청)의 마감일을
