@@ -108,8 +108,23 @@ def _same_position(a, b):
     한쪽이라도 판별 불가면 기존처럼 병합한다(보수적). 집계 포털판은 악기 태그가 없는 일이
     많은데, 그걸 원천 공고와 갈라 놓으면 같은 자리가 두 장으로 뜬다 — 그게 더 나쁘다.
     """
+    # 제목이 서로 다른 단체를 이름으로 가리키면 다른 자리다 — 통영국제음악재단 게시판의
+    # '통영시민합창단 지휘자…'와 '통영시립소년소녀합창단 지휘자-합창지도자…'가 같은 마감(12-17)이 되자
+    # 둘 다 '합창' 표식뿐이라 한 장으로 합쳐졌다 (2026-12-04). 양쪽 다 이름이 있고 겹치지 않을 때만 가른다.
+    # 같은 단체를 달리 쓰는 일은 흔하다('광주광역시립교향악단'·'광주시립교향악단') — 행정구역 꼬리를
+    # 떼고, 한쪽 이름이 다른 쪽에 들어 있으면 같은 단체로 본다 (A/B 에서 광주시향 3건이 갈릴 뻔했다).
+    ea, eb = _ensembles(a), _ensembles(b)
+    if ea and eb and not any(x in y or y in x for x in ea for y in eb):
+        return False
     da, db = _discriminators(a), _discriminators(b)
     return not (da and db and da != db)
+
+
+_ENSEMBLE = re.compile(r"[가-힣]{2,14}(?:합창단|교향악단|관현악단|오케스트라|필하모닉|앙상블|예술단)")
+
+
+def _ensembles(it):
+    return {re.sub(r"광역|특별자치|특별", "", n) for n in _ENSEMBLE.findall(it.get("title") or "")}
 
 
 def _split_positions(group):
@@ -307,7 +322,7 @@ def find_attachments(soup, base_url):
                     cands.append((full, el.get_text(" ", strip=True)))
     return cands[:4]
 
-EXT_VER = 124         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
+EXT_VER = 125         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
                      # v32(2026-08-02): 모집분야 구획 악기 추출(insts_from_recruit_text) + 원문 보관층
                      # 24: work.sen 등록일(게시일) 추출 추가 — date=None이던 승계분을 다시 뽑게
                      # 25: body_text 도입 — 본문을 <header>에 넣는 사이트(대전교육청)의 마감일을
@@ -1282,7 +1297,10 @@ def _trace_origin(soup, page_text, item, anchors_only=False):
 # 광신대 강사 초빙의 officialUrl 이 공지사항 목록이었다 (하이브레인 경유, 2026-08-21).
 # 그대로 원문으로 삼으면 남의 글 날짜·첨부가 통째로 섞여 들어오고(실제로 '연구윤리제도화'
 # 같은 엉뚱한 첨부가 붙었다), 마감은 영영 못 찾아 사람에게 넘어간다.
-_LIST_MARK = re.compile(r"글쓴이|작성자|조회수?")
+# '조회'는 조회수(뒤에 숫자)일 때만 — 맨 '조회'는 공고 본문의 '성범죄 경력 조회'·'조회 결과'에도 나와서
+# 삼육대 강사 공고 상세 페이지가 목록으로 판정돼 버튼 없이 내려갔다 (2026-12-04). 저장된 상세 본문
+# 317건이 옛 규칙으로는 '목록'이었고, 실제 목록(timf 카드형 26→25)은 그대로 걸린다.
+_LIST_MARK = re.compile(r"글쓴이|작성자|조회\s*수|조회(?=\s*[:：]?\s*\d)")
 
 
 def _looks_like_list(text):

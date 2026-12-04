@@ -1,8 +1,8 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "total": 75,
- "covered": 4,
- "gapCount": 71,
+ "covered": 5,
+ "gapCount": 70,
  "gaps": [
   {
    "name": "KBS교향악단",
@@ -83,11 +83,6 @@
    "name": "포항시립교향악단",
    "type": "교향악단",
    "region": "경북"
-  },
-  {
-   "name": "충남교향악단(천안)",
-   "type": "교향악단",
-   "region": "충남"
   },
   {
    "name": "춘천시립교향악단",
@@ -362,12 +357,12 @@
  ],
  "master": {
   "total": 604,
-  "covered": 7,
-  "gapCount": 597,
+  "covered": 5,
+  "gapCount": 599,
   "byCategory": {
    "대학": {
     "total": 77,
-    "covered": 2
+    "covered": 1
    },
    "교육대": {
     "total": 10,
@@ -375,7 +370,7 @@
    },
    "예술단": {
     "total": 54,
-    "covered": 4
+    "covered": 3
    },
    "지자체": {
     "total": 323,
@@ -485,6 +480,11 @@
    },
    {
     "name": "총신대학교",
+    "cat": "대학",
+    "region": "서울"
+   },
+   {
+    "name": "장로회신학대학교",
     "cat": "대학",
     "region": "서울"
    },
@@ -1000,6 +1000,11 @@
    },
    {
     "name": "광명시립합창단",
+    "cat": "예술단",
+    "region": "경기"
+   },
+   {
+    "name": "구리시립합창단",
     "cat": "예술단",
     "region": "경기"
    },
