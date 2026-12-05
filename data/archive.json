@@ -1,6 +1,6 @@
 {
  "updatedAt": "2026-12-05",
- "count": 1747,
+ "count": 1749,
  "items": {
   "f7b1c263744b9ece": {
    "id": "f7b1c263744b9ece",
@@ -47598,8 +47598,7 @@
    "tier": "연주",
    "inst": "지휘",
    "instDetails": [
-    "지휘",
-    "성악"
+    "지휘"
    ],
    "ageGroup": "성인",
    "obri": false,
@@ -48718,6 +48717,71 @@
    "lat": 37.567836,
    "lng": 126.9393747,
    "addrFrom": "geo",
+   "firstSeen": "2026-12-05",
+   "lastSeen": "2026-12-05",
+   "days": 1
+  },
+  "f7e7399c4fc1c5a2": {
+   "id": "f7e7399c4fc1c5a2",
+   "org": "서울경인초등학교",
+   "region": "서울",
+   "source": "work.sen.go.kr",
+   "channel": "edu_seoul",
+   "layer": "C",
+   "title": "[서울경인초] 12/7(월)~12/9(수)3, 4학년 음악교과전담 시간강사 구인(중등 자격 소지 지원 가능, 출강 가능한 날만",
+   "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115928",
+   "date": "2026-12-05",
+   "deadline": "2026-12-06",
+   "deadlineFrom": "raw",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "inst": "목관",
+   "instDetails": [
+    "관악"
+   ],
+   "ageGroup": "성인",
+   "obri": false,
+   "certReq": "무관",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "personnel": "1명",
+   "qualification": "소지 지원 가능, 출강 가능한 날만",
+   "workPeriod": "2026.12.07 ~ 2026.12.09",
+   "duty": "3, 4학년 음악교과",
+   "contact": "010-5646-9570",
+   "email": "webmaster@sen.go.kr",
+   "addr": "서울특별시 양천구 안양천로 1009(목동)",
+   "orgAffil": "서울시교육청",
+   "firstSeen": "2026-12-05",
+   "lastSeen": "2026-12-05",
+   "days": 1
+  },
+  "78f5112e096acf0d": {
+   "id": "78f5112e096acf0d",
+   "org": "부산교육청(학교인력채용)",
+   "region": "부산",
+   "source": "pen.go.kr",
+   "channel": "edu_pen",
+   "layer": "C",
+   "title": "[일광초] 학교예술교육(문화예술, 오케스트라) 외부강사 모집",
+   "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1185486&mi=30367&bbsId=2364",
+   "date": "2026-12-04",
+   "deadline": "2026-12-11",
+   "deadlineFrom": "raw",
+   "kind": "강사",
+   "tier": "미분류",
+   "inst": "지휘",
+   "instDetails": [
+    "지휘"
+   ],
+   "ageGroup": "성인",
+   "obri": false,
+   "certReq": "무관",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중.. · 선정 및 계약방법 : 1차 제안서 평가 통과자(프로그램별 최대 3배수) 에 한해 2차 프로그램 운영 능력 · 해당 분야에 전문적인 능력을 가진 자 또는 자격증 소지자",
+   "pay": "강사료: 40,000원, 강사료: 50,000원, 강사료: 80,000원",
+   "contact": "051-860-0643",
    "firstSeen": "2026-12-05",
    "lastSeen": "2026-12-05",
    "days": 1

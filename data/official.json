@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-05 02:13",
+ "collectedAt": "2026-12-05 18:10",
  "heldNoOrigin": 2,
  "sourceCount": 91,
  "okCount": 91,
@@ -384,8 +384,8 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 6,
-   "kept": 7,
+   "raw": 8,
+   "kept": 9,
    "carried": 2,
    "drop": {
     "비음악": 1,
@@ -520,8 +520,8 @@
    "poll": "daily",
    "ok": true,
    "raw": 1,
-   "kept": 3,
-   "carried": 2,
+   "kept": 4,
+   "carried": 3,
    "drop": {
     "만료": 0,
     "오래됨": 0
@@ -1242,10 +1242,10 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 14,
+   "raw": 13,
    "kept": 16,
-   "carried": 2,
-   "declared": 14,
+   "carried": 3,
+   "declared": 13,
    "drop": {
     "만료": 0,
     "오래됨": 0
@@ -1329,6 +1329,42 @@
    "addrFrom": "geo",
    "firstSeen": "2026-12-04",
    "isNew": false,
+   "extVer": 126
+  },
+  {
+   "id": "f7e7399c4fc1c5a2",
+   "org": "서울경인초등학교",
+   "region": "서울",
+   "source": "work.sen.go.kr",
+   "title": "[서울경인초] 12/7(월)~12/9(수)3, 4학년 음악교과전담 시간강사 구인(중등 자격 소지 지원 가능, 출강 가능한 날만",
+   "nonMusic": null,
+   "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115928",
+   "date": "2026-12-05",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "무관",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "목관",
+   "instDetails": [
+    "관악"
+   ],
+   "channel": "edu_seoul",
+   "layer": "C",
+   "qualification": "소지 지원 가능, 출강 가능한 날만",
+   "contact": "010-5646-9570",
+   "email": "webmaster@sen.go.kr",
+   "workPeriod": "2026.12.07 ~ 2026.12.09",
+   "personnel": "1명",
+   "addr": "서울특별시 양천구 안양천로 1009(목동)",
+   "duty": "3, 4학년 음악교과",
+   "deadline": "2026-12-06",
+   "deadlineFrom": "raw",
+   "orgAffil": "서울시교육청",
+   "firstSeen": "2026-12-05",
+   "isNew": true,
    "extVer": 126
   },
   {
@@ -1443,7 +1479,7 @@
    "extVer": 126
   },
   {
-   "id": "fdd6020634941215",
+   "id": "78f5112e096acf0d",
    "org": "부산교육청(학교인력채용)",
    "region": "부산",
    "source": "pen.go.kr",
@@ -1458,7 +1494,7 @@
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
-   "inst": "전체",
+   "inst": "지휘",
    "instDetails": [
     "지휘"
    ],
@@ -1469,7 +1505,7 @@
    "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중.. · 선정 및 계약방법 : 1차 제안서 평가 통과자(프로그램별 최대 3배수) 에 한해 2차 프로그램 운영 능력 · 해당 분야에 전문적인 능력을 가진 자 또는 자격증 소지자",
    "deadline": "2026-12-11",
    "deadlineFrom": "raw",
-   "firstSeen": "2026-12-04",
+   "firstSeen": "2026-12-05",
    "isNew": true,
    "extVer": 126
   },
@@ -1767,7 +1803,7 @@
    "channel": "hibrain",
    "layer": "B",
    "deadlineFrom": "origin",
-   "musicUnverified": true,
+   "subjectFrom": "attach",
    "addr": "경기도 화성시 효행구 봉담읍 최루백로 72",
    "bodyExcerpt": "정정사항 : 비정년직 전임교원(산학협력중점)'사회복지대학원 복지경영학(계약)' '지원자격'중 \"강의경력 5년이상 → 강의경력 3년이상\"으로 정정 공고. · 비정년직 전임교원(교육중점): 6명 학과 인원 세부 전공 지원 자격 담당예정 과목(* 담당 과목은 변경 또는 추가될 수 있음) 에이블아트 · 교육경력 : 대학 및 현장 실무자 대상 교육경력 2 년 이상 3. · 방문접수는 점심시간(12:00~13:00) 및 금요일 제외 한 ",
    "firstSeen": "2026-12-02",
@@ -2194,8 +2230,7 @@
    "ageGroup": "성인",
    "inst": "지휘",
    "instDetails": [
-    "지휘",
-    "성악"
+    "지휘"
    ],
    "channel": "g_timf",
    "layer": "B",
@@ -2539,17 +2574,17 @@
    "layer": "B",
    "deadlineFrom": "origin",
    "subjectFrom": "attach",
-   "qualification": "><> <><><> <구 분><자격기준> <공통사항><1. 교육 또는 연구(현장실무) 경력이 4년 이상인 자(실제 경력이 아닌 환산경력)",
-   "contact": "054-420-4201",
    "email": "bucksup@gimcheon.ac.kr",
-   "pay": "시간당 30,000원",
-   "bodyExcerpt": "채용분야, 자격기준 및 일정 등 자세한 내용은 첨부한 문서를 확인하시기 바랍니다",
    "addr": "경상북도 김천시 대학로 214",
    "lat": 36.1398256,
    "lng": 128.0812634,
    "addrFrom": "geo",
    "firstSeen": "2026-11-20",
    "isNew": false,
+   "qualification": "><> <><><> <구 분><자격기준> <공통사항><1. 교육 또는 연구(현장실무) 경력이 4년 이상인 자(실제 경력이 아닌 환산경력)",
+   "contact": "054-420-4201",
+   "pay": "시간당 30,000원",
+   "bodyExcerpt": "채용분야, 자격기준 및 일정 등 자세한 내용은 첨부한 문서를 확인하시기 바랍니다",
    "extVer": 126
   },
   {
