@@ -1,8 +1,8 @@
 {
- "collectedAt": "2026-12-05 18:10",
+ "collectedAt": "2026-12-06 05:16",
  "heldNoOrigin": 2,
  "sourceCount": 91,
- "okCount": 91,
+ "okCount": 87,
  "instTotal": 75,
  "sources": [
   {
@@ -69,15 +69,9 @@
    "name": "기독정보넷(교회 반주)",
    "layer": "C",
    "poll": "daily",
-   "ok": true,
-   "raw": 23,
-   "kept": 7,
-   "carried": 1,
-   "drop": {
-    "무관": 4,
-    "만료": 13,
-    "오래됨": 0
-   }
+   "ok": false,
+   "kept": 6,
+   "error": "HTTPError: 403 Forbidden"
   },
   {
    "id": "gne",
@@ -172,11 +166,9 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 10,
+   "raw": 0,
    "kept": 0,
    "drop": {
-    "무관": 5,
-    "비음악": 5,
     "만료": 0,
     "오래됨": 0
    }
@@ -201,12 +193,10 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 23,
+   "raw": 0,
    "kept": 0,
    "drop": {
-    "비음악": 2,
-    "무관": 20,
-    "만료": 1,
+    "만료": 0,
     "오래됨": 0
    }
   },
@@ -425,11 +415,9 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 2,
+   "raw": 0,
    "kept": 1,
-   "carried": 1,
    "drop": {
-    "비음악": 2,
     "만료": 0,
     "오래됨": 0
    }
@@ -466,10 +454,10 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 4,
+   "raw": 0,
    "kept": 0,
    "drop": {
-    "만료": 4,
+    "만료": 0,
     "오래됨": 0
    }
   },
@@ -492,11 +480,10 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 2,
+   "raw": 0,
    "kept": 0,
    "drop": {
-    "비음악": 1,
-    "만료": 1,
+    "만료": 0,
     "오래됨": 0
    }
   },
@@ -520,8 +507,8 @@
    "poll": "daily",
    "ok": true,
    "raw": 1,
-   "kept": 4,
-   "carried": 3,
+   "kept": 3,
+   "carried": 2,
    "drop": {
     "만료": 0,
     "오래됨": 0
@@ -598,13 +585,9 @@
    "name": "고양문화재단",
    "layer": "B",
    "poll": "daily",
-   "ok": true,
-   "raw": 0,
+   "ok": false,
    "kept": 0,
-   "drop": {
-    "만료": 0,
-    "오래됨": 0
-   }
+   "error": "TimeoutError: Page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.artgy.or.kr/CU/CU0101M.aspx\", waiting unti"
   },
   {
    "id": "g_gfac",
@@ -828,13 +811,9 @@
    "name": "순천시립합창단",
    "layer": "B",
    "poll": "daily",
-   "ok": true,
-   "raw": 0,
+   "ok": false,
    "kept": 0,
-   "drop": {
-    "만료": 0,
-    "오래됨": 0
-   }
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.suncheon.go.kr', port=443): Max retries exceeded with url: /scart/community/0001 (Caused b"
   },
   {
    "id": "g_i_andonggokr",
@@ -921,13 +900,9 @@
    "name": "동해문화관광재단",
    "layer": "B",
    "poll": "daily",
-   "ok": true,
-   "raw": 0,
+   "ok": false,
    "kept": 0,
-   "drop": {
-    "만료": 0,
-    "오래됨": 0
-   }
+   "error": "HTTPError: 403 Forbidden"
   },
   {
    "id": "g_i_cfscorkr",
@@ -1242,10 +1217,8 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 13,
-   "kept": 16,
-   "carried": 3,
-   "declared": 13,
+   "raw": 0,
+   "kept": 11,
    "drop": {
     "만료": 0,
     "오래됨": 0
@@ -1401,7 +1374,7 @@
    "deadline": "2026-12-17",
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-04",
-   "isNew": true,
+   "isNew": false,
    "extVer": 126
   },
   {
@@ -1438,7 +1411,7 @@
    "deadlineFrom": "raw",
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-12-05",
-   "isNew": true,
+   "isNew": false,
    "extVer": 126
   },
   {
@@ -1467,7 +1440,7 @@
    "addr": "서울특별시 중랑구 용마산로125",
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-12-04",
-   "isNew": true,
+   "isNew": false,
    "contact": "02-2207-0501",
    "pay": "시급 25,000원",
    "workPeriod": "2026.12.08 ~ 2026.12.10",
@@ -1494,7 +1467,7 @@
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
-   "inst": "지휘",
+   "inst": "전체",
    "instDetails": [
     "지휘"
    ],
@@ -1506,7 +1479,7 @@
    "deadline": "2026-12-11",
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-05",
-   "isNew": true,
+   "isNew": false,
    "extVer": 126
   },
   {
@@ -1548,7 +1521,7 @@
    "lng": 126.9393747,
    "addrFrom": "geo",
    "firstSeen": "2026-12-05",
-   "isNew": true,
+   "isNew": false,
    "extVer": 126
   },
   {
@@ -1729,20 +1702,20 @@
    "channel": "hibrain",
    "layer": "B",
    "subjectFrom": "attach",
-   "qualification": "졸업자 대상(전공무관,행정업무 유경험자 우대)",
-   "contact": "02-3399-3353",
-   "duty": "학과의 특성에 따라 기본",
    "email": "hiyi1212@syu.ac.kr",
-   "workPeriod": "2027.03.01 ~ 2028.02.29(1년)",
-   "workHours": "월-목: 08:30-17:30",
-   "personnel": "1명",
-   "bodyExcerpt": "https://www.syu.ac.kr/jgtb share 복사 본교 교양교육원에서 사무조교를 아래와 같이 모집합니다. · 지원자격: 졸업자 대상(전공무관,행정업무 유경험자 우대) 2. · 모집인원: 1명 4. · 근무기간: 채용일로부터 1년(27년 1월 1일 채용 예정) 7",
    "addr": "서울특별시 노원구 화랑로 815",
    "lat": 37.642012,
    "lng": 127.1056211,
    "addrFrom": "geo",
    "firstSeen": "2026-12-04",
    "isNew": false,
+   "qualification": "졸업자 대상(전공무관,행정업무 유경험자 우대)",
+   "contact": "02-3399-3353",
+   "duty": "학과의 특성에 따라 기본",
+   "workPeriod": "2027.03.01 ~ 2028.02.29(1년)",
+   "workHours": "월-목: 08:30-17:30",
+   "personnel": "1명",
+   "bodyExcerpt": "https://www.syu.ac.kr/jgtb share 복사 본교 교양교육원에서 사무조교를 아래와 같이 모집합니다. · 지원자격: 졸업자 대상(전공무관,행정업무 유경험자 우대) 2. · 모집인원: 1명 4. · 근무기간: 채용일로부터 1년(27년 1월 1일 채용 예정) 7",
    "extVer": 126
   },
   {
@@ -1770,14 +1743,14 @@
    "layer": "B",
    "subjectFrom": "attach",
    "email": "hailey22@cau.ac.kr",
-   "personnel": "총 124명(비전임교원 31명, 강사 93명)",
-   "bodyExcerpt": "지원자격 · 기타 비자발급 및 체류자격 변경 관련 문의 : 본교 국제처 국제교류팀(hailey22@cau.ac.kr 이메일 문의) · 기타사항 : 교과목 미개설에 따라 강의를 담당하지 않는 학기 또한 임용기간에 포함 4. · 채용 전형결과는 지원서에 기재한 전자우편(e-mail) 을 통해 2026",
    "addr": "서울특별시 동작구 상도로53길",
    "lat": 37.5043446,
    "lng": 126.9562823,
    "addrFrom": "geo",
    "firstSeen": "2026-12-03",
    "isNew": false,
+   "personnel": "총 124명(비전임교원 31명, 강사 93명)",
+   "bodyExcerpt": "지원자격 · 기타 비자발급 및 체류자격 변경 관련 문의 : 본교 국제처 국제교류팀(hailey22@cau.ac.kr 이메일 문의) · 기타사항 : 교과목 미개설에 따라 강의를 담당하지 않는 학기 또한 임용기간에 포함 4. · 채용 전형결과는 지원서에 기재한 전자우편(e-mail) 을 통해 2026",
    "extVer": 126
   },
   {
@@ -1805,9 +1778,9 @@
    "deadlineFrom": "origin",
    "subjectFrom": "attach",
    "addr": "경기도 화성시 효행구 봉담읍 최루백로 72",
-   "bodyExcerpt": "정정사항 : 비정년직 전임교원(산학협력중점)'사회복지대학원 복지경영학(계약)' '지원자격'중 \"강의경력 5년이상 → 강의경력 3년이상\"으로 정정 공고. · 비정년직 전임교원(교육중점): 6명 학과 인원 세부 전공 지원 자격 담당예정 과목(* 담당 과목은 변경 또는 추가될 수 있음) 에이블아트 · 교육경력 : 대학 및 현장 실무자 대상 교육경력 2 년 이상 3. · 방문접수는 점심시간(12:00~13:00) 및 금요일 제외 한 ",
    "firstSeen": "2026-12-02",
    "isNew": false,
+   "bodyExcerpt": "정정사항 : 비정년직 전임교원(산학협력중점)'사회복지대학원 복지경영학(계약)' '지원자격'중 \"강의경력 5년이상 → 강의경력 3년이상\"으로 정정 공고. · 비정년직 전임교원(교육중점): 6명 학과 인원 세부 전공 지원 자격 담당예정 과목(* 담당 과목은 변경 또는 추가될 수 있음) 에이블아트 · 교육경력 : 대학 및 현장 실무자 대상 교육경력 2 년 이상 3. · 방문접수는 점심시간(12:00~13:00) 및 금요일 제외 한 ",
    "extVer": 126
   },
   {
@@ -1837,10 +1810,10 @@
    "addr": "서울 은평구 가좌로 256 (응암동, 송지빌딩)",
    "denomination": "대한예수교장로회 합동총회",
    "documents": "이력서",
-   "personnel": "반주자",
-   "pay": "협의 후 결정",
    "firstSeen": "2026-12-02",
    "isNew": false,
+   "personnel": "반주자",
+   "pay": "협의 후 결정",
    "extVer": 126
   },
   {
@@ -2118,17 +2091,17 @@
    "channel": "hibrain",
    "layer": "B",
    "subjectFrom": "attach",
-   "contact": "02-3290-4900",
    "email": "lecturer@korea.ac.kr",
-   "workPeriod": "2027.03.01 ~ 2028.02.29(1년)",
-   "duty": "모집분야 해당 교과목의 강의 및 강의 관련 업무(강의계획안 작성 및 공지, 성적평가 입력, 교수 자료 및 교수법 개발 등)",
-   "bodyExcerpt": "모집강좌 : [ 붙임 1] 참조 - 모집강좌별 정보, 특정 / 우대조건, 특약사항, 비고 등 내용을 반드시 확인 후 지원해주시기 바랍니다 . · 특정조건 - 특정조건이 제시된 강좌에 지원하는 경우 해당 특정조건을 충족하는 사람 [붙임 1] 의 모집강좌별 특정 / 우대조건 참조 · 본교는 강사 채용 시 지원자의 성별, 신앙, 신체조건, 출신지역, 출신학교 등을 이유로 차별하지 않음",
    "addr": "서울특별시 성북구 안암로 145",
    "lat": 37.5880378,
    "lng": 127.0323927,
    "addrFrom": "geo",
    "firstSeen": "2026-12-01",
    "isNew": false,
+   "contact": "02-3290-4900",
+   "workPeriod": "2027.03.01 ~ 2028.02.29(1년)",
+   "duty": "모집분야 해당 교과목의 강의 및 강의 관련 업무(강의계획안 작성 및 공지, 성적평가 입력, 교수 자료 및 교수법 개발 등)",
+   "bodyExcerpt": "모집강좌 : [ 붙임 1] 참조 - 모집강좌별 정보, 특정 / 우대조건, 특약사항, 비고 등 내용을 반드시 확인 후 지원해주시기 바랍니다 . · 특정조건 - 특정조건이 제시된 강좌에 지원하는 경우 해당 특정조건을 충족하는 사람 [붙임 1] 의 모집강좌별 특정 / 우대조건 참조 · 본교는 강사 채용 시 지원자의 성별, 신앙, 신체조건, 출신지역, 출신학교 등을 이유로 차별하지 않음",
    "extVer": 126
   },
   {
@@ -2340,13 +2313,13 @@
    "channel": "hibrain",
    "layer": "B",
    "subjectFrom": "attach",
-   "duty": "강의, 연구 및 기타 대학에서 요구하는 업무수행",
    "addr": "서울특별시 노원구 화랑로 815",
    "lat": 37.642012,
    "lng": 127.1056211,
    "addrFrom": "geo",
    "firstSeen": "2026-11-30",
    "isNew": false,
+   "duty": "강의, 연구 및 기타 대학에서 요구하는 업무수행",
    "extVer": 126
   },
   {
@@ -2501,13 +2474,13 @@
    "channel": "hibrain",
    "layer": "B",
    "musicUnverified": true,
-   "bodyExcerpt": "전북대학교 채용시스템",
    "addr": "전북특별자치도 전주시 덕진구 백제대로 567",
    "lat": 35.8466752,
    "lng": 127.1337209,
    "addrFrom": "geo",
    "firstSeen": "2026-11-23",
    "isNew": false,
+   "bodyExcerpt": "전북대학교 채용시스템",
    "extVer": 126
   },
   {
@@ -2544,79 +2517,6 @@
    "deadlineFrom": "raw",
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-11-20",
-   "isNew": false,
-   "extVer": 126
-  },
-  {
-   "id": "dcdb2c8b12d48c7f",
-   "org": "김천대학교",
-   "region": "경북",
-   "source": "hibrain.net",
-   "title": "[김천대학교] 전임교원/겸임·초빙교원/강사",
-   "nonMusic": null,
-   "url": "https://www.hibrain.net/recruitment/recruits/3606708",
-   "date": null,
-   "deadline": "2026-12-05",
-   "kind": "교수",
-   "tier": "교육 — 대학",
-   "obri": false,
-   "certReq": "아니오",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [
-    "피아노",
-    "지휘"
-   ],
-   "officialUrl": "https://www.gimcheon.ac.kr/_prog/bbs/?mode=V&site_dvs_cd=gimcheon&menu_dvs_cd=060301&code=060301&no=131523",
-   "channel": "hibrain",
-   "layer": "B",
-   "deadlineFrom": "origin",
-   "subjectFrom": "attach",
-   "email": "bucksup@gimcheon.ac.kr",
-   "addr": "경상북도 김천시 대학로 214",
-   "lat": 36.1398256,
-   "lng": 128.0812634,
-   "addrFrom": "geo",
-   "firstSeen": "2026-11-20",
-   "isNew": false,
-   "qualification": "><> <><><> <구 분><자격기준> <공통사항><1. 교육 또는 연구(현장실무) 경력이 4년 이상인 자(실제 경력이 아닌 환산경력)",
-   "contact": "054-420-4201",
-   "pay": "시간당 30,000원",
-   "bodyExcerpt": "채용분야, 자격기준 및 일정 등 자세한 내용은 첨부한 문서를 확인하시기 바랍니다",
-   "extVer": 126
-  },
-  {
-   "id": "0ba33a35618c7350",
-   "org": "양우리교회",
-   "region": "서울",
-   "source": "cjob.co.kr",
-   "title": "[양우리교회] 예배 반주자 구합니다.",
-   "nonMusic": null,
-   "url": "https://www.cjob.co.kr/bbs/board.php?bo_table=offerIG&wr_id=7827&c_jikjong=2&page=1",
-   "date": "2026-11-18",
-   "deadline": "2026-12-05",
-   "kind": "반주",
-   "tier": "연주",
-   "obri": true,
-   "certReq": "무관",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "건반",
-   "instDetails": [
-    "피아노"
-   ],
-   "channel": "cjob",
-   "layer": "C",
-   "deadlineFrom": "cjob-남은기간",
-   "addr": "서울특별시 송파구 성내천로 261 구본빌딩 3층",
-   "denomination": "예장 백석",
-   "personnel": "반주자",
-   "bodyExcerpt": "문자로 보내주셔도 됨) 사례비",
-   "pay": "월 50만원",
-   "firstSeen": "2026-11-19",
    "isNew": false,
    "extVer": 126
   },
@@ -2746,7 +2646,7 @@
    "org": "늘소망교회",
    "region": "광주·전남",
    "source": "cjob.co.kr",
-   "title": "[늘소망교회] 교회 피아노 반주자 구합니다",
+   "title": "[늘소망교회] 피아노 반주자 구합니다",
    "nonMusic": null,
    "url": "https://www.cjob.co.kr/bbs/board.php?bo_table=offerIG&wr_id=7821&c_jikjong=2&page=1",
    "date": "2026-11-08",
@@ -2767,10 +2667,10 @@
    "deadlineFrom": "cjob-남은기간",
    "addr": "전남광주통합특별시 목포시 호남동 544 늘소망교회",
    "denomination": "대한예수교장로회",
-   "personnel": "반주자",
-   "pay": "월 50만원",
    "firstSeen": "2026-11-08",
    "isNew": false,
+   "personnel": "반주자",
+   "pay": "월 50만원",
    "extVer": 126
   },
   {
@@ -3090,13 +2990,13 @@
    "deadlineFrom": "cjob-남은기간",
    "denomination": "예장 합동",
    "documents": "이력서",
-   "personnel": "반주자",
-   "pay": "20만원",
    "addr": "전북 김제시 황산면 남산로 334",
    "regionBoard": "기타",
-   "deadlineNote": "상시",
    "firstSeen": "2026-08-08",
    "isNew": false,
+   "personnel": "반주자",
+   "pay": "20만원",
+   "deadlineNote": "상시",
    "extVer": 126
   },
   {
@@ -3126,11 +3026,11 @@
    "addr": "경기 의왕시 경수대로 262 (오전동, 의왕서해그랑블(블루스퀘어))",
    "denomination": "순복음",
    "documents": "간단한 이력서",
+   "firstSeen": "2026-08-08",
+   "isNew": false,
    "personnel": "반주자",
    "pay": "협의",
    "deadlineNote": "상시",
-   "firstSeen": "2026-08-08",
-   "isNew": false,
    "extVer": 126
   }
  ]
