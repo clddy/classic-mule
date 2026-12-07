@@ -33,7 +33,7 @@
   </div>
   <div id="diagout" style="font-size:.85rem;opacity:.75;margin:-8px 0 16px"></div>
 
-  <div id="out"><div class="empty">열쇠를 넣고 <b>열기</b>를 누르세요.</div></div>
+  <div id="out"><div class="empty">열쇠를 넣고 <b>열기</b>를 누르면 아래 칸까지 전부 불러옵니다.</div></div>
 
   <h1 style="margin-top:36px">공고 승인</h1>
   <p style="font-size:.85rem;opacity:.75;margin:-6px 0 12px">
@@ -382,6 +382,15 @@ $("#ct-load").addEventListener("click", ctLoad);
 $("#pf-load").addEventListener("click", () => pfLoad("pending"));
 $("#pf-load-all").addEventListener("click", () => pfLoad(""));
 
-$("#load").addEventListener("click", load);
-$("#key").addEventListener("keydown", e => { if (e.key === "Enter") load(); });
+// 열기 = 네 칸 전부 불러오기. 열쇠가 저장돼 있으면 페이지를 열 때 자동으로 한다 (2026-12-07 —
+// 칸마다 버튼을 따로 눌러야 해서 새로고침하면 "다 어디 갔냐"가 됐다). 공고는 처리할 게 남은 '대기'만.
+function loadAll() {
+  load();
+  $("#jp-out").dataset.status = "pending"; jpLoad("pending");
+  pfLoad("pending");
+  ctLoad();
+}
+$("#load").addEventListener("click", loadAll);
+$("#key").addEventListener("keydown", e => { if (e.key === "Enter") loadAll(); });
+if ($("#key").value.trim()) loadAll();
 </script>
