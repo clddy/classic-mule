@@ -134,3 +134,8 @@ if ($changed) {
 } else {
     Note "크롤 완료 · 데이터 변경 없음"
 }
+
+# 직접 등록 공고 게재 알림 메일 (2026-12-07) — 사이트에 실제로 뜬 공고만, 한 번씩.
+# 방금 푸시한 페이지는 배포에 1~2분 걸려 오늘 못 보낼 수 있다 — 그건 다음 회차에 간다.
+& $PY "$PSScriptRoot\post_notify.py" --send
+if ($LASTEXITCODE -ne 0) { Note "warn: post_notify.py 종료코드 $LASTEXITCODE (계속 진행)" }
