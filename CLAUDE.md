@@ -49,7 +49,7 @@ lessons/market/community.html은 리다이렉트 스텁 — 되살리지 말 것
   인증 문제가 아니라 홈 디렉터리에서 돌려 junction 에 걸린 것이었다 — **프로젝트 폴더에서
   돌리면 된다.** `feedback/` 을 고쳤으면 커밋·푸시와 마찬가지로 배포까지가 한 작업 단위다.
   단 **OAuth 토큰은 만료된다** (2026-12-07, 8/21 발급분이 갱신 실패) — 그때는 Claude 쪽이 비대화형이라 못 푼다.
-  사용자가 프로젝트 폴더(`C:\ohai\podiumeedback`)에서 `npx.cmd wrangler login` 을 한 번 하면 다시 된다.
+  사용자가 프로젝트 폴더(`C:\ohai\podium\feedback`)에서 `npx.cmd wrangler login` 을 한 번 하면 다시 된다.
 - **Worker 재배포가 필요한 때는 `feedback/` 코드를 고쳤을 때뿐이다.** 매일 도는 크롤·공고
   데이터·정적 페이지·사이트 HTML 은 전부 GitHub Pages 라 push 로 끝나고 Worker 와 무관하다.
 
