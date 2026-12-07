@@ -49,6 +49,8 @@ export function validate(b) {
   d.certReq = ["예", "아니오", "무관"].includes(b.certReq) ? b.certReq : "무관";
   d.degreeReq = ["무관", "학사", "석사", "박사"].includes(b.degreeReq) ? b.degreeReq : "무관";
   d.careerReq = ["미기재", "무관", "필요"].includes(b.careerReq) ? b.careerReq : "미기재";
+  // 게재 알림을 받을 주소 — 공개 칸이 아니다(공고의 이메일은 지원 접수용일 수 있다).
+  d.notifyEmail = str(b.notifyEmail, 80);
 
   if (d.title.length < 4) err.push("제목을 적어 주세요");
   if (!d.org) err.push("기관·단체명을 적어 주세요");
@@ -56,6 +58,7 @@ export function validate(b) {
   if (!d.tier) err.push("구분을 골라 주세요");
   if (!d.kind) err.push("유형을 골라 주세요");
   if (d.email && !isEmail(d.email)) err.push("이메일 형식을 확인해 주세요");
+  if (d.notifyEmail && !isEmail(d.notifyEmail)) err.push("알림 받을 이메일 형식을 확인해 주세요");
   if (d.officialUrl && !isUrl(d.officialUrl)) err.push("공고 링크는 http 로 시작하는 주소여야 해요");
   if (d.chatLink && !isUrl(d.chatLink)) err.push("오픈채팅 링크는 http 로 시작하는 주소여야 해요");
   if (!d.phone && !d.email && !d.chatLink && !d.officialUrl) {
@@ -76,4 +79,28 @@ export function newId() {
   const b = new Uint8Array(6);
   crypto.getRandomValues(b);
   return Date.now().toString(36) + [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+
+// 관리자용 — 공개 칸 + 알림 주소·고친 기록·알림 여부
+export function adminView(r) {
+  return { ...publicView(r), notifyEmail: r.notifyEmail || null, edits: r.edits || null,
+           notifiedAt: r.notifiedAt || null, status: r.status, tg: r.tg || null };
+}
+
+// 관리자가 고친 칸의 기록 — 게재 알림 메일에 "이렇게 고쳐 올렸어요"로 실린다.
+// 칸마다 '처음 값 → 지금 값' 하나만 남긴다(여러 번 고쳐도 신청자에겐 결과만 의미가 있다).
+// 다시 원래대로 돌리면 기록에서 빠진다. 알림 주소는 공고 내용이 아니라 기록하지 않는다.
+const SHOWN = [...Object.keys(TEXT), "tier", "kind", "region", "instDetails", "obri", "deadline",
+               "certReq", "degreeReq", "careerReq"];
+export function recordEdits(before, after, edits) {
+  const out = { ...(edits || {}) };
+  const norm = v => Array.isArray(v) ? v.join(", ") : (v === true ? "예" : v === false ? "" : (v ?? ""));
+  for (const k of SHOWN) {
+    const a = norm(before[k]), b = norm(after[k]);
+    if (a === b) continue;
+    const from = k in out ? out[k].from : a;
+    if (from === b) delete out[k];
+    else out[k] = { from, to: b };
+  }
+  return Object.keys(out).length ? out : null;
 }

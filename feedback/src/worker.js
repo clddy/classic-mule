@@ -188,6 +188,18 @@ async function mark(req, url, env, origin, read) {
   return json({ ok: true }, 200, origin);
 }
 
+// 피드백 삭제 (2026-12-07 사용자 요청 — 수신함 정리). 실삭제다. 피드백 키(fb:)만 지울 수 있다 —
+// 같은 네임스페이스의 대시보드 데이터·속도 제한 키를 이 경로로 건드리지 못하게.
+async function fbDelete(req, url, env, origin) {
+  if (!keyOk(adminKey(req, url), env.ADMIN_KEY)) {
+    return json({ ok: false, error: "열쇠가 맞지 않습니다" }, 401, origin);
+  }
+  const k = url.searchParams.get("k") || "";
+  if (!k.startsWith("fb:")) return json({ ok: false, error: "대상 없음" }, 400, origin);
+  await env.FEEDBACK.delete(k);
+  return json({ ok: true, deleted: true }, 200, origin);
+}
+
 // ── 방문 대시보드 데이터 (2026-08-19) ────────────────────────────────────────
 // 왜 여기 있나: 사이트 저장소가 public 이라 data/traffic.json 을 커밋하면 방문자 수·
 // 검색 유입·어떤 공고가 읽히는지가 통째로 공개된다(.gitignore 가 그래서 막고 있다).
@@ -628,7 +640,7 @@ async function jpAdminList(req, url, env, origin) {
     let p;
     try { p = JSON.parse(raw); } catch { continue; }
     if (want && p.status !== want) continue;
-    items.push({ ...JP.publicView(p), status: p.status, tg: p.tg || null });
+    items.push(JP.adminView(p));
   }
   items.sort((a, b) => String(b.at).localeCompare(String(a.at)));
   return json({ ok: true, items }, 200, origin);
@@ -651,10 +663,13 @@ async function jpAdminSet(req, env, origin) {
     rec = await jpLoad(env, String(body.id || "").slice(0, 40));
     if (!rec) return json({ ok: false, error: "없는 공고" }, 404, origin);
     if (body.patch) {
-      const { data, err } = JP.validate({ ...JP.publicView(rec), ...body.patch });
+      const { data, err } = JP.validate({ ...JP.publicView(rec), notifyEmail: rec.notifyEmail, ...body.patch });
       if (err.length) return json({ ok: false, error: err[0] }, 400, origin);
+      rec.edits = JP.recordEdits(rec, data, rec.edits);
       Object.assign(rec, data);
     }
+    // 게재 알림 메일을 보낸 뒤 PC 쪽 발송기(crawler/post_notify.py)가 표시한다 — 두 번 보내지 않게
+    if (body.notified) rec.notifiedAt = new Date().toISOString();
   }
   if (body.status) {
     if (!["pending", "approved", "rejected", "closed"].includes(body.status)) {
@@ -726,6 +741,7 @@ export default {
     if (url.pathname === "/api/diag" && req.method === "GET") return diag(req, url, env, origin);
     if (url.pathname === "/api/read" && req.method === "POST") return mark(req, url, env, origin, true);
     if (url.pathname === "/api/unread" && req.method === "POST") return mark(req, url, env, origin, false);
+    if (url.pathname === "/api/delete" && req.method === "POST") return fbDelete(req, url, env, origin);
     if (url.pathname === "/api/dash" && req.method === "PUT") return dashPut(req, url, env, origin);
     if (url.pathname === "/api/dash" && req.method === "GET") return dashGet(req, url, env, origin);
 

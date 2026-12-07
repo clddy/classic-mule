@@ -140,7 +140,7 @@
       program: val("w-program"), personnel: val("w-personnel"), duty: val("w-duty"),
       workPeriod: val("w-workPeriod"), addr: val("w-addr"), qualification: val("w-qualification"),
       certReq: val("w-cert") || "무관", degreeReq: val("w-degree") || "무관", careerReq: val("w-career") || "미기재",
-      body: val("w-body"), website: val("website"),
+      body: val("w-body"), website: val("website"), notifyEmail: val("w-notify"),
     };
   }
 

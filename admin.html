@@ -37,7 +37,7 @@
 
   <h1 style="margin-top:36px">공고 승인</h1>
   <p style="font-size:.85rem;opacity:.75;margin:-6px 0 12px">
-    '공고 올리기'로 들어온 신청입니다. <b>게재</b>를 누르면 다음 크롤(매일 18시)에 목록에 올라갑니다.
+    '공고 올리기'로 들어온 신청입니다. <b>게재</b>를 누르면 다음 크롤(매일 18시)에 목록에 올라가고, 올라간 뒤 신청자에게 게재 알림 메일이 갑니다.
     마감일이 지나거나(없으면 게재 후 60일) <b>내림</b>을 누르면 빠집니다.</p>
   <div class="key-row" style="margin-bottom:10px">
     <button id="jp-load">대기 목록</button>
@@ -95,15 +95,19 @@ function render(items) {
         <div class="meta"><span>${fmt(i.at)}</span><span>${esc(i.page || "")}</span>
           ${i.tg && i.tg !== "ok" ? `<span style="color:#b00">알림 ${esc(i.tg)}</span>` : ""}</div>
         <div class="body">${esc(i.message)}</div>
-        <div class="act"><button data-k="${esc(i._key)}" data-read="${i.read ? 1 : 0}">
-          ${i.read ? "안 읽음으로" : "읽음 처리"}</button></div>
+        <div class="act" style="display:flex;gap:6px"><button data-k="${esc(i._key)}" data-read="${i.read ? 1 : 0}">
+          ${i.read ? "안 읽음으로" : "읽음 처리"}</button>
+          <button data-k="${esc(i._key)}" data-del="1" style="color:#8c2f2f">삭제</button></div>
       </div>`).join("");
 
   out.querySelectorAll(".act button").forEach(b => b.addEventListener("click", async () => {
-    const path = b.dataset.read === "1" ? "unread" : "read";
+    if (b.dataset.del && !confirm("이 피드백을 지울까요? 되돌릴 수 없습니다.")) return;
+    const path = b.dataset.del ? "delete" : (b.dataset.read === "1" ? "unread" : "read");
     b.disabled = true;
-    await fetch(`${API}/api/${path}?k=${encodeURIComponent(b.dataset.k)}`,
+    const r = await fetch(`${API}/api/${path}?k=${encodeURIComponent(b.dataset.k)}`,
                 { method: "POST", headers: hdr() });
+    // 지운 건 화면에서 바로 뺀다 — 목록을 다시 불러오면 KV 지연으로 1분쯤 남아 보일 수 있다
+    if (b.dataset.del) { if (r.ok) b.closest(".fb-item").remove(); else { alert("지우지 못했습니다"); b.disabled = false; } return; }
     load();
   }));
 }
@@ -233,30 +237,102 @@ $("#ct-out").addEventListener("click", async (e) => {
 });
 
 // --- 공고 승인 (2026-12-07) — 공고 올리기 폼의 접수분. feedback/src/posts.js 참고 ---
+// 고치면 칸마다 '처음 값 → 지금 값'이 기록되고(edits), 게재 알림 메일에 그대로 실린다
+// (crawler/post_notify.py — 사용자 지시: "고쳐서 올린다고 메일로, 올렸다는 것도 알려줘야").
 const JP_LABEL = { pending: "대기", approved: "게재 중", rejected: "보류", closed: "내림" };
-const JP_ROWS = [["구분", p => p.tier + (p.obri ? " · 교회" : "")], ["유형", p => p.kind],
+// 구분 7갈래 = (tier, obri) — 폼(js/write.js M)과 같다
+const JP_GUBUN = [["연주", "연주", false], ["교회", "연주", true], ["대학", "교육 — 대학", false],
+  ["입시전공", "교육 — 입시·전공", false], ["학교", "교육 — 학교", false],
+  ["취미입문", "교육 — 취미·입문", false], ["그 외", "그 외", false]];
+const gubunOf = p => (JP_GUBUN.find(([, t, o]) => t === p.tier && o === !!p.obri) || [p.tier])[0];
+const JP_KINDS = ["단원", "객원·대체", "반주", "솔리스트", "행사연주", "지휘", "강사", "교원", "교수", "직원", "기타"];
+const JP_REGIONS = ["서울", "경기", "인천", "강원", "대전", "세종", "충북", "충남", "대구", "경북",
+                    "부산", "울산", "경남", "광주·전남", "전북", "제주", "기타"];
+const JP_FIELD_LABEL = { title: "제목", org: "기관", region: "지역", tier: "구분", obri: "교회", kind: "유형",
+  instDetails: "악기", pay: "페이", deadline: "마감", workHours: "근무 시간", concertDate: "연주일",
+  rehearsal: "리허설", personnel: "모집", duty: "담당 업무", workPeriod: "근무 기간", addr: "주소",
+  qualification: "자격", program: "프로그램", phone: "전화", email: "이메일", chatLink: "오픈채팅",
+  officialUrl: "원문 링크", body: "본문", certReq: "교원자격증", degreeReq: "학위", careerReq: "경력" };
+const JP_ROWS = [["구분", p => gubunOf(p)], ["유형", p => p.kind],
   ["악기", p => (p.instDetails || []).join(", ")], ["페이", p => p.pay], ["마감", p => p.deadline || "충원 시"],
   ["근무 시간", p => p.workHours], ["연주일", p => p.concertDate], ["리허설", p => p.rehearsal],
   ["모집", p => p.personnel], ["담당 업무", p => p.duty], ["근무 기간", p => p.workPeriod],
   ["주소", p => p.addr], ["자격", p => p.qualification], ["프로그램", p => p.program],
-  ["연락", p => [p.phone, p.email, p.chatLink, p.officialUrl].filter(Boolean).join(" · ")]];
-function jpRender(items) {
-  const box = $("#jp-out");
-  if (!items.length) { box.innerHTML = '<div class="empty">해당하는 공고가 없습니다.</div>'; return; }
-  box.innerHTML = items.map(p => `
-    <div class="fb-item ${p.status === "pending" ? "unread" : ""}" data-id="${esc(p.id)}">
+  ["연락", p => [p.phone, p.email, p.chatLink].filter(Boolean).join(" · ")],
+  ["원문", p => p.officialUrl ? "링크 있음" : ""],
+  ["알림 메일", p => (p.notifyEmail || p.email || "주소 없음 — 못 보냄") + (p.notifiedAt ? ` (보냄 ${p.notifiedAt.slice(5, 10)})` : "")]];
+let JP_ITEMS = [];
+
+function jpView(p) {
+  const edits = p.edits ? Object.entries(p.edits).map(([k, v]) =>
+    `${JP_FIELD_LABEL[k] || k}: ${v.from || "(없음)"} → ${v.to || "(없음)"}`) : [];
+  return `
       <div class="meta"><span>${esc(p.at || "").slice(0, 16).replace("T", " ")}</span>
         <span>${esc(JP_LABEL[p.status] || p.status)}</span>
         ${p.tg && p.tg !== "ok" ? `<span style="color:#b00">알림 ${esc(p.tg)}</span>` : ""}</div>
       <div style="margin:2px 0 6px"><b>${esc(p.title)}</b><br>${esc(p.org)} · ${esc(p.region)}</div>
-      <div style="font-size:.85rem;line-height:1.6">${JP_ROWS.map(([k, f]) => f(p) ? `<div><span style="opacity:.6">${k}</span> ${esc(f(p))}</div>` : "").join("")}</div>
+      <div style="font-size:.85rem;line-height:1.6">${JP_ROWS.map(([k, f]) => f(p) ? `<div><span style="opacity:.6">${k}</span> ${esc(f(p))}</div>` : "").join("")}
+        ${p.officialUrl ? `<div><a href="${esc(p.officialUrl)}" target="_blank" rel="noopener">원문 열기 ↗</a></div>` : ""}</div>
       ${p.body ? `<div class="body" style="font-size:.85rem;margin-top:6px;opacity:.85">${esc(p.body)}</div>` : ""}
+      ${edits.length ? `<div style="font-size:.82rem;margin-top:8px;padding:6px 10px;border-radius:8px;background:rgba(128,128,128,.12)">
+        <b>고친 칸</b> (게재 알림 메일에 실려요)<br>${edits.map(esc).join("<br>")}</div>` : ""}
       <div class="act" style="display:flex;gap:6px;flex-wrap:wrap">
+        <button data-act="edit">수정</button>
         ${p.status !== "approved" ? '<button data-act="approved">게재</button>' : '<button data-act="closed">내림</button>'}
         ${p.status === "pending" ? '<button data-act="rejected">보류</button>' : ""}
         <button data-act="delete" style="color:#8c2f2f">삭제</button>
-      </div>
-    </div>`).join("");
+      </div>`;
+}
+
+// 수정 폼 — 칸 이름은 posts.js 검증 화이트리스트와 같다
+function jpEditForm(p) {
+  const inp = (k, v, ph = "") => `<label style="display:block;font-size:.8rem;margin-top:8px">
+      <span style="opacity:.6">${JP_FIELD_LABEL[k] || k}</span>
+      <input data-k="${k}" value="${esc(v ?? "")}" placeholder="${esc(ph)}" style="width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font:inherit"></label>`;
+  const sel = (k, label, opts, cur) => `<label style="display:block;font-size:.8rem;margin-top:8px">
+      <span style="opacity:.6">${label}</span>
+      <select data-k="${k}" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font:inherit">
+      ${opts.map(o => `<option ${o === cur ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
+  return `
+      <div style="font-size:.85rem;margin-bottom:4px"><b>수정 중</b> — 고친 칸은 게재 알림 메일에 '이렇게 고쳐 올렸어요'로 실려요</div>
+      ${inp("title", p.title)}${inp("org", p.org)}
+      ${sel("gubun", "구분", JP_GUBUN.map(g => g[0]), gubunOf(p))}
+      ${sel("kind", "유형", JP_KINDS, p.kind)}
+      ${sel("region", "지역", JP_REGIONS, p.region)}
+      ${inp("instDetails", (p.instDetails || []).join(", "), "쉼표로 구분")}
+      ${inp("pay", p.pay)}${inp("deadline", p.deadline, "YYYY-MM-DD, 비우면 충원 시")}
+      ${inp("workHours", p.workHours)}${inp("concertDate", p.concertDate)}${inp("rehearsal", p.rehearsal)}
+      ${inp("personnel", p.personnel)}${inp("duty", p.duty)}${inp("workPeriod", p.workPeriod)}
+      ${inp("addr", p.addr)}${inp("qualification", p.qualification)}${inp("program", p.program)}
+      ${inp("phone", p.phone)}${inp("email", p.email)}${inp("chatLink", p.chatLink)}${inp("officialUrl", p.officialUrl)}
+      <label style="display:block;font-size:.8rem;margin-top:8px"><span style="opacity:.6">알림 받을 이메일 (공개 안 됨)</span>
+        <input data-k="notifyEmail" value="${esc(p.notifyEmail || "")}" placeholder="비우면 위 이메일로" style="width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font:inherit"></label>
+      <label style="display:block;font-size:.8rem;margin-top:8px"><span style="opacity:.6">본문</span>
+        <textarea data-k="body" rows="4" style="width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font:inherit">${esc(p.body || "")}</textarea></label>
+      <div class="act" style="display:flex;gap:6px;flex-wrap:wrap">
+        <button data-act="save">저장</button>
+        ${p.status !== "approved" ? '<button data-act="save-approve">고쳐서 게재</button>' : ""}
+        <button data-act="cancel">취소</button>
+      </div>`;
+}
+
+function jpPatchFrom(box) {
+  const v = {};
+  box.querySelectorAll("[data-k]").forEach(el => { v[el.dataset.k] = el.value.trim(); });
+  const g = JP_GUBUN.find(x => x[0] === v.gubun);
+  const patch = { ...v, tier: g[1], obri: g[2],
+    instDetails: v.instDetails ? v.instDetails.split(/[,·]/).map(s => s.trim()).filter(Boolean) : [],
+    deadline: v.deadline || null };
+  delete patch.gubun;
+  return patch;
+}
+
+function jpRender(items) {
+  JP_ITEMS = items;
+  const box = $("#jp-out");
+  if (!items.length) { box.innerHTML = '<div class="empty">해당하는 공고가 없습니다.</div>'; return; }
+  box.innerHTML = items.map(p => `
+    <div class="fb-item ${p.status === "pending" ? "unread" : ""}" data-id="${esc(p.id)}">${jpView(p)}</div>`).join("");
 }
 async function jpLoad(status) {
   const box = $("#jp-out");
@@ -272,17 +348,30 @@ async function jpLoad(status) {
 $("#jp-out").addEventListener("click", async (e) => {
   const btn = e.target.closest("button[data-act]");
   if (!btn) return;
-  const id = btn.closest("[data-id]").getAttribute("data-id");
+  const card = btn.closest("[data-id]");
+  const id = card.getAttribute("data-id");
+  const p = JP_ITEMS.find(x => x.id === id) || {};
   const act = btn.getAttribute("data-act");
+  if (act === "edit") { card.innerHTML = jpEditForm(p); return; }
+  if (act === "cancel") { card.innerHTML = jpView(p); return; }
   if (act === "delete" && !confirm("이 공고 신청을 지울까요? 되돌릴 수 없습니다.")) return;
+  let url = "/api/post/admin", body;
+  if (act === "delete") { url = "/api/post/admin/delete"; body = { id }; }
+  else if (act === "save") body = { id, patch: jpPatchFrom(card) };
+  else if (act === "save-approve") body = { id, patch: jpPatchFrom(card), status: "approved" };
+  else body = { id, status: act };
   btn.disabled = true;
-  const url = act === "delete" ? "/api/post/admin/delete" : "/api/post/admin";
-  const body = act === "delete" ? { id } : { id, status: act };
   try {
     const d = await (await fetch(API + url, { method: "POST",
       headers: { ...hdr(), "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
     if (!d.ok) { alert(d.error || "실패"); btn.disabled = false; return; }
-    jpLoad(btn.closest("#jp-out").dataset.status || "pending");
+    // 목록을 다시 불러오지 않는다 — KV 는 쓴 뒤 최대 1분 옛 값을 돌려줄 수 있어, 방금 고친 게
+    // 안 고쳐진 것처럼 보인다(2026-12-07 실제로 겪음). 서버가 받아 준 값을 화면에 그대로 반영한다.
+    if (act === "delete") { card.remove(); return; }
+    if (body.patch) Object.assign(p, body.patch);
+    if (body.status) p.status = body.status;
+    card.classList.toggle("unread", p.status === "pending");
+    card.innerHTML = jpView(p) + '<div style="font-size:.78rem;opacity:.6;margin-top:6px">저장됨 — 고친 칸 기록은 1분쯤 뒤 새로 불러오면 보여요</div>';
   } catch { alert("서버에 닿지 못했습니다."); btn.disabled = false; }
 });
 $("#jp-load").addEventListener("click", () => { $("#jp-out").dataset.status = "pending"; jpLoad("pending"); });
