@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (new_session, get, relevant, extract_deadline, priority_deadlines, deadline_from_title,
-                    musician_relevant, youth_member, participant_only, student_target, dance_member, rope_skipping_only, school_title, tidy_personnel, parse_meta_table, parse_gne_detail, tidy_spacing, squash_spaced_labels, pay_from_shape, parse_recruit_table, summarize_recruit, find_position,
+                    musician_relevant, youth_member, youth_pay, participant_only, student_target, dance_member, rope_skipping_only, school_title, tidy_personnel, parse_meta_table, parse_gne_detail, tidy_spacing, squash_spaced_labels, pay_from_shape, parse_recruit_table, summarize_recruit, find_position,
                     classify_insts, find_subject, find_music_subjects, find_music_courses,
                     classify_kind, classify_tier, is_obri, cert_required, degree_req, career_req, age_group, org_looks_junk,
                     region_from, EXCLUDE, compact_title, music_only_title, body_text, valid_addr,
@@ -3119,8 +3119,9 @@ def run(force_all=False):
     # youth_member 도 여기서 다시 본다 — relevant()는 수집 시점에만 도는데, 이미 실려 있던
     # 공고는 승계로 들어와 그 관문을 통과하지 않는다. 규칙을 새로 넣은 날 기존 분이 그대로
     # 남는 이유가 이것이다 (구리시립청소년교향악단, 2026-08-07).
+    # youth_member 는 여기서 버리지 않는다 — 원문을 다 읽은 뒤 페이로 가른다(아래 '청소년 단원 페이 판정').
     final = [i for i in final if not i.get("nonMusic")
-             and not youth_member(i["title"]) and not participant_only(i["title"])
+             and not participant_only(i["title"])
              and musician_relevant(i["title"], i.get("kind", ""), i.get("org", ""))]
     # 대학 전체 강사 초빙 중 첨부 확인 결과 음악 교과목이 전혀 없던 공고는 제외(비음악 확정)
     final = [i for i in final if not i.get("nonMusic")]
@@ -3393,6 +3394,28 @@ def run(force_all=False):
     final = [it for it in final if not EXCLUDE.search(it["title"])]
     if len(final) != n0:
         log(f"제외 규칙 재적용: {n0 - len(final)}건 정리")
+    # 청소년 단원 페이 판정 (2026-12-07 사용자 결정) — 원문 보관층이 다 찬 이 시점에서 본다.
+    # 페이 명시 → 싣는다(근거는 youthPay 에), 무급 명시·말 없음 → 내린다. 첫 회차에 첨부를 아직
+    # 못 받았으면 '말 없음'으로 내려가고, 원문 보관 패스가 첨부를 채운 다음 회차에 다시 판정된다.
+    _yk, _yd = [], []
+    for it in final:
+        if not youth_member(it["title"]):
+            continue
+        blob = " ".join([rawstore.all_text(it["id"]) or ""] + [str(it.get(f) or "") for f in
+                        ("pay", "bodyExcerpt", "qualification", "recruitSummary", "contract")])
+        verdict, why = youth_pay(blob)
+        if verdict == "paid":
+            it["youthPay"] = why[:80]
+            _yk.append(it)
+        else:
+            _yd.append((it, verdict, why))
+    if _yd:
+        final = [it for it in final if all(it is not d for d, _, _ in _yd)]
+        log(f"청소년 단원 모집 {len(_yd)}건 제외(무급·페이 미기재) — "
+            + "; ".join(f"{d['title'][:22]}({v or '미기재'})" for d, v, _ in _yd[:4]))
+    if _yk:
+        log(f"청소년 단원 모집 {len(_yk)}건 게시(페이 명시) — "
+            + "; ".join(f"{k['title'][:22]}: {k['youthPay'][:30]}" for k in _yk[:4]))
     n_unclass = sum(1 for it in final if it["tier"] == "미분류")
     if n_unclass:
         log(f"미분류 큐: {n_unclass}건 — {'; '.join(it['title'][:24] for it in final if it['tier'] == '미분류')}")

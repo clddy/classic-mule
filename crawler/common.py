@@ -649,6 +649,35 @@ def youth_member(title):
     return bool(_YOUTH_MEMBER.search(t))
 
 
+# 아동·청소년 단원 모집의 페이 판정 (2026-12-07 사용자 결정: "페이의 유무에 따라 결정하자").
+# 페이가 명시돼 있으면 채용(포함), 무급이 명시돼 있거나 아무 말이 없으면 참여(제외) —
+# 아동·청소년 단원은 기본이 무급이라 '말 없음'은 무급으로 본다. 꿈의 오케스트라 단원도 같은 판정을 탄다
+# (같은 사업의 강사·교육단원은 youth_member 에 애초에 안 걸린다).
+# 규칙을 좁게 둔다 — 원문 보관층에는 사이트 메뉴·이용약관도 섞여 있다. 2026-12-07 A/B 에서
+# 메뉴의 '자원봉사센터'가 무급으로, 약관의 '설비의 보수 또는 공사'가 유급으로 읽혔고,
+# '중도 하차의 경우 수당 미지급'(= 수당이 있다)이 무급으로 읽혔다.
+_YOUTH_UNPAID = re.compile(
+    r"무\s*보수|무\s*급(?!식)|참가비|회비|수강료|단원비|교육비\s*(?:부담|납부|있음)|자부담"
+    r"|(?:수당|보수|급여|활동비|사례비?)\s*(?:은\s*|는\s*)?(?:없음|없습니다|지급하지\s*않)")
+_YOUTH_PAID = re.compile(
+    r"(?:활동|연습|출연|공연|연주|단원|위촉)\s*수당|수당\s*(?:지급|\d[\d,.]*\s*(?:만\s*)?원)"
+    r"|활동비|사례비|사례금|출연료|연주료|위촉료"
+    r"|보수\s*(?:[:：]|지급|있음|월\s*\d|연\s*\d|회당|\d)|급여\s*(?:[:：]|지급|월\s*\d|\d)|월급|연봉"
+    r"|월\s*\d[\d,.]*\s*(?:만\s*)?원|회당\s*\d[\d,.]*\s*(?:만\s*)?원")
+
+
+def youth_pay(text):
+    """('paid'|'unpaid'|None, 근거 발췌). 무급 명시가 페이 어휘보다 먼저다('수당 없음')."""
+    t = text or ""
+    m = _YOUTH_UNPAID.search(t)
+    if m:
+        return "unpaid", t[max(0, m.start() - 15):m.end() + 15].replace("\n", " ")
+    m = _YOUTH_PAID.search(t)
+    if m:
+        return "paid", t[max(0, m.start() - 15):m.end() + 25].replace("\n", " ")
+    return None, ""
+
+
 def student_target(qual, age_limit=None):
     """자격·나이 문구가 '재학 중인 학생'을 가리키는가 — 몸통 기반 아동 판정.
 
@@ -661,8 +690,9 @@ def student_target(qual, age_limit=None):
 
 
 def relevant(title):
-    if youth_member(title):
-        return False
+    # 아동·청소년 단원 모집은 여기서 버리지 않는다 (2026-12-07 사용자 결정 — 페이 유무로 판정).
+    # 페이는 제목이 아니라 본문·첨부에 적히므로, 원문을 다 읽은 뒤 main 의 최종 단계
+    # (youth_pay 판정)에서 가른다. 여기서 버리면 본문을 읽을 기회조차 없다.
     # 참가자/수강생 모집인데 채용 직무가 없으면 구인 아님 → 제외
     if _PARTICIPANT.search(title) and not _HIRE_ROLE.search(title):
         return False
