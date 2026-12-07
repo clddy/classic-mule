@@ -706,6 +706,21 @@ def _really_missing(t, pat, field):
         # 아트모아 직접게시 '연수단원 모집'은 본문이 값 없는 포털 서식뿐이었다 (2026-10-24).
         if field == "deadline" and not re.search(r"\d", win):
             continue
+        # hwp 표를 편 서식 칸 이름('<경력 사항><근무기간><근무처>')은 지원자가 채울 칸이다 — 통영시민오케 응시원서.
+        # 근무기간이 연도 뒤에 날짜 없이 낱말로 끝나면('2027. 프로그램별 시작일 ~') 원문에 뽑을 날짜가 없다 — 일광초.
+        # (2026-12-07)
+        # (단 '<근무기간><비고> … <위촉일로부터 1년>' 같은 진짜 모집 표도 같은 꼴이라, 이력서 칸 —
+        # 뒤에 '근무처'가 붙거나 앞에 '경력 사항'이 있을 때만 건너뛴다. A/B 에서 광주시향이 가려질 뻔했다.)
+        if t[max(0, m.start() - 1):m.start()] == "<" and (
+                re.match(r"\s*>\s*<\s*근무\s*처", t[m.end():m.end() + 10])
+                or re.search(r"경력\s*사항", t[max(0, m.start() - 30):m.start()])):
+            continue
+        # 같은 서식이 꺾쇠 없이 펴진 꼴('경력 사항 근무기간 근무처 담당 업무내용'), 개인정보 동의문의
+        # '계약 기간 종료 후 파기합니다' — 둘 다 값 자리가 아니다 (통영시민오케, 2026-12-07)
+        if field == "workPeriod" and re.match(r"\s*(?:근무\s*처|종료\s*(?:후|시)|만료\s*(?:후|시))", t[m.end():m.end() + 12]):
+            continue
+        if field == "workPeriod" and re.match(r"\s*[:：]?\s*20\d{2}\s*\.\s*[가-힣]", t[m.end():m.end() + 20]):
+            continue
         val = _value_after(t, m.end())
         if len(val) < 2 or _PLACEHOLDER_VAL.match(val) or _FORM_BLANK.match(val):
             continue                      # 라벨만 있거나 칸 이름·서식 빈칸뿐인 자리

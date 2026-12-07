@@ -668,15 +668,21 @@ def parse_goe(s):
                     break
             except Exception:
                 break
-            rows = _soup(r).select('a[href*="goView"]')
+            # 2026-12 초 사이트가 링크를 href="javascript:goView('N')" 에서 href="#" +
+            # data-pbanclist-pbancsn="N" + onclick="goView(this.getAttribute(…))" 로 바꿨다 —
+            # href 만 보던 선택자가 0건을 냈다(12-05~07). 두 꼴 다 받는다.
+            rows = _soup(r).select('a[href*="goView"], a[data-pbanclist-pbancsn]')
             if not rows:
                 break
             for a in rows:
-                m = re.search(r"goView\('(\d+)'\)", a.get("href", ""))
+                m = (re.search(r"goView\('(\d+)'\)", a.get("href", ""))
+                     or re.fullmatch(r"(\d+)", a.get("data-pbanclist-pbancsn") or ""))
                 tit_el = a.select_one("p.cont_tit")
                 if not m or not tit_el:
                     continue
-                title = re.sub(r"^\s*(?:마감임박|신규|NEW|D-\d+)\s*", "",
+                # 마감일엔 배지가 '오늘마감'으로 바뀐다 — 이걸 못 떼면 id(주소+제목 해시)가 그날만 달라져
+                # 같은 공고가 새 공고로 다시 들어온다 (둔전초, 2026-12-07)
+                title = re.sub(r"^\s*(?:(?:마감\s*임박|오늘\s*마감|신규|NEW|D-\d+)\s*)+", "",
                                tit_el.get_text(" ", strip=True))
                 if len(title) < 8 or not EDU_MUSIC.search(title):
                     continue
