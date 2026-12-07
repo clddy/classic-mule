@@ -111,7 +111,7 @@ def source_health(sources, today_stats, hist, today):
             out[sid] = ("실패", f"최근 {sum(1 for e in last if not e.get('ok'))}회 연속 실패")
             continue
         boards = [e["board"] for e in obs if e.get("ok") and e.get("board")]
-        if boards and len(boards) >= 1 and all(b.get("posts", 0) == 0 for b in boards[-3:]):
+        if len(boards) >= 3 and all(b.get("posts", 0) == 0 for b in boards[-3:]):   # 3회 연속일 때만
             out[sid] = ("빈 게시판", f"목록에 모집·채용 글 0개 (링크 {boards[-1].get('links', 0)}개) — 게시판 주소 확인 필요")
             continue
         raws = [e.get("raw", 0) for e in obs if e.get("ok")]

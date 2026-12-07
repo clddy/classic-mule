@@ -187,63 +187,38 @@ def dedup(items):
                 drop.add(small["id"])
     return [it for it in out if it["id"] not in drop]
 
-# ---------- 커버리지 대조 ----------
-INST_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "institutions.csv")
-# 대조용 이름 정규화: 괄호·법인격·말미 기관유형어 제거 → 지역+식별 핵심만 남겨 오탐 줄임
+# ---------- 커버리지 대조 (2026-12-07 개편 — crawler/coverage.py) ----------
+# 옛 지표는 '그 기관 공고가 오늘 목록에 떠 있나'를 셌다(시드 75곳 + 명부 604곳 이름 부분일치).
+# 공고가 없는 날이면 크롤러가 붙어 있어도 공백이라 매일 '604곳 중 6곳·공백 598'이 찍히는 소음이
+# 됐고, 그 아래 진짜 구멍이 묻혔다. 이제는 '그 기관 게시판을 도는 소스가 있고 살아 있나'를 센다.
+# _cov_core 는 demand_map.py 의 퍼지 후보 키로 아직 쓴다(조인 키로는 쓰지 말 것 — demand_map.join_key 참고).
 _COV_TAIL = re.compile(r"(교향악단|필하모닉|합창단|오케스트라|예술단|관현악단|국악관현악단|무용단|극단"
                        r"|문화재단|문화관광재단|문화예술재단|문화의전당|예술의전당|문화예술회관|문화회관|아트센터|아트홀"
                        r"|콘서트홀|문화원|음악당|대학교|교육대학교|대학|교회|교구)$")
 def _cov_core(name):
     core = re.sub(r"\([^)]*\)|재단법인|\(재\)|사단법인|\s+", "", name)
     prev = None
-    while core != prev:            # 말미 유형어 반복 제거 (예: '○○시립교향악단' → '○○시립')
+    while core != prev:
         prev = core
         core = _COV_TAIL.sub("", core)
     return core
 
-def _master_coverage(haystack):
-    """institutions.csv(실재 확정) 전체 대비 커버리지 — 카테고리별 집계 + 공백 목록."""
-    import csv as _csv
-    if not os.path.exists(INST_CSV):
-        return None
-    by_cat, gaps, total, covered = {}, [], 0, 0
-    with open(INST_CSV, encoding="utf-8") as f:
-        for row in _csv.reader(f):
-            if not row or row[0].lstrip().startswith("#") or row[0] == "기관명" or len(row) < 8:
-                continue
-            name, cat, region, real = row[0], row[1], row[3], row[7].strip()
-            if real != "확정":
-                continue
-            total += 1
-            by_cat.setdefault(cat, {"total": 0, "covered": 0})
-            by_cat[cat]["total"] += 1
-            core = _cov_core(name)
-            if len(core) >= 3 and core in haystack:
-                covered += 1
-                by_cat[cat]["covered"] += 1
-            else:
-                gaps.append({"name": name, "cat": cat, "region": region})
-    return {"total": total, "covered": covered, "gapCount": len(gaps),
-            "byCategory": by_cat, "gaps": gaps}
-
-def coverage_report(items, today):
-    haystack = " ".join(f"{i['org']} {i['title']}" for i in items)
-    covered, gaps = [], []
-    for inst in INSTITUTIONS:
-        if re.search(inst["match"], haystack):
-            covered.append(inst["name"])
-        else:
-            gaps.append({"name": inst["name"], "type": inst["type"], "region": inst["region"]})
-    master = _master_coverage(haystack)
-    report = {"date": today.isoformat(), "total": len(INSTITUTIONS),
-              "covered": len(covered), "gapCount": len(gaps), "gaps": gaps,
-              "master": master}
+def coverage_report(items, today, source_stats=None):
+    import coverage as _cov
+    import archive as _arc
+    try:
+        arc = _arc.load(BASE)
+        arc_items = list(arc.values()) if isinstance(arc, dict) else list(arc or [])
+    except Exception as e:                  # 삼키지 않는다 — 간접 관측이 조용히 0 이 된다
+        log(f"WARN 커버리지: 아카이브 읽기 실패 {type(e).__name__}: {e!s:.60}")
+        arc_items = []
+    stats = {s["id"]: s for s in (source_stats or []) if s.get("id")}
+    report = _cov.compute(SOURCES, stats, today, arc_items)
     with open(COVERAGE, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
-    log(f"커버리지(시드 {len(INSTITUTIONS)}): {len(covered)}곳 확인, 공백 {len(gaps)}곳")
-    if master:
-        log(f"커버리지(마스터 institutions.csv {master['total']}): "
-            f"{master['covered']}곳 확인, 공백 {master['gapCount']}곳 → coverage_report.json")
+    log(_cov.log_line(report) + " → coverage_report.json")
+    for b in report["badSources"][:5]:
+        log(f"  커버리지 이상 소스: {b['name']} — {b['status']} ({b['why']})")
     return report
 
 # ---------- 마감일 보강 ----------
@@ -3468,7 +3443,7 @@ def run(force_all=False):
     except Exception as e:
         log(f"WARN 정적 생성 실패: {type(e).__name__}: {e}")
 
-    coverage_report(final, today)
+    coverage_report(final, today, source_stats)
     n_minor = sum(1 for it in final if it.get("ageGroup") == "미성년")
     log(f"연령 분포: 성인 {len(final) - n_minor} / 미성년 {n_minor}"
         + (f" → 미성년 공고: {'; '.join(it['title'][:30] for it in final if it.get('ageGroup') == '미성년')}" if n_minor else ""))

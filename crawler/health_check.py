@@ -468,6 +468,23 @@ def check_apply_path(rep, items):
                 f"링크도 연락처도 없는 카드 {len(dead)}건 — 예: {'; '.join(dead[:3])}")
 
 
+def check_coverage(rep):
+    """커버리지 보고서(crawler/coverage.py)의 이상 소스 — 연결은 돼 있는데 작동이 의심되는 게시판.
+
+    '빈 게시판'은 범용 파서가 읽은 목록에 모집·채용류 글이 3회 연속 0개였다는 뜻이다. 공고가 없는
+    것과 달리 게시판 주소가 엉뚱한 페이지로 바뀌었거나 깨진 것이다(원주 '인재육성' 안내 페이지 사례).
+    실패는 check_sources 가 이미 운다 — 여기선 빈 게시판만 올린다.
+    """
+    try:
+        cov = json.loads((DATA / "coverage_report.json").read_text(encoding="utf-8"))
+    except Exception:
+        return
+    empty = [b for b in cov.get("badSources") or [] if b.get("status") == "빈 게시판"]
+    if empty:
+        rep.add("MED", "커버리지",
+                f"빈 게시판 {len(empty)}곳 — 게시판 주소 확인 필요: " + "; ".join(b["name"] for b in empty[:5]))
+
+
 def check_sitemap(rep):
     """구글 서치콘솔에 사이트맵이 등록돼 있고 정상 처리되는가.
 
@@ -812,6 +829,7 @@ def main():
     check_encoding(rep, items)
     check_description(rep, items, hist)
     check_apply_path(rep, items)
+    check_coverage(rep)
     # 2순위 — 데이터 품질
     check_dupes(rep, items)
     check_dates(rep, items, today)

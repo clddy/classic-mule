@@ -69,15 +69,33 @@ def main():
         lines.append(f"| {s['name']} | {s['layer']} {LAYER_DESC[s['layer']]} | {POLL_DESC[s['poll']]} "
                      f"| {cnt}건 | {status} | {s['domain']} |")
 
-    lines += [
-        "",
-        "## 커버리지 공백 (명부 대조, 자동 감지)",
-        "",
-        f"명부 {coverage.get('total', 0)}곳 중 최근 공고 미확인 **{coverage.get('gapCount', 0)}곳**:",
-        "",
-    ]
-    gaps = coverage.get("gaps", [])
-    lines.append(", ".join(f"{g['name']}({g['region']})" for g in gaps) or "-")
+    # 커버리지 (2026-12-07 개편 — crawler/coverage.py): '게시판을 돌고 있나'를 센다
+    lines += ["", "## 커버리지 (명부 대조 — 게시판 연결·작동 기준)", ""]
+    sm = coverage.get("summary")
+    if sm:
+        a, c = sm["all"], sm["core"]
+        lines.append(f"- 명부 {a['total']}곳: 직접·정상 {a['직접·정상']} · 직접·이상 {a['직접·이상']} · 채널 {a['채널']}"
+                     f" · 간접만 {a['간접만']} · **미연결 {a['미연결']}**")
+        lines.append(f"- 핵심 {c['total']}곳: 직접·정상 {c['직접·정상']} · 직접·이상 {c['직접·이상']}"
+                     f" · 채널 {c['채널']} · 간접만 {c['간접만']} · **미연결 {c['미연결']}**")
+        bad = coverage.get("badSources") or []
+        if bad:
+            lines += ["", "### 이상 소스 (실패·빈 게시판)", ""]
+            lines += [f"- {b['name']} — {b['status']}: {b['why']}" for b in bad]
+        lines += ["", "### 범주별", "", "| 범주 | 명부 | 직접·정상 | 직접·이상 | 채널 | 간접만 | 미연결 |",
+                  "|---|---|---|---|---|---|---|"]
+        for k, v in coverage.get("byCategory", {}).items():
+            lines.append(f"| {k} | {v['total']} | {v['직접·정상']} | {v['직접·이상']} | {v['채널']} | {v['간접만']} | {v['미연결']} |")
+        core_gaps = [g for g in coverage.get("gaps", []) if g["priority"] == 1 and g["status"] in ("직접·이상", "미연결", "간접만")]
+        lines += ["", f"### 핵심 공백 {len(core_gaps)}곳", ""]
+        lines += [f"- [{g['status']}] {g['name']} ({g['cat']}/{g['sub']}, {g['region']})"
+                  + (f" — {g['why']}" if g.get("why") else "") for g in core_gaps]
+        orph = coverage.get("orphanSources") or []
+        if orph:
+            lines += ["", "### 명부에 없는 소스 (명부 보강 후보)", ""]
+            lines += [f"- {o['name']}" for o in orph]
+    else:
+        lines.append("- (커버리지 보고서 없음)")
 
     fails = (queue.get("failed") or [])
     if fails:
