@@ -400,6 +400,104 @@ def fetch_lgov():
     return out
 
 
+# ---------- 공립 예술단 (국가법령정보센터 현행 자치법규 — 설치·운영 조례) ----------
+# 시·군·구립 예술단은 전부 '설치 및 운영 조례'로 생긴다 → 조례명이 공립 예술단의 공식 전수 명단이다(키 불필요).
+# 지자체 홈페이지 메뉴 스캔은 JS 메뉴 때문에 245곳 중 20곳만 잡혔다(2026-12-08).
+_ORD_TERMS = ["합창단", "교향악단", "관현악단", "오케스트라", "예술단", "윈드"]
+_ORD_SKIP = re.compile(r"국악|민속|아리랑|복지예술단|어린이 예술단|꿈의 예술단|청소년 문화예술단|다락원|지역예술인|"
+                       r"문화예술단체|예술단체|문화예술 단체|공립예술단 지원|마을합창단")
+_ORD_METRO = {"서울특별시": "서울", "부산광역시": "부산", "대구광역시": "대구", "대전광역시": "대전", "인천광역시": "인천",
+              "울산광역시": "울산", "(구)광주광역시": "광주", "전남광주통합특별시": "광주", "세종특별자치시": "세종"}
+_ORD_PROV = {"충청북도", "충청남도", "경상남도", "경상북도", "강원특별자치도", "전북특별자치도", "제주특별자치도"}
+_ORD_ENS = r"(합창단|교향악단|관현악단|오케스트라|예술단)"
+
+
+def _ordin_rows():
+    import requests, html as _h, time
+    s = requests.Session()
+    s.headers["User-Agent"] = "Mozilla/5.0"
+    seen = {}
+    for q in _ORD_TERMS:
+        pg = 1
+        while True:
+            t = s.get("https://www.law.go.kr/LSW/ordinSc.do", timeout=60,
+                      params={"menuId": 3, "subMenuId": 27, "tabMenuId": 139, "query": q, "outmax": 200, "pg": pg}).text
+            got = 0
+            for r in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S):
+                c = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _h.unescape(x))).strip()
+                     for x in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)]
+                if len(c) >= 5 and c[0].isdigit():
+                    got += 1
+                    seen[(c[1], c[2])] = (c[1], c[2], c[3])
+            if got < 200:
+                break
+            pg += 1
+            time.sleep(0.5)
+    return list(seen.values())
+
+
+def _ordin_name(gov, law):
+    """조례명 → 예술단 이름들. '강화군립합창단 및 강화군립소년소녀합창단 설치ㆍ운영 조례' → 두 개."""
+    body = re.split(r"\s*(?:설치|설립|운영|구성|육성|지원|조례)", law)[0].strip()
+    g = gov.split(" ")
+    top = g[0]
+    if len(g) == 1:                                   # 광역 단위 조례 — '부산광역시립예술단', '충청북도립교향악단'
+        body = re.sub(r"^재단법인\s*", "", body)
+        if top in _ORD_METRO:
+            stem = _ORD_METRO[top] + "시립" if top != "세종특별자치시" else "세종특별자치시립"
+        elif top in _ORD_PROV:
+            stem = top + "립"
+        else:                                         # 교육청 등
+            return [re.sub(r"\s+", " ", body)]
+        ens = re.search(r"(청소년\s*)?" + _ORD_ENS, body)
+        return [stem + (ens.group(0).replace(" ", "") if ens else "예술단")]
+    sgg = g[1]
+    body = re.sub(r"^" + re.escape(top) + r"\s*", "", body)
+    body = re.sub(r"^생거진천\s*", "진천", body)
+    parts = [body] if "어린이 및 청소년" in body else re.split(r"\s+및\s+", body)
+    out = []
+    for p in parts:
+        p = re.sub(r"^" + re.escape(top) + r"\s*", "", p).strip()
+        p = re.sub(r"^(\S+?(?:시|군))\s+(시립|군립)", r"\1\2", p)       # '김제시 시립합창단' → '김제시시립합창단'
+        p = re.sub(r"^(\S+?)(시|군)\2립", r"\1\2립", p)                 # → '김제시립합창단'
+        p = re.sub(r"(시립|군립|구립|도립)\s+", r"\1", p)
+        if not re.search(_ORD_ENS, p):
+            p += re.search(_ORD_ENS, body).group(1)
+        if p.startswith("충남교향악단") or "충남교향악단" in p:
+            p = "충남교향악단"
+        # 광역시 자치구는 이름이 겹친다('중구 여성합창단') — 시 이름을 앞에 둔다. 통합특별시의 시·군은 옛 전남이다.
+        if top in _ORD_METRO and sgg.endswith("구") and not p.startswith(_ORD_METRO[top]):
+            p = f"{_ORD_METRO[top]} {p}"
+        out.append(p)
+    return out
+
+
+def fetch_ordin():
+    rows = load_rows()
+    ex_keys = [coverage.join_key(r[0]) for r in rows if r and not r[0].startswith("#") and len(r) > 1]
+    ens_rows = [r[0] for r in rows if len(r) > 1 and r[1] == "예술단"]
+    out = []
+    for gov, law, kind in _ordin_rows():
+        if kind != "조례" or _ORD_SKIP.search(law):
+            continue
+        reg = region_of(gov) or region_of({"(구)광주광역시": "광주", "전남광주통합특별시": "광주"}.get(gov.split(" ")[0], ""))
+        for nm in _ordin_name(gov, law):
+            sub = ("소년소녀합창단" if re.search(r"소년소녀|어린이|청소년 합창|청소년합창", nm) else "합창단" if "합창단" in nm
+                   else "청소년오케스트라" if re.search(r"청소년\s*(?:오케스트라|교향악단)|꿈의 오케스트라", nm)
+                   else "교향악단" if re.search(r"교향악단|관현악단|오케스트라", nm) else "예술단")
+            core = re.sub(r"^(?:서울|부산|대구|대전|인천|울산|광주)", "", coverage.join_key(nm))
+            if any(k == core or k.endswith(core) or (len(k) >= 6 and core.endswith(k)) for k in ex_keys):
+                continue                              # '동작구립합창단' 이 '서울 동작구립합창단' 으로 이미 있는 경우
+            if sub == "예술단":
+                # '수원시립예술단' = 이미 명부에 있는 수원시립교향악단·합창단의 상위 조직 — 산하 단체가 있으면 넣지 않는다
+                stem = re.match(r"(.+?(?:시립|군립|구립|도립))", nm.replace(" ", ""))
+                if stem and any(e.replace(" ", "").startswith(stem.group(1)) for e in ens_rows):
+                    continue
+            out.append({"name": nm, "cat": "예술단", "sub": sub, "region": reg,
+                        "note": f"출처: 자치법규 '{law}'({gov})"})
+    return out
+
+
 IMPORTERS = {"rcis": ("문화기반시설 총람(문체부·지역문화통합정보시스템)", fetch_rcis),
              "arte": ("꿈의 오케스트라 거점기관 현황(한국문화예술교육진흥원, 2026)", fetch_arte),
              "neis": ("예술중·고(교육부 NEIS 학교기본정보)", fetch_neis_arts),
@@ -407,9 +505,10 @@ IMPORTERS = {"rcis": ("문화기반시설 총람(문체부·지역문화통합�
              "lifelong": ("전국평생학습강좌표준데이터 — 클래식 강좌 운영기관(공공데이터포털)", fetch_lifelong),
              "corp": ("문화예술법인 조회서비스(행정안전부·지자체 인허가)", fetch_corp),
              "major": ("대학별 학과정보(한국대학교육협의회)", fetch_major),
-             "lgov": ("지방자치단체 누리집 목록(행정안전부)", fetch_lgov)}
+             "lgov": ("지방자치단체 누리집 목록(행정안전부)", fetch_lgov),
+             "ordin": ("공립 예술단 설치·운영 조례(국가법령정보센터 현행 자치법규)", fetch_ordin)}
 # 공용 플랫폼 도메인(gseek.kr·edu.eumseong.go.kr 등)을 여러 기관이 같이 써서 도메인 판정이 다른 기관을 '이미 있음'으로 삼킨다
-KEY_ONLY = {"arte", "youth", "lifelong", "corp", "major", "lgov"}
+KEY_ONLY = {"arte", "youth", "lifelong", "corp", "major", "lgov", "ordin"}
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else ""
