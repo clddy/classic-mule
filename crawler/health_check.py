@@ -209,6 +209,7 @@ def check_sources(rep, doc, hist, today):
             "ok": bool(s.get("ok")),
             "raw": s.get("raw", 0),
             "kept": s.get("kept", 0),
+            **({"board": s["board"]} if s.get("board") else {}),   # 게시판 생존 계측 (coverage.py)
         }])[-KEEP_DAYS:]
 
     # 히스토리엔 있는데 오늘 명단에서 빠진 소스 = sources.py에서 사라졌거나 이름이 바뀜

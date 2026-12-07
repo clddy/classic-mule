@@ -14,7 +14,7 @@ from common import (new_session, get, relevant, extract_deadline, priority_deadl
                     insts_from_recruit_text, tls_blocked, curl_get, extract_fields, extract_contact, strip_navi,
                     extract_email, DECLARED_TOTALS, addr_from_text, pay_from_table_ref,
                     program_table)
-from sources import SOURCES
+from sources import SOURCES, BOARD_STATS
 from institutions import INSTITUTIONS
 from common import item_id
 import attach
@@ -3111,6 +3111,8 @@ def run(force_all=False):
                 stat["declared"] = dec
             if drop:                               # 걸러진 사유별 건수 (헬스체크가 읽는다)
                 stat["drop"] = dict(drop)
+            if src["id"] in BOARD_STATS:           # 게시판 생존 계측 (범용 파서 — coverage.py 가 읽는다)
+                stat["board"] = BOARD_STATS[src["id"]]
             source_stats.append(stat)
             log(f"OK  {src['name']}: 원본 {len(raw)}건 → 수집 {len(kept)}건"
                 + (f" (목록 표기 {dec}건)" if dec is not None else ""))
@@ -3356,6 +3358,11 @@ def run(force_all=False):
         # 3일은 NEW가 너무 많음). 기준은 게시일(date), 모르면 firstSeen 폴백 — firstSeen만
         # 쓰면 파서를 고친 날 옛 공고가 전부 NEW로 뜬다(work.sen 12건 사고).
         # 프론트 isFresh(jobs.js)·staticgen._is_fresh와 같은 규칙 — 셋이 어긋나면 안 된다.
+        # 게시일이 오늘보다 뒤면 게시일이 아니다 — 전북교육청 목록의 '모집기간' 칸에서 접수 *시작일*
+        # (12/29)을 게시일로 읽어, 완주고 공고가 최신순 맨 위에 박힌 채 NEW 는 영영 안 붙었다
+        # (2026-12-07 사용자 지적). 접수 시작일로 따로 두고 게시일은 비운다 → 정렬·NEW 는 firstSeen.
+        if it.get("date") and it["date"] > today.isoformat():
+            it["applyFrom"], it["date"] = it["date"], None
         _basis = it.get("date") or it["firstSeen"]
         try:
             it["isNew"] = 0 <= (today - date.fromisoformat(_basis)).days <= 1

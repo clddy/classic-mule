@@ -115,7 +115,7 @@ def _card(j, today, href):
         meta.append(esc(j["subject"]))
     if j.get("deadline"):
         meta.append("마감 " + esc(j["deadline"]))
-    return (f'<a href="{href}" class="job-card" style="display:block">'
+    return (f'<a href="{href}" class="job-card{" posted" if j.get("posted") else ""}" style="display:block">'
             f'<div class="top-row">{"".join(tags)}</div>'
             f'<h3>{esc(j["title"])}</h3>'
             f'<div class="meta">{"".join(f"<span>{m}</span>" for m in meta if m)}</div></a>')
@@ -434,7 +434,7 @@ def _detail_page(j, today):
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=16">
+  <link rel="stylesheet" href="../css/style.css?v=18">
   <script src="../js/analytics.js?v=8" defer></script>
   <script type="application/ld+json">{_jsonld(j)}</script>
 </head>

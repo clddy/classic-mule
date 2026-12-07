@@ -1,6 +1,6 @@
 {
  "updatedAt": "2026-12-07",
- "count": 1769,
+ "count": 1770,
  "items": {
   "f7b1c263744b9ece": {
    "id": "f7b1c263744b9ece",
@@ -47170,13 +47170,7 @@
    "tier": "미분류",
    "inst": "현악",
    "instDetails": [
-    "현악",
-    "바이올린",
-    "첼로",
-    "플루트",
-    "타악",
-    "지휘",
-    "관악"
+    "현악"
    ],
    "ageGroup": "성인",
    "obri": false,
@@ -49312,7 +49306,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -49458,6 +49452,33 @@
    "workHours": "매주 목요일, 주 1회 (1회 2시수)",
    "duty": "초등 청소년방과후아카데미 플루트·클라리넷·바이올린 수업 (위탁강사)",
    "addr": "경기 성남시 수정구 희망로533번길 21, 3층",
+   "firstSeen": "2026-12-07",
+   "lastSeen": "2026-12-07",
+   "days": 1
+  },
+  "pb3b172ed0abe997": {
+   "id": "pb3b172ed0abe997",
+   "org": "UYS(의왕유스심포니) 청소년 오케스트라 - 경기중앙교회 소재",
+   "region": "경기",
+   "source": "podiumclassical.kr",
+   "channel": "post",
+   "layer": "P",
+   "title": "UYS(의왕유스심포니) 청소년 오케스트라 지휘자 모집",
+   "url": "https://podiumclassical.kr/jobs.html#post=opb3b172ed0abe997",
+   "date": "2026-12-07",
+   "kind": "지휘",
+   "tier": "연주",
+   "inst": "지휘",
+   "instDetails": [
+    "지휘"
+   ],
+   "ageGroup": "성인",
+   "obri": true,
+   "certReq": "무관",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "pay": "협의",
+   "workHours": "매주 일요일 1회 2시간",
    "firstSeen": "2026-12-07",
    "lastSeen": "2026-12-07",
    "days": 1

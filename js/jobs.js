@@ -382,7 +382,7 @@ function cardHTML(j) {
     // 기관명은 맨 앞 태그로만 — meta에 또 넣으면 같은 이름이 두 번 나온다
     const metaNoOrg = meta.replace(`<span>${j.org}</span>`, "");
     return `
-    <article class="job-card${st.key === "마감" ? " closed" : ""}" data-okey="${j.key}" tabindex="0" role="button" aria-haspopup="dialog">
+    <article class="job-card${st.key === "마감" ? " closed" : ""}${j.posted ? " posted" : ""}" data-okey="${j.key}" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="top-row">${orgTag ? `<span class="tag org">${orgTag}</span>` : ""}${tags}</div>
       <h3>${j.title}</h3>
       ${program}

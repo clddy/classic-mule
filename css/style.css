@@ -8,6 +8,7 @@
   /* 종이와 잉크 */
   --ivory: #fbfaf7;        /* 페이지 바탕 (고운 종이) */
   --paper: #ffffff;        /* 카드·표면 */
+  --posted: #fcf6ec;       /* 포디엄 직접 등록 카드 — 종이보다 아주 살짝 따뜻하게 (2026-12-07) */
   --wash:  #f2efe7;        /* 눌린 칩·웰 */
   --ink:   #1b1917;        /* 잉크(근접 블랙, 따뜻함) */
   --ink-soft: #736c60;     /* 흐린 잉크(따뜻한 토프) */
@@ -846,3 +847,5 @@ details[open] > .filter-summary::after { content: " −"; }
 .ws-sub { font-size: 0.78rem; color: var(--ink-soft); }
 #w-insts .chip { font-size: 0.8rem; padding: 5px 10px; }
 .form-field > .hint { display: block; font-size: 0.76rem; color: var(--ink-soft); margin-top: 4px; }
+/* 직접 등록 공고 — 태그 없이 배경만 옅게 (사용자: 태그는 싼티 난다) */
+.job-card.posted { background: var(--posted); }

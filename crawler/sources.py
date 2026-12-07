@@ -964,6 +964,13 @@ def _icms_view_url(soup, a, board_url):
                               f"&bbsId={bbs_id}&nttId={m.group(1)}")
 
 
+# 게시판 생존 계측 (2026-12-07 커버리지 지표 개편) — 음악 공고 0건만으로는 '공고가 없다'와
+# '게시판 주소가 엉뚱하다·깨졌다'를 가르지 못한다. 범용 파서가 읽은 목록에 모집·채용류 글이
+# 몇 개였는지(posts)와 글 링크 후보가 몇 개였는지(links)를 남긴다. main 이 소스 통계에 싣고,
+# 헬스체크 히스토리·커버리지(crawler/coverage.py)가 읽는다. 0 이 이어지면 그 게시판은 죽은 것이다.
+BOARD_STATS = {}
+
+
 def _make_generic_parser(entry):
     music_pat = (re.compile(entry["title_pat"]) if entry.get("title_pat")
                  else STRICT_ENSEMBLE_PAT if entry.get("strict") else MUSIC_PAT)
@@ -980,10 +987,15 @@ def _make_generic_parser(entry):
             html = get(s, board_url).text
         soup = BeautifulSoup(html, "lxml")
         items, seen = [], set()
+        n_links = n_posts = 0
         for a in soup.find_all("a", href=True):
             t = a.get_text(" ", strip=True)
-            if not (10 <= len(t) <= 90) or t in seen or not _GENERIC_PAT.search(t):
+            if not (10 <= len(t) <= 90) or t in seen:
                 continue
+            n_links += 1
+            if not _GENERIC_PAT.search(t):
+                continue
+            n_posts += 1
             if not music_pat.search(t):
                 continue
             href = a["href"]
@@ -1000,6 +1012,7 @@ def _make_generic_parser(entry):
                                    urlparse(board_url).netloc.removeprefix("www."),
                                    t, re.sub(r";jsessionid=[^?#/]*", "", urljoin(board_url, href), flags=re.I),
                                    date=_row_date(a)))
+        BOARD_STATS["g_" + entry["id"]] = {"links": n_links, "posts": n_posts}
         return items
     return parse
 
