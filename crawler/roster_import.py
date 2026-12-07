@@ -185,10 +185,231 @@ def fetch_neis_arts():
     return out
 
 
+# ---------- 공공데이터포털(data.go.kr) — 인증키 crawler/.secrets/datagokr-key.txt (gitignore) ----------
+KEYFILE = os.path.join(HERE, ".secrets", "datagokr-key.txt")
+
+
+def _dkey():
+    with open(KEYFILE, encoding="utf-8") as f:
+        return f.read().strip()
+
+
+def _std_pages(url, rows=1000, extra=None):
+    """표준데이터 API(api.data.go.kr/openapi/tn_pubr_*) 전량."""
+    import requests, time
+    k, out, p = _dkey(), [], 1
+    while True:
+        j = _get_json(url, {"serviceKey": k, "pageNo": p, "numOfRows": rows, "type": "json", **(extra or {})})
+        b = j["response"]["body"] if "response" in j else j["body"]
+        it = b["items"]
+        it = it.get("item", []) if isinstance(it, dict) else it
+        out += it
+        if not it or p * rows >= int(b["totalCount"]):
+            return out
+        p += 1
+        time.sleep(0.3)
+
+
+def _get_json(url, params, tries=4):
+    """공공데이터포털 게이트웨이는 가끔 본문 없는 응답·오류 XML 을 섞어 준다 — 몇 번 다시 묻는다."""
+    import requests, time
+    for i in range(tries):
+        try:
+            r = requests.get(url, params=params, timeout=120)
+            j = r.json()
+            if "response" in j or "body" in j:
+                return j
+        except Exception:
+            pass
+        time.sleep(2 + 3 * i)
+    raise RuntimeError(f"공공데이터포털 응답 이상: {url} p{params.get('pageNo')}")
+
+
+def _clean_corp(n):
+    n = re.sub(r"^\s*(?:사단법인|재단법인|\(사\)|\(재\)|사\)|재\))\s*", "", n or "")
+    return re.sub(r"\s+", " ", n).strip()
+
+
+# 청소년수련시설 — 숙박·야영형은 강사를 상시로 뽑는 곳이 아니라 뺀다. 운영 주체 '청소년재단'은 따로 한 행
+# (수정유스센터처럼 공고는 시설이 아니라 재단 게시판에 뜬다 — 2026-12-07 유실의 원인).
+_YOUTH_SKIP = re.compile(r"유스호스텔|유스호스탤|야영장|수련원|캠프|마을|체험관|회복지원|드림마을|유스타운|아르피나|"
+                         r"예절학교|잼버리|상상마당|교육원|수련장")
+
+
+def fetch_youth():
+    out = []
+    for x in _std_pages("https://api.data.go.kr/openapi/tn_pubr_public_teen_training_fclt_api", rows=100):
+        nm, reg = re.sub(r"\s+", " ", x["fcltNm"]).strip(), region_of(x.get("ctpvNm"))
+        nm = re.sub(r"^(?:구립|시립|군립)\s*", "", nm)
+        if nm.startswith("청소년"):          # '청소년수련관'만 적힌 행 — 시군구 이름을 붙여야 기관이 특정된다
+            nm = (x.get("sggNm") or "").replace(" ", "") + nm
+        op = _clean_corp(x.get("operGrpNm"))
+        if "청소년" in op and "재단" in op:
+            out.append({"name": op, "cat": "청소년", "sub": "청소년재단", "region": reg})
+        if _YOUTH_SKIP.search(nm.replace(" ", "")) or "청소년" not in nm:
+            continue
+        sub = ("청소년문화의집" if "문화의집" in nm else "청소년수련관" if re.search(r"수련관|회관", nm)
+               else "청소년센터")
+        out.append({"name": nm, "cat": "청소년", "sub": sub, "region": reg})
+    return out
+
+
+# 평생학습강좌 — 클래식 악기·성악·합창 강좌를 2024년 이후 연 운영기관. 시·군·구청 자체는 시군구 목록에서 따로 받고,
+# 주민자치회·도서관·행정복지센터는 강사를 공모로 뽑는 곳이 아니라 뺀다.
+_LEC_CLASSIC = re.compile(r"피아노|바이올린|비올라|첼로|플루트|플룻|클라리넷|오보에|트럼펫|호른|성악|합창|오케스트라|"
+                          r"관현악|현악|클래식|앙상블|가곡|핸드벨|리코더")
+_LEC_KEEP = re.compile(r"평생학습|평생교육|교육문화관|교육문화원|미래교육진흥원|문화센터|청소년수련관|청소년문화의집")
+_LEC_SKIP = re.compile(r"국악|주민자치|행정복지센터|도서관|공사$|시설관리|생활문화센터")
+
+
+def fetch_lifelong():
+    from collections import Counter
+    by = {}
+    for x in _std_pages("https://api.data.go.kr/openapi/tn_pubr_public_lftm_lrn_lctre_api"):
+        nm = re.sub(r"\s+", " ", x.get("operInstitutionNm") or "").strip()
+        nm = re.sub(r"\s+\S+팀$", "", nm)                     # '…평생교육진흥원 평생학습진흥팀' → 기관 단위
+        if re.search(r"청\s*\S*(?:과|팀)$", nm):                # '○○시청 평생학습과' — 시군구청은 시군구 목록에서
+            continue
+        if re.match(r"(?:동|서|남|북|중)구", nm):               # '동구평생학습관'은 도시마다 있다 — 시 이름을 붙인다
+            city = re.sub(r"(?:통합특별시|광역시|특별시|특별자치시)$", "", (x.get("insttNm") or "").split(" ")[0])
+            city = {"전남광주": "광주"}.get(city, city)         # 2026-07 통합 — 구는 옛 광주광역시 자치구다
+            nm = f"{city} {nm}" if city else nm
+        if (x.get("edcStartDay") or "") < "2024" or not _LEC_CLASSIC.search(x.get("lctreNm") or ""):
+            continue
+        if not nm or not _LEC_KEEP.search(nm) or _LEC_SKIP.search(nm):
+            continue
+        d = by.setdefault(nm, {"home": Counter(), "addr": x.get("edcRdnmadr") or x.get("insttNm")})
+        if x.get("homepageUrl"):
+            d["home"][x["homepageUrl"].strip()] += 1
+    out = []
+    for nm, d in by.items():
+        if "청소년" in nm:
+            cat, sub = "청소년", ("청소년문화의집" if "문화의집" in nm else "청소년수련관")
+        elif "문화센터" in nm:
+            cat, sub = "민간교육", "문화센터"
+        else:
+            cat, sub = "지자체", "평생학습관"
+        out.append({"name": nm, "cat": cat, "sub": sub, "region": region_of(d["addr"]),
+                    "home": d["home"].most_common(1)[0][0] if d["home"] else ""})
+    return out
+
+
+# 문화예술법인(행안부, 지자체 인허가 취합) — 연주단체·오페라단·음악 축제만. 학회·연구소·협회·국악·실용은 뺀다.
+# 서울 소재 법인은 문체부 직접 허가라 이 데이터에 거의 없다(지자체 인허가 취합이므로).
+_CORP_MUS = re.compile(r"오케스트라|교향|필하모닉|필하모니|필하머닉|심포니|합창|콰이어|오페라|앙상블|실내악|챔버|"
+                       r"관현악|윈드|음악제|음악재단|음악교육센터")
+_CORP_SKIP = re.compile(r"국악|전통|민요|불교|실용|대중|팝스?\s*오케|색소폰|째즈|재즈|학회|연구회|연구소|연구원|협회|"
+                        r"방송|후원회|토착화|민속|생활음악")
+
+
+def fetch_corp():
+    import requests, time
+    k, out, p = _dkey(), [], 1
+    while True:
+        b = _get_json("https://apis.data.go.kr/1741000/cultural_art_corporations/info",
+                      {"serviceKey": k, "pageNo": p, "numOfRows": 100, "returnType": "json"})["response"]["body"]
+        for x in b["items"]["item"]:
+            nm = _clean_corp(x.get("CORP_NM") or x.get("BPLC_NM"))
+            if x.get("SALS_STTS_CD") != "01" or not _CORP_MUS.search(nm) or _CORP_SKIP.search(nm):
+                continue
+            sub = ("오페라단" if "오페라" in nm and not re.search(r"축제|페스티벌|오케스트라", nm)
+                   else "축제" if re.search(r"음악제|축제|페스티벌|합창제|음악재단", nm)
+                   else "합창단" if re.search(r"합창|콰이어", nm) and "오케스트라" not in nm
+                   else "앙상블" if re.search(r"앙상블|실내악", nm)
+                   else "음악교육" if "교육" in nm else "오케스트라")
+            out.append({"name": nm, "cat": "민간", "sub": sub,
+                        "region": region_of(x.get("ROAD_NM_ADDR") or x.get("LOTNO_ADDR"))})
+        if p * 100 >= int(b["totalCount"]):
+            return out
+        p += 1
+        time.sleep(0.2)
+
+
+# 대학 음악계열 학과(한국대학교육협의회_대학별 학과정보). 고용 주체는 대학이라 학교 단위로 접는다.
+# 대학원은 본교 이름으로 합친다. 폐과 제외. 실용·국악·뮤지컬 계열 제외(포디엄 범위 정의), 음악치료는 포함(12-07 범위 결정).
+_MJR = re.compile(r"음악|기악|관현악|성악|작곡|피아노|건반|오케스트라|지휘|관악|현악|클래식")
+_MJR_SKIP = re.compile(r"실용|대중|뮤지컬|국악|한국음악|전통|K-|방송|공연음악|공연예술|엔터|보컬|음향|영상|게임|뷰티|"
+                       r"연기|댄스|무용|싱어송|미디|컴퓨터음악|레코딩|프로듀|오디오|뉴미디어|멀티미디어|PostModern|"
+                       r"포스트모던|휴먼레저|생활문화음악|공연기획|불교음악")
+
+
+def fetch_major():
+    import requests, time
+    import xml.etree.ElementTree as ET
+    k, rows, p, by = _dkey(), 1000, 1, {}
+    while True:
+        r = requests.get("https://apis.data.go.kr/B340014/SchoolMajorInfoService/getSchoolMajorInfo", timeout=120,
+                         params={"serviceKey": k, "pageNo": p, "numOfRows": rows, "svyYr": str(date.today().year - 1),
+                                 "schlKrnNm": ""})
+        root = ET.fromstring(r.content)
+        items = [{c.tag: (c.text or "") for c in it} for it in root.iter("item")]
+        for x in items:
+            mj = x.get("korMjrNm") or ""
+            if x.get("schlMjrStatNm") == "폐과" or not _MJR.search(mj) or _MJR_SKIP.search(mj):
+                continue
+            sch = re.sub(r"\s+\S*대학원.*$", "", x.get("schlNm") or "").strip()
+            sch = re.sub(r"^국립(?=\S+대학)", "", sch)   # '국립창원대학교' = 명부의 '창원대학교'(2025~ 교명 앞에 '국립'을 붙였다)
+            d = by.setdefault(sch, {"kinds": set(), "majors": set(), "area": x.get("mjrAreaNm")})
+            d["kinds"].add(x.get("schlKndNm") or "")
+            d["majors"].add(mj)
+        if not items or p * rows >= int(root.findtext(".//totalCount") or 0):
+            break
+        p += 1
+        time.sleep(0.3)
+    out = []
+    for sch, d in by.items():
+        ms = " ".join(d["majors"])
+        if "교육대학" in d["kinds"]:
+            cat, sub = "교육대", "음악교육"
+        elif re.search(r"음악학|음악과|기악|관현악|성악|작곡|피아노|지휘|음악대학|음악학부", re.sub(r"음악교육\S*|교회음악\S*", "", ms)):
+            cat, sub = "대학", "음악"
+        elif re.search(r"교회음악|종교음악", ms):
+            cat, sub = "대학", "교회음악"
+        elif "음악교육" in ms:
+            cat, sub = "대학", "음악교육"
+        else:
+            cat, sub = "대학", "음악치료" if "치료" in ms else "음악"
+        out.append({"name": sch, "cat": cat, "sub": sub, "region": region_of(d["area"]),
+                    "note": f"출처: 대학별 학과정보(한국대학교육협의회) — {', '.join(sorted(d['majors'])[:4])}"})
+    return out
+
+
+# ---------- 광역·기초 지방자치단체 (행정안전부 '지자체 누리집' 목록 — 키 불필요) ----------
+# 시·도립/시·군·구립 예술단 단원·강사 공고가 시청 '고시·공고'·'채용' 게시판에 뜬다 — 예술단 전수 명단이 없어
+# (공연예술조사 348단체, 공개 명단 없음) 고용 주체인 지자체를 명부에 둔다. 이름에 시도 약칭을 붙인다('중구'·'고성군'은 여럿).
+def fetch_lgov():
+    import requests, html as _h
+    t = requests.get("https://www.mois.go.kr/frt/sub/a04/localGovernment/screen.do", timeout=30,
+                     headers={"User-Agent": "Mozilla/5.0"}).text
+    out = []
+    for blk in re.split(r'<h3 class="location_title">', t)[1:]:
+        m = re.match(r'\s*<a href="([^"]+)"[^>]*>([^<]+)</a>', blk)
+        if not m:
+            continue
+        sido_home, sido = m.group(1), _h.unescape(m.group(2)).strip()
+        reg = region_of(sido)
+        if not reg:
+            continue                                  # 이북5도 등
+        short = {"광주·전남": "전남광주"}.get(reg, reg)
+        out.append({"name": f"{sido}청", "cat": "지자체", "sub": "광역자치단체", "region": reg, "home": sido_home})
+        ul = blk[:blk.find("</ul>")]
+        for u, n in re.findall(r'<li><a href="([^"]+)"[^>]*>([^<]+)</a>', ul):
+            n = _h.unescape(n).strip()
+            pre = ("광주" if n.endswith("구") else "전남") if reg == "광주·전남" else short   # 통합 전 이름이 실제 표기
+            out.append({"name": f"{pre} {n}청", "cat": "지자체", "sub": "기초자치단체", "region": reg, "home": u})
+    return out
+
+
 IMPORTERS = {"rcis": ("문화기반시설 총람(문체부·지역문화통합정보시스템)", fetch_rcis),
              "arte": ("꿈의 오케스트라 거점기관 현황(한국문화예술교육진흥원, 2026)", fetch_arte),
-             "neis": ("예술중·고(교육부 NEIS 학교기본정보)", fetch_neis_arts)}
-KEY_ONLY = {"arte"}
+             "neis": ("예술중·고(교육부 NEIS 학교기본정보)", fetch_neis_arts),
+             "youth": ("전국청소년수련시설표준데이터(공공데이터포털)", fetch_youth),
+             "lifelong": ("전국평생학습강좌표준데이터 — 클래식 강좌 운영기관(공공데이터포털)", fetch_lifelong),
+             "corp": ("문화예술법인 조회서비스(행정안전부·지자체 인허가)", fetch_corp),
+             "major": ("대학별 학과정보(한국대학교육협의회)", fetch_major),
+             "lgov": ("지방자치단체 누리집 목록(행정안전부)", fetch_lgov)}
+# 공용 플랫폼 도메인(gseek.kr·edu.eumseong.go.kr 등)을 여러 기관이 같이 써서 도메인 판정이 다른 기관을 '이미 있음'으로 삼킨다
+KEY_ONLY = {"arte", "youth", "lifelong", "corp", "major", "lgov"}
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else ""
