@@ -42,7 +42,7 @@ const OFFICIAL_ITEMS = ((window.CRAWLED && window.CRAWLED.items) || []).map(j =>
   positions: j.positions, recruitSummary: j.recruitSummary, bodyExcerpt: j.bodyExcerpt,
   denomination: j.denomination, documents: j.documents,
   applyEmail: j.applyEmail, applyPhone: j.applyPhone, applyChat: j.applyChat,
-  posted: j.posted,
+  posted: j.posted, postBody: j.postBody,
   // ★ 여기는 화이트리스트다 — 크롤러가 새 필드를 채워도 이 줄에 없으면 화면까지 오지 못한다.
   //   조건 항목(급여·근무기간·공연조건…)과 위치를 만들어 두고도 카드가 그대로였던 이유가
   //   이것이다 (2026-08-09). 크롤러에 필드를 늘리면 반드시 여기도 같이 늘릴 것.
@@ -636,7 +636,9 @@ function openOfficial(key) {
   // 하단: 뽑아낸 사실이 적으면 원문으로 안내한다. 본문을 억지로 요약해 채우지 않는다
   // — 그 자리에 게시판 잡음이 실려 왔던 게 문제였다 (shortSummary 머리말 참고).
   const factCount = (metaRows(j).match(/<dt/g) || []).length;
-  $("#detail-body").textContent = factCount >= 4 ? ""
+  // 직접 등록 공고는 게시자가 쓴 본문을 그대로 싣는다 — 게시판 잡음이 아니라 게시자의 말이다
+  if (j.posted) $("#detail-body").textContent = j.postBody || "";
+  else $("#detail-body").textContent = factCount >= 4 ? ""
     : "공고에서 확인된 항목이 적습니다. 자세한 조건은 원문을 확인해 주세요.";
   const act = $("#detail-action");
   // 링크 원칙: 집계 포털(아트인포·아트모아)로는 절대 내보내지 않는다.

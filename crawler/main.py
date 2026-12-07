@@ -2635,7 +2635,7 @@ def _post_item(p, today):
         "instDetails": p.get("instDetails") or [], "inst": p.get("inst") or "전체",
         "applyPhone": p.get("phone") or None, "applyEmail": p.get("email") or None,
         "applyChat": p.get("chatLink") or None,
-        "bodyExcerpt": (p.get("body") or "").strip()[:400] or None,
+        "postBody": (p.get("body") or "").strip()[:2000] or None,
         "deadline": p.get("deadline") or None,
         "deadlineNote": None if p.get("deadline") else "상시",
         "date": day, "firstSeen": day, "ageGroup": "성인", "nonMusic": None,

@@ -453,10 +453,11 @@ def _detail_page(j, today):
 </div></div>
 <main class="container" style="padding-block:20px 40px;max-width:720px">
   <dl class="detail-meta">{rows}</dl>
+  {f'<p style="white-space:pre-wrap;line-height:1.7;margin-top:14px">{esc(j["postBody"])}</p>' if j.get('posted') and j.get('postBody') else ''}
   <div class="modal-actions" style="margin-top:20px">{act}
     <a class="btn-outline" style="text-decoration:none" href="../jobs.html">전체 공고 보기</a></div>
   <p style="font-size:0.78rem;color:var(--ink-soft);margin-top:24px">
-    이 페이지는 기관이 공개한 공고를 매일 자동 수집해 요약한 것입니다. 지원 전 반드시 원문에서 최종 확인하세요.
+    {'게시자가 포디엄에 직접 등록한 공고입니다. 조건은 게시자에게 최종 확인하세요.' if j.get('posted') else '이 페이지는 기관이 공개한 공고를 매일 자동 수집해 요약한 것입니다. 지원 전 반드시 원문에서 최종 확인하세요.'}
     · <a href="../sources.html" style="color:inherit">수집 원천</a></p>
 </main>
 <footer class="site-footer"><div class="container">
