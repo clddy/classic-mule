@@ -56,7 +56,7 @@ def existing_index(rows):
     return keys, doms
 
 
-def merge(new, source_label, dry=False):
+def merge(new, source_label, dry=False, key_only=False):
     """new: [{name, cat, sub, region, home, note}] → 빠진 것만 명부 끝 절에 덧붙인다."""
     rows = load_rows()
     keys, doms = existing_index(rows)
@@ -69,7 +69,7 @@ def merge(new, source_label, dry=False):
             continue
         seen.add(k)
         i = keys.get(k)
-        if i is None and d and len(d) > 6:
+        if i is None and d and len(d) > 6 and not key_only:
             i = doms.get(d)
         if i is not None:
             r = rows[i]
@@ -134,7 +134,61 @@ def fetch_rcis():
     return out
 
 
-IMPORTERS = {"rcis": ("문화기반시설 총람(문체부·지역문화통합정보시스템)", fetch_rcis)}
+# ---------- importer: 꿈의 오케스트라 거점기관 현황 (한국문화예술교육진흥원) ----------
+# 거점은 '기관'이 아니라 기관 안의 사업이다 — 성동문화재단이 이미 명부에 있어도 거점 행을 따로 둔다
+# (그 재단이 꿈의 오케스트라 강사를 뽑는다는 사실이 정보다). 그래서 도메인 중복 판정을 끈다(key_only).
+def fetch_arte():
+    import requests
+    t = requests.get("https://arte.or.kr/orchestrakids/business/InfoList.do", timeout=30,
+                     headers={"User-Agent": "Mozilla/5.0"}).text
+    body = t[t.find("function searchArea"):]
+    body = body[:body.find("function ", 30)]
+    blocks = re.split(r'(?:else\s*)?if\s*\(areaNm\s*==\s*"(a_AREA\d+)"\)', body)
+    out = []
+    for k in range(1, len(blocks), 2):
+        blk = blocks[k + 1]
+        cnt = re.search(r"\$\(\"#cntView\"\)\.text\('([^']+)'\)", blk)
+        reg = cnt.group(1).split(" (")[0] if cnt else ""
+        reg = {"광주": "광주·전남", "전남": "광주·전남"}.get(reg, reg)
+        for url, _n, label in re.findall(r"window\.open\('([^']*)','([^']*)'\);\\\">([^<]*)<", blk):
+            inst = re.sub(r"\(\d+기\)", "", label).strip()
+            # 이름에 괄호를 쓰지 말 것 — join_key 가 괄호 속을 지워 60곳이 한 이름으로 뭉친다(2026-12-07 밟음)
+            out.append({"name": f"꿈의 오케스트라 {inst}", "cat": "교육", "sub": "꿈의오케스트라",
+                        "region": reg, "home": url})
+    return out
+
+
+# ---------- importer: 예술중·고 (교육부 NEIS 학교기본정보 — 키 없이 검색어당 5건이라 시도·검색어로 쪼갠다) ----------
+_NEIS_SKIP = re.compile(r"미용|뷰티|영상|방송|대중|실용|디자인|조형|국악|전통|생활예술|문화예술정보|화요일아침|다다예술")
+
+
+def fetch_neis_arts():
+    import requests, time
+    codes = "B10 C10 D10 E10 F10 G10 H10 I10 J10 K10 M10 N10 P10 Q10 R10 S10 T10".split()
+    seen = {}
+    terms = ["예술고등학교", "예술중학교", "예술학교", "예술고", "음악중", "음악고"]
+    for c in codes:
+        for q in terms + (["선화예술", "서울예술", "공연예술", "예원", "덕원예술"] if c == "B10" else []):
+            r = requests.get("https://open.neis.go.kr/hub/schoolInfo", timeout=30,
+                             params={"Type": "json", "pIndex": 1, "pSize": 5, "ATPT_OFCDC_SC_CODE": c, "SCHUL_NM": q}).json()
+            for x in (r.get("schoolInfo") or [{}, {}])[-1].get("row", []):
+                seen[x["SD_SCHUL_CODE"]] = x
+            time.sleep(0.25)
+    out = []
+    for x in seen.values():
+        nm = x["SCHUL_NM"]
+        if _NEIS_SKIP.search(nm) or "평생학교" in (x.get("SCHUL_KND_SC_NM") or ""):
+            continue
+        sub = "예술중" if re.search(r"중학교|예원학교|\(중\)", nm + (x.get("SCHUL_KND_SC_NM") or "")) else "예술고"
+        out.append({"name": nm, "cat": "학교", "sub": sub, "region": region_of(x.get("LCTN_SC_NM")),
+                    "home": (x.get("HMPG_ADRES") or "").strip()})
+    return out
+
+
+IMPORTERS = {"rcis": ("문화기반시설 총람(문체부·지역문화통합정보시스템)", fetch_rcis),
+             "arte": ("꿈의 오케스트라 거점기관 현황(한국문화예술교육진흥원, 2026)", fetch_arte),
+             "neis": ("예술중·고(교육부 NEIS 학교기본정보)", fetch_neis_arts)}
+KEY_ONLY = {"arte"}
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else ""
@@ -142,4 +196,4 @@ if __name__ == "__main__":
         print("사용법: python crawler/roster_import.py <" + "|".join(IMPORTERS) + "> [--dry]")
         sys.exit(1)
     label, fn = IMPORTERS[which]
-    merge(fn(), label, dry="--dry" in sys.argv)
+    merge(fn(), label, dry="--dry" in sys.argv, key_only=which in KEY_ONLY)
