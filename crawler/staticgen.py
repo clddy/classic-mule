@@ -456,7 +456,7 @@ def _detail_page(j, today):
 <body>
 <header class="site-header"><div class="container">
   <a href="../index.html" class="logo">포디엄<span class="accent">.</span><span class="beta">BETA</span></a>
-  <nav class="main-nav"><a href="../jobs.html" class="active">구인구직</a><a href="../practice.html">연습실</a><a href="../about.html">소개</a></nav>
+  <nav class="main-nav"><a href="../jobs.html" class="active">구인구직</a><a href="../practice.html">연습실</a><a href="../profiles.html">음악인</a><a href="../about.html" data-nav="about" hidden>소개</a></nav>
 </div></header>
 <div class="page-head"><div class="container">
   <div class="top-row">
