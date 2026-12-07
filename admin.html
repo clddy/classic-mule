@@ -3,7 +3,7 @@
 <!-- 검색엔진에 노출하지 않는다. 열쇠로 막혀 있지만 목록에 뜰 이유가 없다. -->
 <meta name="robots" content="noindex, nofollow">
 <title>관리자 — 포디엄</title>
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=19">
 <style>
   .adm { max-width: 720px; margin: 0 auto; padding: 28px var(--gutter, 24px) 80px; }
   .adm h1 { font-size: 1.3rem; margin: 0 0 18px; }
@@ -242,8 +242,10 @@ $("#ct-out").addEventListener("click", async (e) => {
 const JP_LABEL = { pending: "대기", approved: "게재 중", rejected: "보류", closed: "내림" };
 // 구분 7갈래 = (tier, obri) — 폼(js/write.js M)과 같다
 const JP_GUBUN = [["연주", "연주", false], ["교회", "연주", true], ["대학", "교육 — 대학", false],
-  ["입시전공", "교육 — 입시·전공", false], ["학교", "교육 — 학교", false],
-  ["취미입문", "교육 — 취미·입문", false], ["그 외", "그 외", false]];
+  ["학교", "교육 — 학교", false], ["교외", "교육 — 교외", false],
+  ["개인레슨", "교육 — 개인레슨", false], ["그 외", "그 외", false],
+  // 2026-12-07 이전 접수분의 옛 값 — 목록에서 이름이 보이게만 남긴다(수정 시 새 값으로 고를 것)
+  ["입시전공(옛)", "교육 — 입시·전공", false], ["취미입문(옛)", "교육 — 취미·입문", false]];
 const gubunOf = p => (JP_GUBUN.find(([, t, o]) => t === p.tier && o === !!p.obri) || [p.tier])[0];
 const JP_KINDS = ["단원", "객원·대체", "반주", "솔리스트", "행사연주", "지휘", "강사", "교원", "교수", "직원", "기타"];
 const JP_REGIONS = ["서울", "경기", "인천", "강원", "대전", "세종", "충북", "충남", "대구", "경북",

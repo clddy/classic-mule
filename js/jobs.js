@@ -24,15 +24,26 @@ const CAT2BAND = {
 };
 const KIND2BAND = { "행사연주": "행사연주", "단원": "단원", "객원·대체": "객원·대체", "반주": "반주", "솔리스트": "솔리스트", "지휘": "지휘", "강사": "강사·레슨", "교원": "교원", "교수": "교수", "직원": "직원·스태프", "기타": "기타" };
 
+// 2026-12-07 교육 분류 재설계 — 옛 값이 섞여 와도(캐시된 데이터·옛 등록 글) 새 칸에 담는다.
+// '입시·전공'은 학교/교외로 갈라야 하는데 화면에선 알 길이 없어 교외로 둔다(크롤러가 다음 회차에 바로잡는다).
+const TIER_LEGACY = { "교육 — 취미·입문": "교육 — 교외", "교육 — 입시·전공": "교육 — 교외" };
+const tierOf = t => TIER_LEGACY[t] || t || "연주";
+// 교원자격증 3값: 필요 / 불필요 / 명시 없음 (옛 값 예·아니오·무관을 읽어 들인다)
+const CERT_LEGACY = { "예": "필요", "아니오": "불필요", "무관": "명시 없음" };
+const certOf = c => CERT_LEGACY[c] || c || "명시 없음";
 const OFFICIAL_ITEMS = ((window.CRAWLED && window.CRAWLED.items) || []).map(j => ({
   key: "o" + j.id, src: "공식", type: "구인",
-  tier: j.tier || "연주",
+  tier: tierOf(j.tier),
+  schoolType: j.schoolType, titleTag: j.titleTag,   // 학교 하위유형(교과/교내활동)·제목 딱지
+  eduTags: j.eduTags || [],                          // 입시·위탁 태그
+  titleRaw: j.titleRaw,                              // 비음악 종목을 걷어내기 전 원문 제목
   band: KIND2BAND[j.kind] || "기타",
   insts: j.instDetails || [], group: j.inst,
   subject: j.subject,   // 대학 교수 초빙: 전공/과목
   courses: j.courses,   // 대학 강사: 담당 교과목(무엇을 가르치는지)
   obri: j.obri,         // 오브리(교회·행사) — 연주의 하위 필터
-  certReq: j.certReq, degreeReq: j.degreeReq, careerReq: j.careerReq,   // 자격요건 필드
+  certReq: certOf(j.certReq), certEvidence: j.certEvidence,   // 교원자격증 + 원문 근거 문장
+  degreeReq: j.degreeReq, careerReq: j.careerReq,   // 자격요건 필드
   verifiedAt: j.verifiedAt, verifiedNote: j.verifiedNote,   // 사람이 직접 확인한 사실 (overrides.json)
   ageGroup: j.ageGroup || "성인",   // 지원자 연령: 성인 / 미성년
   region: j.region, title: j.title, org: j.org,
@@ -77,9 +88,10 @@ let COMMUNITY_ITEMS = JOBS.map(j => ({
 const LS_KEY = "podium_user_posts_v2";
 // 태그 체계 개편(구 4분류 → 연주/교육 3종): 이 기기에 저장된 옛 글의 tier를 새 체계로 이관
 const TIER_MIGRATE = {
-  "프로": "연주", "오브리": "연주", "전공·입시": "교육 — 입시·전공",
-  "교육·취미": "교육 — 취미·입문", "대학·전공": "교육 — 대학",
-  "예중·예고": "교육 — 입시·전공", "입문·취미": "교육 — 취미·입문"
+  "프로": "연주", "오브리": "연주", "전공·입시": "교육 — 교외",
+  "교육·취미": "교육 — 교외", "대학·전공": "교육 — 대학",
+  "예중·예고": "교육 — 학교", "입문·취미": "교육 — 교외",
+  "교육 — 취미·입문": "교육 — 교외", "교육 — 입시·전공": "교육 — 교외"
 };
 function loadUserPosts() {
   try {
@@ -104,13 +116,14 @@ const SHOW_AGE_BADGE = false;
 // ---------- 필터 정의 ----------
 // 등급(단일 축: 연주냐 가르치냐, 가르치면 누구를). 미분류는 사람 확인 큐 → 필터 칩에는 노출 안 함.
 // '그 외'는 연주도 교육도 아닌 음악계 자리(실기실·악기 관리 등) — 미분류와 달리 판정이 끝난 값이다.
-const TIERS = ["연주", "교육 — 대학", "교육 — 입시·전공", "교육 — 학교", "교육 — 취미·입문", "그 외"];
+// 교육은 '누구에게 고용되는가'로 나눈다(2026-12-07): 대학 / 학교 / 교외 / 개인레슨. 입시는 칸이 아니라 태그.
+const TIERS = ["연주", "교육 — 대학", "교육 — 학교", "교육 — 교외", "교육 — 개인레슨", "그 외"];
 // 구분(연주·교육 3종)은 색을 나누지 않는다 — 같은 축의 값이라 색이 다르면 서로 다른
 // 종류의 정보처럼 읽힌다. 전부 검정 바탕으로 통일하고, 구별은 글자로 한다 (2026-08-02).
 // 미분류만 회색 — 사람 확인이 필요한 임시 상태라 값들과 구분되는 편이 맞다.
 const TIER_CLS = {
-  "연주": "src-official", "교육 — 대학": "src-official", "교육 — 입시·전공": "src-official",
-  "교육 — 학교": "src-official", "교육 — 취미·입문": "src-official", "그 외": "src-official",
+  "연주": "src-official", "교육 — 대학": "src-official", "교육 — 학교": "src-official",
+  "교육 — 교외": "src-official", "교육 — 개인레슨": "src-official", "그 외": "src-official",
   "미분류": "dd-always"
 };
 const BANDS = ["단원", "객원·대체", "반주", "솔리스트", "행사연주", "강사·레슨", "교원", "지휘", "교수", "직원·스태프", "기타"];
@@ -147,7 +160,7 @@ const QUAL_BOILER = /^(?:[^가-힣]*(?:결격|병역|성범죄|아동학대|신�
 const STATUSES = ["접수중", "마감임박", "기한 미정", "마감"];   // 상시모집은 접수중에 합류 (2026-08-26)
 
 // 기본 정렬은 마감 임박순 — '언제까지 지원 가능한가'가 이 보드의 1차 정보다 (2026-07-23)
-const state = { tab: "전체", tiers: new Set(), bands: new Set(), insts: new Set(), regions: new Set(), status: new Set(), provided: new Set(), newOnly: false, obri: false, noCert: false, noCareer: false, query: "", sort: "deadline" };
+const state = { tab: "전체", tiers: new Set(), bands: new Set(), insts: new Set(), regions: new Set(), status: new Set(), provided: new Set(), newOnly: false, obri: false, ipsi: false, noCert: false, noCareer: false, query: "", sort: "deadline" };
 const $ = (s) => document.querySelector(s);
 
 // ---------- 계측 (js/analytics.js 의 pdEvent — GA 미설정이면 전부 no-op) ----------
@@ -187,6 +200,8 @@ function jobParams(j, extra) {
     job_degree: j.degreeReq || "",
     job_age: j.ageGroup || "",
     job_subject: (j.subject || "").slice(0, 90),
+    job_school: j.schoolType || "",
+    job_tags: (j.eduTags || []).join("|"),
     job_obri: j.obri ? "예" : "아니오",
     job_new: isFresh(j) ? "예" : "아니오",
   };
@@ -203,7 +218,7 @@ function reportFilter(count) {
       f_status: [...state.status].join("|"), f_query: (state.query || "").slice(0, 90),
       f_sort: state.sort || "", f_results: count,
       // 토글 필터도 수요 신호다 — '경력 무관만' 켜는 사람이 많으면 진입장벽이 실제 장벽이라는 뜻
-      f_toggles: [state.newOnly && "NEW", state.obri && "교회", state.noCert && "무자격",
+      f_toggles: [state.newOnly && "NEW", state.obri && "교회", state.ipsi && "입시", state.noCert && "무자격",
                   state.noCareer && "경력무관"].filter(Boolean).join("|"),
     };
     // 필터 없는 기본 화면은 잡음이라 안 찍는다 (정렬·토글만 바꾼 것도 신호로 인정)
@@ -253,8 +268,8 @@ const bandLabel = b => b === "기타" ? "그 외" : b;
 // '교육 — 대학'은 칩이 두 줄로 접히고 '교육'이 다섯 번 반복돼 읽는 데 방해가 된다
 // (2026-08-20 사용자 지시). 데이터 값을 바꾸면 분류기·아카이브까지 손대야 한다.
 const CHIP_LABEL = {
-  "교육 — 대학": "대학", "교육 — 입시·전공": "입시전공",
-  "교육 — 학교": "학교", "교육 — 취미·입문": "취미입문",
+  "교육 — 대학": "대학", "교육 — 학교": "학교",
+  "교육 — 교외": "교외", "교육 — 개인레슨": "개인레슨",
 };
 const chipLabel = v => CHIP_LABEL[v] || bandLabel(v);
 function renderChips(sel, items, set) {
@@ -291,7 +306,8 @@ function filtered() {
     if (state.newOnly && !isFresh(j)) return false;                 // 최근 3일 내 새로 올라온 공고만
     if (state.tiers.size && !state.tiers.has(j.tier)) return false;
     if (state.obri && !j.obri) return false;                       // 오브리(교회·행사)만
-    if (state.noCert && j.certReq === "예") return false;          // 교원자격증 불필요한 자리만
+    if (state.ipsi && !(j.eduTags || []).includes("입시")) return false;   // 입시 태그(예중·예고·입시학원 등)
+    if (state.noCert && j.certReq === "필요") return false;        // 교원자격증 '필요'가 명시된 자리 빼기
     if (state.noCareer && j.careerReq !== "무관") return false;    // 경력 무관인 자리만
     if (state.bands.size && !state.bands.has(j.band)) return false;
     if (state.insts.size && !instMatches(j.insts || [], state.insts)) return false;
@@ -346,11 +362,16 @@ const sortFns = {
 // org는 크롤러가 소스마다 정확히 채우므로 그걸 단일 출처로 삼는다.
 const srcOrgTag = j => j.org || "";
 
+// 학교 공고 제목 앞 딱지 — [교과]·[방과후]·[늘봄]… (2026-12-07 워크오더 §3). 데이터 제목은 그대로 둔다.
+const titleText = j => (j.titleTag ? `[${j.titleTag}] ` : "") + (j.title || "");
+const titleHTML = j => (j.titleTag ? `<span class="title-tag">[${j.titleTag}]</span> ` : "") + (j.title || "");
+
 function cardHTML(j) {
   const st = statusOf(j);
   const tags = `
     ${j.sample ? `<span class="tag sample">예시</span>` : ""}
     <span class="tag ${TIER_CLS[j.tier] || "cat"}">${j.tier}</span>
+    ${(j.eduTags || []).map(t => `<span class="tag cat">${t}</span>`).join("")}
     ${SHOW_AGE_BADGE && j.ageGroup === "미성년" ? `<span class="tag pos">미성년</span>` : ""}
     ${j.verifiedNote ? `<span class="tag ok">✓ 모집 확인 ${j.verifiedAt || ""}</span>` : ""}
     <span class="tag cat">${bandLabel(j.band)}</span>
@@ -384,7 +405,7 @@ function cardHTML(j) {
     return `
     <article class="job-card${st.key === "마감" ? " closed" : ""}${j.posted ? " posted" : ""}" data-okey="${j.key}" tabindex="0" role="button" aria-haspopup="dialog">
       <div class="top-row">${orgTag ? `<span class="tag org">${orgTag}</span>` : ""}${tags}</div>
-      <h3>${j.title}</h3>
+      <h3>${titleHTML(j)}</h3>
       ${program}
       <div class="meta">${metaNoOrg}</div>
       <div class="source-line"><span>${srcLine(j)}</span><span>눌러서 상세보기</span></div>
@@ -454,7 +475,9 @@ function renderAll() {
   renderToggle("#filter-new", "🔵 NEW", "newOnly");   // 맨 위 — 최근 3일 내 새 공고
   renderChips("#filter-tier", TIERS, state.tiers);
   renderToggle("#filter-obri", "교회 공고만", "obri");   // 크롤 필드명(obri)은 유지 — 크롤러 무수정
-  renderToggle("#filter-cert", "교원자격증 불필요만", "noCert");
+  renderToggle("#filter-ipsi", "입시 관련만", "ipsi");   // 옛 '입시전공' 칸의 자리 — 이제는 태그
+  // '명시 없음'은 빼지 않는다 — 원문에 '필요'라고 적힌 자리만 걷어 낸다
+  renderToggle("#filter-cert", "교원자격증 필요 공고 빼기", "noCert");
   renderToggle("#filter-career", "경력 무관만", "noCareer");
   // 교원자격증·학위는 교육 공고에만 해당 — 교육 구분을 골랐을 때만 노출 (연주 찾는 사람에겐 소음)
   const eduOn = [...state.tiers].some(t => t.startsWith("교육"));
@@ -475,6 +498,8 @@ function renderAll() {
 // 단원(정규): 모집인원·자격·계약기간·오디션 (프로그램 없음)
 // 객원·대체: 모집인원·자격·리허설·연주일·페이·프로그램
 // 필드 값 정제: OCR 띄어쓰기·공유버튼 꼬리·잡음 제거
+// 원문에서 그대로 뽑은 문장(근거·원문 제목)은 hwp 표의 '<중등학교 교사>'처럼 꺾쇠를 품는다 — 이스케이프
+const escHTML = v => String(v || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function cleanVal(v) {
   return String(v || "").replace(/\s+/g, " ")
     .replace(/(\d)\s+([가-힣])/g, "$1$2")          // OCR: "30 명"→"30명", "2011 년"→"2011년"
@@ -516,7 +541,13 @@ function metaRows(j) {
   if (j.subject) rows.push(["전공", cleanVal(j.subject)]);   // 대학 교수: 어떤 과목/전공인지
   if (j.courses && j.courses.length) rows.push(["교과목", j.courses.join(", ")]);   // 대학 강사: 담당 과목
   if (j.verifiedNote) rows.push(["✓ 직접 확인", `${cleanVal(j.verifiedNote)}${j.verifiedAt ? ` <span style="color:var(--ink-soft)">(${j.verifiedAt})</span>` : ""}`]);
-  if (j.certReq && j.certReq !== "무관") rows.push(["교원자격증", j.certReq === "예" ? "필요" : "불필요"]);
+  // 교원자격증: 원문 근거가 있을 때만 필요·불필요. '명시 없음'은 학교 공고에서만 '공고 확인'으로 적고
+  // 나머지 구분에선 행을 감춘다 (2026-12-07). 근거 문장을 함께 보여 줘 판정을 직접 확인할 수 있게 한다.
+  const cert = certOf(j.certReq);
+  if (cert === "필요" || cert === "불필요")
+    rows.push(["교원자격증", cert + (j.certEvidence ? ` <span style="color:var(--ink-soft);font-size:0.85em">— “${escHTML(cleanVal(j.certEvidence))}”</span>` : "")]);
+  else if (j.tier === "교육 — 학교") rows.push(["교원자격증", "공고 확인"]);
+  if (j.titleRaw) rows.push(["원문 제목", escHTML(j.titleRaw)]);
   if (j.degreeReq && j.degreeReq !== "무관") rows.push(["학위 요건", j.degreeReq + " 이상"]);
   if (j.careerReq && j.careerReq !== "미기재") rows.push(["경력", j.careerReq]);
   if (j.recruitSummary) rows.push(["모집", cleanVal(j.recruitSummary)]);
@@ -625,13 +656,14 @@ function openOfficial(key) {
   const st = statusOf(j);
   $("#detail-tags").innerHTML = `
     <span class="tag ${TIER_CLS[j.tier] || "cat"}">${j.tier}</span>
+    ${(j.eduTags || []).map(t => `<span class="tag cat">${t}</span>`).join("")}
     <span class="tag cat">${bandLabel(j.band)}</span>
     ${j.subject && !j.insts.includes(j.subject) ? `<span class="tag inst">${j.subject}</span>` : ""}
     ${j.insts.map(i => `<span class="tag inst">${i}</span>`).join("")}
     ${(j.positions || []).filter(p => /수석|악장|차석/.test(p)).map(p => `<span class="tag pos">${p}</span>`).join("")}
     <span class="tag ${st.cls}">${st.label}</span>
     ${isFresh(j) ? `<span class="tag urgent">NEW</span>` : ""}`;
-  $("#detail-title").textContent = j.title;
+  $("#detail-title").textContent = titleText(j);
   $("#detail-meta").innerHTML = metaRows(j);
   // 하단: 뽑아낸 사실이 적으면 원문으로 안내한다. 본문을 억지로 요약해 채우지 않는다
   // — 그 자리에 게시판 잡음이 실려 왔던 게 문제였다 (shortSummary 머리말 참고).
@@ -740,7 +772,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#search-input").addEventListener("input", (e) => { state.query = e.target.value.trim(); renderList(); });
   $("#sort-sel").addEventListener("change", (e) => { state.sort = e.target.value; renderList(); });
   $("#filter-reset").addEventListener("click", () => {
-    state.tiers.clear(); state.bands.clear(); state.insts.clear(); state.regions.clear(); state.status.clear(); state.provided.clear(); state.obri = false; state.noCert = false; state.noCareer = false;
+    state.tiers.clear(); state.bands.clear(); state.insts.clear(); state.regions.clear(); state.status.clear(); state.provided.clear(); state.obri = false; state.ipsi = false; state.noCert = false; state.noCareer = false;
     state.query = ""; $("#search-input").value = "";
     renderAll();
   });

@@ -9,7 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (new_session, get, relevant, extract_deadline, priority_deadlines, deadline_from_title,
                     musician_relevant, youth_member, youth_pay, participant_only, student_target, dance_member, rope_skipping_only, school_title, tidy_personnel, parse_meta_table, parse_gne_detail, tidy_spacing, squash_spaced_labels, pay_from_shape, parse_recruit_table, summarize_recruit, find_position,
                     classify_insts, find_subject, find_music_subjects, find_music_courses,
-                    classify_kind, classify_tier, is_obri, cert_required, degree_req, career_req, age_group, org_looks_junk,
+                    classify_kind, classify_tier, is_obri, cert_required, degree_req, school_subtype, edu_tags, self_promo,
+                    apply_edu_fields, T_SCHOOL, T_OUT, CERT_NONE, LEGACY_TIER, CERT_LEGACY, career_req, age_group, org_looks_junk,
                     region_from, EXCLUDE, compact_title, music_only_title, body_text, valid_addr,
                     insts_from_recruit_text, tls_blocked, curl_get, extract_fields, extract_contact, strip_navi,
                     extract_email, DECLARED_TOTALS, addr_from_text, pay_from_table_ref,
@@ -307,7 +308,7 @@ def find_attachments(soup, base_url):
                     cands.append((full, el.get_text(" ", strip=True)))
     return cands[:4]
 
-EXT_VER = 126         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
+EXT_VER = 127         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
                      # v32(2026-08-02): 모집분야 구획 악기 추출(insts_from_recruit_text) + 원문 보관층
                      # 24: work.sen 등록일(게시일) 추출 추가 — date=None이던 승계분을 다시 뽑게
                      # 25: body_text 도입 — 본문을 <header>에 넣는 사이트(대전교육청)의 마감일을
@@ -2616,6 +2617,20 @@ def _post_item(p, today):
         "date": day, "firstSeen": day, "ageGroup": "성인", "nonMusic": None,
         "extVer": EXT_VER,
     })
+    # 2026-12-07 분류 재설계 이전에 접수된 글의 옛 값 — 게시자가 고른 뜻을 살려 새 값으로 옮긴다.
+    # '입시·전공'은 학교/교외로 갈라야 하므로 제목·기관으로 다시 보고, 입시 태그를 붙인다.
+    if it.get("tier") in LEGACY_TIER:
+        old = it["tier"]
+        it["tier"] = LEGACY_TIER[old] or (T_SCHOOL if classify_tier(it.get("title") or "", it.get("org") or "")
+                                          == T_SCHOOL else T_OUT)
+        if old == "교육 — 입시·전공":
+            it["eduTags"] = ["입시"]
+    it["certReq"] = CERT_LEGACY.get(it.get("certReq"), it.get("certReq") or CERT_NONE)
+    # 하위유형·태그는 덧붙이는 정보라 등록 공고에도 같은 규칙을 쓴다(구분은 게시자 값 그대로)
+    if it.get("tier") == T_SCHOOL:
+        it["schoolType"], it["titleTag"] = school_subtype(it.get("title") or "", "")
+    it["eduTags"] = sorted(set((it.get("eduTags") or []) + edu_tags(it.get("tier"), it.get("title") or "",
+                                                                     it.get("org") or ""))) or None
     try:
         it["isNew"] = 0 <= (today - date.fromisoformat(day)).days <= 1
     except ValueError:
@@ -3327,6 +3342,7 @@ def run(force_all=False):
                 log(f"  └ 새로 받은 공고문으로 {len(gone_late)}건 추가 정리")
     except Exception as e:
         log(f"WARN 원문 보관 실패: {type(e).__name__}: {e}")
+    _item_report = []       # 다과목 제목 정리에서 지우지 않고 남긴 애매·미지 종목 (로그로 보고)
     for it in final:
         old = prev_by_id.get(it["id"])
         it["firstSeen"] = old.get("firstSeen", today.isoformat()) if old else today.isoformat()
@@ -3371,12 +3387,10 @@ def run(force_all=False):
             if it.get(_pf):
                 it[_pf] = normalize_period(it[_pf])
         _insts_from_fields(it)      # 모집·담당업무 칸에만 적힌 악기·성부를 태그로
-        it["certReq"] = cert_required(it["tier"], it["title"], qtext)
-        # 교원자격증을 요구하는 초·중·고/교육청 채용은 제목 어휘가 뭐든 학교 수업이다 —
-        # 어휘 규칙이 놓친 '방과후 시간강사'류를 자격 신호로 받아낸다 (워크오더 08-16 §3)
-        if it["certReq"] == "예" and re.search(
-                r"[초고]등학교|중학교|특수학교|유치원|교육청|교육지원청", str(it.get("org") or "")):
-            it["tier"] = "교육 — 학교"
+        # 교육 분류 재설계(2026-12-07) 파생 필드 — 학교 하위유형·제목 딱지, 다과목 제목의 비음악 종목
+        # 정리(원문 제목은 titleRaw), 입시·위탁 태그, 교원자격증 3값 + 원문 근거. reclassify_archive 와 공유.
+        apply_edu_fields(it, str((rawstore.load(it["id"]) or {}).get("title") or ""),
+                         rawstore.all_text(it["id"]), qtext, _item_report)
         it["degreeReq"] = degree_req(qtext)
         it["careerReq"] = career_req(qtext)
         if it["kind"] == "교수" and not it.get("subject"):
@@ -3394,6 +3408,13 @@ def run(force_all=False):
     final = [it for it in final if not EXCLUDE.search(it["title"])]
     if len(final) != n0:
         log(f"제외 규칙 재적용: {n0 - len(final)}건 정리")
+    # 선생님 본인의 레슨 홍보 글은 구인이 아니다 — 구직 게시판은 없으므로 싣지 않는다 (2026-12-07)
+    _promo = [it for it in final if self_promo(it["title"])]
+    if _promo:
+        final = [it for it in final if not self_promo(it["title"])]
+        log(f"레슨 홍보 글 {len(_promo)}건 제외 — " + "; ".join(it["title"][:24] for it in _promo[:4]))
+    if _item_report:
+        log("다과목 제목 정리 — 애매해서 남긴 종목: " + ", ".join(sorted(set(_item_report))))
     # 청소년 단원 페이 판정 (2026-12-07 사용자 결정) — 원문 보관층이 다 찬 이 시점에서 본다.
     # 페이 명시 → 싣는다(근거는 youthPay 에), 무급 명시·말 없음 → 내린다. 첫 회차에 첨부를 아직
     # 못 받았으면 '말 없음'으로 내려가고, 원문 보관 패스가 첨부를 채운 다음 회차에 다시 판정된다.

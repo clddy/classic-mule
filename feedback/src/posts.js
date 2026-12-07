@@ -15,7 +15,10 @@ export const KEY = id => `jp:${id}`;
 export const LIMITS = { rateMax: 5, rateWindow: 3600 };
 
 // 화면(js/jobs.js TIERS·KIND2BAND)과 같은 값. 바꾸면 양쪽을 같이 고칠 것.
-const TIERS = ["연주", "교육 — 대학", "교육 — 입시·전공", "교육 — 학교", "교육 — 취미·입문", "그 외"];
+// 2026-12-07 교육 분류 재설계 — 대학/학교/교외/개인레슨. 옛 값으로 온 요청(캐시된 폼)은 새 값으로 옮긴다.
+const TIERS = ["연주", "교육 — 대학", "교육 — 학교", "교육 — 교외", "교육 — 개인레슨", "그 외"];
+const TIER_LEGACY = { "교육 — 취미·입문": "교육 — 교외", "교육 — 입시·전공": "교육 — 교외" };
+const CERT_LEGACY = { "예": "필요", "아니오": "불필요", "무관": "명시 없음" };
 const KINDS = ["단원", "객원·대체", "반주", "솔리스트", "행사연주", "지휘", "강사", "교원", "교수", "직원", "기타"];
 const GROUPS = ["현악", "목관", "금관", "타악", "건반", "성악", "지휘", "작곡·이론", "전체"];
 const REGIONS = ["서울", "경기", "인천", "강원", "대전", "세종", "충북", "충남", "대구", "경북",
@@ -38,7 +41,8 @@ export function validate(b) {
   for (const [k, n] of Object.entries(TEXT)) d[k] = k === "body"
     ? String(b[k] ?? "").trim().slice(0, n)      // 본문은 줄바꿈을 살린다
     : str(b[k], n);
-  d.tier = TIERS.includes(b.tier) ? b.tier : null;
+  const tier = TIER_LEGACY[b.tier] || b.tier;
+  d.tier = TIERS.includes(tier) ? tier : null;
   d.kind = KINDS.includes(b.kind) ? b.kind : null;
   d.region = REGIONS.includes(b.region) ? b.region : null;
   d.inst = GROUPS.includes(b.inst) ? b.inst : "전체";
@@ -46,7 +50,8 @@ export function validate(b) {
     .map(x => str(x, 20)).filter(Boolean).slice(0, 6);
   d.obri = !!b.obri;
   d.deadline = isDate(String(b.deadline || "")) ? b.deadline : null;
-  d.certReq = ["예", "아니오", "무관"].includes(b.certReq) ? b.certReq : "무관";
+  const cert = CERT_LEGACY[b.certReq] || b.certReq;
+  d.certReq = ["필요", "불필요", "명시 없음"].includes(cert) ? cert : "명시 없음";
   d.degreeReq = ["무관", "학사", "석사", "박사"].includes(b.degreeReq) ? b.degreeReq : "무관";
   d.careerReq = ["미기재", "무관", "필요"].includes(b.careerReq) ? b.careerReq : "미기재";
   // 게재 알림을 받을 주소 — 공개 칸이 아니다(공고의 이메일은 지원 접수용일 수 있다).

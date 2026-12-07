@@ -100,11 +100,18 @@ def _is_fresh(j, today):
         return bool(j.get("isNew"))
 
 
+def _title(j):
+    """학교 공고 제목 앞 딱지([교과]·[방과후]…) — jobs.js titleText 와 같은 규칙 (2026-12-07)."""
+    return (f"[{j['titleTag']}] " if j.get("titleTag") else "") + (j.get("title") or "")
+
+
 def _card(j, today, href):
     st, cls = _status(j, today)
     tags = [f'<span class="tag org">{esc(j.get("org"))}</span>']   # 분류 태그와 색이 겹치지 않게 전용 클래스
     if j.get("tier") and j["tier"] != "미분류":
         tags.append(f'<span class="tag src-official">{esc(j["tier"])}</span>')   # 구분은 검정 통일
+    for t in (j.get("eduTags") or []):
+        tags.append(f'<span class="tag cat">{esc(t)}</span>')                       # 입시·위탁 태그
     for i in (j.get("instDetails") or [])[:3]:
         tags.append(f'<span class="tag inst">{esc(i)}</span>')
     tags.append(f'<span class="tag {cls}">{esc(st)}</span>')
@@ -117,7 +124,7 @@ def _card(j, today, href):
         meta.append("마감 " + esc(j["deadline"]))
     return (f'<a href="{href}" class="job-card{" posted" if j.get("posted") else ""}" style="display:block">'
             f'<div class="top-row">{"".join(tags)}</div>'
-            f'<h3>{esc(j["title"])}</h3>'
+            f'<h3>{esc(_title(j))}</h3>'
             f'<div class="meta">{"".join(f"<span>{m}</span>" for m in meta if m)}</div></a>')
 
 
@@ -165,6 +172,14 @@ def _detail_rows(j):
     qual = str(j.get("qualification") or "")
     if len(qual) >= 6 and not _QUAL_BOILER.match(qual):
         rows.append(("자격", qual))
+    # 교원자격증 — 원문 근거가 있을 때만 필요·불필요, 학교 공고의 '명시 없음'은 '공고 확인' (jobs.js metaRows 와 같은 규칙)
+    cert = {"예": "필요", "아니오": "불필요", "무관": "명시 없음"}.get(j.get("certReq"), j.get("certReq"))
+    if cert in ("필요", "불필요"):
+        rows.append(("교원자격증", cert + (f' — “{j["certEvidence"]}”' if j.get("certEvidence") else "")))
+    elif j.get("tier") == "교육 — 학교":
+        rows.append(("교원자격증", "공고 확인"))
+    if j.get("titleRaw"):
+        rows.append(("원문 제목", j["titleRaw"]))
     if j.get("pay"):
         rows.append(("페이", j["pay"]))
     if j.get("contract"):
@@ -434,7 +449,7 @@ def _detail_page(j, today):
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=18">
+  <link rel="stylesheet" href="../css/style.css?v=19">
   <script src="../js/analytics.js?v=8" defer></script>
   <script type="application/ld+json">{_jsonld(j)}</script>
 </head>
@@ -446,10 +461,10 @@ def _detail_page(j, today):
 <div class="page-head"><div class="container">
   <div class="top-row">
     <span class="tag src-official">{esc(j.get('org'))}</span>
-    {f'<span class="tag src-official">{esc(j["tier"])}</span>' if j.get('tier') and j['tier'] != '미분류' else ''}
+    {f'<span class="tag src-official">{esc(j["tier"])}</span>' if j.get('tier') and j['tier'] != '미분류' else ''}{''.join(f'<span class="tag cat">{esc(t)}</span>' for t in (j.get('eduTags') or []))}
     <span class="tag {cls}">{esc(st)}</span>
   </div>
-  <h1 style="font-size:1.35rem;margin-top:8px">{esc(j['title'])}</h1>
+  <h1 style="font-size:1.35rem;margin-top:8px">{esc(_title(j))}</h1>
 </div></div>
 <main class="container" style="padding-block:20px 40px;max-width:720px">
   <dl class="detail-meta">{rows}</dl>

@@ -1,7 +1,7 @@
 // 공고 올리기 v3 (2026-12-07 개편) — 구분 선택 → 폼 → 서버 접수(승인 후 게재).
 //
 // 바뀐 것
-//  · 구분을 목록 필터와 같은 일곱 갈래로(연주·교회·대학·입시전공·학교·취미입문·그 외).
+//  · 구분을 목록 필터와 같은 일곱 갈래로(연주·교회·대학·학교·교외·개인레슨·그 외 — 2026-12-07 개편).
 //    옛 폼은 '학교'·'그 외'가 없고 분야 목록도 옛 체계라, 올라온 글을 카드로 옮길 때마다
 //    사람이 다시 분류해야 했다.
 //  · 칸 이름·값을 크롤 공고 카드와 같게(모집·페이·담당 업무·근무 기간·근무 시간·자격·주소…).
@@ -32,15 +32,17 @@
     "대학":   { tier: "교육 — 대학", obri: false,
                 kinds: [["교수", "교수"], ["강사", "강사·레슨"], ["반주", "반주"], ["직원", "직원·스태프"]],
                 req: ["deadline"], opt: ["duty", "workPeriod", "qualification", "degree", "career", "pay", "personnel", "body"] },
-    "입시전공": { tier: "교육 — 입시·전공", obri: false,
-                kinds: [["강사", "강사·레슨"], ["반주", "반주"]],
-                req: ["pay", "workHours"], opt: ["duty", "workPeriod", "addr", "qualification", "career", "deadline", "body"] },
     "학교":   { tier: "교육 — 학교", obri: false,
                 kinds: [["강사", "강사 (방과후·동아리·시간강사)"], ["교원", "교원 (정교사·기간제)"], ["반주", "반주"]],
                 req: ["workHours", "deadline"], opt: ["duty", "workPeriod", "pay", "personnel", "cert", "qualification", "addr", "body"] },
-    "취미입문": { tier: "교육 — 취미·입문", obri: false,
+    // 교외 = 학원·청소년센터·문화센터·교외 오케스트라 (옛 '취미입문', 2026-12-07 개칭)
+    "교외":   { tier: "교육 — 교외", obri: false,
                 kinds: [["강사", "강사·레슨"], ["반주", "반주"], ["지휘", "지휘"]],
                 req: ["pay", "workHours"], opt: ["duty", "workPeriod", "personnel", "addr", "qualification", "career", "deadline", "body"] },
+    // 개인레슨 = 학생·학부모가 선생님을 구하는 글 (옛 '입시전공' 자리, 2026-12-07). 입시는 태그로 붙는다.
+    "개인레슨": { tier: "교육 — 개인레슨", obri: false,
+                kinds: [["강사", "강사·레슨"], ["반주", "반주"]],
+                req: ["pay", "workHours"], opt: ["addr", "qualification", "career", "deadline", "body"] },
     "그 외":  { tier: "그 외", obri: false,
                 kinds: [["직원", "직원·스태프"], ["기타", "기타"]],
                 req: ["duty"], opt: ["pay", "workPeriod", "workHours", "addr", "qualification", "deadline", "body"] },
@@ -139,7 +141,7 @@
       workHours: val("w-workHours"), concertDate: val("w-concertDate"), rehearsal: val("w-rehearsal"),
       program: val("w-program"), personnel: val("w-personnel"), duty: val("w-duty"),
       workPeriod: val("w-workPeriod"), addr: val("w-addr"), qualification: val("w-qualification"),
-      certReq: val("w-cert") || "무관", degreeReq: val("w-degree") || "무관", careerReq: val("w-career") || "미기재",
+      certReq: val("w-cert") || "명시 없음", degreeReq: val("w-degree") || "무관", careerReq: val("w-career") || "미기재",
       body: val("w-body"), website: val("website"), notifyEmail: val("w-notify"),
     };
   }

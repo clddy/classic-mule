@@ -982,36 +982,73 @@ def age_group(title, org=""):
         return "미성년"
     return "성인"
 
-# ---------- 등급: 단일 축 '연주냐 가르치냐, 가르치면 누구를' (지시서 3-1 우선순위) ----------
-#   연주            = 가서 연주하고 오는 일 (단원·객원·반주·세션·지휘·음악감독 + 오브리)
-#   교육 — 대학      = 음대생·전공생을 가르침 (교수·시간강사·겸임·초빙 + 대학)
-#   교육 — 입시·전공  = 예중·예고생·입시생을 가르침 (실기강사·입시레슨·콩쿠르지도)
-#   교육 — 취미·입문  = 일반인·아동을 가르침 (학원·문화센터·방과후·복지관·꿈의오케·초중고 기간제/방과후)
-#   미분류          = 어디에도 안 걸림 → 추측 금지, 사람 확인 큐
+# ---------- 등급: '연주냐 가르치냐, 가르치면 누구에게 고용되나' ----------
+# 2026-12-07 교육 분류 재설계(경진 피드백, docs/scope-decisions.md) — 교육 축을 **고용 주체**로 통일했다.
+#   연주              = 가서 연주하고 오는 일 (단원·객원·반주·세션·지휘·음악감독 + 오브리)
+#   교육 — 대학        = 대학이 고용 (교수·시간강사·겸임·초빙)
+#   교육 — 학교        = 초·중·고(예중·예고 포함)·특수학교·유치원이 고용. 방과후 위탁업체 공고도 근무지 기준으로 여기.
+#                       하위유형(school_subtype): 교과 / 교내활동 — 신호 없으면 미부여
+#   교육 — 교외        = 학원·청소년센터·문화센터·복지관·교외 오케스트라(꿈의 오케 등) — 옛 '취미·입문'
+#   교육 — 개인레슨    = 학생·학부모가 선생님을 구하는 글 — 옛 '입시·전공'의 자리
+#   그 외 / 미분류
+# '입시'·'위탁'은 카테고리가 아니라 태그다(edu_tags) — 예고 실기강사 = 학교 + 입시, 입시학원 = 교외 + 입시.
+# 선생님 본인의 홍보 글('레슨 해드립니다')은 구인이 아니다 — self_promo 가 걸러 낸다.
+T_UNIV, T_SCHOOL, T_OUT, T_PRIV = "교육 — 대학", "교육 — 학교", "교육 — 교외", "교육 — 개인레슨"
+TIERS = ("연주", T_UNIV, T_SCHOOL, T_OUT, T_PRIV, "그 외")
+# 옛 값 → 새 값. '입시·전공'은 학교/교외로 갈라야 해서 값 하나로 못 옮긴다 — None 이면 다시 분류한다.
+LEGACY_TIER = {"교육 — 취미·입문": T_OUT, "교육 — 입시·전공": None}
+
 # 대학 교원 역할 — 대학(_EDU_UNIV_PLACE)과 함께면 '교육 — 대학'. 대학 공고는 보통 '강사'로만 표기됨.
 _EDU_UNIV = re.compile(r"교수|전임 ?교원|시간 ?강사|겸임 ?교원|초빙 ?교원|조교수|부교수|비전임 ?교원|산학 ?교원|초빙 ?교수|강사|교원|초빙")
 _EDU_UNIV_PLACE = re.compile(r"대학교|대학원|음악대학|음대(?!\w)|대학\b")
-_EDU_IPSI = re.compile(r"예중|예고|예술 ?중|예술 ?고|음악 ?중점|입시|콩쿠르 ?지도|실기 ?지도|입시 ?레슨|예술 ?영재")
-_EDU_HOBBY = re.compile(
-    # '기간제'는 학교 계약제 교원 어휘로 넣은 것 — 합창단·예술단의 '기간제 (비상임) 단원'을
-    # 물면 연주직이 취미·입문으로 둔갑한다 (울산시립합창단, 2026-08-19 L4 검출)
-    r"학원|아카데미|문화 ?센터|방과 ?후|방과후학교|늘봄|복지관|꿈의 ?오케|꿈의오케스트라|평생 ?교육"
-    r"|기간제(?!\s*(?:비상임|상임|객원)?\s*단원)|계약제 ?교[원사]"
-    r"|오케스트라 ?강사|예술 ?강사|협력강사|1 ?인 ?1 ?악기|주민 ?센터|음악 ?교실"
-    r"|초등학교|중학교|고등학교|특수학교|유치원|어린이집|정교사|기간제교사|기간제교원"
-    r"|\d ?학년|악기뱅크|울림프로젝트"
-    # 초등돌봄교실 특기적성(창의음악 등)도 학교 취미·입문 수업이다 — 없으면 미분류로 샌다
-    r"|돌봄 ?교실|특기 ?적성")   # '6학년 우쿨렐레 강사' 등 학년 표기 학교 공고
+_ARTS_SCHOOL = re.compile(r"예중|예고|예술 ?중(?:학교)?|예술 ?고(?:등학교)?")
+# 입시 태그 — 옛 '입시·전공' 카테고리의 판정 어휘를 그대로 태그로 옮겼다.
+_IPSI = re.compile(r"예중|예고|예술 ?중|예술 ?고|음악 ?중점|입시|콩쿠르 ?지도|실기 ?지도|전공 ?실기|입시 ?레슨|예술 ?영재")
+
+# 학교가 고용하는 자리임을 말하는 이름. '방과후학교'·'대학교'의 '학교'는 학교 이름이 아니다.
+# '[창용초]'처럼 school_title 이 붙인 약칭 딱지도 학교다 (교육지원청 게시판은 org 가 교육청이다).
+_SCHOOL_PLACE = re.compile(
+    r"초등학교|중학교|고등학교|특수학교|유치원|예중|예고|예술 ?[중고]"
+    r"|[가-힣0-9]{2,12}(?<!방과후)(?<!방과 후)(?<!대)학교(?!\s*법인)"
+    # 딱지 끝 글자만 보면 '[채용공고]'(…고)·'[연세대학교]'(…학교)가 학교로 걸린다 — 창원문화재단·연세대 오분류
+    r"|\[[가-힣0-9]{1,12}(?:초|중|(?<!공)(?<!광)고|여중|여고|예중|예고|(?<!대)학교)\]")
+# 학교 안에서만 열리는 수업·활동 — 학교 이름이 없어도(교육청 게시판) 학교 일자리다.
+_SCHOOL_ACT = re.compile(
+    r"방과 ?후|늘봄|돌봄 ?교실|교과 ?전담|1 ?인 ?1 ?악기|특기 ?적성|자유 ?학기|창의적 ?체험|\d ?학년"
+    r"|악기뱅크|울림프로젝트")
+# 학교 밖 교육 기관 — 학원·센터·복지관·교외 오케스트라. '학교법인 ○○학원'은 _strip_foundation 이 먼저 뗀다.
+_OUT_PLACE = re.compile(
+    r"학원|아카데미|문화 ?센터|청소년 ?(?:센터|수련관|문화의 ?집|재단|수련원)|유스 ?센터|복지관|주민 ?센터"
+    r"|평생 ?교육|꿈의 ?오케|지역 ?아동 ?센터|문화의 ?집|도서관|음악 ?교실|교습소|공부방")
+# 그 밖의 교외 교육 어휘 — 고용 주체는 말하지 않지만 가르치는 자리임은 분명한 것.
+# '기간제'는 학교 계약제 교원 어휘로 넣은 것 — 합창단·예술단의 '기간제 (비상임) 단원'을
+# 물면 연주직이 교육으로 둔갑한다 (울산시립합창단, 2026-08-19 L4 검출)
+_EDU_OTHER = re.compile(
+    r"오케스트라 ?강사|예술 ?강사|협력강사|레슨 ?강사|음악 ?강사|지도 ?강사")
 _PLAY = re.compile(
     r"단원|오디션|객원|대타|대체 ?(?:연주|인력)?|반주자|세션|지휘자|음악 ?감독"
     r"|연주자 ?(?:모집|채용)|수석|악장|솔리스트|성악가")
 # 오브리(교회·웨딩·행사) — 별도 태그 아님. 연주로 분류하되 하위 필터로 노출.
 _OBRI = re.compile(r"교회|성당|예배|성가대|찬양|주일|전례|미사|웨딩|결혼식|예식|부활절|성탄절|추수감사|특송|축가|행사 ?연주|기업 ?행사")
 _OBRI_PLAY = re.compile(r"반주|연주|성가|찬양|지휘|솔리스트|성악|테너|베이스|바리톤|소프라노|메조|알토|피아노|오르간|첼로|바이올린")
+_CHURCH = re.compile(r"교회|성당|선교|기독|천주교|성가대")
 
-def is_obri(title, org=""):
-    """오브리(교회·웨딩·행사 연주) 여부 — 연주 태그의 하위 필터용."""
-    return bool(_OBRI.search(f"{title} {org}"))
+# 개인레슨 — 학생·학부모가 선생님을 구하는 글. 구하는 말 + 배우는 사람이 자기를 밝히는 말이 함께 있어야 한다.
+# 교회·학원이 레슨 선생님을 모시는 글은 여기 아니다(고용 주체가 기관이다).
+_PRIV_SEEK = re.compile(
+    r"(?:레슨|과외)\s*(?:선생님|쌤|선생|강사|교사)\s*(?:님)?\s*(?:을|를)?\s*"
+    r"(?:구합니다|구해요|구함|구하고|찾습니다|찾아요|찾고|모십니다|모셔요|급구)")
+_PRIV_WHO = re.compile(r"아이|자녀|딸|아들|학부모|입시생|재수생|저희 ?애|초등학생|중학생|고등학생|성인 ?취미|직장인|본인")
+# 선생님 본인의 홍보 글 — 구인이 아니다. 화면엔 구직 게시판이 없으므로(UI 금지어) 싣지 않는다.
+_SELF_PROMO = re.compile(
+    r"레슨\s*(?:해\s*드립니다|해드려요|해 ?드려요|합니다|가능합니다|진행합니다|받습니다)"
+    r"|(?:레슨생|수강생|제자)\s*(?:모집|구합니다|받습니다)|레슨\s*학생\s*(?:모집|구합니다|받습니다)")
+
+
+def self_promo(title):
+    """선생님 본인의 레슨 홍보 글('레슨 해드립니다')인가 — 구인 공고가 아니므로 싣지 않는다."""
+    return bool(_SELF_PROMO.search(title or ""))
+
 
 # 음악 공간·악기 관리직 — 지도 직무가 아니므로 교육 계열에 넣지 않는다 (docs/scope-decisions.md).
 # 대상어(실기실·연습실·악기·시설)를 앞에 요구해 '예술감독·음악감독'과 갈라놓는다.
@@ -1019,9 +1056,13 @@ _FACILITY_KEEPER = re.compile(
     r"(?:실기실|연습실|연습 ?공간|악기|시설|공간|기자재)\s*(?:관리|감독|지킴이|당직|경비|운영\s*요원)")
 
 
+def is_obri(title, org=""):
+    """오브리(교회·웨딩·행사 연주) 여부 — 연주 태그의 하위 필터용."""
+    return bool(_OBRI.search(f"{title} {org}"))
+
+
 # 사립학교 법인 이름의 '학원'은 사설 학원이 아니다 — '학교법인 부림학원', '(서정학원)'.
-# 이 두 글자 때문에 _EDU_HOBBY·_CERT_NO_ROLE 이 동시에 걸려, 고등학교 정규교사 공고가
-# '교육 — 취미·입문' + 교원자격증 '아니오' 로 나갔다 (L4#28·29·33·35·36·40, 2026-09-24).
+# 이 두 글자 때문에 학교 정규교사 공고가 학원(교외)으로 갔다 (L4#28·29·33·35·36·40, 2026-09-24).
 _FOUNDATION = re.compile(r"(?:학교|재단|사회복지)?법인\s*[가-힣]{0,10}학원|\(\s*[가-힣]{1,8}학원\s*\)")
 
 
@@ -1029,78 +1070,289 @@ def _strip_foundation(t):
     return _FOUNDATION.sub(" ", t or "")
 
 
-# 학교 정규 교과 교원을 가리키는 말. _EDU_HOBBY 에 '초등학교|중학교|고등학교'가 들어 있어
-# **모든 학교 공고가 거기 걸리므로**, 이 규칙이 유일한 관문이다 — 표기를 빠뜨리면 그대로
-# 취미·입문이 된다. '정교사'만 알던 탓에 정규교사·정교원을 놓쳤고, 괄호가 끼어드는
-# '계약제 (기간제) 교원'(신암중, L4#44)도 못 잡았다.
+# 학교 정규 교과 교원을 가리키는 말. 학교 이름이 없어도(교육청 인력풀 등) 이 말이 있으면 학교 자리다.
+# '시간제 강사'(능동중, L4#52)·괄호가 끼어드는 '계약제 (기간제) 교원'(신암중, L4#44)까지 받는다.
 _SCHOOL_TEACHER = re.compile(
     r"(?:기간제|계약[제직])\s*(?:\([^)]{0,10}\)\s*)?교[사원]"
-    # '시간제 강사'(능동중, L4#52 2026-10-02) — '시간강사'만 알아서 글자 하나로 빗나갔고,
-    # 관문을 못 지나면 _EDU_HOBBY 의 '중학교'에 걸려 곧장 '교육 — 취미·입문'이 된다.
-    # '초중등시간강사'(교육청 포털의 채용직종 표기)는 '시간강사'를 품고 있어 이미 걸린다.
-    r"|정규\s*교[사원]|정\s*교원|정교사|교과\s*전담|휴직\s*대체|시간제?\s*강사")
+    # '휴직 대체'는 교원 어휘와 함께일 때만 — 시립예술단 반주자 '육아휴직 대체인력'이 학교로 갔다
+    r"|정규\s*교[사원]|정\s*교원|정교사|교과\s*전담|휴직\s*대체\s*(?:기간제|교[사원]|강사)"
+    r"|시간제?\s*강사|전일제\s*강사")
 
 
 def classify_tier(title, org=""):
-    """연주 / 교육 — 대학 / 교육 — 입시·전공 / 교육 — 취미·입문 / 미분류.
-    지시서 3-1 우선순위: 대학교원 → 입시·전공 → 취미·입문 → 연주 → 오브리연주 → 미분류.
+    """연주 / 교육 — 대학 / 교육 — 학교 / 교육 — 교외 / 교육 — 개인레슨 / 그 외 / 미분류.
+    교육은 '누구에게 고용되는가'로 가른다: 대학 → 개인(학생·학부모) → 학교 → 교외.
     교육 신호를 연주보다 먼저 봐서 '오케스트라 강사(초등)'=교육, '오케스트라 객원'=연주로 갈린다."""
     t = f"{title} {org}"
-    # 음악 공간·악기를 지키고 관리하는 자리 — 전공자의 실질 일감이지만 가르치는 일이 아니다.
-    # 학교 이름 때문에 '교육 — 입시·전공'으로 가던 선화예고 실기실 감독이 계기 (2026-08-17).
-    # '예술감독·음악감독'은 지휘 자리이므로 걸리지 않게 대상어를 앞에 못 박는다.
+    ts = _strip_foundation(t)
+    # 음악 공간·악기를 지키고 관리하는 자리 — 전공자의 실질 일감이지만 가르치는 일이 아니다 (선화예고 2026-08-17).
     if _FACILITY_KEEPER.search(t):
         return "그 외"
-    # 예중·예고가 함께 보이면(대학 부설 예고 등) 입시·전공이 우선 — 대학 규칙에서 먼저 배제
-    # 대학 부설·병설 초중고는 학교다 — '이화여대병설미디어고 기간제 교원'이 대학으로 갔다
-    # (2026-11-14 A/B 에서 발견: 교원자격증 판정이 대학 우선으로 바뀌자 '아니오'가 됐다).
+    # 대학 부설·병설 초중고와 예중·예고는 학교다 — '이화여대병설미디어고 기간제 교원'이 대학으로 갔다 (2026-11-14).
     _attached = re.search(r"(?:부설|병설)\s*[가-힣]{0,8}(?:초|중|고|초등학교|중학교|고등학교|유치원)(?![가-힣])", t)
-    if _EDU_UNIV.search(t) and _EDU_UNIV_PLACE.search(t) and not _EDU_IPSI.search(t) and not _attached:
-        return "교육 — 대학"
-    if _EDU_IPSI.search(t):
-        return "교육 — 입시·전공"
-    # 학교 정규 교과 교원(교원자격증 요구 채용)은 취미·입문이 아니다 (워크오더 D10)
-    # 시간강사도 학교 수업이다 — 대학 시간강사는 위의 대학 규칙이 먼저 문다 (워크오더 08-16 §3)
-    if _SCHOOL_TEACHER.search(_strip_foundation(t)):
-        return "교육 — 학교"
-    if _EDU_HOBBY.search(t):
-        return "교육 — 취미·입문"
+    if _EDU_UNIV.search(t) and _EDU_UNIV_PLACE.search(t) and not _ARTS_SCHOOL.search(t) and not _attached:
+        return T_UNIV
+    # 학생·학부모의 구인 — 기관(교회·학원·학교)이 고용하는 글은 아니다
+    if _PRIV_SEEK.search(title or "") and _PRIV_WHO.search(title or "") \
+            and not _CHURCH.search(t) and not _OUT_PLACE.search(ts) and not _SCHOOL_PLACE.search(ts):
+        return T_PRIV
+    # 교회 공고는 교회가 고용한다 — '아기학교'·'문화학교'·'레슨강사'가 있어도 학교·교외로 보내지 않는다
+    # (교회 카테고리는 연주 + obri 로 화면에 나간다)
+    if _CHURCH.search(org or ""):
+        if _PLAY.search(t) or (_OBRI.search(t) and _OBRI_PLAY.search(t)):
+            return "연주"
+        return "미분류"
+    # 기관 이름이 학원·센터면 고용 주체는 그곳이다 — 제목에 '초등부'·'학년'이 있어도 학교가 아니다
+    if _OUT_PLACE.search(_strip_foundation(org)) and not _SCHOOL_PLACE.search(_strip_foundation(org)):
+        return T_OUT
+    if _SCHOOL_PLACE.search(ts) or _SCHOOL_TEACHER.search(ts) or _SCHOOL_ACT.search(ts):
+        return T_SCHOOL
+    # 교육청 게시판의 강사·교사 채용 — 학교 이름이 제목에 없어도 학교 인력이다 ('음악 전일제 강사 채용')
+    if re.search(r"교육청|교육지원청", org or "") and re.search(r"강사|교[사원]", title or "")             and not _PLAY.search(title or ""):
+        return T_SCHOOL
+    if _OUT_PLACE.search(ts) or _EDU_OTHER.search(ts):
+        return T_OUT
     if _PLAY.search(t):
         return "연주"
     if _OBRI.search(t) and _OBRI_PLAY.search(t):     # 교회·행사 + 연주 성격
         return "연주"
     return "미분류"                                   # 추측 금지 — 사람 확인 큐
 
+
+# ---------- 학교 하위유형: 교과 / 교내활동 (태그 겸 제목 딱지) ----------
+# 신호가 없으면 하위유형을 붙이지 않는다 — 추측 분류 금지 (2026-12-07 워크오더 §3).
+# 교내활동 어휘를 먼저 본다 — '방과후 시간강사'는 시간강사여도 방과후 수업이다.
+_ACT_LABELED = (("방과후", re.compile(r"방과 ?후")), ("늘봄", re.compile(r"늘봄")),
+                ("돌봄", re.compile(r"돌봄")), ("동아리", re.compile(r"동아리")))
+# 교과 어휘 — 음악 교과를 맡는 시간강사·기간제·정규 교원 (단기 포함)
+_SUBJ_KW = re.compile(r"교과|기간제|교원|정교사|시간제?\s*강사|정규\s*수업|교사|전일제\s*강사")
+# 교내 오케스트라·합창·밴드부 등 — 학교 안의 활동이지만 위 네 낱말을 안 쓰는 공고
+_ACT_EXTRA = re.compile(
+    r"오케스트라|관현악|합창|밴드부|윈드|기악\s*합주|합주|1\s*인\s*1\s*악기|특기\s*적성|자유\s*학기"
+    r"|창의적\s*체험|주제\s*선택|악기뱅크|울림\s*프로젝트|특성화\s*프로그램")
+# 교육청 채용 포털·나라일터 — 학교 교과 인력 채용의 원천. 어휘 신호가 하나도 없을 때만 교과로 본다.
+_TEACHER_PORTAL = re.compile(
+    r"^(?:work\.)?(?:sen|goe|ice|pen|jne|sje|gen|jbe|gne|dje|gwe|jje|cbe|cne|dge|use|gbe|bse|kwe)\.go\.kr$"
+    r"|(?:^|\.)gojobs\.go\.kr$")
+# 포털 출처여도 교과 수업이 아닌 것 — 특수학급 직업위탁교육·치료 프로그램·보조인력 (매탄중 음악치료)
+_NOT_SUBJECT = re.compile(r"치료|위탁\s*교육|프로그램|보조")
+
+
+def school_subtype(title, source=""):
+    """교육 — 학교 공고의 하위유형과 제목 딱지: (교과|교내활동|None, 딱지)."""
+    t = title or ""
+    for label, rx in _ACT_LABELED:
+        if rx.search(t):
+            return "교내활동", label
+    if _SUBJ_KW.search(_strip_foundation(t)):
+        return "교과", "교과"
+    if _ACT_EXTRA.search(t):
+        return "교내활동", "교내활동"
+    if _TEACHER_PORTAL.search(source or "") and not _NOT_SUBJECT.search(t):
+        return "교과", "교과"
+    return None, None
+
+
+# ---------- 교육 태그: 입시 / 위탁 ----------
+# 위탁 = 방과후 위탁업체(학교가 아니라 업체가 고용). 분류는 근무지 기준으로 학교·교내활동에 두고
+# 태그로 보수·계약 조건 차이를 구분한다. '개인위탁 외부강사'는 학교가 개인과 직접 맺는 계약이라 아니다.
+# 신호가 애매하면 붙이지 않는다 — '운영 위탁강사'(조선대여중)는 누가 고용하는지 말하지 않는다.
+_CONSIGN = re.compile(r"위탁\s*업체|업체\s*위탁|운영\s*업체|위탁\s*운영\s*(?:업체|기관|단체|사)|파견")
+_COMPANY_ORG = re.compile(r"주식회사|\(\s*주\s*\)|㈜|유한회사|협동조합|사회적\s*기업")
+
+
+def edu_tags(tier, title, org=""):
+    """교육 공고의 태그 목록 — ['입시'], ['위탁'] 등. 교육 공고가 아니면 빈 목록."""
+    tags = []
+    if tier in (T_SCHOOL, T_OUT, T_PRIV) and _IPSI.search(f"{title} {org}"):
+        tags.append("입시")
+    if tier == T_SCHOOL and (_CONSIGN.search(f"{title} {org}") or _COMPANY_ORG.search(org or "")):
+        tags.append("위탁")
+    return tags
+
+
 # ---------- 자격요건 필드 (태그가 아니라 필터 가능한 필드) ----------
-# 사실: 대학교수·시간강사=교원자격증 불필요 / 초중고 정교사·임용=필요 / 방과후·예술강사=대체로 불필요.
-# '임용'은 학교 시간강사 공고의 '임용 상한 연령(교육공무원 정년…)' 같은 진짜 신호라 남긴다.
-# 대신 대학·연주 판정을 이 어휘보다 먼저 본다 (아래 cert_required, L4#81·91 2026-11-14).
-_CERT_YES = re.compile(r"정교사|교원 ?자격|교사 ?자격|교직 ?이수|임용|기간제 ?교[사원]|계약[제직] ?교[사원]|중등 ?교사|초등 ?교사|담임")
-_CERT_NO_ROLE = re.compile(r"방과 ?후|예술 ?강사|협력강사|늘봄|1 ?인 ?1 ?악기|꿈의 ?오케|학원|문화 ?센터|레슨|아카데미")
+# 교원자격증: 필요 / 불필요 / 명시 없음 (2026-12-07 3값화). **원문에 명시적 근거가 있을 때만**
+# 필요·불필요를 준다. 옛 규칙은 '임용'·'계약제 교사' 같은 낱말 하나로 '예'를 줬다 — '공무원 임용
+# 결격사유'(문원초 오케스트라 강사)·'계약제 교사 운영 지침'(경기예고 음악과 강사)이 다 '필요'가 됐다.
+# 직무·분류로 미루어 짐작하지 않는다(대학=불필요 같은 '사실' 규칙도 뺐다). 근거 문장은 certEvidence 로 남긴다.
+CERT_YES, CERT_NO, CERT_NONE = "필요", "불필요", "명시 없음"
+# 자격증 이름: 교원자격증·교사자격증·(중등) 2급 정교사 (이상) 자격증·초등교사 자격증
+_CERT_NAME = (r"(?:(?:초등|중등|유치원|특수|초\s*[,·]\s*중등)\s*(?:학교\s*)?)?(?:\d\s*[,·]?\s*\d?\s*급\s*)?"
+              r"(?:정\s*교사|교원|교사)\s*(?:\(\s*\d\s*급\s*\)\s*)?(?:\d\s*급\s*)?(?:이상\s*)?(?:의\s*)?자격\s*증?")
+# 지니고 있어야 한다는 말 — '사본'·'재교부'처럼 서류·메뉴 이름은 근거가 아니다
+_CERT_HOLD = re.compile(_CERT_NAME + r"\s*(?:\([^)]{0,12}\)\s*)?(?:을|를|이|가)?\s*(?:소지|보유|소유|가진|취득한|있는)")
+# 명시적으로 필요 없다는 말
+_CERT_NEG = re.compile(_CERT_NAME + r"\s*(?:은|는|이|가)?\s*(?:불필요|필요\s*없|무관|없어도|미\s*소지자?(?:도)?\s*(?:지원\s*)?가능"
+                       r"|소지\s*여부\s*(?:무관|관계\s*없|상관\s*없)|필수\s*(?:아님|가\s*아닙)|없음)")
+_CERT_PREF = re.compile(r"우대|가산|가점|선호|우선\s*(?:채용|선발|고려)")
+# 다른 길이 열려 있다 — '교원자격증 소지자 또는 관련 분야 전공자', '…중 1가지'
+_CERT_ALT = re.compile(
+    r"^[^.\n]{0,12}?(?:또는|혹은|이나|이거나)\s*(?![^.\n]{0,20}(?:교원|교사|취득\s*예정))[^.\n]{0,40}?"
+    # '…또는 초·중등교육법상 강사 자격 기준에 해당하는 자'(서일문화예고)도 다른 길이다
+    r"(?:전공자|졸업자|경력자|자격증|자격\s*소지자|유경험자|지도자|자격\s*기준|해당하는\s*(?:자|분))"
+    r"|중\s*\d\s*(?:가지|개)")
+_CERT_ALT_BEFORE = re.compile(r"(?:전공자|졸업자|경력자|자격증\s*소지자|경험자)\s*(?:,|또는|혹은)\s*[^.\n]{0,10}$")
+# 법령 정의문 — '교원자격증 소지자를 한시적으로 활용하는 교원을 말함'. 공고 지침 첨부에 딸려 오는
+# 일반 문장이라 이 공고의 요건이 아니다.
+_CERT_DEFN = re.compile(r"^[^.\n]{0,20}?(?:활용하는|중에서\s*기간을\s*정하여|을\s*말함|를\s*말함)")
+_CLAUSE_CUT = re.compile(r"\n|(?<=[.。])\s|\s[-※◦○▶■□●•·]\s?|\s\d\)\s|\s[가-하]\.\s|\s[①-⑩]\s?")
 
-# 자격증 판정에는 _SCHOOL_TEACHER 를 그대로 쓰면 안 된다 — 거기엔 '시간강사'가 들어 있어
-# **대학 시간강사까지 '예'** 가 된다(대학 교원은 교원자격증이 필요 없다. A/B 에서 92건이
-# 흔들려 발각, 2026-09-24). 학교 정규·기간제 교원을 콕 집는 좁은 규칙만 쓴다.
-_SCHOOL_REGULAR = re.compile(
-    r"정규\s*교[사원]|정\s*교원|(?:기간제|계약[제직])\s*(?:\([^)]{0,10}\)\s*)?교[사원]")
+
+def _cert_clause(text, m):
+    """매치 둘레의 한 조항 — 문장·목록 경계에서 자른다."""
+    a = max(0, m.start() - 60)
+    b = min(len(text), m.end() + 70)
+    left, right = text[a:m.start()], text[m.end():b]
+    cuts = list(_CLAUSE_CUT.finditer(left))
+    if cuts:
+        left = left[cuts[-1].end():]
+    c = _CLAUSE_CUT.search(right)
+    if c:
+        right = right[:c.start()]
+    return left, m.group(0), right
 
 
-def cert_required(tier, title, text=""):
-    """교원자격증(정교사) 필요 여부: 예 / 아니오 / 무관. 확실치 않으면 무관."""
-    blob = _strip_foundation(f"{title} {text}")
-    # 대학 교원·연주직은 교원자격증과 무관하다(사실) — 본문 어휘보다 먼저 본다. 뒤에 두었더니
-    # '임용기간: 1년'(서울사이버대 비전임교원)·'경력경쟁임용시험'(제주교육청 장애인오케스트라 단원)이
-    # '임용'에 걸려 '예'로 나갔고, 교육청 단원은 그 '예' 때문에 '교육 — 학교'로까지 옮겨졌다
-    # (L4#81·91, 2026-11-14).
-    if tier == "교육 — 대학":
-        return "아니오"
-    if tier == "연주":
-        return "무관"
-    if (_CERT_YES.search(blob) or _SCHOOL_REGULAR.search(blob)) and not _CERT_NO_ROLE.search(blob):
-        return "예"
-    if _CERT_NO_ROLE.search(blob):
-        return "아니오"          # 방과후·예술강사·학원·레슨 = 대체로 불필요
-    return "무관"
+def _cert_ev(s):
+    """근거 문장 정리 — 공백을 줄이고 hwp 표 꺾쇠('<중등학교 교사>')를 걷어 낸다."""
+    return re.sub(r"\s+", " ", re.sub(r"[<>]", " ", s)).strip(" ,·")[:140]
+
+
+def cert_required(*texts):
+    """교원자격증 요건과 근거 문장: (필요|불필요|명시 없음, 근거 또는 None).
+
+    texts 는 믿을 만한 순서로 넘긴다(자격 칸 → 본문 발췌 → 원문). 앞 텍스트의 근거가 이긴다."""
+    for text in texts:
+        if not text:
+            continue
+        text = re.sub(r"[ \t\r\f\v]+", " ", str(text))   # 줄바꿈은 조항 경계라 남긴다
+        m = _CERT_NEG.search(text)
+        if m:
+            l, mid, r = _cert_clause(text, m)
+            return CERT_NO, _cert_ev(l + mid + r)
+        alt_ev = None
+        for m in _CERT_HOLD.finditer(text):
+            l, mid, r = _cert_clause(text, m)
+            ev = _cert_ev(l + mid + r)
+            if _CERT_DEFN.search(r):
+                continue
+            if _CERT_PREF.search(l) or _CERT_PREF.search(r):
+                continue                  # 우대 조건 — 필요하다는 말이 아니다
+            if re.search(r"예\s*시|작성\s*요령|양식", l):
+                continue                  # 공고문 작성 예시(교육청 지침 첨부) — 이 공고의 요건이 아니다
+            if _CERT_ALT.search(r) or _CERT_ALT_BEFORE.search(l):
+                alt_ev = alt_ev or ev     # 다른 길이 있다 → 자격증 없이도 지원 가능
+                continue
+            return CERT_YES, ev
+        if alt_ev:
+            return CERT_NO, alt_ev
+    return CERT_NONE, None
+
+
+# 옛 3값(예/아니오/무관) → 새 3값. 등록 공고·아카이브의 옛 값을 읽을 때 쓴다.
+CERT_LEGACY = {"예": CERT_YES, "아니오": CERT_NO, "무관": CERT_NONE}
+
+
+# ---------- 다과목 방과후 공고 제목: 음악 종목만 남긴다 (2026-12-07 워크오더 §4) ----------
+# '(피아노, 축구, 클레이아트)' → '(피아노)'. 원문 제목은 titleRaw 로 상세에 남긴다.
+# 음악 종목 판정은 docs/scope-decisions.md — 난타 포함, 음악줄넘기 제외.
+# 애매한 종목(방송댄스·뮤지컬 등)과 처음 보는 낱말은 지우지 않는다 — 크롤 로그로 보고한다.
+_ITEM_MUSIC = re.compile(
+    r"음악|합창|밴드|난타|오케스트라|관현악|현악|관악|타악|합주|앙상블|리코더|우쿨렐레|칼림바|오카리나"
+    r"|기타(?!\s*등)|드럼|피아노|건반|바이올린|비올라|첼로|베이스|플루트|플룻|클라리넷|색소폰|트럼펫|호른"
+    r"|트롬본|튜바|성악|보컬|노래|동요|핸드벨|톤차임|하모니카|악기|윈드|마칭|오르간|하프|지휘|작곡|뮤직"
+    r"|music|소리|리듬", re.I)
+_ITEM_DROP_FORCE = re.compile(r"음악\s*줄넘기")
+_ITEM_AMBIG = re.compile(r"댄스|뮤지컬|음악\s*치료|연극|치어|율동|체조|k-?pop|케이팝|방송|사물놀이|국악|가야금|소고", re.I)
+_ITEM_NONMUSIC = re.compile(
+    r"영어|수학|국어|과학|논술|독서|공예|아트|미술|회화|파닉스|동화|로봇|코딩|메이커|체육|축구|농구|배구"
+    r"|야구|골프|탁구|배드민턴|줄넘기|태권도|요가|필라테스|수영|큐브|클레이|요리|쿠킹|제빵|베이킹|바둑|체스"
+    r"|보드\s*게임|마술|드론|한자|주산|서예|캘리|도예|그리기|만들기|사진|영상|생태|숲|컴퓨터|소프트웨어"
+    r"|중국어|일본어|스피치|토론|창의|놀이|레고|역사|한국사|진로|발명|게임|씨름|검도|유도|주짓수|스포츠"
+    r"|피구|티볼|뉴스포츠|방송\s*반|SW|AI|기술|가정|디자인|상담|실과|조리|종이\s*접기|보건|정보|사회|도덕", re.I)
+# 종목이 아닌 괄호 내용 — 인원('각 1명씩')·학교 이름('(서울율현초)')은 말없이 둔다
+_ITEM_NOT_SUBJECT = re.compile(r"^(?:각\s*)?\d+\s*명(?:씩)?$|(?:초|중|고|학교)$")
+_ITEM_SPLIT = re.compile(r"\s*(?:[,/·、&+]|및)\s*")
+_PAREN_GROUP = re.compile(r"[(（]([^()（）]{1,90})[)）]")
+
+
+def _item_kind(item):
+    it = re.sub(r"\s*(?:\d+\s*(?:명|시간|개\s*반|반|강좌|팀))+\s*$|\s*등$", "", item).strip()
+    if not it or _ITEM_NOT_SUBJECT.search(it):
+        return "keep"
+    if _ITEM_DROP_FORCE.search(it):
+        return "drop"
+    if _ITEM_MUSIC.search(it) and not _ITEM_AMBIG.fullmatch(it):
+        return "music"
+    if _ITEM_AMBIG.search(it):
+        return "ambig"
+    if _ITEM_NONMUSIC.search(it):
+        return "drop"
+    return "unknown"
+
+
+def music_items_title(title, report=None):
+    """괄호 안 종목 나열에서 비음악 종목을 뺀다. 음악 종목이 하나도 안 남으면 원본 그대로.
+
+    report 에 list 를 넘기면 지우지 않고 남긴 애매·미지 종목을 담아 준다."""
+    if not title or not _PAREN_GROUP.search(title):
+        return title
+    kinds, groups = [], []
+    for m in _PAREN_GROUP.finditer(title):
+        items = [x for x in _ITEM_SPLIT.split(m.group(1)) if x.strip()]
+        ks = [(x, _item_kind(x)) for x in items]
+        groups.append((m, ks))
+        kinds += [k for _, k in ks]
+    # 괄호 바깥에서 음악 종목을 말하는 경우('…공고-유아음악, (회화)/(파닉스)')도 센다
+    outside = re.sub(r"\[[^\]]*\]", " ", _PAREN_GROUP.sub(" ", title))   # '[안양관악초]'의 '관악'은 종목이 아니다
+    has_music = "music" in kinds or bool(_ITEM_MUSIC.search(outside) and not _ITEM_DROP_FORCE.search(outside))
+    if not has_music or "drop" not in kinds:
+        return title
+    out, pos = [], 0
+    for m, ks in groups:
+        out.append(title[pos:m.start()])
+        kept = [x.strip() for x, k in ks if k != "drop"]
+        if report is not None:
+            report += [x.strip() for x, k in ks if k in ("ambig", "unknown")]
+        if kept:
+            out.append(m.group(0)[0] + ", ".join(kept) + m.group(0)[-1])
+        pos = m.end()
+    out.append(title[pos:])
+    t = "".join(out)
+    t = re.sub(r"(?:\s*[,·/、&+]\s*){2,}", ", ", t)
+    t = re.sub(r"[\s,·/、&+\-]+$", "", t)
+    t = re.sub(r"\s*[-–]\s*(?=[,·/]|$)", "", t)
+    t = re.sub(r"\s{2,}", " ", t).strip()
+    return t or title
+
+
+def apply_edu_fields(it, raw_title="", raw_text="", qtext="", report=None):
+    """교육 분류 재설계(2026-12-07)의 파생 필드를 한 번에 채운다 — 크롤 최종 단계(main)와
+    재분류 도구(reclassify_archive)가 같은 함수를 쓴다. it["tier"] 는 이미 정해져 있어야 한다.
+
+    schoolType·titleTag(학교 하위유형·제목 딱지) / title(다과목 제목의 비음악 종목 정리) /
+    titleRaw(정리 전 원문 제목) / eduTags(입시·위탁) / certReq·certEvidence(교원자격증 3값 + 근거)."""
+    tier = it.get("tier")
+    title, org = it.get("title") or "", it.get("org") or ""
+    if tier == T_SCHOOL:
+        it["schoolType"], it["titleTag"] = school_subtype(title, it.get("source") or "")
+        it["title"] = title = music_items_title(title, report)
+    else:
+        it["schoolType"] = it["titleTag"] = None
+    raw_title = re.sub(r"\s+", " ", raw_title or "").strip()
+    it["titleRaw"] = (raw_title if raw_title and tier == T_SCHOOL
+                      and music_items_title(raw_title) != raw_title else None)
+    it["eduTags"] = edu_tags(tier, title, org) or None
+    # 대학·연주 공고는 원문에 여러 학과·과목 요건이 섞여 있어(고려대 강사 공고의 '체육학 … 교원자격증
+    # 소지자') 근거를 찾지 않는다. 자격 칸 → 제목·발췌 → 원문 순으로 본다.
+    if tier in (T_SCHOOL, T_OUT, T_PRIV):
+        # 칸을 이어 붙이지 않고 따로 넘긴다 — 붙이면 근거 문장 앞에 제목이 딸려 온다('[푸른중] … 지원 자격 : …')
+        it["certReq"], it["certEvidence"] = cert_required(
+            *(it.get(f) for f in ("qualification", "recruitSummary", "hireType", "bodyExcerpt")),
+            title, qtext, raw_text)
+    else:
+        it["certReq"], it["certEvidence"] = CERT_NONE, None
+    return it
 
 def degree_req(text):
     """학위 요건: 박사 / 석사 / 학사 / 무관 (본문에서 가장 높은 요건)."""
@@ -1432,7 +1684,8 @@ _OTHER_SUBJECT = re.compile(
     r"|정보|컴퓨터|코딩|소프트웨어|로봇|드론|바둑|장기|체스|주산|한자|속독|논술|독서|글쓰기|웅변|스피치|토론|리더십"
     r"|미술|서예|캘리그라피|공예|도예|만들기|그리기|웹툰|애니메이션|카툰|디자인|사진|영상|미디어"
     r"|체육|축구|농구|배구|야구|탁구|배드민턴|테니스|줄넘기|태권도|검도|유도|합기도|스포츠|요가|필라테스|수영"
-    r"|무용|댄스|발레|치어리딩|방송댄스|스트릿댄스"
+    # 방송댄스·스트릿댄스는 음악 여부가 애매해 지우지 않는다 (2026-12-07 워크오더 §4 — 보고 대상)
+    r"|무용|발레|치어리딩"
     r"|조리|요리|제빵|베이킹|바리스타|플로리스트|원예|텃밭|보드게임|마술|연극|연기|진로|상담|심리|과학실험|생태|환경|숲해설"
     r"|실과|기술가정|가정|기술|보건|간호|유아|특수교육|특수"
     # 초등 통합교과(즐거운생활 등) — '(과학12, 즐생8, 음악2)'식 시수 표기에서 등장
@@ -2821,7 +3074,7 @@ def make_item(org, region, source, title, url, date=None, deadline=None):
         "kind": kind,
         "tier": classify_tier(clean, org),
         "obri": is_obri(clean, org),         # 오브리(교회·행사) — 연주 태그의 하위 필터
-        "certReq": cert_required(classify_tier(clean, org), clean),   # 교원자격증: 예/아니오/무관
+        "certReq": cert_required(clean)[0],   # 교원자격증: 필요/불필요/명시 없음 (본문 반영은 main 최종 단계)
         "degreeReq": degree_req(clean),      # 학위 요건 (본문 보강은 main.enrich)
         "careerReq": career_req(clean),      # 경력: 무관/필요/미기재
         "ageGroup": age_group(clean, org),   # 지원자 연령 (필터 별도축)

@@ -1265,7 +1265,7 @@
    "kind": "지휘",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1283,7 +1283,12 @@
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-07",
    "isNew": true,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "641f9759205a3470",
@@ -1295,9 +1300,9 @@
    "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1816220",
    "date": "2026-12-07",
    "kind": "강사",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1328,7 +1333,12 @@
    "addrFrom": "geo",
    "firstSeen": "2026-12-04",
    "isNew": true,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "b106ea96740ce891",
@@ -1342,7 +1352,7 @@
    "kind": "단원",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1360,7 +1370,12 @@
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-07",
    "isNew": true,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "734b49212948e0e6",
@@ -1374,7 +1389,7 @@
    "kind": "강사",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "필요",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1398,21 +1413,26 @@
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-12-07",
    "isNew": true,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "소지 자격: 초등 교원자격증 교원자격증 소지자"
   },
   {
    "id": "accf2a422a1d7cf6",
    "org": "한길학교",
    "region": "경기",
    "source": "goe.go.kr",
-   "title": "한길학교 교내방과후 프로그램(음악, 생활체육) 강사 채용",
+   "title": "한길학교 교내방과후 프로그램(음악) 강사 채용",
    "nonMusic": null,
    "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=68133",
    "date": "2026-12-07",
    "kind": "강사",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1432,7 +1452,12 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-07",
    "isNew": true,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": "한길학교 교내방과후 프로그램(음악, 생활체육) 강사 채용",
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "bc572b0049c27a4c",
@@ -1444,9 +1469,9 @@
    "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?nttSn=3391007&mi=10997&bbsId=1981",
    "date": "2026-12-07",
    "kind": "강사",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1472,7 +1497,12 @@
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-07",
    "isNew": true,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "5a510559eb510d97",
@@ -1486,7 +1516,7 @@
    "kind": "교원",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "예",
+   "certReq": "필요",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1509,7 +1539,12 @@
    "addrFrom": "geo",
    "firstSeen": "2026-12-07",
    "isNew": true,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "해당 교과 교원자격증 소지자"
   },
   {
    "id": "46151e02da8025ea",
@@ -1521,9 +1556,9 @@
    "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1185629&mi=30367&bbsId=2364",
    "date": "2026-12-07",
    "kind": "강사",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1537,7 +1572,12 @@
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-07",
    "isNew": true,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "78bfe7013546a935",
@@ -1552,7 +1592,7 @@
    "kind": "강사",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1567,7 +1607,12 @@
    "musicUnverified": true,
    "firstSeen": "2026-12-07",
    "isNew": true,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "cd56ae1d2d78fa9d",
@@ -1582,7 +1627,7 @@
    "kind": "강사",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1599,7 +1644,12 @@
    "bodyExcerpt": "「대학교원 자격기준 등에 관한 규정」에 따라 강사의 자격기준을 갖춘 자 · 임용기간 - 2027",
    "firstSeen": "2026-12-07",
    "isNew": true,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "title": "UYS(의왕유스심포니) 청소년 오케스트라 지휘자 모집",
@@ -1619,7 +1669,7 @@
    "concertDate": "",
    "rehearsal": "",
    "program": "",
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "id": "pb3b172ed0abe997",
@@ -1650,7 +1700,7 @@
    "title": "[금호동 음악학원] 초등부 성악 선생님 모집",
    "org": "금호동 음악학원",
    "region": "광주·전남",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 교외",
    "kind": "강사",
    "inst": "성악",
    "obri": false,
@@ -1664,7 +1714,7 @@
    "concertDate": "",
    "rehearsal": "",
    "program": "",
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "id": "p17758562d626a71",
@@ -1695,7 +1745,7 @@
    "title": "[수정유스센터] 방과후아카데미 플루트·클라리넷·바이올린 강사 모집",
    "org": "성남시청소년청년재단 수정유스센터",
    "region": "경기",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 교외",
    "kind": "강사",
    "inst": "전체",
    "obri": false,
@@ -1709,7 +1759,7 @@
    "concertDate": "",
    "rehearsal": "",
    "program": "",
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "id": "p448fc76c4a1268c",
@@ -1750,7 +1800,7 @@
    "kind": "단원",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1773,7 +1823,12 @@
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-04",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "1172a46007fc7407",
@@ -1787,7 +1842,7 @@
    "kind": "강사",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "예",
+   "certReq": "필요",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1810,7 +1865,12 @@
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-12-05",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "내국인으로서 채용 분야(과목) 교원자격증 소지자"
   },
   {
    "id": "dfdcde4faa13d964",
@@ -1824,7 +1884,7 @@
    "kind": "교원",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1847,7 +1907,12 @@
    "duty": "3,4,6학년 영어, 음악 교과전담 시간강사",
    "deadline": "2026-12-07",
    "deadlineFrom": "raw",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "26c0a963baae725a",
@@ -1861,7 +1926,7 @@
    "kind": "강사",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "예",
+   "certReq": "필요",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1883,7 +1948,12 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-07",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "지원 자격 : 해당 과목 교원자격증 소지자, 공무원 임용에 결격사유가 없는 자 4"
   },
   {
    "id": "dd7137a6c63d0b5b",
@@ -1897,7 +1967,7 @@
    "kind": "강사",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "예",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1921,21 +1991,28 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-07",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": [
+    "입시"
+   ],
+   "certEvidence": null
   },
   {
    "id": "803bb762e8f7a6a6",
    "org": "경기도수원교육지원청",
    "region": "경기",
    "source": "goe.go.kr",
-   "title": "[창용초] 수익자 방과후 개인위탁 외부강사 모집공고 (피아노, 축구, 클레이아트)",
+   "title": "[창용초] 수익자 방과후 개인위탁 외부강사 모집공고 (피아노)",
    "nonMusic": null,
    "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=67877",
    "date": "2026-12-04",
    "kind": "강사",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1957,7 +2034,12 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-07",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": "[창용초] 수익자 방과후 개인위탁 외부강사 모집공고 (피아노, 축구, 클레이아트)",
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "40b2a926985345ed",
@@ -1969,9 +2051,9 @@
    "url": "https://www.jbe.go.kr/board/view.jbe?boardId=BBS_0000130&menuCd=DOM_000000103004006000&paging=ok&startPage=1&searchOperation=AND&dataSid=1223180",
    "date": "2026-12-04",
    "kind": "강사",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -1992,7 +2074,12 @@
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-07",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "78f5112e096acf0d",
@@ -2004,9 +2091,9 @@
    "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1185486&mi=30367&bbsId=2364",
    "date": "2026-12-04",
    "kind": "강사",
-   "tier": "미분류",
+   "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2023,7 +2110,12 @@
    "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중.. · 선정 및 계약방법 : 1차 제안서 평가 통과자(프로그램별 최대 3배수) 에 한해 2차 프로그램 운영 능력 · 해당 분야에 전문적인 능력을 가진 자 또는 자격증 소지자",
    "deadline": "2026-12-11",
    "deadlineFrom": "raw",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "9bc1d6871d375ae8",
@@ -2038,7 +2130,7 @@
    "kind": "단원",
    "tier": "연주",
    "obri": true,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2065,7 +2157,12 @@
    "addrFrom": "geo",
    "firstSeen": "2026-12-05",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "9c31cb840b592c95",
@@ -2079,7 +2176,7 @@
    "kind": "기타",
    "tier": "미분류",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2102,21 +2199,26 @@
    "bodyExcerpt": "[기타사항] - 제출된 서류는 반환하지 않으며, 추후 허위 사실이 발견될 시 합격 또는 채용을 취소합니다. · 문의하기 입사 지원 완료 닫기 예술경영지원센터에서 직원 모집합니다. · 채용 공고에 입사 지원 했습니다",
    "deadline": "2026-12-18",
    "deadlineFrom": "raw",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "3409ffe320993f29",
    "org": "정신여자고등학교",
    "region": "서울",
    "source": "work.sen.go.kr",
-   "title": "[정신여고] 기간제교사 채용공고(정보컴퓨터, 음악)",
+   "title": "[정신여고] 기간제교사 채용공고(음악)",
    "nonMusic": null,
    "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115787",
    "date": "2026-12-03",
    "kind": "교원",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "예",
+   "certReq": "필요",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2140,7 +2242,12 @@
    "duty": "정보.컴퓨터1명, 윤리1명, 음악1명",
    "deadline": "2026-12-09",
    "deadlineFrom": "raw",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": "[정신여고] 기간제교사 채용공고(정보컴퓨터, 음악)",
+   "eduTags": null,
+   "certEvidence": "자격 : 해당 교과 교원 자격증 소지자"
   },
   {
    "id": "c4b3bfee241a9ecd",
@@ -2154,7 +2261,7 @@
    "kind": "강사",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "예",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "필요",
    "ageGroup": "성인",
@@ -2182,7 +2289,12 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-03",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "b20bcdfc61041c37",
@@ -2194,9 +2306,9 @@
    "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=67722",
    "date": "2026-12-03",
    "kind": "강사",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 교외",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2219,7 +2331,12 @@
    "orgBoard": "수원중촌초등학교",
    "firstSeen": "2026-12-03",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "403ed089255c1884",
@@ -2234,7 +2351,7 @@
    "kind": "강사",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "필요",
    "ageGroup": "성인",
@@ -2259,7 +2376,12 @@
    "addrFrom": "geo",
    "firstSeen": "2026-12-04",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "8e15a2db77b9d63d",
@@ -2274,7 +2396,7 @@
    "kind": "기타",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "필요",
    "ageGroup": "성인",
@@ -2289,7 +2411,12 @@
    "bodyExcerpt": "정정사항 : 비정년직 전임교원(산학협력중점)'사회복지대학원 복지경영학(계약)' '지원자격'중 \"강의경력 5년이상 → 강의경력 3년이상\"으로 정정 공고. · 비정년직 전임교원(교육중점): 6명 학과 인원 세부 전공 지원 자격 담당예정 과목(* 담당 과목은 변경 또는 추가될 수 있음) 에이블아트 · 교육경력 : 대학 및 현장 실무자 대상 교육경력 2 년 이상 3. · 방문접수는 점심시간(12:00~13:00) 및 금요일 제외 한 ",
    "firstSeen": "2026-12-02",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "ae37784bfdf5542c",
@@ -2304,7 +2431,7 @@
    "kind": "교수",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2324,7 +2451,12 @@
    "isNew": false,
    "personnel": "총 124명(비전임교원 31명, 강사 93명)",
    "bodyExcerpt": "지원자격 · 기타 비자발급 및 체류자격 변경 관련 문의 : 본교 국제처 국제교류팀(hailey22@cau.ac.kr 이메일 문의) · 기타사항 : 교과목 미개설에 따라 강의를 담당하지 않는 학기 또한 임용기간에 포함 4. · 채용 전형결과는 지원서에 기재한 전자우편(e-mail) 을 통해 2026",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "9ffab3146ad879b1",
@@ -2339,7 +2471,7 @@
    "kind": "반주",
    "tier": "연주",
    "obri": true,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2357,7 +2489,12 @@
    "pay": "협의 후 결정",
    "firstSeen": "2026-12-02",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "c7dd90ab5b65a989",
@@ -2369,9 +2506,9 @@
    "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115652",
    "date": "2026-12-01",
    "kind": "강사",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2396,7 +2533,12 @@
    "duty": "바이올린, 방과후",
    "deadline": "2026-12-07",
    "deadlineFrom": "raw",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "d5e33cd4e3dfa790",
@@ -2410,7 +2552,7 @@
    "kind": "강사",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "예",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2435,7 +2577,12 @@
    "duty": "돌봄교실 프로그램 강사(음악놀이-핸드벨 연주 및 동요부르기)",
    "deadline": "2026-12-07",
    "deadlineFrom": "raw",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "돌봄",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "06ca408f434b574c",
@@ -2449,7 +2596,7 @@
    "kind": "교원",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "예",
+   "certReq": "필요",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2472,21 +2619,26 @@
    "duty": "음악",
    "deadline": "2026-12-10",
    "deadlineFrom": "raw",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "채용 응시 자격: 내국인으로서 채용 분야 교원자격증 소지자(교원자격증 취득 예정 자는 공고 시 자격 요건에 포함할 수 있으나 채용 기간 시작일 이전에 자격증을 취득한 자에 한해 채용"
   },
   {
    "id": "359b19b8d4dc33af",
    "org": "복사초등학교병설유치원",
    "region": "경기",
    "source": "goe.go.kr",
-   "title": "[복사초] 방과후 특성화 강사 채용 공고-유아음악, (회화)/(파닉스)",
+   "title": "[복사초] 방과후 특성화 강사 채용 공고-유아음악",
    "nonMusic": null,
    "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=67556",
    "date": "2026-12-01",
    "kind": "강사",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2507,7 +2659,12 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-01",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": "[복사초] 방과후 특성화 강사 채용 공고-유아음악, (회화)/(파닉스)",
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "fb80b077cd0a2cb8",
@@ -2519,9 +2676,9 @@
    "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=67597",
    "date": "2026-12-01",
    "kind": "강사",
-   "tier": "교육 — 취미·입문",
+   "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2550,7 +2707,12 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-02",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "d59af778c0339d2b",
@@ -2564,7 +2726,7 @@
    "kind": "강사",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2579,7 +2741,12 @@
    "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중.. · 접수기간: 2026.12.1.(화)~ 2026.12.8.(화) 13:00 도착분에 한함 3. · 채용기간 : 2026.12.16.~12.29",
    "deadline": "2026-12-08",
    "deadlineFrom": "raw",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "f0191719ee404cae",
@@ -2593,7 +2760,7 @@
    "kind": "강사",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2608,7 +2775,12 @@
    "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중",
    "deadline": "2026-12-07",
    "deadlineFrom": "raw",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "동아리",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "6179531438578ca2",
@@ -2623,7 +2795,7 @@
    "kind": "강사",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2645,7 +2817,12 @@
    "addrFrom": "geo",
    "firstSeen": "2026-12-01",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "2cf907f42dab7888",
@@ -2657,9 +2834,9 @@
    "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=67359",
    "date": "2026-11-30",
    "kind": "강사",
-   "tier": "미분류",
+   "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2685,7 +2862,12 @@
    "orgBoard": "둔전초등학교",
    "firstSeen": "2026-12-07",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "d4d22c6fc6d317af",
@@ -2699,7 +2881,7 @@
    "kind": "강사",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2726,7 +2908,12 @@
    "orgBoard": "통영국제음악재단",
    "firstSeen": "2026-11-30",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "9168f3e683d5dd26",
@@ -2740,7 +2927,7 @@
    "kind": "강사",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2758,7 +2945,12 @@
    "orgBoard": "통영국제음악재단",
    "firstSeen": "2026-12-05",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "eb8a21152d4884e5",
@@ -2772,7 +2964,7 @@
    "kind": "반주",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2791,7 +2983,12 @@
    "orgBoard": "통영국제음악재단",
    "firstSeen": "2026-11-30",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "297ccdbe13787a5b",
@@ -2806,7 +3003,7 @@
    "kind": "기타",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2825,7 +3022,12 @@
    "addrFrom": "geo",
    "firstSeen": "2026-11-30",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "d91e09160b945706",
@@ -2840,7 +3042,7 @@
    "kind": "교수",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2863,7 +3065,12 @@
    "addrFrom": "geo",
    "firstSeen": "2026-11-30",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "4af96597d58d584b",
@@ -2877,7 +3084,7 @@
    "kind": "지휘",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2898,7 +3105,12 @@
    "deadlineFrom": "raw",
    "firstSeen": "2026-11-29",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "096434f1d59580f7",
@@ -2912,7 +3124,7 @@
    "kind": "지휘",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "석사",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2930,7 +3142,12 @@
    "deadlineFrom": "raw",
    "firstSeen": "2026-11-28",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "e90e684720569794",
@@ -2945,7 +3162,7 @@
    "kind": "강사",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2962,7 +3179,12 @@
    "addrFrom": "geo",
    "firstSeen": "2026-11-26",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "b835338718c9ed70",
@@ -2977,7 +3199,7 @@
    "kind": "반주",
    "tier": "연주",
    "obri": true,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -2991,7 +3213,12 @@
    "deadlineNote": "상시",
    "firstSeen": "2026-11-25",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "a4318b36ee246b41",
@@ -3006,7 +3233,7 @@
    "kind": "교수",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3024,7 +3251,12 @@
    "firstSeen": "2026-11-23",
    "isNew": false,
    "bodyExcerpt": "전북대학교 채용시스템",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "45d5c34f7384b40e",
@@ -3038,7 +3270,7 @@
    "kind": "교원",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "예",
+   "certReq": "필요",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3061,7 +3293,14 @@
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-11-20",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": [
+    "입시"
+   ],
+   "certEvidence": "해당 과목의 중등 정교사 교원자격증 소지자(2027년 2월 취득예정자 포함)"
   },
   {
    "id": "4be8da87b255f69c",
@@ -3075,7 +3314,7 @@
    "kind": "단원",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3099,7 +3338,12 @@
    "deadlineFrom": "raw",
    "firstSeen": "2026-11-16",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "4a2a2cb2cc953944",
@@ -3113,7 +3357,7 @@
    "kind": "단원",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "미성년",
@@ -3141,7 +3385,12 @@
    "personnel": "1명",
    "deadline": "2026-12-24",
    "deadlineFrom": "raw",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "b385265239b3c8f1",
@@ -3155,7 +3404,7 @@
    "kind": "단원",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3182,7 +3431,12 @@
    "addrFrom": "geo",
    "firstSeen": "2026-11-10",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "b2b89edfc3d79232",
@@ -3197,7 +3451,7 @@
    "kind": "반주",
    "tier": "연주",
    "obri": true,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3214,7 +3468,12 @@
    "pay": "월 50만원",
    "firstSeen": "2026-11-08",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "e5b96756f73c0609",
@@ -3229,7 +3488,7 @@
    "kind": "지휘",
    "tier": "연주",
    "obri": true,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3244,7 +3503,12 @@
    "isNew": false,
    "bodyExcerpt": "신청기한 : 채용시까지 7. · 제출방법 : 이메일(yongin@casuwon.or.kr) 또는 방문접수 8",
    "deadlineNote": "상시",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "6de2d5cf3b9231e3",
@@ -3259,7 +3523,7 @@
    "kind": "기타",
    "tier": "연주",
    "obri": true,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3276,7 +3540,12 @@
    "personnel": "반주자",
    "bodyExcerpt": "이력서 1부 ● 제출방법(이메일 접수)",
    "pay": "면접시 협의",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "7c271202940a0534",
@@ -3291,7 +3560,7 @@
    "kind": "교수",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3310,7 +3579,12 @@
    "firstSeen": "2026-10-25",
    "isNew": false,
    "contact": "053-950-2043",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "ae7e3edb6191203d",
@@ -3325,7 +3599,7 @@
    "kind": "교수",
    "tier": "교육 — 대학",
    "obri": false,
-   "certReq": "아니오",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3342,7 +3616,12 @@
    "firstSeen": "2026-10-25",
    "isNew": false,
    "deadlineNote": "상시",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "d2adf97ca8ce2389",
@@ -3356,7 +3635,7 @@
    "kind": "단원",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "미성년",
@@ -3385,7 +3664,12 @@
    "bodyExcerpt": "응시자격 : 2027년 1월 1일 기준 13세 이상 ~ 24세 이하인 자(2003년 1월 1일 이후 출생자 ~ 2014년 12월 31일 이전 출생자)· 접수방법 : 이메일 iypo2026@gmail.com(방문 또는 우편접수 불가)· 인천문화예술회관 홈페이지 참조(https://www.incheon.go.kr/art/ART040102/3090396) 붙임",
    "deadline": "2026-12-15",
    "deadlineFrom": "raw",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "4b8074633186fe30",
@@ -3400,7 +3684,7 @@
    "kind": "지휘",
    "tier": "연주",
    "obri": true,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "필요",
    "ageGroup": "성인",
@@ -3417,7 +3701,12 @@
    "workHours": "목요일 오후 8시~9시 50분",
    "bodyExcerpt": "지원자격 : 천주교 신자로 음악전공자(성악,합창지휘 우대) 교중미사 성가대 지휘 유경험자 2",
    "deadlineNote": "상시",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "242b9e7c9d9a6e3f",
@@ -3432,7 +3721,7 @@
    "kind": "기타",
    "tier": "미분류",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3456,7 +3745,12 @@
    "isNew": false,
    "bodyExcerpt": "문화예술 프로젝트를 함께 만들어갈 역량 있는 청년 음악가를 상시 모집합니다. · 모집 대상 음악 분야의 전문성과 활동 역량을 갖춘 청년 음악가 지원 자격 음악 관련 전공 재학",
    "deadlineNote": "상시",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "c47ea57de3f53a34",
@@ -3470,7 +3764,7 @@
    "kind": "단원",
    "tier": "연주",
    "obri": false,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "미성년",
@@ -3505,7 +3799,12 @@
    "orgBoard": "인천문화예술회관(시립예술단)",
    "firstSeen": "2026-10-07",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "a70ba4fb7f7caa2e",
@@ -3519,7 +3818,7 @@
    "kind": "기타",
    "tier": "교육 — 학교",
    "obri": false,
-   "certReq": "예",
+   "certReq": "필요",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3540,7 +3839,12 @@
    "deadline": "2027-01-05",
    "deadlineFrom": "raw",
    "applyFrom": "2026-12-29",
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "중등학교 교사 ㆍ선발예정 표시과목의 중등학교 준교사 이상 교원자격증 소지자 및 부전공 표시과목 교원자격증 소지자 【2027년 2월 해당 과목 교원자격증 취득 예정자 포함】"
   },
   {
    "id": "b2e199e32140e0ed",
@@ -3555,7 +3859,7 @@
    "kind": "반주",
    "tier": "연주",
    "obri": true,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3575,7 +3879,12 @@
    "deadlineNote": "상시",
    "firstSeen": "2026-08-08",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   },
   {
    "id": "5fbc7e4eb4f8d92d",
@@ -3590,7 +3899,7 @@
    "kind": "반주",
    "tier": "연주",
    "obri": true,
-   "certReq": "무관",
+   "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
@@ -3609,7 +3918,12 @@
    "deadlineNote": "상시",
    "firstSeen": "2026-08-08",
    "isNew": false,
-   "extVer": 126
+   "extVer": 126,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
   }
  ]
 }

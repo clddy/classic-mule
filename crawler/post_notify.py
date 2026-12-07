@@ -73,8 +73,9 @@ def _smtp_cred():
 def _gubun(tier, obri):
     if obri:
         return "교회"
-    return {"교육 — 대학": "대학", "교육 — 입시·전공": "입시전공", "교육 — 학교": "학교",
-            "교육 — 취미·입문": "취미입문"}.get(tier, tier or "")
+    return {"교육 — 대학": "대학", "교육 — 학교": "학교", "교육 — 교외": "교외",
+            "교육 — 개인레슨": "개인레슨",
+            "교육 — 입시·전공": "입시전공", "교육 — 취미·입문": "교외"}.get(tier, tier or "")
 
 
 def _edit_lines(p):

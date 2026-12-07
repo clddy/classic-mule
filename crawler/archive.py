@@ -22,7 +22,9 @@ KEEP = (
     "title", "url", "officialUrl",
     "date", "deadline", "deadlineFrom",
     "kind", "tier", "inst", "instDetails", "subject",
-    "ageGroup", "obri", "certReq", "degreeReq", "careerReq", "personnel",
+    "ageGroup", "obri", "certReq", "certEvidence", "degreeReq", "careerReq", "personnel",
+    # 2026-12-07 교육 분류 재설계 — 학교 하위유형·제목 딱지·입시/위탁 태그·정리 전 원문 제목
+    "schoolType", "titleTag", "eduTags", "titleRaw",
     "bodyExcerpt", "qualification", "positions",
     # 공고문에서 뽑은 근무 조건 (common.extract_fields) — 마감돼 원문이 죽어도 남는다
     "pay", "workPeriod", "workHours", "duty", "ageLimit", "workPlace",

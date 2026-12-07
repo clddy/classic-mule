@@ -29,7 +29,7 @@ from traffic import _load_env  # noqa: E402
 DIMENSIONS = [
     # ── 공고 컨텍스트 (job_view / job_outbound / contact_click) ──
     ("job_id",      "공고 ID",        "공고 식별자 — archive.json과 조인해 공급·반응을 붙이는 열쇠"),
-    ("job_tier",    "공고 직무군",     "연주 / 교육—대학 / 교육—입시·전공 / 교육—취미·입문"),
+    ("job_tier",    "공고 직무군",     "연주 / 교육—대학 / 교육—학교 / 교육—교외 / 교육—개인레슨"),
     ("job_kind",    "공고 직종",       "단원·객원·반주·솔리스트·강사·지휘·교수 등"),
     ("job_inst",    "공고 대표악기",   "공고의 첫 악기 — 악기별 관심도의 기본 축"),
     ("job_insts",   "공고 악기 전체",  "복수 악기 공고의 전체 목록(| 구분)"),
