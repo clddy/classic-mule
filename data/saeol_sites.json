@@ -1,0 +1,1902 @@
+[
+ {
+  "id": "gwgs",
+  "org": "강원 고성군",
+  "sgg": "고성군",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "gwgs.go.kr",
+  "host": "eminwon.gwgs.go.kr",
+  "root": "https://eminwon.gwgs.go.kr"
+ },
+ {
+  "id": "dh",
+  "org": "강원 동해시",
+  "sgg": "동해시",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "dh.go.kr",
+  "host": "eminwon.dh.go.kr",
+  "root": "https://eminwon.dh.go.kr"
+ },
+ {
+  "id": "sokcho",
+  "org": "강원 속초시",
+  "sgg": "속초시",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "sokcho.go.kr",
+  "host": "eminwon.sokcho.go.kr",
+  "root": "http://eminwon.sokcho.go.kr"
+ },
+ {
+  "id": "yanggu",
+  "org": "강원 양구군",
+  "sgg": "양구군",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "yanggu.go.kr",
+  "host": "eminwon.yanggu.go.kr",
+  "root": "https://eminwon.yanggu.go.kr"
+ },
+ {
+  "id": "yangyang",
+  "org": "강원 양양군",
+  "sgg": "양양군",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "yangyang.go.kr",
+  "host": "eminwon.yangyang.go.kr",
+  "root": "https://eminwon.yangyang.go.kr"
+ },
+ {
+  "id": "yw",
+  "org": "강원 영월군",
+  "sgg": "영월군",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "yw.go.kr",
+  "host": "eminwon.yw.go.kr",
+  "root": "https://eminwon.yw.go.kr"
+ },
+ {
+  "id": "wonju",
+  "org": "강원 원주시",
+  "sgg": "원주시",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "wonju.go.kr",
+  "host": "eminwon.wonju.go.kr",
+  "root": "http://eminwon.wonju.go.kr"
+ },
+ {
+  "id": "inje",
+  "org": "강원 인제군",
+  "sgg": "인제군",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "inje.go.kr",
+  "host": "eminwon.inje.go.kr",
+  "root": "https://eminwon.inje.go.kr"
+ },
+ {
+  "id": "jeongseon",
+  "org": "강원 정선군",
+  "sgg": "정선군",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "jeongseon.go.kr",
+  "host": "eminwon.jeongseon.go.kr",
+  "root": "https://eminwon.jeongseon.go.kr"
+ },
+ {
+  "id": "cwg",
+  "org": "강원 철원군",
+  "sgg": "철원군",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "cwg.go.kr",
+  "host": "eminwon.cwg.go.kr",
+  "root": "https://eminwon.cwg.go.kr"
+ },
+ {
+  "id": "chuncheon",
+  "org": "강원 춘천시",
+  "sgg": "춘천시",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "chuncheon.go.kr",
+  "host": "eminwon.chuncheon.go.kr",
+  "root": "https://eminwon.chuncheon.go.kr"
+ },
+ {
+  "id": "taebaek",
+  "org": "강원 태백시",
+  "sgg": "태백시",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "taebaek.go.kr",
+  "host": "eminwon.taebaek.go.kr",
+  "root": "https://eminwon.taebaek.go.kr"
+ },
+ {
+  "id": "pc",
+  "org": "강원 평창군",
+  "sgg": "평창군",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "pc.go.kr",
+  "host": "eminwon.pc.go.kr",
+  "root": "https://eminwon.pc.go.kr"
+ },
+ {
+  "id": "hongcheon",
+  "org": "강원 홍천군",
+  "sgg": "홍천군",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "hongcheon.go.kr",
+  "host": "eminwon.hongcheon.go.kr",
+  "root": "https://eminwon.hongcheon.go.kr"
+ },
+ {
+  "id": "ihc",
+  "org": "강원 화천군",
+  "sgg": "화천군",
+  "region": "강원",
+  "level": "기초자치단체",
+  "dom": "ihc.go.kr",
+  "host": "eminwon.ihc.go.kr",
+  "root": "https://eminwon.ihc.go.kr"
+ },
+ {
+  "id": "gp",
+  "org": "경기 가평군",
+  "sgg": "가평군",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "gp.go.kr",
+  "host": "eminwon.gp.go.kr",
+  "root": "http://eminwon.gp.go.kr"
+ },
+ {
+  "id": "gccity",
+  "org": "경기 과천시",
+  "sgg": "과천시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "gccity.go.kr",
+  "host": "eminwon.gccity.go.kr",
+  "root": "https://eminwon.gccity.go.kr"
+ },
+ {
+  "id": "gm",
+  "org": "경기 광명시",
+  "sgg": "광명시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "gm.go.kr",
+  "host": "eminwon.gm.go.kr",
+  "root": "https://eminwon.gm.go.kr"
+ },
+ {
+  "id": "gjcity",
+  "org": "경기 광주시",
+  "sgg": "광주시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "gjcity.go.kr",
+  "host": "eminwon.gjcity.go.kr",
+  "root": "http://eminwon.gjcity.go.kr"
+ },
+ {
+  "id": "guri",
+  "org": "경기 구리시",
+  "sgg": "구리시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "guri.go.kr",
+  "host": "eminwon.guri.go.kr",
+  "root": "http://eminwon.guri.go.kr"
+ },
+ {
+  "id": "gunpo",
+  "org": "경기 군포시",
+  "sgg": "군포시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "gunpo.go.kr",
+  "host": "eminwon.gunpo.go.kr",
+  "root": "https://eminwon.gunpo.go.kr"
+ },
+ {
+  "id": "gimpo",
+  "org": "경기 김포시",
+  "sgg": "김포시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "gimpo.go.kr",
+  "host": "eminwon.gimpo.go.kr",
+  "root": "http://eminwon.gimpo.go.kr"
+ },
+ {
+  "id": "nyj",
+  "org": "경기 남양주시",
+  "sgg": "남양주시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "nyj.go.kr",
+  "host": "eminwon.nyj.go.kr",
+  "root": "https://eminwon.nyj.go.kr"
+ },
+ {
+  "id": "ddc",
+  "org": "경기 동두천시",
+  "sgg": "동두천시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "ddc.go.kr",
+  "host": "eminwon.ddc.go.kr",
+  "root": "https://eminwon.ddc.go.kr"
+ },
+ {
+  "id": "bucheon",
+  "org": "경기 부천시",
+  "sgg": "부천시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "bucheon.go.kr",
+  "host": "eminwon.bucheon.go.kr",
+  "root": "http://eminwon.bucheon.go.kr"
+ },
+ {
+  "id": "seongnam",
+  "org": "경기 성남시",
+  "sgg": "성남시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "seongnam.go.kr",
+  "host": "eminwon.seongnam.go.kr",
+  "root": "http://eminwon.seongnam.go.kr"
+ },
+ {
+  "id": "suwon",
+  "org": "경기 수원시",
+  "sgg": "수원시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "suwon.go.kr",
+  "host": "eminwon.suwon.go.kr",
+  "root": "http://eminwon.suwon.go.kr"
+ },
+ {
+  "id": "ansan",
+  "org": "경기 안산시",
+  "sgg": "안산시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "ansan.go.kr",
+  "host": "eminwon.ansan.go.kr",
+  "root": "https://eminwon.ansan.go.kr"
+ },
+ {
+  "id": "anseong",
+  "org": "경기 안성시",
+  "sgg": "안성시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "anseong.go.kr",
+  "host": "eminwon.anseong.go.kr",
+  "root": "https://eminwon.anseong.go.kr"
+ },
+ {
+  "id": "anyang",
+  "org": "경기 안양시",
+  "sgg": "안양시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "anyang.go.kr",
+  "host": "eminwon.anyang.go.kr",
+  "root": "https://eminwon.anyang.go.kr"
+ },
+ {
+  "id": "yangju",
+  "org": "경기 양주시",
+  "sgg": "양주시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "yangju.go.kr",
+  "host": "eminwon.yangju.go.kr",
+  "root": "https://eminwon.yangju.go.kr"
+ },
+ {
+  "id": "yp21",
+  "org": "경기 양평군",
+  "sgg": "양평군",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "yp21.go.kr",
+  "host": "eminwon.yp21.go.kr",
+  "root": "https://eminwon.yp21.go.kr"
+ },
+ {
+  "id": "yeoju",
+  "org": "경기 여주시",
+  "sgg": "여주시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "yeoju.go.kr",
+  "host": "eminwon.yeoju.go.kr",
+  "root": "https://eminwon.yeoju.go.kr"
+ },
+ {
+  "id": "yeoncheon",
+  "org": "경기 연천군",
+  "sgg": "연천군",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "yeoncheon.go.kr",
+  "host": "eminwon.yeoncheon.go.kr",
+  "root": "https://eminwon.yeoncheon.go.kr"
+ },
+ {
+  "id": "osan",
+  "org": "경기 오산시",
+  "sgg": "오산시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "osan.go.kr",
+  "host": "eminwon.osan.go.kr",
+  "root": "https://eminwon.osan.go.kr"
+ },
+ {
+  "id": "yongin",
+  "org": "경기 용인시",
+  "sgg": "용인시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "yongin.go.kr",
+  "host": "eminwon.yongin.go.kr",
+  "root": "https://eminwon.yongin.go.kr"
+ },
+ {
+  "id": "uiwang",
+  "org": "경기 의왕시",
+  "sgg": "의왕시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "uiwang.go.kr",
+  "host": "eminwon.uiwang.go.kr",
+  "root": "https://eminwon.uiwang.go.kr"
+ },
+ {
+  "id": "ui4u",
+  "org": "경기 의정부시",
+  "sgg": "의정부시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "ui4u.go.kr",
+  "host": "eminwon.ui4u.go.kr",
+  "root": "https://eminwon.ui4u.go.kr"
+ },
+ {
+  "id": "paju",
+  "org": "경기 파주시",
+  "sgg": "파주시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "paju.go.kr",
+  "host": "eminwon.paju.go.kr",
+  "root": "https://eminwon.paju.go.kr"
+ },
+ {
+  "id": "pyeongtaek",
+  "org": "경기 평택시",
+  "sgg": "평택시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "pyeongtaek.go.kr",
+  "host": "eminwon.pyeongtaek.go.kr",
+  "root": "https://eminwon.pyeongtaek.go.kr"
+ },
+ {
+  "id": "hanam",
+  "org": "경기 하남시",
+  "sgg": "하남시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "hanam.go.kr",
+  "host": "eminwon.hanam.go.kr",
+  "root": "https://eminwon.hanam.go.kr"
+ },
+ {
+  "id": "hscity",
+  "org": "경기 화성시",
+  "sgg": "화성시",
+  "region": "경기",
+  "level": "기초자치단체",
+  "dom": "hscity.go.kr",
+  "host": "eminwon.hscity.go.kr",
+  "root": "https://eminwon.hscity.go.kr"
+ },
+ {
+  "id": "geoje",
+  "org": "경남 거제시",
+  "sgg": "거제시",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "geoje.go.kr",
+  "host": "eminwon.geoje.go.kr",
+  "root": "https://eminwon.geoje.go.kr"
+ },
+ {
+  "id": "geochang",
+  "org": "경남 거창군",
+  "sgg": "거창군",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "geochang.go.kr",
+  "host": "eminwon.geochang.go.kr",
+  "root": "https://eminwon.geochang.go.kr"
+ },
+ {
+  "id": "goseong",
+  "org": "경남 고성군",
+  "sgg": "고성군",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "goseong.go.kr",
+  "host": "eminwon.goseong.go.kr",
+  "root": "https://eminwon.goseong.go.kr"
+ },
+ {
+  "id": "gimhae",
+  "org": "경남 김해시",
+  "sgg": "김해시",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "gimhae.go.kr",
+  "host": "eminwon.gimhae.go.kr",
+  "root": "https://eminwon.gimhae.go.kr"
+ },
+ {
+  "id": "namhae",
+  "org": "경남 남해군",
+  "sgg": "남해군",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "namhae.go.kr",
+  "host": "eminwon.namhae.go.kr",
+  "root": "http://eminwon.namhae.go.kr"
+ },
+ {
+  "id": "miryang",
+  "org": "경남 밀양시",
+  "sgg": "밀양시",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "miryang.go.kr",
+  "host": "eminwon.miryang.go.kr",
+  "root": "http://eminwon.miryang.go.kr"
+ },
+ {
+  "id": "sacheon",
+  "org": "경남 사천시",
+  "sgg": "사천시",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "sacheon.go.kr",
+  "host": "eminwon.sacheon.go.kr",
+  "root": "https://eminwon.sacheon.go.kr"
+ },
+ {
+  "id": "yangsan",
+  "org": "경남 양산시",
+  "sgg": "양산시",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "yangsan.go.kr",
+  "host": "eminwon.yangsan.go.kr",
+  "root": "http://eminwon.yangsan.go.kr"
+ },
+ {
+  "id": "uiryeong",
+  "org": "경남 의령군",
+  "sgg": "의령군",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "uiryeong.go.kr",
+  "host": "eminwon.uiryeong.go.kr",
+  "root": "https://eminwon.uiryeong.go.kr"
+ },
+ {
+  "id": "cng",
+  "org": "경남 창녕군",
+  "sgg": "창녕군",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "cng.go.kr",
+  "host": "eminwon.cng.go.kr",
+  "root": "https://eminwon.cng.go.kr"
+ },
+ {
+  "id": "changwon",
+  "org": "경남 창원시",
+  "sgg": "창원시",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "changwon.go.kr",
+  "host": "eminwon.changwon.go.kr",
+  "root": "https://eminwon.changwon.go.kr"
+ },
+ {
+  "id": "tongyeong",
+  "org": "경남 통영시",
+  "sgg": "통영시",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "tongyeong.go.kr",
+  "host": "eminwon.tongyeong.go.kr",
+  "root": "https://eminwon.tongyeong.go.kr"
+ },
+ {
+  "id": "hadong",
+  "org": "경남 하동군",
+  "sgg": "하동군",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "hadong.go.kr",
+  "host": "eminwon.hadong.go.kr",
+  "root": "https://eminwon.hadong.go.kr"
+ },
+ {
+  "id": "haman",
+  "org": "경남 함안군",
+  "sgg": "함안군",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "haman.go.kr",
+  "host": "eminwon.haman.go.kr",
+  "root": "https://eminwon.haman.go.kr"
+ },
+ {
+  "id": "hygn",
+  "org": "경남 함양군",
+  "sgg": "함양군",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "hygn.go.kr",
+  "host": "eminwon.hygn.go.kr",
+  "root": "https://eminwon.hygn.go.kr"
+ },
+ {
+  "id": "hc",
+  "org": "경남 합천군",
+  "sgg": "합천군",
+  "region": "경남",
+  "level": "기초자치단체",
+  "dom": "hc.go.kr",
+  "host": "eminwon.hc.go.kr",
+  "root": "https://eminwon.hc.go.kr"
+ },
+ {
+  "id": "gbgs",
+  "org": "경북 경산시",
+  "sgg": "경산시",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "gbgs.go.kr",
+  "host": "eminwon.gbgs.go.kr",
+  "root": "https://eminwon.gbgs.go.kr"
+ },
+ {
+  "id": "gyeongju",
+  "org": "경북 경주시",
+  "sgg": "경주시",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "gyeongju.go.kr",
+  "host": "eminwon.gyeongju.go.kr",
+  "root": "https://eminwon.gyeongju.go.kr"
+ },
+ {
+  "id": "goryeong",
+  "org": "경북 고령군",
+  "sgg": "고령군",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "goryeong.go.kr",
+  "host": "eminwon.goryeong.go.kr",
+  "root": "https://eminwon.goryeong.go.kr"
+ },
+ {
+  "id": "gumi",
+  "org": "경북 구미시",
+  "sgg": "구미시",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "gumi.go.kr",
+  "host": "eminwon.gumi.go.kr",
+  "root": "https://eminwon.gumi.go.kr"
+ },
+ {
+  "id": "gc",
+  "org": "경북 김천시",
+  "sgg": "김천시",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "gc.go.kr",
+  "host": "eminwon.gc.go.kr",
+  "root": "https://eminwon.gc.go.kr"
+ },
+ {
+  "id": "gbmg",
+  "org": "경북 문경시",
+  "sgg": "문경시",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "gbmg.go.kr",
+  "host": "eminwon.gbmg.go.kr",
+  "root": "http://eminwon.gbmg.go.kr"
+ },
+ {
+  "id": "bonghwa",
+  "org": "경북 봉화군",
+  "sgg": "봉화군",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "bonghwa.go.kr",
+  "host": "eminwon.bonghwa.go.kr",
+  "root": "https://eminwon.bonghwa.go.kr"
+ },
+ {
+  "id": "sangju",
+  "org": "경북 상주시",
+  "sgg": "상주시",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "sangju.go.kr",
+  "host": "eminwon.sangju.go.kr",
+  "root": "https://eminwon.sangju.go.kr"
+ },
+ {
+  "id": "sj",
+  "org": "경북 성주군",
+  "sgg": "성주군",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "sj.go.kr",
+  "host": "eminwon.sj.go.kr",
+  "root": "https://eminwon.sj.go.kr"
+ },
+ {
+  "id": "yd",
+  "org": "경북 영덕군",
+  "sgg": "영덕군",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "yd.go.kr",
+  "host": "eminwon.yd.go.kr",
+  "root": "https://eminwon.yd.go.kr"
+ },
+ {
+  "id": "yyg",
+  "org": "경북 영양군",
+  "sgg": "영양군",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "yyg.go.kr",
+  "host": "eminwon.yyg.go.kr",
+  "root": "https://eminwon.yyg.go.kr"
+ },
+ {
+  "id": "yeongju",
+  "org": "경북 영주시",
+  "sgg": "영주시",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "yeongju.go.kr",
+  "host": "eminwon.yeongju.go.kr",
+  "root": "https://eminwon.yeongju.go.kr"
+ },
+ {
+  "id": "yc",
+  "org": "경북 영천시",
+  "sgg": "영천시",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "yc.go.kr",
+  "host": "eminwon.yc.go.kr",
+  "root": "https://eminwon.yc.go.kr"
+ },
+ {
+  "id": "ycg",
+  "org": "경북 예천군",
+  "sgg": "예천군",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "ycg.kr",
+  "host": "eminwon.ycg.kr",
+  "root": "https://eminwon.ycg.kr"
+ },
+ {
+  "id": "ulleung",
+  "org": "경북 울릉군",
+  "sgg": "울릉군",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "ulleung.go.kr",
+  "host": "eminwon.ulleung.go.kr",
+  "root": "https://eminwon.ulleung.go.kr"
+ },
+ {
+  "id": "uljin",
+  "org": "경북 울진군",
+  "sgg": "울진군",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "uljin.go.kr",
+  "host": "eminwon.uljin.go.kr",
+  "root": "https://eminwon.uljin.go.kr"
+ },
+ {
+  "id": "cheongdo",
+  "org": "경북 청도군",
+  "sgg": "청도군",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "cheongdo.go.kr",
+  "host": "eminwon.cheongdo.go.kr",
+  "root": "https://eminwon.cheongdo.go.kr"
+ },
+ {
+  "id": "cs",
+  "org": "경북 청송군",
+  "sgg": "청송군",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "cs.go.kr",
+  "host": "eminwon.cs.go.kr",
+  "root": "https://eminwon.cs.go.kr"
+ },
+ {
+  "id": "chilgok",
+  "org": "경북 칠곡군",
+  "sgg": "칠곡군",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "chilgok.go.kr",
+  "host": "eminwon.chilgok.go.kr",
+  "root": "https://eminwon.chilgok.go.kr"
+ },
+ {
+  "id": "pohang",
+  "org": "경북 포항시",
+  "sgg": "포항시",
+  "region": "경북",
+  "level": "기초자치단체",
+  "dom": "pohang.go.kr",
+  "host": "eminwon.pohang.go.kr",
+  "root": "http://eminwon.pohang.go.kr"
+ },
+ {
+  "id": "bukgu",
+  "org": "광주 북구",
+  "sgg": "북구",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "bukgu.gwangju.kr",
+  "host": "eminwon.bukgu.gwangju.kr",
+  "root": "https://eminwon.bukgu.gwangju.kr"
+ },
+ {
+  "id": "gangjin",
+  "org": "전남 강진군",
+  "sgg": "강진군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "gangjin.go.kr",
+  "host": "eminwon.gangjin.go.kr",
+  "root": "https://eminwon.gangjin.go.kr"
+ },
+ {
+  "id": "goheung",
+  "org": "전남 고흥군",
+  "sgg": "고흥군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "goheung.go.kr",
+  "host": "eminwon.goheung.go.kr",
+  "root": "https://eminwon.goheung.go.kr"
+ },
+ {
+  "id": "gokseong",
+  "org": "전남 곡성군",
+  "sgg": "곡성군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "gokseong.go.kr",
+  "host": "eminwon.gokseong.go.kr",
+  "root": "https://eminwon.gokseong.go.kr"
+ },
+ {
+  "id": "gwangyang",
+  "org": "전남 광양시",
+  "sgg": "광양시",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "gwangyang.go.kr",
+  "host": "eminwon.gwangyang.go.kr",
+  "root": "https://eminwon.gwangyang.go.kr"
+ },
+ {
+  "id": "gurye",
+  "org": "전남 구례군",
+  "sgg": "구례군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "gurye.go.kr",
+  "host": "eminwon.gurye.go.kr",
+  "root": "https://eminwon.gurye.go.kr"
+ },
+ {
+  "id": "naju",
+  "org": "전남 나주시",
+  "sgg": "나주시",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "naju.go.kr",
+  "host": "eminwon.naju.go.kr",
+  "root": "https://eminwon.naju.go.kr"
+ },
+ {
+  "id": "mokpo",
+  "org": "전남 목포시",
+  "sgg": "목포시",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "mokpo.go.kr",
+  "host": "eminwon.mokpo.go.kr",
+  "root": "https://eminwon.mokpo.go.kr"
+ },
+ {
+  "id": "muan",
+  "org": "전남 무안군",
+  "sgg": "무안군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "muan.go.kr",
+  "host": "eminwon.muan.go.kr",
+  "root": "https://eminwon.muan.go.kr"
+ },
+ {
+  "id": "boseong",
+  "org": "전남 보성군",
+  "sgg": "보성군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "boseong.go.kr",
+  "host": "eminwon.boseong.go.kr",
+  "root": "https://eminwon.boseong.go.kr"
+ },
+ {
+  "id": "suncheon",
+  "org": "전남 순천시",
+  "sgg": "순천시",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "suncheon.go.kr",
+  "host": "eminwon.suncheon.go.kr",
+  "root": "https://eminwon.suncheon.go.kr"
+ },
+ {
+  "id": "shinan",
+  "org": "전남 신안군",
+  "sgg": "신안군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "shinan.go.kr",
+  "host": "eminwon.shinan.go.kr",
+  "root": "https://eminwon.shinan.go.kr"
+ },
+ {
+  "id": "yeosu",
+  "org": "전남 여수시",
+  "sgg": "여수시",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "yeosu.go.kr",
+  "host": "eminwon.yeosu.go.kr",
+  "root": "https://eminwon.yeosu.go.kr"
+ },
+ {
+  "id": "yeongam",
+  "org": "전남 영암군",
+  "sgg": "영암군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "yeongam.go.kr",
+  "host": "eminwon.yeongam.go.kr",
+  "root": "https://eminwon.yeongam.go.kr"
+ },
+ {
+  "id": "wando",
+  "org": "전남 완도군",
+  "sgg": "완도군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "wando.go.kr",
+  "host": "eminwon.wando.go.kr",
+  "root": "https://eminwon.wando.go.kr"
+ },
+ {
+  "id": "jangseong",
+  "org": "전남 장성군",
+  "sgg": "장성군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "jangseong.go.kr",
+  "host": "eminwon.jangseong.go.kr",
+  "root": "https://eminwon.jangseong.go.kr"
+ },
+ {
+  "id": "jangheung",
+  "org": "전남 장흥군",
+  "sgg": "장흥군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "jangheung.go.kr",
+  "host": "eminwon.jangheung.go.kr",
+  "root": "https://eminwon.jangheung.go.kr"
+ },
+ {
+  "id": "jindo",
+  "org": "전남 진도군",
+  "sgg": "진도군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "jindo.go.kr",
+  "host": "eminwon.jindo.go.kr",
+  "root": "https://eminwon.jindo.go.kr"
+ },
+ {
+  "id": "haenam",
+  "org": "전남 해남군",
+  "sgg": "해남군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "haenam.go.kr",
+  "host": "eminwon.haenam.go.kr",
+  "root": "https://eminwon.haenam.go.kr"
+ },
+ {
+  "id": "hwasun",
+  "org": "전남 화순군",
+  "sgg": "화순군",
+  "region": "광주·전남",
+  "level": "기초자치단체",
+  "dom": "hwasun.go.kr",
+  "host": "eminwon.hwasun.go.kr",
+  "root": "https://eminwon.hwasun.go.kr"
+ },
+ {
+  "id": "gunwi",
+  "org": "대구 군위군",
+  "sgg": "군위군",
+  "region": "대구",
+  "level": "기초자치단체",
+  "dom": "gunwi.go.kr",
+  "host": "eminwon.gunwi.go.kr",
+  "root": "https://eminwon.gunwi.go.kr"
+ },
+ {
+  "id": "nam",
+  "org": "대구 남구",
+  "sgg": "남구",
+  "region": "대구",
+  "level": "기초자치단체",
+  "dom": "nam.daegu.kr",
+  "host": "eminwon.nam.daegu.kr",
+  "root": "https://eminwon.nam.daegu.kr"
+ },
+ {
+  "id": "dalseo",
+  "org": "대구 달서구",
+  "sgg": "달서구",
+  "region": "대구",
+  "level": "기초자치단체",
+  "dom": "dalseo.daegu.kr",
+  "host": "eminwon.dalseo.daegu.kr",
+  "root": "https://eminwon.dalseo.daegu.kr"
+ },
+ {
+  "id": "dalseong",
+  "org": "대구 달성군",
+  "sgg": "달성군",
+  "region": "대구",
+  "level": "기초자치단체",
+  "dom": "dalseong.daegu.kr",
+  "host": "eminwon.dalseong.daegu.kr",
+  "root": "https://eminwon.dalseong.daegu.kr"
+ },
+ {
+  "id": "dong",
+  "org": "대구 동구",
+  "sgg": "동구",
+  "region": "대구",
+  "level": "기초자치단체",
+  "dom": "dong.daegu.kr",
+  "host": "eminwon.dong.daegu.kr",
+  "root": "https://eminwon.dong.daegu.kr"
+ },
+ {
+  "id": "buk",
+  "org": "대구 북구",
+  "sgg": "북구",
+  "region": "대구",
+  "level": "기초자치단체",
+  "dom": "buk.daegu.kr",
+  "host": "eminwon.buk.daegu.kr",
+  "root": "https://eminwon.buk.daegu.kr"
+ },
+ {
+  "id": "dgs",
+  "org": "대구 서구",
+  "sgg": "서구",
+  "region": "대구",
+  "level": "기초자치단체",
+  "dom": "dgs.go.kr",
+  "host": "eminwon.dgs.go.kr",
+  "root": "https://eminwon.dgs.go.kr"
+ },
+ {
+  "id": "suseong",
+  "org": "대구 수성구",
+  "sgg": "수성구",
+  "region": "대구",
+  "level": "기초자치단체",
+  "dom": "suseong.kr",
+  "host": "eminwon.suseong.kr",
+  "root": "https://eminwon.suseong.kr"
+ },
+ {
+  "id": "jung",
+  "org": "대구 중구",
+  "sgg": "중구",
+  "region": "대구",
+  "level": "기초자치단체",
+  "dom": "jung.daegu.kr",
+  "host": "eminwon.jung.daegu.kr",
+  "root": "https://eminwon.jung.daegu.kr"
+ },
+ {
+  "id": "daedeok",
+  "org": "대전 대덕구",
+  "sgg": "대덕구",
+  "region": "대전",
+  "level": "기초자치단체",
+  "dom": "daedeok.go.kr",
+  "host": "eminwon.daedeok.go.kr",
+  "root": "https://eminwon.daedeok.go.kr"
+ },
+ {
+  "id": "donggu",
+  "org": "대전 동구",
+  "sgg": "동구",
+  "region": "대전",
+  "level": "기초자치단체",
+  "dom": "donggu.go.kr",
+  "host": "eminwon.donggu.go.kr",
+  "root": "https://eminwon.donggu.go.kr"
+ },
+ {
+  "id": "seogu",
+  "org": "대전 서구",
+  "sgg": "서구",
+  "region": "대전",
+  "level": "기초자치단체",
+  "dom": "seogu.go.kr",
+  "host": "eminwon.seogu.go.kr",
+  "root": "https://eminwon.seogu.go.kr"
+ },
+ {
+  "id": "yuseong",
+  "org": "대전 유성구",
+  "sgg": "유성구",
+  "region": "대전",
+  "level": "기초자치단체",
+  "dom": "yuseong.go.kr",
+  "host": "eminwon.yuseong.go.kr",
+  "root": "http://eminwon.yuseong.go.kr"
+ },
+ {
+  "id": "djjunggu",
+  "org": "대전 중구",
+  "sgg": "중구",
+  "region": "대전",
+  "level": "기초자치단체",
+  "dom": "djjunggu.go.kr",
+  "host": "eminwon.djjunggu.go.kr",
+  "root": "https://eminwon.djjunggu.go.kr"
+ },
+ {
+  "id": "bsgangseo",
+  "org": "부산 강서구",
+  "sgg": "강서구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "bsgangseo.go.kr",
+  "host": "eminwon.bsgangseo.go.kr",
+  "root": "https://eminwon.bsgangseo.go.kr"
+ },
+ {
+  "id": "geumjeong",
+  "org": "부산 금정구",
+  "sgg": "금정구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "geumjeong.go.kr",
+  "host": "eminwon.geumjeong.go.kr",
+  "root": "https://eminwon.geumjeong.go.kr"
+ },
+ {
+  "id": "bsnamgu",
+  "org": "부산 남구",
+  "sgg": "남구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "bsnamgu.go.kr",
+  "host": "eminwon.bsnamgu.go.kr",
+  "root": "https://eminwon.bsnamgu.go.kr"
+ },
+ {
+  "id": "bsdonggu",
+  "org": "부산 동구",
+  "sgg": "동구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "bsdonggu.go.kr",
+  "host": "eminwon.bsdonggu.go.kr",
+  "root": "https://eminwon.bsdonggu.go.kr"
+ },
+ {
+  "id": "dongnae",
+  "org": "부산 동래구",
+  "sgg": "동래구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "dongnae.go.kr",
+  "host": "eminwon.dongnae.go.kr",
+  "root": "https://eminwon.dongnae.go.kr"
+ },
+ {
+  "id": "busanjin",
+  "org": "부산 부산진구",
+  "sgg": "부산진구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "busanjin.go.kr",
+  "host": "eminwon.busanjin.go.kr",
+  "root": "https://eminwon.busanjin.go.kr"
+ },
+ {
+  "id": "bsbukgu",
+  "org": "부산 북구",
+  "sgg": "북구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "bsbukgu.go.kr",
+  "host": "eminwon.bsbukgu.go.kr",
+  "root": "https://eminwon.bsbukgu.go.kr"
+ },
+ {
+  "id": "sasang",
+  "org": "부산 사상구",
+  "sgg": "사상구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "sasang.go.kr",
+  "host": "eminwon.sasang.go.kr",
+  "root": "http://eminwon.sasang.go.kr"
+ },
+ {
+  "id": "saha",
+  "org": "부산 사하구",
+  "sgg": "사하구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "saha.go.kr",
+  "host": "eminwon.saha.go.kr",
+  "root": "https://eminwon.saha.go.kr"
+ },
+ {
+  "id": "bsseogu",
+  "org": "부산 서구",
+  "sgg": "서구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "bsseogu.go.kr",
+  "host": "eminwon.bsseogu.go.kr",
+  "root": "https://eminwon.bsseogu.go.kr"
+ },
+ {
+  "id": "suyeong",
+  "org": "부산 수영구",
+  "sgg": "수영구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "suyeong.go.kr",
+  "host": "eminwon.suyeong.go.kr",
+  "root": "https://eminwon.suyeong.go.kr"
+ },
+ {
+  "id": "yeonje",
+  "org": "부산 연제구",
+  "sgg": "연제구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "yeonje.go.kr",
+  "host": "eminwon.yeonje.go.kr",
+  "root": "https://eminwon.yeonje.go.kr"
+ },
+ {
+  "id": "yeongdo",
+  "org": "부산 영도구",
+  "sgg": "영도구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "yeongdo.go.kr",
+  "host": "eminwon.yeongdo.go.kr",
+  "root": "https://eminwon.yeongdo.go.kr"
+ },
+ {
+  "id": "bsjunggu",
+  "org": "부산 중구",
+  "sgg": "중구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "bsjunggu.go.kr",
+  "host": "eminwon.bsjunggu.go.kr",
+  "root": "https://eminwon.bsjunggu.go.kr"
+ },
+ {
+  "id": "haeundae",
+  "org": "부산 해운대구",
+  "sgg": "해운대구",
+  "region": "부산",
+  "level": "기초자치단체",
+  "dom": "haeundae.go.kr",
+  "host": "eminwon.haeundae.go.kr",
+  "root": "https://eminwon.haeundae.go.kr"
+ },
+ {
+  "id": "gangbuk",
+  "org": "서울 강북구",
+  "sgg": "강북구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "gangbuk.go.kr",
+  "host": "eminwon.gangbuk.go.kr",
+  "root": "https://eminwon.gangbuk.go.kr"
+ },
+ {
+  "id": "gangseo",
+  "org": "서울 강서구",
+  "sgg": "강서구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "gangseo.seoul.kr",
+  "host": "eminwon.gangseo.seoul.kr",
+  "root": "http://eminwon.gangseo.seoul.kr"
+ },
+ {
+  "id": "gwanak",
+  "org": "서울 관악구",
+  "sgg": "관악구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "gwanak.go.kr",
+  "host": "eminwon.gwanak.go.kr",
+  "root": "https://eminwon.gwanak.go.kr"
+ },
+ {
+  "id": "guro",
+  "org": "서울 구로구",
+  "sgg": "구로구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "guro.go.kr",
+  "host": "eminwon.guro.go.kr",
+  "root": "http://eminwon.guro.go.kr"
+ },
+ {
+  "id": "geumcheon",
+  "org": "서울 금천구",
+  "sgg": "금천구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "geumcheon.go.kr",
+  "host": "eminwon.geumcheon.go.kr",
+  "root": "https://eminwon.geumcheon.go.kr"
+ },
+ {
+  "id": "nowon",
+  "org": "서울 노원구",
+  "sgg": "노원구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "nowon.kr",
+  "host": "eminwon.nowon.kr",
+  "root": "https://eminwon.nowon.kr"
+ },
+ {
+  "id": "ddm",
+  "org": "서울 동대문구",
+  "sgg": "동대문구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "ddm.go.kr",
+  "host": "eminwon.ddm.go.kr",
+  "root": "https://eminwon.ddm.go.kr"
+ },
+ {
+  "id": "mapo",
+  "org": "서울 마포구",
+  "sgg": "마포구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "mapo.go.kr",
+  "host": "eminwon.mapo.go.kr",
+  "root": "https://eminwon.mapo.go.kr"
+ },
+ {
+  "id": "sdm",
+  "org": "서울 서대문구",
+  "sgg": "서대문구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "sdm.go.kr",
+  "host": "eminwon.sdm.go.kr",
+  "root": "https://eminwon.sdm.go.kr"
+ },
+ {
+  "id": "seocho",
+  "org": "서울 서초구",
+  "sgg": "서초구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "seocho.go.kr",
+  "host": "eminwon.seocho.go.kr",
+  "root": "https://eminwon.seocho.go.kr"
+ },
+ {
+  "id": "sd",
+  "org": "서울 성동구",
+  "sgg": "성동구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "sd.go.kr",
+  "host": "eminwon.sd.go.kr",
+  "root": "https://eminwon.sd.go.kr"
+ },
+ {
+  "id": "yangcheon",
+  "org": "서울 양천구",
+  "sgg": "양천구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "yangcheon.go.kr",
+  "host": "eminwon.yangcheon.go.kr",
+  "root": "https://eminwon.yangcheon.go.kr"
+ },
+ {
+  "id": "ydp",
+  "org": "서울 영등포구",
+  "sgg": "영등포구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "ydp.go.kr",
+  "host": "eminwon.ydp.go.kr",
+  "root": "https://eminwon.ydp.go.kr"
+ },
+ {
+  "id": "yongsan",
+  "org": "서울 용산구",
+  "sgg": "용산구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "yongsan.go.kr",
+  "host": "eminwon.yongsan.go.kr",
+  "root": "https://eminwon.yongsan.go.kr"
+ },
+ {
+  "id": "ep",
+  "org": "서울 은평구",
+  "sgg": "은평구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "ep.go.kr",
+  "host": "eminwon.ep.go.kr",
+  "root": "https://eminwon.ep.go.kr"
+ },
+ {
+  "id": "jungnang",
+  "org": "서울 중랑구",
+  "sgg": "중랑구",
+  "region": "서울",
+  "level": "기초자치단체",
+  "dom": "jungnang.go.kr",
+  "host": "eminwon.jungnang.go.kr",
+  "root": "https://eminwon.jungnang.go.kr"
+ },
+ {
+  "id": "sejong_세종",
+  "org": "세종특별자치시",
+  "sgg": "세종특별자치시",
+  "region": "세종",
+  "level": "광역자치단체",
+  "dom": "sejong.go.kr",
+  "host": "eminwon.sejong.go.kr",
+  "root": "https://eminwon.sejong.go.kr"
+ },
+ {
+  "id": "ulsannamgu",
+  "org": "울산 남구",
+  "sgg": "남구",
+  "region": "울산",
+  "level": "기초자치단체",
+  "dom": "ulsannamgu.go.kr",
+  "host": "eminwon.ulsannamgu.go.kr",
+  "root": "http://eminwon.ulsannamgu.go.kr"
+ },
+ {
+  "id": "donggu",
+  "org": "울산 동구",
+  "sgg": "동구",
+  "region": "울산",
+  "level": "기초자치단체",
+  "dom": "donggu.ulsan.kr",
+  "host": "eminwon.donggu.ulsan.kr",
+  "root": "http://eminwon.donggu.ulsan.kr"
+ },
+ {
+  "id": "bukgu",
+  "org": "울산 북구",
+  "sgg": "북구",
+  "region": "울산",
+  "level": "기초자치단체",
+  "dom": "bukgu.ulsan.kr",
+  "host": "eminwon.bukgu.ulsan.kr",
+  "root": "https://eminwon.bukgu.ulsan.kr"
+ },
+ {
+  "id": "ulju",
+  "org": "울산 울주군",
+  "sgg": "울주군",
+  "region": "울산",
+  "level": "기초자치단체",
+  "dom": "ulju.ulsan.kr",
+  "host": "eminwon.ulju.ulsan.kr",
+  "root": "http://eminwon.ulju.ulsan.kr"
+ },
+ {
+  "id": "junggu",
+  "org": "울산 중구",
+  "sgg": "중구",
+  "region": "울산",
+  "level": "기초자치단체",
+  "dom": "junggu.ulsan.kr",
+  "host": "eminwon.junggu.ulsan.kr",
+  "root": "https://eminwon.junggu.ulsan.kr"
+ },
+ {
+  "id": "geomdan",
+  "org": "인천 검단구",
+  "sgg": "검단구",
+  "region": "인천",
+  "level": "기초자치단체",
+  "dom": "geomdan.go.kr",
+  "host": "eminwon.geomdan.go.kr",
+  "root": "https://eminwon.geomdan.go.kr"
+ },
+ {
+  "id": "icbp",
+  "org": "인천 부평구",
+  "sgg": "부평구",
+  "region": "인천",
+  "level": "기초자치단체",
+  "dom": "icbp.go.kr",
+  "host": "eminwon.icbp.go.kr",
+  "root": "https://eminwon.icbp.go.kr"
+ },
+ {
+  "id": "seo",
+  "org": "인천 서해구",
+  "sgg": "서해구",
+  "region": "인천",
+  "level": "기초자치단체",
+  "dom": "seo.incheon.kr",
+  "host": "eminwon.seo.incheon.kr",
+  "root": "http://eminwon.seo.incheon.kr"
+ },
+ {
+  "id": "yeongjong",
+  "org": "인천 영종구",
+  "sgg": "영종구",
+  "region": "인천",
+  "level": "기초자치단체",
+  "dom": "yeongjong.go.kr",
+  "host": "eminwon.yeongjong.go.kr",
+  "root": "https://eminwon.yeongjong.go.kr"
+ },
+ {
+  "id": "ongjin",
+  "org": "인천 옹진군",
+  "sgg": "옹진군",
+  "region": "인천",
+  "level": "기초자치단체",
+  "dom": "ongjin.go.kr",
+  "host": "eminwon.ongjin.go.kr",
+  "root": "https://eminwon.ongjin.go.kr"
+ },
+ {
+  "id": "gochang",
+  "org": "전북 고창군",
+  "sgg": "고창군",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "gochang.go.kr",
+  "host": "eminwon.gochang.go.kr",
+  "root": "https://eminwon.gochang.go.kr"
+ },
+ {
+  "id": "gunsan",
+  "org": "전북 군산시",
+  "sgg": "군산시",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "gunsan.go.kr",
+  "host": "eminwon.gunsan.go.kr",
+  "root": "https://eminwon.gunsan.go.kr"
+ },
+ {
+  "id": "gimje",
+  "org": "전북 김제시",
+  "sgg": "김제시",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "gimje.go.kr",
+  "host": "eminwon.gimje.go.kr",
+  "root": "https://eminwon.gimje.go.kr"
+ },
+ {
+  "id": "namwon",
+  "org": "전북 남원시",
+  "sgg": "남원시",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "namwon.go.kr",
+  "host": "eminwon.namwon.go.kr",
+  "root": "http://eminwon.namwon.go.kr"
+ },
+ {
+  "id": "muju",
+  "org": "전북 무주군",
+  "sgg": "무주군",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "muju.go.kr",
+  "host": "eminwon.muju.go.kr",
+  "root": "https://eminwon.muju.go.kr"
+ },
+ {
+  "id": "buan",
+  "org": "전북 부안군",
+  "sgg": "부안군",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "buan.go.kr",
+  "host": "eminwon.buan.go.kr",
+  "root": "https://eminwon.buan.go.kr"
+ },
+ {
+  "id": "sunchang",
+  "org": "전북 순창군",
+  "sgg": "순창군",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "sunchang.go.kr",
+  "host": "eminwon.sunchang.go.kr",
+  "root": "https://eminwon.sunchang.go.kr"
+ },
+ {
+  "id": "wanju",
+  "org": "전북 완주군",
+  "sgg": "완주군",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "wanju.go.kr",
+  "host": "eminwon.wanju.go.kr",
+  "root": "https://eminwon.wanju.go.kr"
+ },
+ {
+  "id": "iksan",
+  "org": "전북 익산시",
+  "sgg": "익산시",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "iksan.go.kr",
+  "host": "eminwon.iksan.go.kr",
+  "root": "http://eminwon.iksan.go.kr"
+ },
+ {
+  "id": "imsil",
+  "org": "전북 임실군",
+  "sgg": "임실군",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "imsil.go.kr",
+  "host": "eminwon.imsil.go.kr",
+  "root": "https://eminwon.imsil.go.kr"
+ },
+ {
+  "id": "jangsu",
+  "org": "전북 장수군",
+  "sgg": "장수군",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "jangsu.go.kr",
+  "host": "eminwon.jangsu.go.kr",
+  "root": "https://eminwon.jangsu.go.kr"
+ },
+ {
+  "id": "jeonju",
+  "org": "전북 전주시",
+  "sgg": "전주시",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "jeonju.go.kr",
+  "host": "eminwon.jeonju.go.kr",
+  "root": "http://eminwon.jeonju.go.kr"
+ },
+ {
+  "id": "jeongeup",
+  "org": "전북 정읍시",
+  "sgg": "정읍시",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "jeongeup.go.kr",
+  "host": "eminwon.jeongeup.go.kr",
+  "root": "http://eminwon.jeongeup.go.kr"
+ },
+ {
+  "id": "jinan",
+  "org": "전북 진안군",
+  "sgg": "진안군",
+  "region": "전북",
+  "level": "기초자치단체",
+  "dom": "jinan.go.kr",
+  "host": "eminwon.jinan.go.kr",
+  "root": "https://eminwon.jinan.go.kr"
+ },
+ {
+  "id": "jejusi",
+  "org": "제주 제주시",
+  "sgg": "제주시",
+  "region": "제주",
+  "level": "기초자치단체",
+  "dom": "jejusi.go.kr",
+  "host": "eminwon.jejusi.go.kr",
+  "root": "https://eminwon.jejusi.go.kr"
+ },
+ {
+  "id": "gyeryong",
+  "org": "충남 계룡시",
+  "sgg": "계룡시",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "gyeryong.go.kr",
+  "host": "eminwon.gyeryong.go.kr",
+  "root": "https://eminwon.gyeryong.go.kr"
+ },
+ {
+  "id": "gongju",
+  "org": "충남 공주시",
+  "sgg": "공주시",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "gongju.go.kr",
+  "host": "eminwon.gongju.go.kr",
+  "root": "https://eminwon.gongju.go.kr"
+ },
+ {
+  "id": "geumsan",
+  "org": "충남 금산군",
+  "sgg": "금산군",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "geumsan.go.kr",
+  "host": "eminwon.geumsan.go.kr",
+  "root": "https://eminwon.geumsan.go.kr"
+ },
+ {
+  "id": "dangjin",
+  "org": "충남 당진시",
+  "sgg": "당진시",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "dangjin.go.kr",
+  "host": "eminwon.dangjin.go.kr",
+  "root": "https://eminwon.dangjin.go.kr"
+ },
+ {
+  "id": "brcn",
+  "org": "충남 보령시",
+  "sgg": "보령시",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "brcn.go.kr",
+  "host": "eminwon.brcn.go.kr",
+  "root": "https://eminwon.brcn.go.kr"
+ },
+ {
+  "id": "buyeo",
+  "org": "충남 부여군",
+  "sgg": "부여군",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "buyeo.go.kr",
+  "host": "eminwon.buyeo.go.kr",
+  "root": "https://eminwon.buyeo.go.kr"
+ },
+ {
+  "id": "seosan",
+  "org": "충남 서산시",
+  "sgg": "서산시",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "seosan.go.kr",
+  "host": "eminwon.seosan.go.kr",
+  "root": "https://eminwon.seosan.go.kr"
+ },
+ {
+  "id": "seocheon",
+  "org": "충남 서천군",
+  "sgg": "서천군",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "seocheon.go.kr",
+  "host": "eminwon.seocheon.go.kr",
+  "root": "https://eminwon.seocheon.go.kr"
+ },
+ {
+  "id": "asan",
+  "org": "충남 아산시",
+  "sgg": "아산시",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "asan.go.kr",
+  "host": "eminwon.asan.go.kr",
+  "root": "https://eminwon.asan.go.kr"
+ },
+ {
+  "id": "yesan",
+  "org": "충남 예산군",
+  "sgg": "예산군",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "yesan.go.kr",
+  "host": "eminwon.yesan.go.kr",
+  "root": "https://eminwon.yesan.go.kr"
+ },
+ {
+  "id": "cheonan",
+  "org": "충남 천안시",
+  "sgg": "천안시",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "cheonan.go.kr",
+  "host": "eminwon.cheonan.go.kr",
+  "root": "https://eminwon.cheonan.go.kr"
+ },
+ {
+  "id": "cheongyang",
+  "org": "충남 청양군",
+  "sgg": "청양군",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "cheongyang.go.kr",
+  "host": "eminwon.cheongyang.go.kr",
+  "root": "https://eminwon.cheongyang.go.kr"
+ },
+ {
+  "id": "hongseong",
+  "org": "충남 홍성군",
+  "sgg": "홍성군",
+  "region": "충남",
+  "level": "기초자치단체",
+  "dom": "hongseong.go.kr",
+  "host": "eminwon.hongseong.go.kr",
+  "root": "https://eminwon.hongseong.go.kr"
+ },
+ {
+  "id": "goesan",
+  "org": "충북 괴산군",
+  "sgg": "괴산군",
+  "region": "충북",
+  "level": "기초자치단체",
+  "dom": "goesan.go.kr",
+  "host": "eminwon.goesan.go.kr",
+  "root": "https://eminwon.goesan.go.kr"
+ },
+ {
+  "id": "danyang",
+  "org": "충북 단양군",
+  "sgg": "단양군",
+  "region": "충북",
+  "level": "기초자치단체",
+  "dom": "danyang.go.kr",
+  "host": "eminwon.danyang.go.kr",
+  "root": "https://eminwon.danyang.go.kr"
+ },
+ {
+  "id": "yd21",
+  "org": "충북 영동군",
+  "sgg": "영동군",
+  "region": "충북",
+  "level": "기초자치단체",
+  "dom": "yd21.go.kr",
+  "host": "eminwon.yd21.go.kr",
+  "root": "http://eminwon.yd21.go.kr"
+ },
+ {
+  "id": "oc",
+  "org": "충북 옥천군",
+  "sgg": "옥천군",
+  "region": "충북",
+  "level": "기초자치단체",
+  "dom": "oc.go.kr",
+  "host": "eminwon.oc.go.kr",
+  "root": "https://eminwon.oc.go.kr"
+ },
+ {
+  "id": "eumseong",
+  "org": "충북 음성군",
+  "sgg": "음성군",
+  "region": "충북",
+  "level": "기초자치단체",
+  "dom": "eumseong.go.kr",
+  "host": "eminwon.eumseong.go.kr",
+  "root": "https://eminwon.eumseong.go.kr"
+ },
+ {
+  "id": "jp",
+  "org": "충북 증평군",
+  "sgg": "증평군",
+  "region": "충북",
+  "level": "기초자치단체",
+  "dom": "jp.go.kr",
+  "host": "eminwon.jp.go.kr",
+  "root": "https://eminwon.jp.go.kr"
+ },
+ {
+  "id": "jincheon",
+  "org": "충북 진천군",
+  "sgg": "진천군",
+  "region": "충북",
+  "level": "기초자치단체",
+  "dom": "jincheon.go.kr",
+  "host": "eminwon.jincheon.go.kr",
+  "root": "https://eminwon.jincheon.go.kr"
+ },
+ {
+  "id": "cheongju",
+  "org": "충북 청주시",
+  "sgg": "청주시",
+  "region": "충북",
+  "level": "기초자치단체",
+  "dom": "cheongju.go.kr",
+  "host": "eminwon.cheongju.go.kr",
+  "root": "http://eminwon.cheongju.go.kr"
+ }
+]

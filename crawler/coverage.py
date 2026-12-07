@@ -41,6 +41,8 @@ CORE_SUB = {"광역문화재단", "기초문화재단", "광역", "기초", "대
             # 수정유스센터 유실(12-07)의 원인 — 시설이 아니라 운영 재단 게시판에 공고가 뜬다
             "청소년재단"}
 LOW_SUB = {"지방문화원"}
+# 지자체 도메인에 홈페이지를 두어도 별도 법인이라 채용을 자기 게시판에 내는 범주
+INDEPENDENT_SUB = {"기초문화재단", "광역문화재단", "청소년재단", "지방문화원", "꿈의오케스트라"}
 # 범주별 지정 채널 — 개별 게시판 대신 집계 포털로 받기로 한 범주(CLAUDE.md 소스 판정).
 # 직접 커버와 섞지 않고 '채널' 상태로 따로 센다 — 채널이 놓치는 기관 게시판 전용 공고는 여전히 구멍이다.
 CHANNELS = {"대학": "hibrain", "교육대": "hibrain", "교회": "cjob"}
@@ -129,9 +131,21 @@ def compute(sources, today_stats, today, archive_items=None):
     hist = _load_json(HIST, {})
     health = source_health(sources, today_stats, hist, today)
 
-    by_dom = {}
+    by_dom, cover_dom = {}, {}
     for s in sources:
         by_dom.setdefault(_base(_dom(s.get("domain"))), []).append(s)
+        for d in s.get("covers") or []:
+            cover_dom.setdefault(_base(_dom(d)), []).append(s)
+    # 새올 고시공고가 덮는 시군구 — 홈페이지 없는 공립 예술단('강화군립합창단', '부산 중구 참솔 합창단')을
+    # 이름 머리의 시군구 + 지역 일치로 그 지자체 고시공고에 잇는다.
+    saeol_src = next((s for s in sources if s["id"] == "saeol"), None)
+    saeol_keys = []
+    if saeol_src:
+        try:
+            import saeol as _sa
+            saeol_keys = [(x["sgg"].replace(" ", ""), x["region"]) for x in _sa.load_sites()]
+        except Exception:
+            saeol_keys = []
     src_by_id = {s["id"]: s for s in sources}
     # 소스 이름의 괄호 속 단체도 이름 후보다 — '고양문화재단(고양시립합창단)'은 고양시립합창단을 겸한다
     src_keys = []
@@ -166,9 +180,21 @@ def compute(sources, today_stats, today, archive_items=None):
         if not linked and inst["home"]:
             linked = by_dom.get(_base(_dom(inst["home"])), [])
             how = "도메인"
+        # 홈페이지가 시청 도메인 아래인 시설(시립 문예회관·생활문화센터…)은 시청이 고용 주체라 그 시청
+        # 고시공고에 잇는다. 단 별도 법인(재단·문화원)·민간은 자기 게시판에 공고를 내므로 잇지 않는다 —
+        # 잇으면 '연결됨'으로 세어져 진짜 구멍이 가려진다(2026-12-08).
+        if (not linked and inst["home"] and inst["sub"] not in INDEPENDENT_SUB
+                and inst["cat"] not in ("민간", "민간교육")):
+            linked = cover_dom.get(_base(_dom(inst["home"])), [])
+            how = "시청 도메인 → 고시공고"
         if not linked and len(key) >= 4:
             linked = list({s["id"]: s for k, s in src_keys if key == k or key in k}.values())
             how = "이름"
+        if not linked and saeol_keys and inst["cat"] == "예술단":
+            nm = re.sub(r"^(?:서울|부산|대구|인천|광주|대전|울산|세종)\s+", "", inst["name"]).replace(" ", "")
+            full = inst["name"].replace(" ", "")
+            if any(r == inst["region"] and (nm.startswith(k) or full.startswith(k)) for k, r in saeol_keys):
+                linked, how = [saeol_src], "소속 지자체 고시공고"
         status, why = "미연결", ""
         if linked:
             used_src.update(s["id"] for s in linked)

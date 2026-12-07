@@ -273,8 +273,11 @@ def _js_template_url(soup, base_url, href, text=""):
     ok = "?" in url or re.search(r"\.(pdf|hwpx?|xlsx?|docx?|zip)", url, re.I)
     return urljoin(base_url, url) if ok else None
 
+_SAEOL_DL = re.compile(r"goDownLoad\(\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'([^']*)'\s*\)")
+
+
 def find_attachments(soup, base_url):
-    from urllib.parse import urljoin
+    from urllib.parse import urljoin, quote
     cands, seen = [], set()
     for a in soup.find_all("a", href=True):
         href = a["href"]
@@ -282,7 +285,14 @@ def find_attachments(soup, base_url):
         if href.startswith(("#", "mailto")):
             continue
         full = None
-        if href.startswith("javascript"):
+        mg = _SAEOL_DL.search(href) if href.startswith("javascript") else None
+        if mg:
+            # 새올 고시공고: goDownLoad(원파일명, 저장파일명, 경로) — 함수 본문이 encodeURI 한 지역변수를
+            # 이어 붙이는 꼴이라 _js_template_url 이 못 푼다(인자명이 아닌 enc_* 를 쓴다). 2026-12-08
+            full = urljoin(base_url, "/emwp/jsp/ofr/FileDown.jsp?user_file_nm=" + quote(mg.group(1), safe="/")
+                           + "&sys_file_nm=" + quote(mg.group(2), safe="/") + "&file_path=" + quote(mg.group(3), safe="/"))
+            text = text or mg.group(1)
+        elif href.startswith("javascript"):
             m = _JS_FILEARG.search(href)
             if m:
                 full = urljoin(base_url, re.sub(r";jsessionid=[^?&'\"]*", "", m.group(1), flags=re.I))

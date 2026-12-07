@@ -1035,5 +1035,16 @@ try:
 except Exception:
     pass
 
+# 시·군·구청 고시공고(새올) — 소스 하나가 지자체 190곳을 병렬로 돈다(crawler/saeol.py, 2026-12-08).
+# 시·군·구립 합창단·소년소녀합창단 등 홈페이지 없는 공립 예술단의 채용 공고가 여기 뜬다.
+# covers: 커버리지가 이 소스를 지자체 도메인 전부에 연결하도록(coverage.compute).
+try:
+    import saeol as _saeol
+    _sa = S("saeol", "시·군·구청 고시공고(새올)", _saeol.parse_saeol, "eminwon", "B", "daily")
+    _sa["covers"] = [x["dom"] for x in _saeol.load_sites()]
+    SOURCES.append(_sa)
+except Exception:
+    pass
+
 # 하위 호환
 PARSERS = [(s["id"], s["name"], s["fn"]) for s in SOURCES]
