@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
 
@@ -143,178 +143,162 @@
 <div class="modal-backdrop" id="write-modal">
   <div class="modal">
     <button class="modal-close">✕</button>
-    <h2 id="write-head">글 올리기</h2>
-    <!-- 정직한 한계 고지 (리뷰 반영 2026-07-24): localStorage 프로토타입 = 남에게 안 보인다.
-         사이트 게재 경로는 메일 접수로 명시 — 백엔드 없는 GitHub Pages에서 가능한 유일한 정직한 답. -->
-    <p style="font-size:0.78rem;color:var(--ink-soft);margin:2px 0 10px">
-      지금은 베타 기간이라 여기서 등록한 글은 <b>이 기기(브라우저)에만</b> 보입니다.
-      사이트에 실제로 게재하려면 작성 완료 화면의 <b>“메일로 게재 신청”</b>을 눌러 보내주세요 — 확인 후 하루 안에 올려드립니다.</p>
-
-    <!-- Step 1: 유형 선택 -->
+    <h2 id="write-head">공고 올리기</h2>
+    <!-- 2026-12-07 개편: 메일 신청(mailto) → 서버 접수. 메일 앱이 안 뜨는 PC 에서 신청이 조용히
+         사라졌다(수정유스센터). 칸은 크롤 공고 카드가 보여주는 칸과 같은 이름·같은 값으로 받는다. -->
+    <p id="write-note" style="font-size:0.8rem;color:var(--ink-soft);margin:2px 0 12px">
+      작성해 보내 주시면 포디엄이 확인한 뒤 <b>하루 안에</b> 공고 목록에 올려 드립니다. 로그인은 필요 없어요.</p>
+    <!-- Step 1: 구분 — 목록 필터의 '구분'과 같은 일곱 갈래 -->
     <div id="ws-2" class="write-step">
       <div style="display:grid;gap:8px">
-        <button type="button" class="btn-outline ws-big" data-wtype="연주" style="padding:14px;text-align:left"><b>연주</b> <span style="font-size:0.78rem;color:var(--ink-soft)">— 객원·단원·행사·반주</span></button>
-        <button type="button" class="btn-outline ws-big" data-wtype="교회" style="padding:14px;text-align:left"><b>교회</b> <span style="font-size:0.78rem;color:var(--ink-soft)">— 반주·지휘·솔리스트 (상시·정기 포지션)</span></button>
-        <button type="button" class="btn-outline ws-big" data-wtype="교육 — 대학" style="padding:14px;text-align:left"><b>대학</b> <span style="font-size:0.78rem;color:var(--ink-soft)">— 교수·겸임·시간강사</span></button>
-        <button type="button" class="btn-outline ws-big" data-wtype="교육 — 입시·전공" style="padding:14px;text-align:left"><b>입시전공</b> <span style="font-size:0.78rem;color:var(--ink-soft)">— 예중·예고·입시 레슨</span></button>
-        <button type="button" class="btn-outline ws-big" data-wtype="교육 — 취미·입문" style="padding:14px;text-align:left"><b>취미입문</b> <span style="font-size:0.78rem;color:var(--ink-soft)">— 학원·방과후·문화센터</span></button>
+        <button type="button" class="btn-outline ws-big" data-wtype="연주" style="padding:13px;text-align:left"><b>연주</b> <span class="ws-sub">— 단원·객원·반주·행사·지휘</span></button>
+        <button type="button" class="btn-outline ws-big" data-wtype="교회" style="padding:13px;text-align:left"><b>교회</b> <span class="ws-sub">— 반주·지휘·솔리스트 (상시·정기)</span></button>
+        <button type="button" class="btn-outline ws-big" data-wtype="대학" style="padding:13px;text-align:left"><b>대학</b> <span class="ws-sub">— 교수·강사·반주</span></button>
+        <button type="button" class="btn-outline ws-big" data-wtype="입시전공" style="padding:13px;text-align:left"><b>입시전공</b> <span class="ws-sub">— 예중·예고·입시 레슨·반주</span></button>
+        <button type="button" class="btn-outline ws-big" data-wtype="학교" style="padding:13px;text-align:left"><b>학교</b> <span class="ws-sub">— 초·중·고 음악 교원·방과후·동아리 강사</span></button>
+        <button type="button" class="btn-outline ws-big" data-wtype="취미입문" style="padding:13px;text-align:left"><b>취미입문</b> <span class="ws-sub">— 학원·문화센터·청소년시설 강사</span></button>
+        <button type="button" class="btn-outline ws-big" data-wtype="그 외" style="padding:13px;text-align:left"><b>그 외</b> <span class="ws-sub">— 직원·스태프·악기 관리 등</span></button>
       </div>
     </div>
-
-    <!-- Step 3: 폼 -->
+    <!-- Step 2: 폼 -->
     <form class="form-grid" id="write-form" style="display:none" novalidate>
-      <button type="button" class="btn-ghost" id="ws-back2" style="align-self:flex-start">← 유형 다시 선택</button>
+      <button type="button" class="btn-ghost" id="ws-back2" style="align-self:flex-start">← 구분 다시 선택</button>
       <div id="wf-req" class="form-grid"></div>
-      <details id="wf-opt"><summary style="cursor:pointer;font-size:0.85rem;color:var(--navy)">상세 추가 ▾ <span style="font-weight:400;color:var(--ink-soft)">(선택 — 등록을 막지 않습니다)</span></summary>
+      <details id="wf-opt"><summary style="cursor:pointer;font-size:0.85rem;color:var(--navy)">더 적기 ▾ <span style="font-weight:400;color:var(--ink-soft)">(선택 — 적을수록 지원자가 판단하기 쉬워요)</span></summary>
         <div id="wf-opt-body" class="form-grid" style="margin-top:10px"></div>
       </details>
+      <!-- 봇 덫 — 사람 눈에 안 보이는 칸 -->
+      <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+      <p id="wf-err" style="display:none;color:#a33;font-size:0.82rem;margin:0"></p>
       <div class="modal-actions">
         <button type="button" class="btn-outline" onclick="document.getElementById('write-modal').classList.remove('open')">취소</button>
-        <button type="submit" class="btn-primary" id="wf-submit" disabled>등록하기</button>
+        <button type="submit" class="btn-primary" id="wf-submit" disabled>게재 신청</button>
       </div>
     </form>
-
-    <!-- 등록 직후: 미리보기 + 공유 + 관리 안내 -->
+    <!-- 접수 직후 -->
     <div id="write-done" style="display:none">
-      <p style="font-size:0.9rem;color:var(--navy)"><b>등록 완료!</b> 보드에 이렇게 노출됩니다.</p>
+      <p style="font-size:0.92rem;color:var(--navy);margin-top:0"><b>접수됐어요.</b> 확인 후 하루 안에 목록에 올라갑니다 — 올라가면 이렇게 보여요.</p>
       <div id="wd-preview" class="job-list"></div>
+      <div id="wd-fail" style="display:none;font-size:0.82rem;color:#a33;margin:10px 0"></div>
       <div class="modal-actions" style="justify-content:flex-start">
-        <button type="button" class="btn-primary" id="wd-mail">✉ 메일로 게재 신청</button>
-        <button type="button" class="btn-outline" id="wd-copy">🔗 링크 복사</button>
-        <button type="button" class="btn-outline" id="wd-kakao">💬 카톡에 공유</button>
-        <button type="button" class="btn-outline" id="wd-close">확인</button>
+        <button type="button" class="btn-outline" id="wd-mail" style="display:none">✉ 메일로 대신 보내기</button>
+        <button type="button" class="btn-primary" id="wd-close">확인</button>
       </div>
-      <p style="font-size:0.76rem;color:var(--ink-soft)">이 글은 아직 <b>이 기기에만</b> 저장돼 있어요. 사이트에 게재하려면 위 <b>메일로 게재 신청</b>을 눌러 보내주세요(내용이 자동으로 채워집니다). 내 글은 목록 상단에 고정되며, 카드를 열어 삭제할 수 있습니다.</p>
     </div>
-
-    <!-- 필드 블록 풀 — 엔진(js/write.js)이 유형에 따라 필수/상세로 옮겨 조립 -->
+    <!-- 필드 블록 풀 — 엔진(js/write.js)이 구분에 따라 필수/선택으로 옮겨 조립한다 -->
     <div id="wf-pool" style="display:none">
       <div class="wf form-field" data-f="title">
         <label>제목</label>
-        <input type="text" name="w-title" maxlength="60" placeholder="아래 필드를 채우면 제목을 제안해 드려요">
+        <input type="text" name="w-title" maxlength="60" placeholder="예: [수정유스센터] 방과후 플루트·클라리넷·바이올린 강사 모집">
         <div id="title-sugg" style="display:none;margin-top:6px;font-size:0.8rem">
           <button type="button" class="btn-ghost" id="title-sugg-btn" style="border:1px dashed var(--line);border-radius:6px;padding:6px 10px;text-align:left"></button>
         </div>
       </div>
+      <div class="wf form-field" data-f="org">
+        <label id="org-label">기관·단체명</label>
+        <input type="text" name="w-org" maxlength="40" placeholder="○○교향악단 / ○○교회 / ○○음악학원">
+        <span class="hint">공고 카드 맨 위에 기관명으로 표시돼요</span>
+      </div>
       <div class="wf form-field" data-f="region">
         <label>지역</label>
         <select name="w-region">
+          <option value="">골라 주세요</option>
           <optgroup label="수도권"><option value="서울">서울</option><option value="경기">경기</option><option value="인천">인천</option></optgroup>
           <optgroup label="강원·충청"><option value="강원">강원</option><option value="대전">대전</option><option value="세종">세종</option><option value="충북">충북</option><option value="충남">충남</option></optgroup>
           <optgroup label="영남"><option value="대구">대구</option><option value="경북">경북</option><option value="부산">부산</option><option value="울산">울산</option><option value="경남">경남</option></optgroup>
           <optgroup label="호남·제주"><option value="광주·전남">광주·전남</option><option value="전북">전북</option><option value="제주">제주</option></optgroup>
-          <option value="기타">기타</option>
+          <option value="기타">그 외 (해외·온라인)</option>
         </select>
       </div>
-      <div class="wf form-field" data-f="org">
-        <label id="org-label">게시자명 (기관/팀명 또는 이름)</label>
-        <input type="text" name="w-org" maxlength="30" placeholder="○○앙상블 / ○○교회 / 김○○">
-        <span class="hint">실명·기관명 공개 시 지원율이 크게 올라갑니다</span>
+      <div class="wf form-field" data-f="kind">
+        <label id="kind-label">유형</label>
+        <select name="w-kind"></select>
+      </div>
+      <div class="wf form-field" data-f="insts">
+        <label id="insts-label">악기·파트 <span class="hint">— 여러 개 고를 수 있어요</span></label>
+        <div id="w-insts" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+        <input type="text" name="w-instOther" maxlength="40" placeholder="목록에 없으면 직접 (예: 리코더, 오카리나)" style="margin-top:6px">
       </div>
       <div class="wf form-field" data-f="contact">
-        <label>연락 방법 <span class="hint">— 하나 이상</span></label>
+        <label>지원·문의 방법 <span class="hint">— 하나 이상</span></label>
         <div class="form-row">
-          <input type="tel" name="w-phone" placeholder="전화·문자 010-0000-0000">
-          <input type="email" name="w-email" placeholder="이메일">
+          <input type="tel" name="w-phone" maxlength="30" placeholder="전화·문자 010-0000-0000">
+          <input type="email" name="w-email" maxlength="80" placeholder="이메일">
         </div>
-        <input type="url" name="w-chat" placeholder="오픈채팅 링크 (선택)" style="margin-top:6px">
+        <input type="url" name="w-officialUrl" maxlength="300" placeholder="원문 공고 링크 (기관 홈페이지에 올린 공고가 있으면)" style="margin-top:6px">
+        <input type="url" name="w-chat" maxlength="200" placeholder="오픈채팅 링크" style="margin-top:6px">
+        <span class="hint">원문 링크가 있으면 카드의 지원 버튼이 그 공고로 연결돼요</span>
       </div>
       <div class="wf form-field" data-f="pay">
-        <label id="pay-label">보수</label>
-        <div class="form-row" style="grid-template-columns:1fr auto auto;align-items:center;gap:8px">
-          <input type="number" name="w-pay-amt" min="0" step="0.5" placeholder="금액 (만원)">
-          <select name="w-pay-unit" style="width:auto"><option value="회당">회당</option><option value="시간당">시간당</option><option value="월">월</option><option value="건당">건당</option></select>
+        <label id="pay-label">페이</label>
+        <div class="form-row" style="grid-template-columns:auto 1fr auto;align-items:center;gap:8px">
+          <select name="w-pay-unit" style="width:auto"><option value="회당">회당</option><option value="시간당">시간당</option><option value="1시수">1시수당</option><option value="월">월</option><option value="연">연</option><option value="건당">건당</option></select>
+          <input type="text" inputmode="numeric" name="w-pay-amt" maxlength="12" placeholder="금액 (원) 예: 35000">
           <label style="display:flex;align-items:center;gap:4px;font-weight:400;margin:0"><input type="checkbox" name="w-pay-nego" style="width:auto"> 협의</label>
         </div>
       </div>
-      <div class="wf form-field" data-f="cat">
-        <label id="cat-label">분야</label>
-        <select name="w-cat"></select>
-      </div>
-      <div class="wf" data-f="instr">
-        <div class="form-row">
-          <div class="form-field">
-            <label id="instr-label">악기군</label>
-            <select name="w-inst">
-              <option value="현악">현악</option><option value="목관">목관</option><option value="금관">금관</option>
-              <option value="타악">타악</option><option value="건반">건반</option><option value="성악">성악</option><option value="지휘">지휘</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label id="instr2-label">세부 악기</label>
-            <input type="text" name="w-instDetail" placeholder="바이올린">
-          </div>
+      <div class="wf form-field" data-f="deadline">
+        <label>마감일</label>
+        <div class="form-row" style="grid-template-columns:1fr auto;align-items:center;gap:8px">
+          <input type="date" name="w-deadline">
+          <label style="display:flex;align-items:center;gap:4px;font-weight:400;margin:0"><input type="checkbox" name="w-until-filled" style="width:auto"> 충원 시 마감</label>
         </div>
       </div>
-      <div class="wf form-field" data-f="when">
-        <label id="when-label">일시 (연주·근무일)</label>
-        <input type="text" name="w-when" placeholder="예: 7/24(금) 저녁 공연">
+      <div class="wf form-field" data-f="workHours">
+        <label id="workHours-label">근무 시간</label>
+        <input type="text" name="w-workHours" maxlength="120" placeholder="예: 매주 목요일 15:00~17:00 (주 1회)">
       </div>
-      <div class="wf form-field" data-f="regular">
-        <label id="regular-label">정기/단발</label>
-        <select name="w-regular"><option value="단발">단발 (하루)</option><option value="정기">정기 (매주)</option></select>
+      <div class="wf form-field" data-f="concertDate">
+        <label>연주일</label>
+        <input type="text" name="w-concertDate" maxlength="80" placeholder="예: 12/24(목) 19:30 공연">
       </div>
       <div class="wf form-field" data-f="rehearsal">
-        <label>리허설 횟수·일정 <span class="hint">(연주자가 회당 페이를 계산합니다)</span></label>
-        <div class="form-row">
-          <input type="number" name="w-rehearsalCount" min="0" placeholder="횟수 (예: 2)">
-          <input type="text" name="w-rehearsalWhen" placeholder="예: 7/21~23 오후 2시">
-        </div>
-      </div>
-      <div class="wf form-field" data-f="deadline">
-        <label>마감일 <span class="hint" id="deadline-hint">비워두면 '충원 시 마감'</span></label>
-        <input type="date" name="w-deadline">
+        <label>리허설</label>
+        <input type="text" name="w-rehearsal" maxlength="120" placeholder="예: 2회 · 12/21~22 오후 2시">
       </div>
       <div class="wf form-field" data-f="program">
-        <label>프로그램 <span class="hint">객원 지원 판단에 큰 도움이 됩니다</span></label>
-        <input type="text" name="w-program" placeholder="예: 브람스 교향곡 4번, 시벨리우스 협주곡">
-      </div>
-      <div class="wf" data-f="provided">
-        <div class="form-section-label">악기 제공 <span class="hint">— 연주자가 가장 먼저 확인하는 항목</span></div>
-        <div class="form-row">
-          <div class="form-field">
-            <label>악기 제공 여부</label>
-            <select name="w-instProvided"><option value="제공됨">제공됨</option><option value="개인 지참">개인 지참</option><option value="일부 제공">일부 제공</option></select>
-          </div>
-          <div class="form-field" id="prov-perc">
-            <label>셋업·운반</label>
-            <select name="w-setup"><option value="없음">필요 없음</option><option value="셋업만">셋업만</option><option value="운반 포함">운반 포함</option></select>
-          </div>
-          <div class="form-field" id="prov-key">
-            <label>건반 종류</label>
-            <select name="w-keyboard"><option value="그랜드">그랜드</option><option value="업라이트">업라이트</option><option value="전자">전자</option></select>
-          </div>
-        </div>
-        <div class="form-field" id="prov-detail"><label>보유 악기 상세</label><input type="text" name="w-instProvidedDetail" placeholder="예: 팀파니 4대·마림바 제공, 말렛 개인 지참"></div>
+        <label>프로그램</label>
+        <input type="text" name="w-program" maxlength="200" placeholder="예: 브람스 교향곡 4번, 시벨리우스 협주곡">
       </div>
       <div class="wf form-field" data-f="personnel">
         <label>모집 인원</label>
-        <input type="text" name="w-personnel" placeholder="1" value="1">
+        <input type="text" name="w-personnel" maxlength="60" placeholder="예: 플루트 1명, 클라리넷 1명">
       </div>
-      <div class="wf form-field" data-f="degree">
-        <label>학위 요건</label>
-        <select name="w-degree"><option value="무관">무관</option><option value="학사">학사</option><option value="석사">석사</option><option value="박사">박사</option></select>
+      <div class="wf form-field" data-f="duty">
+        <label id="duty-label">담당 업무</label>
+        <input type="text" name="w-duty" maxlength="200" placeholder="예: 초등 방과후 플루트 반 지도">
       </div>
-      <div class="wf form-field" data-f="career">
-        <label>경력</label>
-        <select name="w-career"><option value="미기재">미기재</option><option value="무관">무관</option><option value="필요">필요</option></select>
+      <div class="wf form-field" data-f="workPeriod">
+        <label>근무 기간</label>
+        <input type="text" name="w-workPeriod" maxlength="80" placeholder="예: 2027-01 ~ 2027-12">
+      </div>
+      <div class="wf form-field" data-f="addr">
+        <label>근무지 주소</label>
+        <input type="text" name="w-addr" maxlength="120" placeholder="예: 성남시 수정구 희망로533번길 21">
+      </div>
+      <div class="wf form-field" data-f="qualification">
+        <label>자격</label>
+        <input type="text" name="w-qualification" maxlength="200" placeholder="예: 해당 악기 전공자, 아동 지도 경력자 우대">
       </div>
       <div class="wf form-field" data-f="cert">
         <label>교원자격증</label>
         <select name="w-cert"><option value="무관">무관</option><option value="아니오">불필요</option><option value="예">필요</option></select>
       </div>
-      <div class="wf form-field" data-f="applyLink">
-        <label>지원 방법·링크</label>
-        <input type="text" name="w-applyLink" placeholder="지원 페이지 URL 또는 '이메일로 이력서 접수'">
+      <div class="wf form-field" data-f="degree">
+        <label>학위 요건</label>
+        <select name="w-degree"><option value="무관">무관</option><option value="학사">학사 이상</option><option value="석사">석사 이상</option><option value="박사">박사 이상</option></select>
+      </div>
+      <div class="wf form-field" data-f="career">
+        <label>경력</label>
+        <select name="w-career"><option value="미기재">적지 않음</option><option value="무관">무관</option><option value="필요">필요</option></select>
       </div>
       <div class="wf form-field" data-f="body">
-        <label>상세 내용</label>
-        <textarea name="w-body" rows="4" placeholder="일정, 자격, 참고 사항 등"></textarea>
+        <label>그 밖에 알릴 내용</label>
+        <textarea name="w-body" rows="4" maxlength="2000" placeholder="제출 서류, 오디션 방식, 우대 사항 등"></textarea>
       </div>
     </div>
   </div>
 </div>
-
 <footer class="site-footer">
   <div class="container">
     <span class="logo serif">포디엄<span class="accent">.</span></span><br>
@@ -328,8 +312,8 @@
 
 <script>document.write('<scr'+'ipt src="data/official-data.js?t='+Math.floor(Date.now()/600000)+'"></scr'+'ipt>');</script>
 <script src="js/data.js?v=4"></script>
-<script src="js/jobs.js?v=16"></script>
-<script src="js/write.js?v=3"></script>
+<script src="js/jobs.js?v=17"></script>
+<script src="js/write.js?v=4"></script>
 <script>
   // 상단: 최근 업데이트만 가볍게 / 하단: 수집처 상세(펼치면 어디서 모으는지)
   (function () {

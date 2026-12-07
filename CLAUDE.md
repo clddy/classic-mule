@@ -48,8 +48,22 @@ lessons/market/community.html은 리다이렉트 스텁 — 되살리지 말 것
   `~/.wrangler/config/default.toml` 의 OAuth 토큰을 쓴다. 예전에 '실행 불가'로 적어 뒀던 것은
   인증 문제가 아니라 홈 디렉터리에서 돌려 junction 에 걸린 것이었다 — **프로젝트 폴더에서
   돌리면 된다.** `feedback/` 을 고쳤으면 커밋·푸시와 마찬가지로 배포까지가 한 작업 단위다.
+  단 **OAuth 토큰은 만료된다** (2026-12-07, 8/21 발급분이 갱신 실패) — 그때는 Claude 쪽이 비대화형이라 못 푼다.
+  사용자가 프로젝트 폴더(`C:\ohai\podiumeedback`)에서 `npx.cmd wrangler login` 을 한 번 하면 다시 된다.
 - **Worker 재배포가 필요한 때는 `feedback/` 코드를 고쳤을 때뿐이다.** 매일 도는 크롤·공고
   데이터·정적 페이지·사이트 HTML 은 전부 GitHub Pages 라 push 로 끝나고 Worker 와 무관하다.
+
+## 공고 직접 등록 (2026-12-07)
+
+'공고 올리기' 폼(js/write.js) → Worker `POST /api/post` → 텔레그램 알림 → admin.html **공고 승인**에서 '게재'
+→ 다음 크롤의 `main._merge_posts` 가 `GET /api/posts`(승인분만, 열쇠 불필요 — Actions 백업 크롤도 받는다)로 받아 카드로 싣는다.
+**자동 게재 금지**(사용자 결정). 메일·전화로 받은 신청은 admin API 의 `create`(대리 등록)로 넣는다.
+- 등록 공고는 **분류기·추출기를 태우지 않는다** — 분류 재적용 루프 *뒤*에서 합친다. 앞으로 옮기면 classify_tier 가
+  게시자가 고른 구분을 덮어쓴다. `posted=True` 가 표식이고, 크롤로 같은 원문을 잡았으면 등록본이 이긴다.
+- 칸 목록은 세 곳이 1:1 이다 — **feedback/src/posts.js(검증 화이트리스트)·crawler/main._post_item(카드 변환)·js/write.js(폼)**.
+  지원 버튼 순서(원문→이메일→전화→오픈채팅)는 staticgen._apply·jobs.js 두 곳.
+- 마감일이 있으면 지나서, 없으면 승인 60일(`POST_TTL_DAYS`)에 내려간다. Worker 수신 실패 날은 어제 게시분을 승계한다.
+- 서버 접수가 안 되면 폼이 메일 대체 버튼을 띄운다 — 신청이 조용히 사라지는 일(수정유스센터)이 다시 없게.
 
 ## 버그 기록
 

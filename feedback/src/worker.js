@@ -14,6 +14,7 @@
 //   TELEGRAM_CHAT_ID    받을 대화방
 
 import * as PF from "./profiles.js";
+import * as JP from "./posts.js";
 
 const MAX_LEN = 2000;
 const MIN_LEN = 5;
@@ -569,6 +570,133 @@ async function pfVideoGet(req, url, env, origin) {
   return new Response(obj.body, { headers: h });
 }
 
+// ---------- 구인 공고 직접 등록 (2026-12-07) — feedback/src/posts.js 머리말 참고 ----------
+async function tg(env, text) {
+  const TOKEN = clean(env.TELEGRAM_BOT_TOKEN), CHAT = clean(env.TELEGRAM_CHAT_ID);
+  if (!TOKEN || !CHAT) return "설정 없음";
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: CHAT, text }),
+    });
+    const d = await r.json().catch(() => ({}));
+    return d && d.ok ? "ok" : `실패: ${d.description || r.status}`;
+  } catch (e) { return `실패: ${e.name}`; }
+}
+
+async function jpLoad(env, id) {
+  const raw = id ? await env.PROFILES.get(JP.KEY(id)) : null;
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+async function jpSubmit(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch { return json({ ok: false, error: "형식 오류" }, 400, origin); }
+  if (body.website) return json({ ok: true, silent: true }, 200, origin);   // 봇 덫
+  const { data, err } = JP.validate(body);
+  if (err.length) return json({ ok: false, error: err[0], errors: err }, 400, origin);
+
+  const ip = req.headers.get("CF-Connecting-IP") || "0.0.0.0";
+  const who = await ipHash(ip);
+  const rl = `jprl:${who}`;
+  const sent = parseInt((await env.PROFILES.get(rl)) || "0", 10);
+  if (sent >= JP.LIMITS.rateMax) return json({ ok: false, error: "잠시 후 다시 시도해 주세요" }, 429, origin);
+  await env.PROFILES.put(rl, String(sent + 1), { expirationTtl: JP.LIMITS.rateWindow });
+
+  const rec = { ...data, id: JP.newId(), at: new Date().toISOString(), status: "pending", who,
+                ua: (req.headers.get("User-Agent") || "").slice(0, 200) };
+  // 알림은 건당이다 — 공고는 하루 안에 올려 주겠다고 약속했으므로 바로 알아야 한다.
+  // 폼 남용은 IP 당 시간 5건 제한이 막는다.
+  rec.tg = await tg(env, `📝 포디엄 공고 접수 — 승인 대기\n\n${rec.title}\n${rec.org} · ${rec.region} · ${rec.tier} · ${rec.kind}`
+    + `\n연락: ${[rec.phone, rec.email, rec.chatLink, rec.officialUrl].filter(Boolean).join(" · ")}`
+    + `\n\n관리자 페이지에서 '게재'를 누르면 다음 크롤에 올라가요.`);
+  await env.PROFILES.put(JP.KEY(rec.id), JSON.stringify(rec));
+  return json({ ok: true, id: rec.id }, 200, origin);
+}
+
+async function jpAdminList(req, url, env, origin) {
+  if (!keyOk(req.headers.get("X-Admin-Key"), env.ADMIN_KEY)) {
+    return json({ ok: false, error: "열쇠가 맞지 않습니다" }, 401, origin);
+  }
+  const want = url.searchParams.get("status") || "";
+  const { keys } = await env.PROFILES.list({ prefix: "jp:" });
+  const items = [];
+  for (const k of keys) {
+    const raw = await env.PROFILES.get(k.name);
+    if (!raw) continue;
+    let p;
+    try { p = JSON.parse(raw); } catch { continue; }
+    if (want && p.status !== want) continue;
+    items.push({ ...JP.publicView(p), status: p.status, tg: p.tg || null });
+  }
+  items.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  return json({ ok: true, items }, 200, origin);
+}
+
+// 게재·보류·내림. 관리자는 승인 전에 칸을 고칠 수 있다(patch) — 메일로 받은 신청을 대신
+// 넣거나 오타를 바로잡을 때. 고친 값도 같은 검증을 통과해야 한다.
+async function jpAdminSet(req, env, origin) {
+  if (!keyOk(req.headers.get("X-Admin-Key"), env.ADMIN_KEY)) {
+    return json({ ok: false, error: "열쇠가 맞지 않습니다" }, 401, origin);
+  }
+  let body;
+  try { body = await req.json(); } catch { return json({ ok: false }, 400, origin); }
+  let rec;
+  if (body.create) {                    // 관리자 대리 등록 (메일·전화로 받은 신청)
+    const { data, err } = JP.validate(body.create);
+    if (err.length) return json({ ok: false, error: err[0] }, 400, origin);
+    rec = { ...data, id: JP.newId(), at: new Date().toISOString(), status: "pending", who: "admin" };
+  } else {
+    rec = await jpLoad(env, String(body.id || "").slice(0, 40));
+    if (!rec) return json({ ok: false, error: "없는 공고" }, 404, origin);
+    if (body.patch) {
+      const { data, err } = JP.validate({ ...JP.publicView(rec), ...body.patch });
+      if (err.length) return json({ ok: false, error: err[0] }, 400, origin);
+      Object.assign(rec, data);
+    }
+  }
+  if (body.status) {
+    if (!["pending", "approved", "rejected", "closed"].includes(body.status)) {
+      return json({ ok: false, error: "상태값이 올바르지 않습니다" }, 400, origin);
+    }
+    if (body.status === "approved" && rec.status !== "approved") rec.approvedAt = new Date().toISOString();
+    rec.status = body.status;
+  }
+  rec.reviewedAt = new Date().toISOString();
+  await env.PROFILES.put(JP.KEY(rec.id), JSON.stringify(rec));
+  return json({ ok: true, id: rec.id, status: rec.status }, 200, origin);
+}
+
+async function jpAdminDelete(req, env, origin) {
+  if (!keyOk(req.headers.get("X-Admin-Key"), env.ADMIN_KEY)) {
+    return json({ ok: false, error: "열쇠가 맞지 않습니다" }, 401, origin);
+  }
+  let body;
+  try { body = await req.json(); } catch { return json({ ok: false }, 400, origin); }
+  const id = String(body.id || "").slice(0, 40);
+  if (!(await jpLoad(env, id))) return json({ ok: false, error: "없는 공고" }, 404, origin);
+  await env.PROFILES.delete(JP.KEY(id));
+  return json({ ok: true, deleted: true }, 200, origin);
+}
+
+// 공개 목록 — 게재 승인된 것만. 크롤러(main._merge_posts)가 열쇠 없이 받아 간다
+// (Actions 백업 크롤도 같은 경로로 받는다 — 비밀값이 필요 없게).
+async function jpPublic(req, env, origin) {
+  const { keys } = await env.PROFILES.list({ prefix: "jp:" });
+  const items = [];
+  for (const k of keys) {
+    const raw = await env.PROFILES.get(k.name);
+    if (!raw) continue;
+    try {
+      const p = JSON.parse(raw);
+      if (p.status === "approved") items.push(JP.publicView(p));
+    } catch { /* 건너뜀 */ }
+  }
+  items.sort((a, b) => String(b.approvedAt).localeCompare(String(a.approvedAt)));
+  return json({ ok: true, items }, 200, origin);
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -576,6 +704,11 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
 
     if (url.pathname === "/api/feedback" && req.method === "POST") return submit(req, env, origin);
+    if (url.pathname === "/api/post" && req.method === "POST") return jpSubmit(req, env, origin);
+    if (url.pathname === "/api/posts" && req.method === "GET") return jpPublic(req, env, origin);
+    if (url.pathname === "/api/post/admin" && req.method === "GET") return jpAdminList(req, url, env, origin);
+    if (url.pathname === "/api/post/admin" && req.method === "POST") return jpAdminSet(req, env, origin);
+    if (url.pathname === "/api/post/admin/delete" && req.method === "POST") return jpAdminDelete(req, env, origin);
     if (url.pathname === "/api/profile" && req.method === "POST") return pfSubmit(req, env, origin);
     if (url.pathname === "/api/profile/view" && req.method === "POST") return pfView(req, env, origin);
     if (url.pathname === "/api/profile/update" && req.method === "POST") return pfUpdate(req, env, origin);

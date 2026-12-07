@@ -1,5 +1,6 @@
 # 메인: 소스 레지스트리 기반 수집 → dedup(canonical) → 마감일 보강 → 커버리지 리포트
 import collections
+import requests
 import json, os, re, sys, time, traceback
 from datetime import date, datetime, timedelta
 from bs4 import BeautifulSoup
@@ -15,6 +16,7 @@ from common import (new_session, get, relevant, extract_deadline, priority_deadl
                     program_table)
 from sources import SOURCES
 from institutions import INSTITUTIONS
+from common import item_id
 import attach
 import rawstore
 
@@ -2608,6 +2610,77 @@ def _deep_recheck(final, today):
     if n_try:
         log(f"기한 미정 깊은 재확인 {n_try}건 — 마감 확보 {n_hit}건")
 
+
+# ---------- 직접 등록 공고 (2026-12-07) ----------
+# '공고 올리기' 폼 → Worker 접수 → 관리자 승인(admin.html) → 여기서 카드로 싣는다.
+# 사람이 쓰고 사람이 승인한 값이라 **분류기·추출기를 하나도 태우지 않는다** — 그래서
+# 최종 분류 재적용 루프 *뒤*에서 합친다(앞에 두면 classify_tier 가 '구분'을 덮어쓴다).
+# 같은 원문(officialUrl)을 크롤로도 잡았다면 등록본이 이긴다 — 게시자가 직접 고른 값이다.
+POSTS_API = "https://podium-feedback.ohmjin314.workers.dev/api/posts"
+POST_TTL_DAYS = 60          # 마감일 없는 등록 공고는 승인 후 60일에 내린다
+_POST_FIELDS = ("title", "org", "region", "tier", "kind", "inst", "obri", "pay", "personnel", "duty",
+                "workPeriod", "workHours", "addr", "qualification", "concertDate", "rehearsal",
+                "program", "certReq", "degreeReq", "careerReq")
+
+
+def _post_item(p, today):
+    day = (p.get("approvedAt") or p.get("at") or today.isoformat())[:10]
+    pid = "p" + item_id("post:" + p["id"], "")[:15]
+    url = f"https://podiumclassical.kr/jobs.html#post=o{pid}"
+    it = {k: p.get(k) for k in _POST_FIELDS}
+    it.update({
+        "id": pid, "postId": p["id"], "posted": True,
+        "source": "podiumclassical.kr", "channel": "post", "layer": "P",
+        "url": url, "officialUrl": p.get("officialUrl") or None,
+        "instDetails": p.get("instDetails") or [], "inst": p.get("inst") or "전체",
+        "applyPhone": p.get("phone") or None, "applyEmail": p.get("email") or None,
+        "applyChat": p.get("chatLink") or None,
+        "bodyExcerpt": (p.get("body") or "").strip()[:400] or None,
+        "deadline": p.get("deadline") or None,
+        "deadlineNote": None if p.get("deadline") else "상시",
+        "date": day, "firstSeen": day, "ageGroup": "성인", "nonMusic": None,
+        "extVer": EXT_VER,
+    })
+    try:
+        it["isNew"] = 0 <= (today - date.fromisoformat(day)).days <= 1
+    except ValueError:
+        it["isNew"] = False
+    return it
+
+
+def _merge_posts(final, prev_items, today):
+    posts, ok = [], False
+    try:
+        r = requests.get(POSTS_API, timeout=20)
+        if r.status_code == 200 and r.json().get("ok"):
+            posts, ok = r.json().get("items") or [], True
+    except Exception as e:
+        log(f"WARN 직접 등록 공고 수신 실패: {type(e).__name__}: {e!s:.60}")
+    if ok:
+        items = [_post_item(p, today) for p in posts]
+    else:
+        # 수신이 막힌 날 등록 공고가 통째로 내려가지 않게 어제 게시분을 물려받는다
+        items = [dict(i) for i in prev_items if i.get("posted")]
+    keep = []
+    for it in items:
+        if it.get("deadline"):
+            if it["deadline"] < today.isoformat():
+                continue
+        elif (today - date.fromisoformat(it["date"])).days > POST_TTL_DAYS:
+            continue
+        keep.append(it)
+    if not keep and not any(i.get("posted") for i in final):
+        return 0
+    norm = lambda u: re.sub(r"^https?://(?:www\.)?", "", (u or "").strip().rstrip("/"))
+    owned = {norm(i["officialUrl"]) for i in keep if i.get("officialUrl")}
+    dup = [i for i in final if not i.get("posted")
+           and owned & ({norm(i.get("url")), norm(i.get("officialUrl"))} - {""})]
+    if dup:
+        log(f"직접 등록과 같은 원문 크롤 카드 {len(dup)}건 접음 — " + "; ".join(i["title"][:20] for i in dup))
+    final[:] = [i for i in final if i not in dup and not i.get("posted")] + keep
+    log(f"직접 등록 공고 {len(keep)}건 게시" + ("" if ok else " (수신 실패 — 어제 게시분 승계)"))
+    return len(keep)
+
 def track_deadline_misses(final):
     miss_path = os.path.join(BASE, "data", "deadline_misses.json")
     prev = {}
@@ -3341,6 +3414,7 @@ def run(force_all=False):
     n_unclass = sum(1 for it in final if it["tier"] == "미분류")
     if n_unclass:
         log(f"미분류 큐: {n_unclass}건 — {'; '.join(it['title'][:24] for it in final if it['tier'] == '미분류')}")
+    _merge_posts(final, prev_items, today)
     _apply_overrides(final, verbose=True)
     final.sort(key=lambda x: (x.get("date") or x["firstSeen"]), reverse=True)
 

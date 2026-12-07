@@ -9,6 +9,7 @@ const TODAY = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 const PORTAL_RE = /artinfokorea|artmore|hibrain|jobkorea|saramin|albamon|cleaneye|work\.go\.kr\/portal/i;
 // 카드/모달에 보여줄 출처: 포털이면 감추고, 기관 원문이 있으면 그 도메인, 그마저 없으면 빈값
 function sourceLabel(j) {
+  if (j.posted) return "포디엄 직접 등록";   // 게시자가 포디엄에 직접 올린 공고 (2026-12-07)
   if (j.source && !PORTAL_RE.test(j.source)) return j.source;
   if (j.officialUrl && !PORTAL_RE.test(j.officialUrl)) {
     try { return new URL(j.officialUrl).host.replace(/^www\./, ""); } catch (e) { return ""; }
@@ -21,7 +22,7 @@ const CAT2BAND = {
   "객원/대타": "객원·대체", "단원모집": "단원", "반주": "반주",
   "행사연주": "행사연주", "강사/레슨": "강사·레슨", "지휘/음악감독": "지휘"
 };
-const KIND2BAND = { "단원": "단원", "객원·대체": "객원·대체", "반주": "반주", "솔리스트": "솔리스트", "지휘": "지휘", "강사": "강사·레슨", "교원": "교원", "교수": "교수", "직원": "직원·스태프", "기타": "기타" };
+const KIND2BAND = { "행사연주": "행사연주", "단원": "단원", "객원·대체": "객원·대체", "반주": "반주", "솔리스트": "솔리스트", "지휘": "지휘", "강사": "강사·레슨", "교원": "교원", "교수": "교수", "직원": "직원·스태프", "기타": "기타" };
 
 const OFFICIAL_ITEMS = ((window.CRAWLED && window.CRAWLED.items) || []).map(j => ({
   key: "o" + j.id, src: "공식", type: "구인",
@@ -40,7 +41,8 @@ const OFFICIAL_ITEMS = ((window.CRAWLED && window.CRAWLED.items) || []).map(j =>
   auditionDate: j.auditionDate, rehearsal: j.rehearsal, concertDate: j.concertDate, program: j.program,
   positions: j.positions, recruitSummary: j.recruitSummary, bodyExcerpt: j.bodyExcerpt,
   denomination: j.denomination, documents: j.documents,
-  applyEmail: j.applyEmail, applyPhone: j.applyPhone,
+  applyEmail: j.applyEmail, applyPhone: j.applyPhone, applyChat: j.applyChat,
+  posted: j.posted,
   // ★ 여기는 화이트리스트다 — 크롤러가 새 필드를 채워도 이 줄에 없으면 화면까지 오지 못한다.
   //   조건 항목(급여·근무기간·공연조건…)과 위치를 만들어 두고도 카드가 그대로였던 이유가
   //   이것이다 (2026-08-09). 크롤러에 필드를 늘리면 반드시 여기도 같이 늘릴 것.
@@ -649,6 +651,12 @@ function openOfficial(key) {
   if (officialOk) {
     act.textContent = "공식 공고 페이지 바로가기 ↗";
     act.href = j.officialUrl;
+  } else if (j.posted) {
+    // 직접 등록 공고 — staticgen._apply 와 같은 순서(이메일 → 전화 → 오픈채팅). 같이 고칠 것.
+    if (j.applyEmail) { act.textContent = "이메일로 지원 ✉"; act.href = `mailto:${j.applyEmail}`; }
+    else if (j.applyPhone) { act.textContent = `전화 연락 ☎ ${j.applyPhone}`; act.href = `tel:${j.applyPhone.replace(/-/g, "")}`; }
+    else if (j.applyChat) { act.textContent = "오픈채팅으로 문의 ↗"; act.href = j.applyChat; }
+    else act.style.display = "none";
   } else if (isAggregator) {
     // 포털 직접게시글 — 포털로 보내지 않고 연락처로 지원
     if (j.applyEmail) {

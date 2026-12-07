@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 검색엔진에 노출하지 않는다. 열쇠로 막혀 있지만 목록에 뜰 이유가 없다. -->
 <meta name="robots" content="noindex, nofollow">
-<title>피드백 수신함 — 포디엄</title>
+<title>관리자 — 포디엄</title>
 <link rel="stylesheet" href="css/style.css?v=16">
 <style>
   .adm { max-width: 720px; margin: 0 auto; padding: 28px var(--gutter, 24px) 80px; }
@@ -34,6 +34,16 @@
   <div id="diagout" style="font-size:.85rem;opacity:.75;margin:-8px 0 16px"></div>
 
   <div id="out"><div class="empty">열쇠를 넣고 <b>열기</b>를 누르세요.</div></div>
+
+  <h1 style="margin-top:36px">공고 승인</h1>
+  <p style="font-size:.85rem;opacity:.75;margin:-6px 0 12px">
+    '공고 올리기'로 들어온 신청입니다. <b>게재</b>를 누르면 다음 크롤(매일 18시)에 목록에 올라갑니다.
+    마감일이 지나거나(없으면 게재 후 60일) <b>내림</b>을 누르면 빠집니다.</p>
+  <div class="key-row" style="margin-bottom:10px">
+    <button id="jp-load">대기 목록</button>
+    <button id="jp-load-all">전체</button>
+  </div>
+  <div id="jp-out"><div class="empty">열쇠를 넣고 <b>대기 목록</b>을 누르세요.</div></div>
 
   <h1 style="margin-top:36px">프로필 승인</h1>
   <p style="font-size:.85rem;opacity:.75;margin:-6px 0 12px">
@@ -221,6 +231,62 @@ $("#ct-out").addEventListener("click", async (e) => {
     ctLoad();
   } catch { alert("서버에 닿지 못했습니다."); btn.disabled = false; }
 });
+
+// --- 공고 승인 (2026-12-07) — 공고 올리기 폼의 접수분. feedback/src/posts.js 참고 ---
+const JP_LABEL = { pending: "대기", approved: "게재 중", rejected: "보류", closed: "내림" };
+const JP_ROWS = [["구분", p => p.tier + (p.obri ? " · 교회" : "")], ["유형", p => p.kind],
+  ["악기", p => (p.instDetails || []).join(", ")], ["페이", p => p.pay], ["마감", p => p.deadline || "충원 시"],
+  ["근무 시간", p => p.workHours], ["연주일", p => p.concertDate], ["리허설", p => p.rehearsal],
+  ["모집", p => p.personnel], ["담당 업무", p => p.duty], ["근무 기간", p => p.workPeriod],
+  ["주소", p => p.addr], ["자격", p => p.qualification], ["프로그램", p => p.program],
+  ["연락", p => [p.phone, p.email, p.chatLink, p.officialUrl].filter(Boolean).join(" · ")]];
+function jpRender(items) {
+  const box = $("#jp-out");
+  if (!items.length) { box.innerHTML = '<div class="empty">해당하는 공고가 없습니다.</div>'; return; }
+  box.innerHTML = items.map(p => `
+    <div class="fb-item ${p.status === "pending" ? "unread" : ""}" data-id="${esc(p.id)}">
+      <div class="meta"><span>${esc(p.at || "").slice(0, 16).replace("T", " ")}</span>
+        <span>${esc(JP_LABEL[p.status] || p.status)}</span>
+        ${p.tg && p.tg !== "ok" ? `<span style="color:#b00">알림 ${esc(p.tg)}</span>` : ""}</div>
+      <div style="margin:2px 0 6px"><b>${esc(p.title)}</b><br>${esc(p.org)} · ${esc(p.region)}</div>
+      <div style="font-size:.85rem;line-height:1.6">${JP_ROWS.map(([k, f]) => f(p) ? `<div><span style="opacity:.6">${k}</span> ${esc(f(p))}</div>` : "").join("")}</div>
+      ${p.body ? `<div class="body" style="font-size:.85rem;margin-top:6px;opacity:.85">${esc(p.body)}</div>` : ""}
+      <div class="act" style="display:flex;gap:6px;flex-wrap:wrap">
+        ${p.status !== "approved" ? '<button data-act="approved">게재</button>' : '<button data-act="closed">내림</button>'}
+        ${p.status === "pending" ? '<button data-act="rejected">보류</button>' : ""}
+        <button data-act="delete" style="color:#8c2f2f">삭제</button>
+      </div>
+    </div>`).join("");
+}
+async function jpLoad(status) {
+  const box = $("#jp-out");
+  if (!$("#key").value.trim()) { box.innerHTML = '<div class="empty">열쇠를 먼저 넣어 주세요.</div>'; return; }
+  box.innerHTML = '<div class="empty">불러오는 중…</div>';
+  try {
+    const q = status ? `?status=${status}` : "";
+    const d = await (await fetch(`${API}/api/post/admin${q}`, { headers: hdr() })).json();
+    if (!d.ok) { box.innerHTML = `<div class="empty">${esc(d.error || "실패")}</div>`; return; }
+    jpRender(d.items || []);
+  } catch { box.innerHTML = '<div class="empty">서버에 닿지 못했습니다.</div>'; }
+}
+$("#jp-out").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const id = btn.closest("[data-id]").getAttribute("data-id");
+  const act = btn.getAttribute("data-act");
+  if (act === "delete" && !confirm("이 공고 신청을 지울까요? 되돌릴 수 없습니다.")) return;
+  btn.disabled = true;
+  const url = act === "delete" ? "/api/post/admin/delete" : "/api/post/admin";
+  const body = act === "delete" ? { id } : { id, status: act };
+  try {
+    const d = await (await fetch(API + url, { method: "POST",
+      headers: { ...hdr(), "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
+    if (!d.ok) { alert(d.error || "실패"); btn.disabled = false; return; }
+    jpLoad(btn.closest("#jp-out").dataset.status || "pending");
+  } catch { alert("서버에 닿지 못했습니다."); btn.disabled = false; }
+});
+$("#jp-load").addEventListener("click", () => { $("#jp-out").dataset.status = "pending"; jpLoad("pending"); });
+$("#jp-load-all").addEventListener("click", () => { $("#jp-out").dataset.status = ""; jpLoad(""); });
 
 $("#ct-load").addEventListener("click", ctLoad);
 

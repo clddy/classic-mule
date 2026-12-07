@@ -63,6 +63,18 @@ def _status(j, today):
 def _apply(j):
     """상세 페이지의 지원 경로 — (라벨, href|None). 포털로는 절대 내보내지 않는다."""
     ou = j.get("officialUrl")
+    # 직접 등록 공고 (2026-12-07): 게시자가 준 공고 링크 → 이메일 → 전화 → 오픈채팅 순.
+    # 수집 주소(url)는 우리 사이트 딥링크라 '공고 보러가기'로 내보내면 제자리 돌기다.
+    if j.get("posted"):
+        if ou and not PORTAL_RE.search(ou):
+            return "공식 공고 페이지 바로가기 ↗", ou
+        if j.get("applyEmail"):
+            return "이메일로 지원 ✉", f"mailto:{j['applyEmail']}"
+        if j.get("applyPhone"):
+            return f"전화 연락 ☎ {j['applyPhone']}", "tel:" + re.sub(r"-", "", j["applyPhone"])
+        if j.get("applyChat"):
+            return "오픈채팅으로 문의 ↗", j["applyChat"]
+        return None, None
     # 목록으로 가는 링크는 아예 내보내지 않는다 (2026-08-26 사용자 지시 — 라벨을 정직하게
     # 바꿔 봤지만 "목록 링크는 없는 게 나아"). 상세를 못 찾은 공고는 연락처 지원으로 보낸다.
     if ou and not PORTAL_RE.search(ou) and not j.get("originIsList"):
@@ -240,7 +252,7 @@ _PAY_UNIT = [(r"시급|시간\s*당", "HOUR"), (r"일당|일\s*급", "DAY"),
 _EMP = {"교수": "PART_TIME", "강사": "PART_TIME", "단원": "PART_TIME",
         "객원·대체": "TEMPORARY", "직원": "FULL_TIME", "교원": "CONTRACTOR",
         "반주": "PART_TIME", "지휘": "PART_TIME", "솔리스트": "TEMPORARY",
-        "기타": "OTHER"}
+        "행사연주": "TEMPORARY", "기타": "OTHER"}
 
 
 def _base_salary(j):

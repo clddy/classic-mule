@@ -841,3 +841,8 @@ details[open] > .filter-summary::after { content: " −"; }
 .pf-count { display:block; margin-top:4px; font-size:0.78rem; color:#8a8175; text-align:right; }
 .pf-check { display:flex; gap:8px; align-items:flex-start; margin:18px 0; font-size:0.88rem; line-height:1.6; }
 .pf-check input { width:auto; margin-top:3px; }
+
+/* 공고 올리기 v3 (2026-12-07) */
+.ws-sub { font-size: 0.78rem; color: var(--ink-soft); }
+#w-insts .chip { font-size: 0.8rem; padding: 5px 10px; }
+.form-field > .hint { display: block; font-size: 0.76rem; color: var(--ink-soft); margin-top: 4px; }
