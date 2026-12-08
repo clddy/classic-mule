@@ -239,7 +239,10 @@ function statusOf(j) {
   // 라벨은 '접수중'으로 합류 — '상시모집' 배지 폐기 (2026-08-26 사용자 지시:
   // 상시 판정은 관행 문구에 잘 속고, 방문자에게 중요한 건 '지금 지원 가능한가'뿐이다)
   if (j.deadlineText === "상시" || (j.obri && !base)) {
-    return { key: "접수중", label: "접수중", cls: "dd-open", dday: 9000 };
+    // 정렬은 마감일 기준이다 — 공고에 날짜가 적혀 있으면 배지는 '접수중'으로 두되 순서는 그 날짜로 잡는다.
+    // 교회 공고가 날짜가 있어도 맨 밑(9000)으로 몰려 있었다 (2026-12-08 사용자 지시).
+    const d = base ? Math.round((new Date(base) - new Date(TODAY)) / 86400000) : -1;
+    return { key: "접수중", label: "접수중", cls: "dd-open", dday: d >= 0 ? d : 9000 };
   }
   if (!base) {
     const cn = concertNum(j);                       // 연주일(YYYYMMDD 정수) — 없으면 Infinity
