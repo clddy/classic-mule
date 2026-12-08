@@ -3381,6 +3381,13 @@ def run(force_all=False):
         # 있으므로 되돌린다 ('성명 - 제출서류명 으로 제출' → '서울시립교향악단', L4#42 2026-09-24).
         if org_looks_junk(it.get("org")) and it.get("orgBoard"):
             it["org"], it["orgBoard"] = it["orgBoard"], None
+        # 지역이 '기타'로 남았는데 주소가 있으면 주소가 답이다. 주소로 지역을 고치는 단계는 본문을
+        # 새로 읽은 회차(enrich)에만 있어서, 승계·건너뛴 공고는 이름만으로 정한 '기타'에 머물렀다
+        # ('한양대학교' + 서울 성동구 주소 → 기타, 2026-12-08). 화면엔 '그 외' 지역 칩도 없앴다.
+        if it.get("region") in (None, "", "기타") and it.get("addr"):
+            _rg = region_from(it["addr"])
+            if _rg != "기타":
+                it["region"] = _rg
         it["obri"] = is_obri(it["title"], it.get("org", ""))
         # 제목 정리도 순수 함수 — 압축 규칙(compact_title)을 승계 항목에 최신 로직으로 재적용
         it["title"] = compact_title(music_only_title(it["title"]))
@@ -3425,6 +3432,10 @@ def run(force_all=False):
         log(f"레슨 홍보 글 {len(_promo)}건 제외 — " + "; ".join(it["title"][:24] for it in _promo[:4]))
     if _item_report:
         log("다과목 제목 정리 — 애매해서 남긴 종목: " + ", ".join(sorted(set(_item_report))))
+    # 지역 미상 — 화면엔 '그 외' 지역 칩이 없어 지역으로 거르면 안 보인다. 생기면 규칙을 고칠 재료.
+    _noreg = [it for it in final if it.get("region") in (None, "", "기타")]
+    if _noreg:
+        log(f"지역 미상 {len(_noreg)}건 — " + "; ".join(f"{it.get('org','')}|{it['title'][:20]}" for it in _noreg[:6]))
     # 청소년 단원 페이 판정 (2026-12-07 사용자 결정) — 원문 보관층이 다 찬 이 시점에서 본다.
     # 페이 명시 → 싣는다(근거는 youthPay 에), 무급 명시·말 없음 → 내린다. 첫 회차에 첨부를 아직
     # 못 받았으면 '말 없음'으로 내려가고, 원문 보관 패스가 첨부를 채운 다음 회차에 다시 판정된다.
