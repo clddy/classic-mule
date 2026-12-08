@@ -54,3 +54,4 @@ data/l4_state.json
 
 # 월말 커버리지 브리핑 상태 (지난달 비교용, 로컬 전용)
 data/coverage_brief_state.json
+data/music_check.json

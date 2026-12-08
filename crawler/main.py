@@ -14,7 +14,7 @@ from common import (new_session, get, relevant, extract_deadline, priority_deadl
                     region_from, EXCLUDE, compact_title, music_only_title, body_text, valid_addr,
                     insts_from_recruit_text, tls_blocked, curl_get, extract_fields, extract_contact, strip_navi,
                     extract_email, DECLARED_TOTALS, addr_from_text, pay_from_table_ref,
-                    program_table)
+                    program_table, music_in_bundle)
 from sources import SOURCES, BOARD_STATS
 from institutions import INSTITUTIONS
 from common import item_id
@@ -1526,6 +1526,108 @@ def _origin_check(s, item, ry):
             item["deadline"] = dl
             item["deadlineFrom"] = "origin"
 
+# ---------- 묶음 강사 공고 — 원문·첨부의 모집분야로 음악 여부 판정 (2026-12-09, 작업 C) ----------
+# 범용 파서는 제목에 음악이 없어도 '강사 모집' 꼴이면 musicCheck 로 넘긴다(common.music_bundle_candidate).
+# 여기서 공고를 열어 모집분야 구획에 음악 종목이 있을 때만 싣는다. 판정은 URL 별로 data/music_check.json 에
+# 남겨 같은 공고를 매일 다시 열지 않는다(공고 본문이 나중에 바뀌는 일은 드물다). 못 연 공고는 남기지 않고 다음 회차에.
+BUNDLE_CACHE = os.path.join(BASE, "data", "music_check.json")
+BUNDLE_BUDGET = 40          # 회차당 새로 여는 공고 수 — 한 건에 원문+첨부로 2~5초
+_bundle = {"cache": None, "budget": BUNDLE_BUDGET, "kept": [], "dropped": 0, "deferred": 0, "new": 0}
+
+
+def _bundle_cache():
+    if _bundle["cache"] is None:
+        try:
+            with open(BUNDLE_CACHE, encoding="utf-8") as f:
+                _bundle["cache"] = json.load(f)
+        except Exception:
+            _bundle["cache"] = {}
+    return _bundle["cache"]
+
+
+def _read_bundle(s, item):
+    """공고 본문 + 첨부(최대 6개) 텍스트. 못 열면 None. 읽은 것은 원문 보관층에도 넣는다(악기 추출이 그 위에서 돈다)."""
+    try:
+        r = get(s, item["url"])
+        if r.status_code != 200:
+            return None
+    except Exception:
+        return None
+    soup = BeautifulSoup(r.text, "lxml")
+    strip_navi(soup)
+    page = body_text(r.text)
+    rawstore.stash(item.get("id"), "page", page, url=item.get("url"), title=item.get("title"))
+    texts, seen = [], set()
+    for furl, fname in find_attachments(soup, r.url):
+        if furl in seen:
+            continue
+        seen.add(furl)
+        try:
+            fr = s.get(furl, timeout=40, verify=False, headers={"Referer": item["url"]})
+            if fr.status_code != 200 or not (200 < len(fr.content) < 40_000_000):
+                continue
+            cd = fr.headers.get("Content-Disposition", "")
+            m = re.search(r"filename\*?=(?:UTF-8'')?\"?([^\";]+)", cd)
+            name = m.group(1) if m else (fname or furl)
+            atext = attach.extract_any(name, fr.content)
+            if atext:
+                rawstore.stash(item.get("id"), "attach", atext, name=name)
+                texts.append(atext)
+        except Exception:
+            continue
+        if len(seen) >= 6:
+            break
+    return "\n".join(texts + [page])
+
+
+def _check_bundles(s, raw, today):
+    """musicCheck 항목을 원문·첨부로 가른다 → 음악 종목이 있으면 남기고(bundleMusic) 없으면 뺀다."""
+    if not any(it.get("musicCheck") for it in raw):
+        return raw
+    cache = _bundle_cache()
+    out = []
+    for it in raw:
+        if not it.pop("musicCheck", None):
+            out.append(it)
+            continue
+        if _LIST_URL.search(it["url"]):       # 글이 아니라 게시판 목록을 가리키는 항목(옛 충남 방과후 게시판) — 열 것이 없다
+            _bundle["dropped"] += 1
+            continue
+        c = cache.get(it["url"])
+        if c is None:
+            if _bundle["budget"] <= 0:
+                _bundle["deferred"] += 1
+                continue
+            _bundle["budget"] -= 1
+            text = _read_bundle(s, it)
+            if text is None:
+                _bundle["deferred"] += 1
+                continue
+            c = cache[it["url"]] = {"hits": music_in_bundle(text, it["title"]), "title": it["title"][:60],
+                                    "d": today.isoformat()}
+            _bundle["new"] += 1
+        if c["hits"]:
+            it["bundleMusic"] = c["hits"]
+            _bundle["kept"].append(f"{it['title'][:40]} — {'·'.join(c['hits'][:6])}")
+            out.append(it)
+        else:
+            _bundle["dropped"] += 1
+    return out
+
+
+def _bundle_report():
+    if _bundle["cache"] is not None and _bundle["new"]:
+        cut = (date.today() - timedelta(days=200)).isoformat()      # 오래된 판정은 정리 — 게시판에서 내려간 지 오래다
+        keep = {u: v for u, v in _bundle["cache"].items() if v.get("d", "") >= cut}
+        with open(BUNDLE_CACHE, "w", encoding="utf-8") as f:
+            json.dump(keep, f, ensure_ascii=False, indent=0)
+    if _bundle["kept"] or _bundle["dropped"] or _bundle["deferred"]:
+        log(f"묶음 강사 공고: 음악 있음 {len(_bundle['kept'])} · 음악 없음 {_bundle['dropped']} · "
+            f"다음 회차로 {_bundle['deferred']} (새로 연 원문 {_bundle['new']})")
+        for k in _bundle["kept"][:15]:
+            log(f"  + {k}")
+
+
 def _music_from_origin(s, item):
     """대학 '전체 강사 초빙'(제목만 '○○대 강사 모집'이고 전공 미상): 원문(officialUrl)의
     첨부 '채용 교과목표'(HWP/XLSX)를 열어 음악 관련 전공을 추출한다.
@@ -2948,6 +3050,7 @@ def run(force_all=False):
         try:
             DECLARED_TOTALS.pop(src["id"], None)   # 지난 회차 값이 남아 오판하지 않도록
             raw = src["fn"](s)
+            raw = _check_bundles(s, raw, today)    # 묶음 강사 공고 — 원문·첨부로 음악 여부 판정 (작업 C)
             kept = []
             # 왜 걸러졌는지를 센다 — 헬스체크가 '수집 0건'을 보고 분류기 고장인지
             # 만료 공고뿐인지 가릴 수 있게 (2026-08-26). 짐작 대신 사실을 넘긴다.
@@ -3148,6 +3251,7 @@ def run(force_all=False):
             log(f"FAIL {src['name']}: {type(e).__name__}: {str(e)[:120]}"
                 + (f" — 이전 {len(carried)}건 승계" if carried else ""))
             traceback.print_exc()
+    _bundle_report()    # 묶음 강사 공고 판정 요약 + 판정 캐시 저장 (작업 C)
 
     # id 중복 제거 → canonical dedup → firstSeen
     seen, uniq = set(), []

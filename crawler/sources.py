@@ -2,7 +2,7 @@
 import os, re, json
 from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
-from common import get, make_item, find_date, relevant, region_from, DATE_PAT, norm_date
+from common import get, make_item, find_date, relevant, region_from, DATE_PAT, norm_date, music_bundle_candidate
 
 def _soup(r):
     return BeautifulSoup(r.text, "lxml")
@@ -1290,8 +1290,12 @@ def _make_generic_parser(entry):
             if not _GENERIC_PAT.search(t):
                 continue
             n_posts += 1
+            bundle = False
             if not music_pat.search(t):
-                continue
+                # 묶음 강사 공고(제목엔 음악이 없고 모집분야 표에만 있다) — 후보로 남기고 main 이 원문·첨부로 가른다 (작업 C)
+                if entry.get("title_pat") or entry.get("strict") or not music_bundle_candidate(t):
+                    continue
+                bundle = True
             href = (a.get("href") or "").strip()
             if not href or href.startswith(("javascript", "#", "mailto")):
                 # 새올(표준 지자체 게시판) 등: 실제 permalink가 data-action에 있음
@@ -1321,10 +1325,13 @@ def _make_generic_parser(entry):
                     if not href:
                         continue
             seen.add(t)
-            items.append(make_item(entry["name"], entry["region"],
-                                   urlparse(board_url).netloc.removeprefix("www."),
-                                   t, re.sub(r";jsessionid=[^?#/]*", "", urljoin(board_url, href), flags=re.I),
-                                   date=_row_date(a)))
+            it = make_item(entry["name"], entry["region"],
+                           urlparse(board_url).netloc.removeprefix("www."),
+                           t, re.sub(r";jsessionid=[^?#/]*", "", urljoin(board_url, href), flags=re.I),
+                           date=_row_date(a))
+            if bundle:
+                it["musicCheck"] = True
+            items.append(it)
         # 제목에 앵커가 없고 행 전체가 링크인 게시판 — <tr onclick="pageviewform('5587')"><td><span>제목</span>
         # (홍성군청소년복지재단, 2026-12-08). 제목 칸은 class 에 title 이 든 칸, 없으면 가장 긴 칸의 첫 덩어리.
         # 행 클릭을 jQuery 로 묶은 게시판도 — <tr data-idx="1758"> (김해·군포). jslink.resolve_row 가 처리기를 찾는다.
@@ -1348,17 +1355,24 @@ def _make_generic_parser(entry):
             if not _GENERIC_PAT.search(t):
                 continue
             n_posts += 1
+            bundle = False
             if not music_pat.search(t):
-                continue
+                # 묶음 강사 공고(제목엔 음악이 없고 모집분야 표에만 있다) — 후보로 남기고 main 이 원문·첨부로 가른다 (작업 C)
+                if entry.get("title_pat") or entry.get("strict") or not music_bundle_candidate(t):
+                    continue
+                bundle = True
             import jslink
             href = (jslink.resolve(s, soup, tr, board_url, t, list_titles) if tr.get("onclick")
                     else jslink.resolve_row(s, soup, tr, board_url, t, list_titles))
             if not href:
                 continue
             seen.add(t)
-            items.append(make_item(entry["name"], entry["region"],
-                                   urlparse(board_url).netloc.removeprefix("www."),
-                                   t, href, date=_row_date(cell)))
+            it = make_item(entry["name"], entry["region"],
+                           urlparse(board_url).netloc.removeprefix("www."),
+                           t, href, date=_row_date(cell))
+            if bundle:
+                it["musicCheck"] = True
+            items.append(it)
         BOARD_STATS["g_" + entry["id"]] = {"links": n_links, "posts": n_posts, "newest": _board_newest(soup.get_text(" "))}
         return items
     return parse
