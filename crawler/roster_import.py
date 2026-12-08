@@ -498,6 +498,70 @@ def fetch_ordin():
     return out
 
 
+# ---------- 청소년재단 (국가법령정보센터 현행 자치법규 — 설립·운영 조례) ----------
+# 청소년재단은 지자체 출연기관이라 전부 '설립 및 운영 조례'가 있다 → 조례명이 전수 명단이다(키 불필요, 2026-12-08).
+# 청소년수련시설 표준데이터는 지자체가 등록한 시설만 모여 재단이 빠졌다 — 수정유스센터 공고를 놓친
+# 성남시청소년청년재단이 거기 없었다. 클린아이(지방공공기관 공시)는 robots.txt 가 전부 막아 쓰지 않는다.
+_YF_TERMS = ["청소년재단", "청소년청년재단", "청소년육성재단", "청소년미래재단", "여성청소년재단",
+             "청소년 재단", "청소년 복지재단", "청소년교육"]
+_YF_LAW = re.compile(r"청소년.{0,8}재단")
+# 홈페이지 — 페이지 <title> 로 재단 이름을 확인한 것만 (2026-12-08). 못 찾은 곳(포천·청양·사천)은 비워 둔다.
+_YF_HOME = {"성남시청소년청년재단": "https://www.snyouth.or.kr/", "고양시청소년재단": "https://www.gcyf.or.kr/",
+            "과천시청소년재단": "https://www.gc1318.or.kr/", "광명시청소년재단": "https://gmyouth.or.kr/",
+            "구리시청소년재단": "https://www.guriyouth.go.kr/", "김포시청소년재단": "https://www.fgy.or.kr/",
+            "의왕시청소년재단": "https://www.uyf.or.kr/", "이천시청소년재단": "http://www.icfyouth.or.kr/",
+            "평택시청소년재단": "https://www.pyf.or.kr/", "화성시여성가족청소년재단": "https://www.hswf.or.kr/",
+            "포항시청소년재단": "https://www.phyf.or.kr/", "인천 연수구청소년재단": "https://www.yeonsuy.or.kr/",
+            "당진시청소년재단": "https://www.djyouth.or.kr/", "예산군청소년복지재단": "http://www.yesanyouth.or.kr/",
+            "홍성군청소년복지재단": "https://www.hsywf.or.kr/", "전라남도청소년미래재단": "https://www.jnyouth.or.kr/"}
+
+
+def _yf_norm(k):
+    """'부천시여성청소년재단' ↔ '부천여성청소년재단', '대구광역시북구…' ↔ '대구북구…' 를 같은 것으로 본다."""
+    k = re.sub(r"(특별|광역)시", "", k)
+    return re.sub(r"^([가-힣]{2,3}?)(?:시|군)(?=(?:청소년|여성|복지))", r"\1", k)
+
+
+def fetch_youth_found():
+    import requests, html as _h, time
+    s = requests.Session()
+    s.headers["User-Agent"] = "Mozilla/5.0"
+    laws = {}
+    for q in _YF_TERMS:
+        pg = 1
+        while True:
+            t = s.get("https://www.law.go.kr/LSW/ordinSc.do", timeout=60,
+                      params={"menuId": 3, "subMenuId": 27, "tabMenuId": 139, "query": q, "outmax": 200, "pg": pg}).text
+            got = 0
+            for r in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S):
+                c = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _h.unescape(x))).strip()
+                     for x in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)]
+                if len(c) >= 5 and c[0].isdigit():
+                    got += 1
+                    if c[3] == "조례" and _YF_LAW.search(c[2]):
+                        laws[(c[1], c[2])] = 1
+            if got < 200:
+                break
+            pg += 1
+            time.sleep(0.5)
+    rows = load_rows()
+    ex = {_yf_norm(coverage.join_key(r[0])) for r in rows if r and not r[0].startswith("#") and len(r) > 1}
+    out = []
+    for gov, law in laws:
+        body = re.split(r"\s*(?:설립|설치|운영)", law)[0]
+        body = re.sub(r"^재단법인\s*", "", body).replace(" ", "")
+        g = gov.replace("(구)", "").split(" ")
+        if len(g) == 2 and g[0].endswith("광역시"):          # 광역시 자치구 — '인천 연수구청소년재단'
+            short = g[0][:2]
+            body = f"{short} " + re.sub(r"^" + g[0], "", body)
+        if _yf_norm(coverage.join_key(body)) in ex:
+            continue
+        reg = region_of(gov.replace("(구)", "")) or ("광주·전남" if "전라남도" in gov else "")
+        out.append({"name": body, "cat": "청소년", "sub": "청소년재단", "region": reg,
+                    "home": _YF_HOME.get(body, ""), "note": f"출처: 자치법규 '{law}'({gov})"})
+    return out
+
+
 IMPORTERS = {"rcis": ("문화기반시설 총람(문체부·지역문화통합정보시스템)", fetch_rcis),
              "arte": ("꿈의 오케스트라 거점기관 현황(한국문화예술교육진흥원, 2026)", fetch_arte),
              "neis": ("예술중·고(교육부 NEIS 학교기본정보)", fetch_neis_arts),
@@ -506,9 +570,10 @@ IMPORTERS = {"rcis": ("문화기반시설 총람(문체부·지역문화통합�
              "corp": ("문화예술법인 조회서비스(행정안전부·지자체 인허가)", fetch_corp),
              "major": ("대학별 학과정보(한국대학교육협의회)", fetch_major),
              "lgov": ("지방자치단체 누리집 목록(행정안전부)", fetch_lgov),
-             "ordin": ("공립 예술단 설치·운영 조례(국가법령정보센터 현행 자치법규)", fetch_ordin)}
+             "ordin": ("공립 예술단 설치·운영 조례(국가법령정보센터 현행 자치법규)", fetch_ordin),
+             "yfound": ("청소년재단 설립·운영 조례(국가법령정보센터 현행 자치법규)", fetch_youth_found)}
 # 공용 플랫폼 도메인(gseek.kr·edu.eumseong.go.kr 등)을 여러 기관이 같이 써서 도메인 판정이 다른 기관을 '이미 있음'으로 삼킨다
-KEY_ONLY = {"arte", "youth", "lifelong", "corp", "major", "lgov", "ordin"}
+KEY_ONLY = {"arte", "youth", "lifelong", "corp", "major", "lgov", "ordin", "yfound"}
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else ""

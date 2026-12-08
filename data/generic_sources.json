@@ -2882,5 +2882,144 @@
   "board_label": "채용공고",
   "needs_js": false,
   "note": "2026-12-08 핵심 연결 6단계 — http 로는 통신사 안내 페이지, https 정상. 첫 화면 인트로 → /main 메뉴"
+ },
+ {
+  "id": "i_snyouthorkr",
+  "name": "성남시청소년청년재단",
+  "region": "경기",
+  "board_url": "https://www.snyouth.or.kr/fmcs/293",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_gcyforkr",
+  "name": "고양시청소년재단",
+  "region": "경기",
+  "board_url": "https://www.gcyf.or.kr/gcyf/bbs/board.php?bo_table=recruitment",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_gc1318orkr",
+  "name": "과천시청소년재단",
+  "region": "경기",
+  "board_url": "https://www.gc1318.or.kr/community_02.html",
+  "board_label": "채용정보",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_gmyouthorkr",
+  "name": "광명시청소년재단",
+  "region": "경기",
+  "board_url": "https://gmyouth.or.kr/www/selectBbsNttList.do?bbsNo=94&key=850",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_guriyouthgokr",
+  "name": "구리시청소년재단",
+  "region": "경기",
+  "board_url": "https://www.guriyouth.go.kr/www/178",
+  "board_label": "채용정보",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_uyforkr",
+  "name": "의왕시청소년재단",
+  "region": "경기",
+  "board_url": "https://www.uyf.or.kr/main/60",
+  "board_label": "채용정보",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_icfyouthorkr",
+  "name": "이천시청소년재단",
+  "region": "경기",
+  "board_url": "http://www.icfyouth.or.kr/board/board.php?sp=recruit",
+  "board_label": "채용정보",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_pyforkr",
+  "name": "평택시청소년재단",
+  "region": "경기",
+  "board_url": "https://www.pyf.or.kr/web/lay1/bbs/S1T42C287/A/3/list.do",
+  "board_label": "재단채용",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_pyforkr_f",
+  "name": "평택시청소년재단(시설 채용)",
+  "region": "경기",
+  "board_url": "https://www.pyf.or.kr/web/lay1/bbs/S1T42C45/A/78/list.do",
+  "board_label": "시설채용",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인 · 청소년문화의집 문화강좌 강사 모집은 이 '시설채용' 게시판에 올라온다"
+ },
+ {
+  "id": "i_hswforkr",
+  "name": "화성시여성가족청소년재단",
+  "region": "경기",
+  "board_url": "https://www.hswf.or.kr/fmcs/453",
+  "board_label": "채용정보",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_phyforkr",
+  "name": "포항시청소년재단",
+  "region": "경북",
+  "board_url": "https://www.phyf.or.kr/notice/recruit",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_yeonsuyorkr",
+  "name": "인천 연수구청소년재단",
+  "region": "인천",
+  "board_url": "https://www.yeonsuy.or.kr/boards/recruitment",
+  "board_label": "채용안내",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_djyouthorkr",
+  "name": "당진시청소년재단",
+  "region": "충남",
+  "board_url": "https://www.djyouth.or.kr/board/DJ01/BOD_R/noticeList.do?sRoot=/foundation",
+  "board_label": "채용정보",
+  "needs_js": true,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인 · 목록이 JS 로 그려지고 글 링크는 boardGrid.move(번호) — 상세 주소를 view_tpl 로 조립",
+  "view_tpl": {
+   "re": "boardGrid\\.move\\((\\d+)",
+   "tpl": "/board/DJ01/BOD_R/noticeView.do?idx={0}&sRoot=/foundation"
+  }
+ },
+ {
+  "id": "i_jnyouthorkr",
+  "name": "전라남도청소년미래재단",
+  "region": "광주·전남",
+  "board_url": "https://www.jnyouth.or.kr/?sid=597",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — 조례 31곳 대조로 명부에 없던 재단을 넣고, 채용 게시판을 범용 파서로 글 주소까지 확인"
+ },
+ {
+  "id": "i_yesanyouthorkr",
+  "name": "예산군청소년복지재단",
+  "region": "충남",
+  "board_url": "http://www.yesanyouth.or.kr/main_sub/sub.php?folder_idx=6&folder_page_idx=84",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 청소년재단 전수 보수 — https 는 TLS 핸드셰이크 실패(파이썬·curl 모두), http 는 통신사(KT) 안내 페이지가 한 번 끼어든 뒤 통과된다"
  }
 ]
