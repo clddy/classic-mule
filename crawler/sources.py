@@ -993,6 +993,9 @@ def _make_generic_parser(entry):
         soup = BeautifulSoup(html, "lxml")
         items, seen = [], set()
         n_links = n_posts = 0
+        # 목록에 보이는 제목들 — jslink 가 조립 주소를 열었을 때 이것들이 같이 보이면 목록 페이지다
+        list_titles = [x.get_text(" ", strip=True) for x in soup.find_all(["a", "button", "td", "strong"])
+                       if 10 <= len(x.get_text(" ", strip=True)) <= 90 and _GENERIC_PAT.search(x.get_text(" ", strip=True))][:40]
         # href 없는 앵커도 본다 — 거제는 <a onclick="onview('405','D130')"> 로 href 자체가 없다
         # <button onclick="fn_search_detail('B0000…')"> 제목 버튼도 링크다 (강진군문화관광재단)
         for a in soup.find_all(["a", "button"]):
@@ -1028,7 +1031,7 @@ def _make_generic_parser(entry):
                     # 그 밖의 함수 호출(reg_view·onview·goView·pageviewform…) — 함수 정의에서 폼 제출을
                     # GET 주소로 조립하고, 열어서 제목이 보일 때만 쓴다 (crawler/jslink.py, 2026-12-08)
                     import jslink
-                    href = jslink.resolve(s, soup, a, board_url, t) or ""
+                    href = jslink.resolve(s, soup, a, board_url, t, list_titles) or ""
                     if not href:
                         continue
             seen.add(t)
@@ -1062,8 +1065,8 @@ def _make_generic_parser(entry):
             if not music_pat.search(t):
                 continue
             import jslink
-            href = (jslink.resolve(s, soup, tr, board_url, t) if tr.get("onclick")
-                    else jslink.resolve_row(s, soup, tr, board_url, t))
+            href = (jslink.resolve(s, soup, tr, board_url, t, list_titles) if tr.get("onclick")
+                    else jslink.resolve_row(s, soup, tr, board_url, t, list_titles))
             if not href:
                 continue
             seen.add(t)
@@ -1080,8 +1083,13 @@ if os.path.exists(_GS_PATH):
     try:
         with open(_GS_PATH, encoding="utf-8") as _f:
             for _e in json.load(_f):
-                SOURCES.append(S("g_" + _e["id"], _e["name"], _make_generic_parser(_e),
-                                 urlparse(_e["board_url"]).netloc, "B", "daily", (1, 4)))
+                _g = S("g_" + _e["id"], _e["name"], _make_generic_parser(_e),
+                       urlparse(_e["board_url"]).netloc, "B", "daily", (1, 4))
+                # 시청 도메인 아래 경로에 사는 재단(아산 culture.asan.go.kr, 영동 yd21.go.kr/ydft) — 커버리지가
+                # 도메인 전체가 아니라 이 경로 아래 기관만 잇도록 (coverage.compute, 2026-12-08)
+                if _e.get("cov_scope"):
+                    _g["scope"] = _e["cov_scope"]
+                SOURCES.append(_g)
     except Exception:
         pass
 

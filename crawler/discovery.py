@@ -102,16 +102,23 @@ NAV_PAT = re.compile(r"채용|인재|구인|모집공고|공지사항|공고|알
 ITEM_PAT = re.compile(r"모집|채용|공고|초빙|오디션|강사")
 EXCLUDE_NAV = re.compile(r"대관|입찰|결과|당첨|티켓|예매")
 
+# 마지막으로 연 페이지의 최종 주소(리디렉트·JS 이동 뒤) — 상대 링크는 이 주소 기준으로 풀어야 한다.
+# 원래 주소로 풀면 jjcf.or.kr(→ /main/inner.php)·아산·양양·영동 게시판이 전부 404 로 보였다 (2026-12-08).
+FINAL = {}
+
+
 def fetch(s, url, use_js=False):
     if use_js:
         try:
             from jsfetch import render
-            return render(url, wait_ms=2500)
+            html, FINAL[url] = render(url, wait_ms=2500, with_url=True)
+            return html
         except Exception:
             return ""
     try:
         r = s.get(url, timeout=12, verify=False)
         r.encoding = r.apparent_encoding if r.encoding in (None, "ISO-8859-1") else r.encoding
+        FINAL[url] = r.url
         return r.text if r.status_code == 200 else ""
     except Exception:
         return ""
@@ -170,16 +177,16 @@ def run():
             continue
 
         best = None
-        for score, board_url, label in board_candidates(html, home):
+        for score, board_url, label in board_candidates(html, FINAL.get(home, home)):
             bhtml = fetch(s, board_url)
             bjs = False
             if len(bhtml) < 3000:
                 bhtml = fetch(s, board_url, use_js=True)
                 bjs = True
-            items = extract_items(bhtml, board_url) if bhtml else []
+            items = extract_items(bhtml, FINAL.get(board_url, board_url)) if bhtml else []
             if not items and not bjs:  # 정적 0건 → JS 렌더 재시도 (saeol·재단 게시판 다수 JS)
                 bhtml2 = fetch(s, board_url, use_js=True)
-                items2 = extract_items(bhtml2, board_url) if bhtml2 else []
+                items2 = extract_items(bhtml2, FINAL.get(board_url, board_url)) if bhtml2 else []
                 if items2:
                     items, bjs = items2, True
             print(f"    [{label}] {board_url[:70]} → {len(items)}건")

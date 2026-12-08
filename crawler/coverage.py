@@ -131,8 +131,13 @@ def compute(sources, today_stats, today, archive_items=None):
     hist = _load_json(HIST, {})
     health = source_health(sources, today_stats, hist, today)
 
-    by_dom, cover_dom = {}, {}
+    by_dom, cover_dom, scoped = {}, {}, []
     for s in sources:
+        # scope 가 있는 소스는 도메인 전체가 아니라 그 경로 아래 기관만 잇는다 — 시청 도메인(.go.kr) 아래 경로에
+        # 사는 재단 게시판을 도메인으로 이으면 그 시 소속 기관 전부가 '직접 연결'로 세어진다 (2026-12-08)
+        if s.get("scope"):
+            scoped.append((s["scope"].lower().removeprefix("www.").rstrip("/"), s))
+            continue
         by_dom.setdefault(_base(_dom(s.get("domain"))), []).append(s)
         for d in s.get("covers") or []:
             cover_dom.setdefault(_base(_dom(d)), []).append(s)
@@ -177,6 +182,10 @@ def compute(sources, today_stats, today, archive_items=None):
         if man and man.get("sources"):
             linked = [src_by_id[i] for i in man["sources"] if i in src_by_id]
             how = "수동 연결"
+        if not linked and inst["home"] and scoped:
+            hp = _dom(inst["home"]) + (urlparse(inst["home"] if "://" in inst["home"] else "http://" + inst["home"]).path or "")
+            linked = [s for sc, s in scoped if hp.lower().startswith(sc)]
+            how = "도메인 경로"
         if not linked and inst["home"]:
             linked = by_dom.get(_base(_dom(inst["home"])), [])
             how = "도메인"

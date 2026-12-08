@@ -139,6 +139,15 @@ lessons/market/community.html은 리다이렉트 스텁 — 되살리지 말 것
     `<button onclick>` 제목(강진)·제목+본문 미리보기를 통째로 감싼 링크(남해, 안쪽 <strong> 을 제목으로)도 범용 파서가 받는다.
   - 함수가 사이트 전역 변수로 주소를 만들면(칠곡 `goTo.view` + `yh.siteCodeFull`) 소스 항목에 `view_tpl: {re, tpl}` 손 설정.
 - 명부 홈페이지에 `http` 가 빠진 행(`www.gangjin.or.kr`)은 discovery 후보에서 조용히 빠진다 — 돌릴 때 스킴을 붙일 것.
+- **상대 링크는 리디렉트 뒤의 최종 주소로 푼다** — `discovery.FINAL`·`jsfetch.render(with_url=True)`. 원래 주소로 풀어
+  전주(→/main/inner.php)·아산·양양·영동 게시판을 '404'로 잘못 보고했다(사용자가 브라우저로 열어 반박, 2026-12-08).
+  **'안 열린다'·'404'는 사람이 브라우저로 한 번 열어 보기 전엔 결론 내지 말 것** — 'http 전용(보안 연결 경고)' 사이트도 열린다.
+- **eGov `goSubMenuPage(...)` 메뉴는 `PageLink.do` POST 가 `forward:/cop/bbs/selectBoardList.do?bbsId=…` 로 넘긴다** —
+  POST 본문의 link 값이 진짜 게시판이고 GET 으로 바로 열린다(용인·김포청소년). 영주 `GoPage('comm2')` 는 gnuboard `bo_table=comm2`.
+- **시청 도메인 아래 경로에 사는 재단**(강남 gangnam.go.kr/office/gfac·아산 culture.asan.go.kr·영동 yd21.go.kr/ydft)은
+  소스 항목에 `cov_scope` 를 단다 — coverage 가 도메인 전체가 아니라 그 경로 아래 기관만 잇는다(시청 소속 기관 과다 연결 방지).
+- jslink 의 제목 대조는 **목록 페이지도 통과한다**(제목이 목록에도 있다) — 목록의 다른 제목이 셋 이상 같이 보이면 목록으로 본다
+  (평택청소년문화센터 `selectBoardList.do?nttId=` 가 목록을 돌려줬다). 둘까지는 상세의 이전글·다음글이라 허용.
 ## 버그 기록
 
 **고친 버그는 빠짐없이 `docs/BUGREPORT.md` 에 적는다** (2026-08-25 사용자 지시).

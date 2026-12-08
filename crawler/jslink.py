@@ -167,7 +167,7 @@ def _build(soup, page_url, params, args, body):
     return pu._replace(query=urlencode(q)).geturl()
 
 
-def resolve(s, soup, a, page_url, title=None):
+def resolve(s, soup, a, page_url, title=None, others=None):
     """앵커 → 검증된 상세 주소 | None."""
     call = _call_of(a)
     if not call:
@@ -185,11 +185,17 @@ def resolve(s, soup, a, page_url, title=None):
         url = _build(soup, page_url, params, _args(cm.group(2)), body)
     if not url or url.rstrip("/") == page_url.rstrip("/"):
         return None
-    return url if verify(s, url, title) else None
+    return url if verify(s, url, title, others) else None
 
 
-def verify(s, url, title):
-    """그 주소를 열어 글 제목이 보이는가 — 앞 10자(공백 무시)로 대조."""
+def _key(t):
+    return re.sub(r"\s+", "", re.sub(r"^(?:공지|\[[^\]]*\]|결과)\s*", "", t or ""))[:10]
+
+
+def verify(s, url, title, others=None):
+    """그 주소를 열어 글 제목이 보이는가 — 앞 10자(공백 무시)로 대조.
+    목록의 다른 제목이 셋 이상 같이 보이면 상세가 아니라 **목록 페이지**다 — 제목은 목록에도 있으니 대조만으론
+    못 가른다(평택청소년문화센터: 조립 주소가 selectBoardList.do?nttId=… 로 목록을 다시 돌려줬다, 2026-12-08)."""
     if not title:
         return True
     try:
@@ -198,18 +204,26 @@ def verify(s, url, title):
         return False
     if r.status_code != 200:
         return False
-    key = re.sub(r"\s+", "", re.sub(r"^(?:공지|\[[^\]]*\]|결과)\s*", "", title))[:10]
-    if key in re.sub(r"\s+", "", r.text):
-        return True
-    # 헤더의 charset 이 틀린 서버(경주 garts.kr) — 본문으로 다시 짐작해 본다
-    r.encoding = r.apparent_encoding
-    return key in re.sub(r"\s+", "", r.text)
+    key = _key(title)
+    text = re.sub(r"\s+", "", r.text)
+    if key not in text:
+        # 헤더의 charset 이 틀린 서버(경주 garts.kr) — 본문으로 다시 짐작해 본다
+        r.encoding = r.apparent_encoding
+        text = re.sub(r"\s+", "", r.text)
+        if key not in text:
+            return False
+    if others:
+        ks = {_key(o) for o in others if o and o != title} - {key}
+        # 상세에도 이전글·다음글 제목 두 개는 보인다 — 셋 이상일 때만 목록으로 본다
+        if sum(1 for k in ks if len(k) >= 6 and k in text) >= 3:
+            return False
+    return True
 
 
 _DATA_CALL = re.compile(r"\$\(\s*this\s*\)\s*\.\s*(?:data\(\s*['\"]([\w-]+)['\"]\s*\)|attr\(\s*['\"]data-([\w-]+)['\"]\s*\))")
 
 
-def resolve_row(s, soup, row, page_url, title=None):
+def resolve_row(s, soup, row, page_url, title=None, others=None):
     """행 클릭을 jQuery 로 묶은 게시판 — <tr data-idx="1758"> + `$("…tr").on("click", function(){ …
     $(this).data("idx") … submit })` (김해 ghct·군포 gunpocf, 2026-12-08). 스크립트에서 이 행의 data-* 를
     읽는 클릭 처리기를 찾아, `$(this).data("idx")` 자리에 행의 값을 넣고 _build 로 조립한다."""
@@ -237,6 +251,6 @@ def resolve_row(s, soup, row, page_url, title=None):
                 return "__d_" + k.replace("-", "_")
             body2 = _DATA_CALL.sub(sub, body)
             url = _build(soup, page_url, list(env), list(env.values()), body2)
-            if url and url.rstrip("/") != page_url.rstrip("/") and verify(s, url, title):
+            if url and url.rstrip("/") != page_url.rstrip("/") and verify(s, url, title, others):
                 return url
     return None
