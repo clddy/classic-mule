@@ -1364,5 +1364,15 @@
   "needs_js": true,
   "strict": true,
   "note": "2026-07-11 ba0c548 덮어쓰기로 유실됐다 48일 만에 복구 (2026-08-28)"
+ },
+ {
+  "id": "hsg_gosi",
+  "name": "횡성군청",
+  "region": "강원",
+  "board_url": "https://www.hsg.go.kr/www/selectBbsNttList.do?bbsNo=65&key=821",
+  "board_label": "고시공고",
+  "needs_js": false,
+  "strict": true,
+  "note": "2026-12-08 새올(eminwon.hsg.go.kr) 외부 접속 불가 — 홈페이지 고시공고 게시판으로 대신 받는다"
  }
 ]
