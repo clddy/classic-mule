@@ -912,6 +912,73 @@ def parse_jfac(s):
     return items
 
 
+# 다음 카페 게시판 (2026-12-08 사용자 지시 "카페까지 수집해") — 꿈의 오케스트라 영주 거점(영주예총)은 공지를 카페에만 올린다.
+# PC 목록(/_c21_/bbs_list, robots 허용)은 글 목록을 스크립트의 articles.push({...}) 로 싣는다. 글 주소는
+# 서버가 본문·첨부를 그려 주는 모바일 주소(m.cafe.daum.net/<카페>/<게시판>/<글번호>)로 — PC 글 주소는 iframe 껍데기다.
+_DAUM_ART = re.compile(r"articles\.push\(\{(.*?)\}\);", re.S)
+
+def _js_str(v):
+    v = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), v)
+    v = v.replace("\\/", "/").replace("\\'", "'").replace('\\"', '"')
+    return re.sub(r"<[^>]+>", "", v).strip()
+
+def _daum_date(v):
+    m = re.match(r"(\d\d)\.(\d\d)\.(\d\d)$", v or "")
+    return f"20{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else __import__("datetime").date.today().isoformat() if re.match(r"\d\d:\d\d$", v or "") else None
+
+def _make_daum_cafe(sid, org, region, cafe, grpid, boards):
+    def parse(s):
+        items, links, posts, dates = [], 0, 0, []
+        for fld in boards:
+            h = get(s, f"https://cafe.daum.net/_c21_/bbs_list?grpid={grpid}&fldid={fld}").text
+            for blk in _DAUM_ART.findall(h):
+                f = dict(re.findall(r"(\w+):\s*'((?:[^'\\]|\\.)*)'", blk))
+                title, num = _js_str(f.get("title", "")), f.get("dataid")
+                if not title or not num:
+                    continue
+                links += 1
+                d = _daum_date(f.get("created"))
+                if d:
+                    dates.append(d)
+                if not _GENERIC_PAT.search(title):
+                    continue
+                posts += 1
+                if not MUSIC_PAT.search(title):
+                    continue
+                items.append(make_item(org, region, "cafe.daum.net", title,
+                                       f"https://m.cafe.daum.net/{cafe}/{f.get('fldid') or fld}/{num}", date=d))
+        if not links:
+            raise RuntimeError(f"다음 카페 {cafe}: 목록에서 글을 하나도 못 읽음(카페 화면 구조 변경 의심)")
+        BOARD_STATS[sid] = {"links": links, "posts": posts, "newest": max(dates) if dates else None}
+        return items
+    return parse
+
+
+# 프리미어뮤직 교사 지원 (2026-12-08) — 게시판이 아니라 상시 교사 모집 안내 한 쪽(전국 지사 방문레슨 교사).
+# 페이지가 모집 안내를 담고 있는 동안 카드 한 장으로 싣고, 마감은 '상시'(소스가 준 판정 — cjob 과 같은 방식).
+# 지원 이메일은 페이지의 '…로 발송' 문구에서 읽는다(박아 두지 않는다). 화면에서 모집 안내가 사라지면 0건 → 빈 게시판 경보.
+# 이 사이트는 축약된 User-Agent('Chrome/120 Safari' 만)에 403 을 준다 — 공용 세션(new_session)의 정상 브라우저 UA 로는 200.
+PREMIER_URL = "https://premiermusic.kr/home/partner_recruit.php"
+
+def parse_premiermusic(s):
+    r = get(s, PREMIER_URL)
+    soup = _soup(r)
+    text = re.sub(r"\s+", " ", soup.get_text(" "))
+    ok = "교사지원" in text and "지원 방법" in text
+    BOARD_STATS["premiermusic"] = {"links": 1 if ok else 0, "posts": 1 if ok else 0, "newest": None}
+    if not ok:
+        return []
+    progs = [a.get_text(strip=True).replace("프리미어 ", "") for a in soup.find_all("a", href=re.compile(r"program_0[1-4]\.php"))]
+    progs = list(dict.fromkeys(p for p in progs if p))
+    title = "프리미어뮤직 방문레슨 전문교사 모집" + (f" ({'·'.join(progs)})" if progs else "")
+    it = make_item("프리미어뮤직", "서울", "premiermusic.kr", title, PREMIER_URL)
+    it["deadlineNote"] = "상시"
+    m = re.search(r"([\w.+-]+@premiermusic\.kr)\s*로\s*발송", text)
+    if m:
+        it["applyEmail"] = m.group(1)
+    return [it]
+
+
 # 공연장 Vue 게시판 (부천아트센터·롯데콘서트홀·부산콘서트홀, 2026-12-08) — 같은 업체 CMS 라 목록이 페이지 안
 # `new Vue({data: {"ArticleTitles": [...]}})` JSON 으로 온다(링크에 주소·onclick 이 없다). 상세는 목록 경로 + '/ArticleID'
 # (롯데의 DetailsUrl 은 슬래시가 빠져 404 — 그래서 직접 조립한다).
@@ -1102,6 +1169,11 @@ SOURCES.append(S("edu_cne_apply", "충남교육청(계약제 교원 채용 지�
 SOURCES.append(S("sfac", "서울문화재단(채용공고)", parse_sfac, "sfac.or.kr", "B", "daily"))
 SOURCES.append(S("uctf", "울산문화관광재단(채용)", parse_uctf, "uctf.or.kr", "B", "daily"))
 SOURCES.append(S("jfac", "제주문화예술재단(채용공고)", parse_jfac, "jfac.kr", "B", "daily"))
+SOURCES.append(S("premiermusic", "프리미어뮤직(교사 지원)", parse_premiermusic, "premiermusic.kr", "B", "daily"))
+SOURCES.append(S("cafe_artyj", "영주예총(다음 카페 — 꿈의 오케스트라 영주)",
+                 _make_daum_cafe("cafe_artyj", "꿈의 오케스트라 영주(영주예총)", "경북", "artyj", "1I05e", ("Lw1c", "LvUl")),
+                 "cafe.daum.net", "B", "daily"))
+SOURCES[-1]["scope"] = "cafe.daum.net/artyj"   # 카페 도메인 전체로 이으면 카페를 홈페이지로 둔 기관이 다 연결된다
 for _sid, _org, _rg, _dom, _lu in [
         ("bac", "부천아트센터", "경기", "bac.or.kr", "https://www.bac.or.kr/community/ko/notice"),
         ("lotteconcerthall", "롯데콘서트홀", "서울", "lotteconcerthall.com", "https://www.lotteconcerthall.com/community/ko/notice"),
@@ -1334,7 +1406,7 @@ for _s in SOURCES:
         _s["busy"] = True
     # 공연 공지와 섞인 게시판 — 채용은 해에 몇 번뿐이라 '모집·채용 글 0개'가 평상시다(롯데콘서트홀 최근 10개가 전부
     # 티켓 오픈·앙코르곡). 이런 곳은 글 링크 자체가 0일 때만 '빈 게시판'으로 본다 (coverage.source_health, 2026-12-08).
-    if _s["id"] in ("bac", "lotteconcerthall", "classicbusan"):
+    if _s["id"] in ("bac", "lotteconcerthall", "classicbusan", "cafe_artyj"):
         _s["mixed"] = True
 
 # 하위 호환
