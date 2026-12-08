@@ -567,11 +567,11 @@ CJENM공연사업부,민간,뮤지컬,서울,https://www.cjenm.com,,pending,확�
 제주시문화원,지자체,지방문화원,제주,https://jeju.kccf.or.kr,,pending,확정,시군구 법정설치·명칭/URL 개별확인
 서귀포문화원,지자체,지방문화원,제주,https://seogwipo.kccf.or.kr,,pending,확정,시군구 법정설치·명칭/URL 개별확인
 # --- 기초 문화재단 확장 (실존 확신분·전체 121곳은 ancf.co.kr 로스터로 대조) ---
-강남문화재단,지자체,기초문화재단,서울,https://www.gfac.or.kr,,pending,확정,
+강남문화재단,지자체,기초문화재단,서울,https://www.gangnam.go.kr/office/gfac,,pending,확정,"홈페이지 정정 2026-12-08(gfac.or.kr 은 관악문화재단 사이트였다 → 강남문화재단은 강남구청 도메인 하위 경로, 재단 개인정보처리방침에 명시)"
 강동문화재단,지자체,기초문화재단,서울,https://www.gdfac.or.kr,,pending,확정,
 강북문화재단,지자체,기초문화재단,서울,https://www.gbcf.or.kr,,pending,확정,
-관악문화재단,지자체,기초문화재단,서울,https://www.gwanak.go.kr,,pending,확정,
-광진문화재단,지자체,기초문화재단,서울,https://www.gwangjin.go.kr,,pending,확정,
+관악문화재단,지자체,기초문화재단,서울,https://www.gfac.or.kr,,pending,확정,"홈페이지 정정 2026-12-08(https://www.gwanak.go.kr → 재단 자체 사이트, 페이지 제목 확인)"
+광진문화재단,지자체,기초문화재단,서울,https://www.naruart.or.kr,,pending,확정,"홈페이지 정정 2026-12-08(https://www.gwangjin.go.kr → 재단 자체 사이트, 페이지 제목 확인)"
 구로문화재단,지자체,기초문화재단,서울,https://guroartsvalley.or.kr,,pending,확정,
 금천문화재단,지자체,기초문화재단,서울,https://gcfac.or.kr,,pending,확정,
 노원문화재단,지자체,기초문화재단,서울,https://www.nowonarts.kr,,pending,확정,
@@ -579,10 +579,10 @@ CJENM공연사업부,민간,뮤지컬,서울,https://www.cjenm.com,,pending,확�
 마포문화재단,지자체,기초문화재단,서울,https://www.mapoartcenter.or.kr,,pending,확정,
 서대문문화재단,지자체,기초문화재단,서울,https://www.sdm.go.kr,,pending,확정,
 서초문화재단,지자체,기초문화재단,서울,https://www.seochocf.or.kr,,pending,확정,
-성동문화재단,지자체,기초문화재단,서울,https://www.sd.go.kr,,pending,확정,
+성동문화재단,지자체,기초문화재단,서울,https://www.sdfac.or.kr,,pending,확정,"홈페이지 정정 2026-12-08(https://www.sd.go.kr → 재단 자체 사이트, 페이지 제목 확인)"
 성북문화재단,지자체,기초문화재단,서울,https://www.sbculture.or.kr,,pending,확정,
 영등포문화재단,지자체,기초문화재단,서울,https://www.ydpcf.or.kr,,pending,확정,
-용산문화재단,지자체,기초문화재단,서울,https://www.yongsan.go.kr,,pending,확정,
+용산문화재단,지자체,기초문화재단,서울,https://www.yongsanculture.or.kr,,pending,확정,"홈페이지 정정 2026-12-08(https://www.yongsan.go.kr → 재단 자체 사이트, 페이지 제목 확인)"
 은평문화재단,지자체,기초문화재단,서울,https://www.efac.or.kr,,pending,확정,
 중랑문화재단,지자체,기초문화재단,서울,https://www.jnfac.or.kr,,pending,확정,
 양천문화재단,지자체,기초문화재단,서울,https://yfac.kr,,pending,확정,
@@ -594,9 +594,9 @@ CJENM공연사업부,민간,뮤지컬,서울,https://www.cjenm.com,,pending,확�
 남양주시문화재단,지자체,기초문화재단,경기,http://www.nyjcf.or.kr,,pending,확정,
 양주시문화재단,지자체,기초문화재단,경기,https://www.yangju.go.kr,,pending,확정,
 광주시문화재단,지자체,기초문화재단,경기,https://www.gjcity.go.kr,,pending,확정,
-포천문화재단,지자체,기초문화재단,경기,https://www.pocheon.go.kr,,pending,확정,
+포천문화재단,지자체,기초문화재단,경기,https://www.pocheon.go.kr,,pending,제외,중복: 포천문화관광재단 와 같은 재단(옛 이름·시청 주소) — 2026-12-08
 구리문화재단,지자체,기초문화재단,경기,https://www.guriart.or.kr,,pending,확정,
-속초문화재단,지자체,기초문화재단,강원,https://www.sokcho.go.kr,,pending,확정,
+속초문화재단,지자체,기초문화재단,강원,https://www.sokcho.go.kr,,pending,제외,중복: 속초문화관광재단 와 같은 재단(옛 이름·시청 주소) — 2026-12-08
 정선아리랑문화재단,지자체,기초문화재단,강원,https://www.jeongseon.go.kr,,pending,확정,
 평창문화예술재단,지자체,기초문화재단,강원,https://www.pc.go.kr,,pending,확정,
 동해문화관광재단,지자체,기초문화재단,강원,http://www.dctf.or.kr,,pending,확정,
@@ -611,7 +611,7 @@ CJENM공연사업부,민간,뮤지컬,서울,https://www.cjenm.com,,pending,확�
 목포문화재단,지자체,기초문화재단,광주·전남,https://mokpoart.kr,,pending,확정,
 순천문화재단,지자체,기초문화재단,광주·전남,https://www.cfsc.or.kr,,pending,확정,
 광양문화재단,지자체,기초문화재단,광주·전남,https://www.gwangyang.go.kr,,pending,확정,
-나주문화관광재단,지자체,기초문화재단,광주·전남,https://www.naju.go.kr,,pending,확정,
+나주문화관광재단,지자체,기초문화재단,광주·전남,https://www.njcf.or.kr,,pending,확정,"홈페이지 정정 2026-12-08(https://www.naju.go.kr → 재단 자체 사이트, 페이지 제목 확인)"
 여수시문화재단,지자체,기초문화재단,광주·전남,https://www.yeosu.go.kr,,pending,확정,
 구미문화재단,지자체,기초문화재단,경북,,,pending,확정,
 경주문화재단,지자체,기초문화재단,경북,www.garts.kr,,pending,확정,
@@ -619,9 +619,9 @@ CJENM공연사업부,민간,뮤지컬,서울,https://www.cjenm.com,,pending,확�
 김해문화재단,지자체,기초문화재단,경남,https://www.ghcf.or.kr,,pending,확정,
 진주문화관광재단,지자체,기초문화재단,경남,https://www.jinju.go.kr,,pending,확정,
 통영문화재단,지자체,기초문화재단,경남,https://tyhansancf.or.kr,,pending,확정,
-거제문화예술재단,지자체,기초문화재단,경남,https://www.geoje.go.kr,,pending,확정,
-밀양문화재단,지자체,기초문화재단,경남,https://www.miryang.go.kr,,pending,확정,
-사천문화재단,지자체,기초문화재단,경남,https://www.sacheon.go.kr,,pending,확정,
+거제문화예술재단,지자체,기초문화재단,경남,https://www.geoje.go.kr,,pending,제외,중복: 거제시문화예술재단 와 같은 재단(옛 이름·시청 주소) — 2026-12-08
+밀양문화재단,지자체,기초문화재단,경남,https://www.miryang.go.kr,,pending,제외,중복: 밀양문화관광재단 와 같은 재단(옛 이름·시청 주소) — 2026-12-08
+사천문화재단,지자체,기초문화재단,경남,https://www.sccf.or.kr,,pending,확정,"홈페이지 정정 2026-12-08(https://www.sacheon.go.kr → 재단 자체 사이트, 페이지 제목 확인)"
 # --- 문예회관 확장 (실존 확신분·전체 178곳은 kocaca.or.kr/data.go.kr:15051478 로스터로 대조) ---
 안양문화예술회관,공연장,문예회관,경기,https://www.anyang.go.kr,,pending,확정,재단운영 다수(중복 dedup 주의)
 김포아트홀,공연장,문예회관,경기,https://www.gimpo.go.kr,,pending,확정,재단운영 다수(중복 dedup 주의)
@@ -828,7 +828,7 @@ CJENM공연사업부,민간,뮤지컬,서울,https://www.cjenm.com,,pending,확�
 증평문화회관,공연장,문예회관,충북,www.jp.go.kr,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
 화랑관,공연장,문예회관,충북,www.jincheon.go.kr/sisul/sub.do?menukey=803,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
 고성문화재단,지자체,기초문화재단,강원,https://goseongcf.or.kr/,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
-속초문화관광재단,지자체,기초문화재단,강원,www.sokchocf.or.kr,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
+속초문화관광재단,지자체,기초문화재단,강원,https://www.sokchocf.or.kr,,pending,확정,"출처: 문화기반시설 총람(문체부·지역문화통합정보시스템) / 홈페이지 정정 2026-12-08(www.sokchocf.or.kr → 재단 자체 사이트, 페이지 제목 확인)"
 양구문화재단,지자체,기초문화재단,강원,http://www.ygcf.or.kr/,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
 양양문화재단,지자체,기초문화재단,강원,https://www.yycf.or.kr,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
 영월문화관광재단,지자체,기초문화재단,강원,www.ywcf.or.kr,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
@@ -840,12 +840,12 @@ CJENM공연사업부,민간,뮤지컬,서울,https://www.cjenm.com,,pending,확�
 과천문화재단,지자체,기초문화재단,경기,https://www.gcart.or.kr,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
 양평문화재단,지자체,기초문화재단,경기,https://ypcf.or.kr/,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
 여주세종문화관광재단,지자체,기초문화재단,경기,https://www.yjcf.or.kr/yjcf,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
-포천문화관광재단,지자체,기초문화재단,경기,www.pcfac.or.kr,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
-거제시문화예술재단,지자체,기초문화재단,경남,"www.geojeart,or,kr",,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
+포천문화관광재단,지자체,기초문화재단,경기,https://pcfac.or.kr,,pending,확정,"출처: 문화기반시설 총람(문체부·지역문화통합정보시스템) / 홈페이지 정정 2026-12-08(www.pcfac.or.kr → 재단 자체 사이트, 페이지 제목 확인)"
+거제시문화예술재단,지자체,기초문화재단,경남,https://www.geojeart.or.kr,,pending,확정,"출처: 문화기반시설 총람(문체부·지역문화통합정보시스템) / 홈페이지 정정 2026-12-08(www.geojeart,or,kr → 재단 자체 사이트, 페이지 제목 확인)"
 거창문화재단,지자체,기초문화재단,경남,https://www.gccf.or.kr,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
 김해문화관광재단,지자체,기초문화재단,경남,http://www.ghct.or.kr,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
 남해군관광문화재단,지자체,기초문화재단,경남,www.namhaetour.org,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
-밀양문화관광재단,지자체,기초문화재단,경남,www.mycf.or.kr,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
+밀양문화관광재단,지자체,기초문화재단,경남,https://www.mycf.or.kr,,pending,확정,"출처: 문화기반시설 총람(문체부·지역문화통합정보시스템) / 홈페이지 정정 2026-12-08(www.mycf.or.kr → 재단 자체 사이트, 페이지 제목 확인)"
 봉화축제관광재단,지자체,기초문화재단,경북,https://bhftf.co.kr/,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
 영덕문화관광재단,지자체,기초문화재단,경북,www.ydct.org,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)
 영주문화관광재단,지자체,기초문화재단,경북,http://www.yctf.or.kr/,,pending,확정,출처: 문화기반시설 총람(문체부·지역문화통합정보시스템)

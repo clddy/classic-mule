@@ -33,7 +33,7 @@ CANDIDATES = [
     ("ayac",     "안양문화예술재단",    "경기", "https://www.ayac.or.kr"),
     ("uac",      "의정부예술의전당",    "경기", "https://www.uac.or.kr"),
     ("artgy",    "고양문화재단",        "경기", "https://www.artgy.or.kr"),
-    ("gfac",     "강남문화재단(강남심포니)", "서울", "https://www.gfac.or.kr"),
+    ("gfac",     "관악문화재단",        "서울", "https://www.gfac.or.kr"),   # 2026-12-08 정정: 강남 아님(페이지 제목)
     ("sfac",     "서울문화재단",        "서울", "https://www.sfac.or.kr"),
     ("ifac",     "인천문화재단",        "인천", "https://www.ifac.or.kr"),
     ("bscf",     "부산문화재단",        "부산", "https://www.bscf.or.kr"),

@@ -171,7 +171,7 @@
  },
  {
   "id": "gfac",
-  "name": "강남문화재단(강남심포니)",
+  "name": "관악문화재단",
   "region": "서울",
   "board_url": "https://www.gfac.or.kr/site/main/recruit/accordionList",
   "board_label": "채용정보",
@@ -201,7 +201,8 @@
     "title": "채용지원 2026년 2차 직원채용 전문계약직 (7급 상당)_ 일반행정 지원페이지 2026-05-28 ~ 2026-06-05 마감",
     "url": "https://www.gfac.or.kr/site/main/recruit/951/view"
    }
-  ]
+  ],
+  "note": "2026-12-08 이름 정정 — gfac.or.kr 은 강남이 아니라 관악문화재단(페이지 제목). 강남문화재단은 gangnam.go.kr/office/gfac"
  },
  {
   "id": "sjcf",
@@ -1374,5 +1375,671 @@
   "needs_js": false,
   "strict": true,
   "note": "2026-12-08 새올(eminwon.hsg.go.kr) 외부 접속 불가 — 홈페이지 고시공고 게시판으로 대신 받는다"
+ },
+ {
+  "id": "i_ggcultureorkr",
+  "name": "고창문화원",
+  "region": "전북",
+  "board_url": "https://ggculture.or.kr/%eb%ac%b8%ed%99%94%ec%9b%90-%ec%86%8c%ec%8b%9d/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_gongjucforkr",
+  "name": "공주문화관광재단",
+  "region": "충남",
+  "board_url": "https://www.gongjucf.or.kr:443/gongjucf/board/list?boardManagementNo=128&menuLevel=2&menuNo=227",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_nglcckr",
+  "name": "광주남구문예회관",
+  "region": "광주·전남",
+  "board_url": "http://nglcc.kr/bbs/board.php?bo_table=0701",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_nsartorkr",
+  "name": "광주시문화재단",
+  "region": "경기",
+  "board_url": "https://www.nsart.or.kr/board/recruit.do",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_ncucorkr",
+  "name": "남양주도시공사",
+  "region": "경기",
+  "board_url": "https://www.ncuc.or.kr/youth/843",
+  "board_label": "알림마당",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_dgyouthnet",
+  "name": "대구청소년수련원",
+  "region": "대구",
+  "board_url": "https://www.dgyouth.net/bbs/List.do?bbsId=notice",
+  "board_label": "알림마당",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_mpcforkr",
+  "name": "목포문화재단",
+  "region": "광주·전남",
+  "board_url": "https://mpcf.or.kr/bbs/board.php?bo_table=notice",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_seocheonctforkr",
+  "name": "서천문화관광재단",
+  "region": "충남",
+  "board_url": "https://www.seocheonctf.or.kr/board/recruitment/list.do",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_sbcultureorkr",
+  "name": "성북문화재단",
+  "region": "서울",
+  "board_url": "https://www.sbculture.or.kr/culture/bbs/BMSR00034/list.do?menuNo=500348",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_sejongcultorkr",
+  "name": "세종문화원",
+  "region": "세종",
+  "board_url": "http://www.sejongcult.or.kr/bbs/BBSS1604061143230268",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_sscforkr",
+  "name": "수성문화재단",
+  "region": "대구",
+  "board_url": "http://www.sscf.or.kr/pages/sub.htm?nav_code=new1630395191",
+  "board_label": "채용공고",
+  "needs_js": true,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_yccsorkr",
+  "name": "연천군시설관리공단",
+  "region": "경기",
+  "board_url": "https://yccs.or.kr/pub/information.do",
+  "board_label": "공시/공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_ydctorg",
+  "name": "영덕문화관광재단",
+  "region": "경북",
+  "board_url": "https://www.ydct.org/board/notice",
+  "board_label": "알림",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_ydpcforkr",
+  "name": "영등포문화재단",
+  "region": "서울",
+  "board_url": "https://www.ydpcf.or.kr/board.do?bid=3",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_yctfkr",
+  "name": "예천문화관광재단",
+  "region": "경북",
+  "board_url": "http://yctf.kr/notice",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_ucforkr",
+  "name": "울주문화재단",
+  "region": "울산",
+  "board_url": "https://www.ucf.or.kr:478/bd/list.html?b_code=recruit",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_wcforkr",
+  "name": "원주문화재단",
+  "region": "강원",
+  "board_url": "https://www.wcf.or.kr/community/ten_rec.php?tsort=4&msort=24&ssort=",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_ictforkr",
+  "name": "익산문화관광재단",
+  "region": "전북",
+  "board_url": "https://www.ictf.or.kr/2022/inner.php?sMenu=E5000",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_injeartorkr",
+  "name": "인제군문화재단",
+  "region": "강원",
+  "board_url": "http://www.injeart.or.kr/?p=19",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_iscfkr",
+  "name": "인천서구문화재단",
+  "region": "인천",
+  "board_url": "https://www.iscf.kr/_new/html/CT_Notice/notice02.php",
+  "board_label": "고시공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_jangsucultureork",
+  "name": "장수문화원",
+  "region": "전북",
+  "board_url": "https://jangsuculture.or.kr/participation/notice/",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_jacforkr",
+  "name": "정선아리랑문화재단",
+  "region": "강원",
+  "board_url": "https://www.jacf.or.kr/jacf/bbsNew_list.php?code=sub05c&keyvalue=sub05",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_futurecsyorkr",
+  "name": "청송군청소년수련관",
+  "region": "경북",
+  "board_url": "https://www.futurecsy.or.kr:443/board/bbs/board.php?bo_table=notice",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_cccforkr",
+  "name": "춘천문화재단",
+  "region": "강원",
+  "board_url": "https://www.cccf.or.kr/home/community",
+  "board_label": "소식·알림",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_pyccorkr",
+  "name": "평창문화원",
+  "region": "강원",
+  "board_url": "http://www.pycc.or.kr/bbs/board.php?bo_table=bbs61",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_hnartorkr",
+  "name": "하남문화재단",
+  "region": "경기",
+  "board_url": "https://www.hnart.or.kr/artcenter/selectBbsNttList.do?bbsNo=1&key=219",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_gdfacorkr",
+  "name": "강동문화재단",
+  "region": "서울",
+  "board_url": "https://www.gdfac.or.kr/community/ko/notice",
+  "board_label": "알림마당",
+  "needs_js": true,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_gbcforkr",
+  "name": "강북문화재단",
+  "region": "서울",
+  "board_url": "https://www.gbcf.or.kr/load.asp?subPage=510",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_gccforkr",
+  "name": "거창문화재단",
+  "region": "경남",
+  "board_url": "https://www.gccf.or.kr/front/M0000036/article/list.do",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_goseongcforkr",
+  "name": "고성문화재단",
+  "region": "강원",
+  "board_url": "https://goseongcf.or.kr/notify",
+  "board_label": "알림마당",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_gctforkr",
+  "name": "고창문화관광재단",
+  "region": "전북",
+  "board_url": "http://www.gctf.or.kr/web/board/1/postList",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_gmcforkr",
+  "name": "광명문화재단",
+  "region": "경기",
+  "board_url": "https://www.gmcf.or.kr/Community/Announcement/Index",
+  "board_label": "공고",
+  "needs_js": true,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_gjfacorg",
+  "name": "금정문화재단",
+  "region": "부산",
+  "board_url": "http://www.gjfac.org/gjfac/template.php?midx=349",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_gcforkr",
+  "name": "김포문화재단",
+  "region": "경기",
+  "board_url": "https://www.gcf.or.kr/main/pst/list.do?pst_id=recruit",
+  "board_label": "고시/공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_nyjcforkr",
+  "name": "남양주시문화재단",
+  "region": "경기",
+  "board_url": "http://www.nyjcf.or.kr/www/25",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_nowonartskr",
+  "name": "노원문화재단",
+  "region": "서울",
+  "board_url": "https://www.nowonarts.kr/channels/job/posts",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_nonsancntforkr",
+  "name": "논산문화관광재단",
+  "region": "충남",
+  "board_url": "http://nonsancntf.or.kr/cntf/html/sub05/0504.html",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_dscforkr",
+  "name": "달서문화재단",
+  "region": "대구",
+  "board_url": "https://www.dscf.or.kr/main/contents.do?a_num=63897849",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_damyangcforkr",
+  "name": "담양군문화재단",
+  "region": "광주·전남",
+  "board_url": "https://www.damyangcf.or.kr/user/board/lists/board_cd/4020",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_djdrcforkr",
+  "name": "대구광역시중구 도심재생문화재단",
+  "region": "대구",
+  "board_url": "https://djdrcf.or.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_idfacorkr",
+  "name": "동작문화재단",
+  "region": "서울",
+  "board_url": "https://www.idfac.or.kr/bbs/board.php?bo_table=job",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_bacforkr",
+  "name": "부안군문화재단",
+  "region": "전북",
+  "board_url": "https://www.bacf.or.kr:443/base/board/list?boardManagementNo=4&menuLevel=2&menuNo=20",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_bcforkr",
+  "name": "부천문화재단",
+  "region": "경기",
+  "board_url": "https://www.bcf.or.kr:443/base/board/list?boardManagementNo=25&menuLevel=2&menuNo=86",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_seosancforkr",
+  "name": "서산문화재단",
+  "region": "충남",
+  "board_url": "http://seosancf.or.kr/index.php?MenuID=17",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_seochocforkr",
+  "name": "서초문화재단",
+  "region": "서울",
+  "board_url": "https://www.seochocf.or.kr/site/main/archive/post/category/공지사항?metaCode1=RECRUIT",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_ygcforkr",
+  "name": "양구문화재단",
+  "region": "강원",
+  "board_url": "http://www.ygcf.or.kr/Home/H50000/H50400/boardList",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_yfackr",
+  "name": "양천문화재단",
+  "region": "서울",
+  "board_url": "https://yfac.kr/main/contents.do?a_num=78696582",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_ypcforkr",
+  "name": "양평문화재단",
+  "region": "경기",
+  "board_url": "https://ypcf.or.kr/recruit",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_yjcforkr",
+  "name": "여주세종문화관광재단",
+  "region": "경기",
+  "board_url": "http://www.yjcf.or.kr/brd/board/217/L/menu/342",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_yacforkr",
+  "name": "영암문화관광재단",
+  "region": "광주·전남",
+  "board_url": "http://yacf.or.kr/sub.cs?m=300",
+  "board_label": "알림마당",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_jccforkr",
+  "name": "제천문화재단",
+  "region": "충북",
+  "board_url": "https://www.jccf.or.kr/bbs/board.php?bo_table=w6_3",
+  "board_label": "인사채용",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_jfacorkr",
+  "name": "종로문화재단",
+  "region": "서울",
+  "board_url": "https://www.jfac.or.kr/site/main/archive/post/category/채용정보",
+  "board_label": "채용정보",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_gcwcforkr",
+  "name": "철원문화재단",
+  "region": "강원",
+  "board_url": "https://gcwcf.or.kr/w5_2",
+  "board_label": "공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_cctforkr",
+  "name": "청송문화관광재단",
+  "region": "경북",
+  "board_url": "https://www.cctf.or.kr/coding/sub5/sub3.asp",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_kfceorkr",
+  "name": "한국정신문화재단",
+  "region": "경북",
+  "board_url": "https://www.kfce.or.kr/home/sub4/sub4.asp",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_haenamctorkr",
+  "name": "해남문화관광재단",
+  "region": "광주·전남",
+  "board_url": "https://www.haenamct.or.kr/menu.es?mid=a10403000000",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_hscforkr",
+  "name": "횡성문화관광재단",
+  "region": "강원",
+  "board_url": "https://hscf.or.kr/bbs/board.php?bo_table=sub04_04",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_namdongcforkr",
+  "name": "남동문화재단",
+  "region": "인천",
+  "board_url": "https://www.namdongcf.or.kr/user/board/list.php?board_code=announcement",
+  "board_label": "고시공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_dsartorkr",
+  "name": "달성문화재단",
+  "region": "대구",
+  "board_url": "https://www.dsart.or.kr/content/03notice/01_03.php",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_dgdgcforkr",
+  "name": "대구동구문화재단",
+  "region": "대구",
+  "board_url": "https://www.dgdgcf.or.kr/front/board/list.php?code=gonggo",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_mycforkr",
+  "name": "밀양문화관광재단",
+  "region": "경남",
+  "board_url": "https://www.mycf.or.kr/nmprogram/board/default.php?cb=35",
+  "board_label": "채용공고",
+  "needs_js": true,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_ysfacorkr",
+  "name": "연수문화재단",
+  "region": "인천",
+  "board_url": "https://www.ysfac.or.kr/user/board/list.php?board_code=announcement&cat=4&srchValue=",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_ywcforkr",
+  "name": "영월문화관광재단",
+  "region": "강원",
+  "board_url": "https://www.ywcf.or.kr/notices/board/4",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_hbcforkr",
+  "name": "행복북구문화재단",
+  "region": "대구",
+  "board_url": "https://www.hbcf.or.kr/index.php?g_page=community&m_page=community01",
+  "board_label": "알림 · 소식",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_hccforkr",
+  "name": "홍천문화재단",
+  "region": "강원",
+  "board_url": "https://www.hccf.or.kr/Home/H40000/H40100/boardList",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_naruartorkr",
+  "name": "광진문화재단",
+  "region": "서울",
+  "board_url": "https://www.naruart.or.kr/community/recruit_list.php",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_yongsancultureor",
+  "name": "용산문화재단",
+  "region": "서울",
+  "board_url": "https://www.yongsanculture.or.kr/site/main/archive/post/category/jobNotice",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_njcforkr",
+  "name": "나주문화관광재단",
+  "region": "광주·전남",
+  "board_url": "https://www.njcf.or.kr/www/community/jobs",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_sccforkr",
+  "name": "사천문화재단",
+  "region": "경남",
+  "board_url": "https://www.sccf.or.kr/bbs/board.php?bo_table=recruit",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 기초문화재단·꿈의 오케스트라 운영기관 게시판(discovery 후보 → 범용 파서 검증)"
+ },
+ {
+  "id": "i_guroartsvalleyor",
+  "name": "구로문화재단",
+  "region": "서울",
+  "board_url": "https://www.guroartsvalley.or.kr/user/board/boardList.do?menuCode=mn011801",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 2차(홈 렌더+사이트맵) 탐색 → 범용 파서 검증"
+ },
+ {
+  "id": "i_gunsancforkr",
+  "name": "군산문화관광재단",
+  "region": "전북",
+  "board_url": "https://gunsancf.or.kr/pages/job",
+  "board_label": "채용",
+  "needs_js": true,
+  "note": "2026-12-08 핵심 연결 — 2차(홈 렌더+사이트맵) 탐색 → 범용 파서 검증"
+ },
+ {
+  "id": "i_gunwi3964org",
+  "name": "군위문화관광재단",
+  "region": "대구",
+  "board_url": "https://www.gunwi3964.org/gunwi3964/page.do?mnu_uid=320&",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 2차(홈 렌더+사이트맵) 탐색 → 범용 파서 검증"
+ },
+ {
+  "id": "i_swcforkr",
+  "name": "수원문화재단",
+  "region": "경기",
+  "board_url": "https://www.swcf.or.kr/?p=116",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 2차(홈 렌더+사이트맵) 탐색 → 범용 파서 검증"
+ },
+ {
+  "id": "i_jnfacorkr",
+  "name": "중랑문화재단",
+  "region": "서울",
+  "board_url": "https://www.jnfac.or.kr/board/6",
+  "board_label": "알림마당",
+  "needs_js": true,
+  "note": "2026-12-08 핵심 연결 — 2차(홈 렌더+사이트맵) 탐색 → 범용 파서 검증"
  }
 ]
