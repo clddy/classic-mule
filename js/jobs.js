@@ -9,7 +9,7 @@ const TODAY = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 const PORTAL_RE = /artinfokorea|artmore|hibrain|jobkorea|saramin|albamon|cleaneye|work\.go\.kr\/portal/i;
 // 카드/모달에 보여줄 출처: 포털이면 감추고, 기관 원문이 있으면 그 도메인, 그마저 없으면 빈값
 function sourceLabel(j) {
-  if (j.posted) return "포디엄 직접 등록";   // 게시자가 포디엄에 직접 올린 공고 (2026-12-07)
+  if (j.posted) return "원글";   // 게시자가 포디엄에 직접 올린 공고 — 표기는 "원글" (2026-12-08 사용자 지시)
   if (j.source && !PORTAL_RE.test(j.source)) return j.source;
   if (j.officialUrl && !PORTAL_RE.test(j.officialUrl)) {
     try { return new URL(j.officialUrl).host.replace(/^www\./, ""); } catch (e) { return ""; }
