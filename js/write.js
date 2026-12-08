@@ -104,7 +104,9 @@
     $("#kind-label").textContent = wtype === "교회" ? "포지션" : "유형";
     $("#pay-label").textContent = wtype === "교회" ? "사례비" : (/학교|취미|입시|대학/.test(wtype) ? "강사료·보수" : "페이");
     $("#workHours-label").textContent = wtype === "교회" ? "예배·연습 시간" : "근무 시간";
-    form.elements["w-workHours"].placeholder = wtype === "교회"
+    // 근무 시간 칸을 안 쓰는 구분(연주·대학)에선 이 입력이 폼 밖 #wf-pool 에 남아 form.elements 로
+    // 안 잡힌다 — 여기서 예외가 나 폼이 아예 안 열렸다 (2026-12-07~08, 헬스체크 제출 점검이 잡음).
+    document.querySelector('[name="w-workHours"]').placeholder = wtype === "교회"
       ? "예: 주일 오전 11시 예배, 수요일 저녁 연습" : "예: 매주 목요일 15:00~17:00 (주 1회)";
     $("#duty-label").textContent = wtype === "그 외" ? "담당 업무 (어떤 자리인지)" : "담당 업무";
     $("#insts-label").firstChild.textContent = wtype === "대학" ? "전공 " : "악기·파트 ";
