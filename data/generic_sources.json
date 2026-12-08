@@ -2781,5 +2781,106 @@
   "board_label": "열린채용",
   "needs_js": true,
   "note": "2026-12-08 핵심 연결 5단계 — 사용자 확인 주소, 목록이 렌더 후에만 뜬다"
+ },
+ {
+  "id": "i_daeguconcerthouse",
+  "name": "대구콘서트하우스",
+  "region": "대구",
+  "board_url": "https://www.daeguconcerthouse.or.kr/index.do?menu_id=00000022",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 6단계(공연장·도립예술단) — 게시판·글 주소 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_sori21cokr",
+  "name": "한국소리문화의전당",
+  "region": "전북",
+  "board_url": "https://www.sori21.co.kr/site/1/menu/66/board/15/posts",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 6단계(공연장·도립예술단) — 게시판·글 주소 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_aciorkr",
+  "name": "아트센터인천",
+  "region": "인천",
+  "board_url": "https://www.aci.or.kr/cop/bbs/selectBoardList.do?bbsId=notice_main",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 6단계(공연장·도립예술단) — 게시판·글 주소 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_kncdckr",
+  "name": "국립현대무용단",
+  "region": "서울",
+  "board_url": "https://www.kncdc.kr/ko/news/notice",
+  "board_label": "공지사항",
+  "needs_js": true,
+  "note": "2026-12-08 핵심 연결 6단계(공연장·도립예술단) — 게시판·글 주소 확인 후 범용 파서 검증",
+  "view_tpl": {
+   "re": "fnDetailNoticeMove\\(\\s*\\\"news/noticeDetail\\\"\\s*,\\s*\\\"(\\d+)\\\"\\s*,\\s*\\\"(\\d+)\\\"",
+   "tpl": "/ko/news/noticeDetail?boardMasterSeq={0}&boardSeq={1}&pgm=notice"
+  }
+ },
+ {
+  "id": "i_gbart",
+  "name": "경상북도립예술단",
+  "region": "경북",
+  "board_url": "https://www.gb.go.kr/art/page/13474/12403.do",
+  "board_label": "도립예술단 공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 6단계(공연장·도립예술단) — 게시판·글 주소 확인 후 범용 파서 검증",
+  "view_tpl": {
+   "re": "boardList\\.view\\('(\\d+)'\\)",
+   "tpl": "/art/page/13474/12403.do?pageDtlOrdrNo=1&boardNo={0}&boardMngNo=426&importUrl=%2Fboard%2Fview.do"
+  },
+  "cov_scope": "gb.go.kr/art"
+ },
+ {
+  "id": "i_jejuculture",
+  "name": "제주특별자치도 문화예술진흥원(도립예술단)",
+  "region": "제주",
+  "board_url": "https://www.jeju.go.kr/jejuculture/news/notice.htm",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 6단계(공연장·도립예술단) — 게시판·글 주소 확인 후 범용 파서 검증",
+  "cov_scope": "jeju.go.kr/jejuculture"
+ },
+ {
+  "id": "i_artdj",
+  "name": "대전예술의전당(시립예술단)",
+  "region": "대전",
+  "board_url": "https://www.artdj.kr/html/artdj/artdj/iframe_sub04.html?mo=&ku=",
+  "board_label": "예술단 공지(통합)",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 6단계 — sub04.html 은 iframe 껍데기, 실제 목록은 iframe_sub04.html(시립교향악단·무용단·합창단·청소년합창단 서브도메인 글 통합)"
+ },
+ {
+  "id": "i_cbgosi",
+  "name": "충청북도청 고시공고(도립교향악단)",
+  "region": "충북",
+  "board_url": "https://www.chungbuk.go.kr/www/selectGosiPblancList.do?key=422&pageUnit=50",
+  "board_label": "고시/공고",
+  "needs_js": false,
+  "cov_scope": "chungbuk.go.kr/www/selectGosiPblancList",
+  "note": "2026-12-08 핵심 연결 6단계 — 충북도립교향악단은 홈페이지가 없어 단원 모집을 도청 고시공고로 낸다. cov_scope 로 도청 소속 기관 과다 연결을 막고 coverage_links 로만 잇는다"
+ },
+ {
+  "id": "i_sftforkr",
+  "name": "순창발효관광재단",
+  "region": "전북",
+  "board_url": "https://sftf.or.kr/bbs/board.php?bo_table=notice&sca=%EC%B1%84%EC%9A%A9",
+  "board_label": "채용공고(공지 분류)",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 6단계 — http 로는 통신사 안내 페이지가 끼어들었지만 https 는 정상. 첫 화면은 인트로, main.php 메뉴에서 찾음"
+ },
+ {
+  "id": "i_cdwsorkr",
+  "name": "청도우리정신문화재단",
+  "region": "경북",
+  "board_url": "https://www.cdws.or.kr/news/employ.php",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 6단계 — http 로는 통신사 안내 페이지, https 정상. 첫 화면 인트로 → /main 메뉴"
  }
 ]

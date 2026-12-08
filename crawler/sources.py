@@ -721,6 +721,9 @@ NA_NTT_BOARDS = [
     {"id": "edu_pen", "name": "부산교육청(학교인력채용)", "region": "부산", "dom": "pen.go.kr",
      "base": "http://www.pen.go.kr/main", "mi": "30367", "bbsId": "2364", "extra": "",
      "referer": "https://www.pen.go.kr/"},
+    # 국립극장 공지 — 교육청과 같은 na/ntt CMS (2026-12-08 핵심 연결 6단계). EDU_MUSIC 으로 음악 글만 남는다.
+    {"id": "ntok", "name": "국립극장(공지)", "region": "서울", "dom": "ntok.go.kr",
+     "base": "https://www.ntok.go.kr/ntok", "mi": "21053", "bbsId": "12032", "extra": ""},
     # 충북 — home/main.php는 열리고 구인정보 게시판도 na/ntt 공통
     {"id": "edu_cbe", "name": "충북교육청(구인정보)", "region": "기타", "dom": "cbe.go.kr",
      "base": "https://www.cbe.go.kr/cbe", "mi": "11716", "bbsId": "1798", "extra": ""},
@@ -909,6 +912,43 @@ def parse_jfac(s):
     return items
 
 
+# 공연장 Vue 게시판 (부천아트센터·롯데콘서트홀·부산콘서트홀, 2026-12-08) — 같은 업체 CMS 라 목록이 페이지 안
+# `new Vue({data: {"ArticleTitles": [...]}})` JSON 으로 온다(링크에 주소·onclick 이 없다). 상세는 목록 경로 + '/ArticleID'
+# (롯데의 DetailsUrl 은 슬래시가 빠져 404 — 그래서 직접 조립한다).
+def _vue_titles(html):
+    i = html.find('"ArticleTitles":')
+    if i < 0:
+        return []
+    j, depth = html.index("[", i), 0
+    for k in range(j, len(html)):
+        depth += {"[": 1, "]": -1}.get(html[k], 0)
+        if depth == 0:
+            return json.loads(html[j:k + 1])
+    return []
+
+
+def _make_vue_board(sid, org, region, src, list_url):
+    def parse(s):
+        rows = _vue_titles(get(s, list_url).text)
+        # 공지 게시판이라 티켓 오픈·앙코르곡·대관 안내가 대부분 — 범용 파서와 같은 두 겹 거름
+        # (모집·채용 어휘 → 음악 어휘). posts 는 '빈 게시판' 판정용으로 모집·채용 글만 센다.
+        BOARD_STATS[sid] = {"links": len(rows),
+                            "posts": sum(1 for r in rows if _GENERIC_PAT.search(r.get("Title") or "")),
+                            "newest": max((r.get("CreateDate") or "").replace(".", "-") for r in rows) if rows else None}
+        items = []
+        base = list_url.split("?")[0].rstrip("/")
+        for r in rows:
+            title = (r.get("Title") or "").strip()
+            if not title or not r.get("ArticleID"):
+                continue
+            if not (_GENERIC_PAT.search(title) and MUSIC_PAT.search(title)):
+                continue
+            items.append(make_item(org, region, src, title, f"{base}/{r['ArticleID']}",
+                                   date=(r.get("CreateDate") or "").replace(".", "-") or None))
+        return items
+    return parse
+
+
 def parse_gwe(s):
     items, seen = [], set()
     try:
@@ -1062,6 +1102,11 @@ SOURCES.append(S("edu_cne_apply", "충남교육청(계약제 교원 채용 지�
 SOURCES.append(S("sfac", "서울문화재단(채용공고)", parse_sfac, "sfac.or.kr", "B", "daily"))
 SOURCES.append(S("uctf", "울산문화관광재단(채용)", parse_uctf, "uctf.or.kr", "B", "daily"))
 SOURCES.append(S("jfac", "제주문화예술재단(채용공고)", parse_jfac, "jfac.kr", "B", "daily"))
+for _sid, _org, _rg, _dom, _lu in [
+        ("bac", "부천아트센터", "경기", "bac.or.kr", "https://www.bac.or.kr/community/ko/notice"),
+        ("lotteconcerthall", "롯데콘서트홀", "서울", "lotteconcerthall.com", "https://www.lotteconcerthall.com/community/ko/notice"),
+        ("classicbusan", "부산콘서트홀", "부산", "classicbusan.busan.go.kr", "https://classicbusan.busan.go.kr/community/ko/notice")]:
+    SOURCES.append(S(_sid, f"{_org}(공지)", _make_vue_board(_sid, _org, _rg, _dom, _lu), _dom, "B", "daily"))
 # na/ntt 공통 벤더 교육청 (인천·전남·경북·세종)
 for _nb in NA_NTT_BOARDS:
     SOURCES.append(S(_nb["id"], _nb["name"], _make_nantt_parser(_nb), _nb["dom"], "C", "daily", (1, 4)))
@@ -1287,6 +1332,10 @@ for _s in SOURCES:
     # 충남 옛 게시판(boardID 642)은 계약제 교원 채용 지원 시스템으로 대체돼 드물게만 쓰인다 — 정체 검사에서 뺀다
     if _s["id"].startswith(("edu_", "g_edu_")) and _s["id"] != "g_edu_cne":
         _s["busy"] = True
+    # 공연 공지와 섞인 게시판 — 채용은 해에 몇 번뿐이라 '모집·채용 글 0개'가 평상시다(롯데콘서트홀 최근 10개가 전부
+    # 티켓 오픈·앙코르곡). 이런 곳은 글 링크 자체가 0일 때만 '빈 게시판'으로 본다 (coverage.source_health, 2026-12-08).
+    if _s["id"] in ("bac", "lotteconcerthall", "classicbusan"):
+        _s["mixed"] = True
 
 # 하위 호환
 PARSERS = [(s["id"], s["name"], s["fn"]) for s in SOURCES]

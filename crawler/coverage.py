@@ -130,7 +130,9 @@ def source_health(sources, today_stats, hist, today):
         if s.get("busy") and newest and (today - date.fromisoformat(newest)).days > STALE_DAYS:
             out[sid] = ("정체", f"게시판 최신 글이 {newest} — {(today - date.fromisoformat(newest)).days}일째 새 글 없음(사이트 이전·게시판 교체 의심)")
             continue
-        if len(boards) >= 3 and all(b.get("posts", 0) == 0 for b in boards[-3:]):   # 3회 연속일 때만
+        # 공연 공지 겸용 게시판(sources 의 mixed)은 채용 글 0개가 평상시 — 글 링크가 0일 때만 본다
+        _cnt = "links" if s.get("mixed") else "posts"
+        if len(boards) >= 3 and all(b.get(_cnt, 0) == 0 for b in boards[-3:]):   # 3회 연속일 때만
             out[sid] = ("빈 게시판", f"목록에 모집·채용 글 0개 (링크 {boards[-1].get('links', 0)}개) — 게시판 주소 확인 필요")
             continue
         raws = [e.get("raw", 0) for e in obs if e.get("ok")]

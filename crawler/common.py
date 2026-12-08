@@ -3056,6 +3056,8 @@ def school_title(title, org):
 
 
 def make_item(org, region, source, title, url, date=None, deadline=None):
+    # 보이지 않는 글자(BOM·폭 없는 공백)는 \s 에 안 걸려 제목에 그대로 남는다 — 대전예술의전당 '2026<BOM>년' (2026-12-08)
+    title = re.sub("[\u200b-\u200d\u2060\ufeff]", "", title or "")
     group, details = classify_insts(title)   # 악기는 원제목에서 추출(정리 전) — 악기 정보 보존
     # 음악 곁다리 판정은 반드시 '정리 전' 원제목으로 — 정리기가 타과목 시수(과학12·즐생8)를
     # 지워버리면 '(음악2)'만 남아 판정 근거가 사라진다 (2026-07-27 연천초 2차 생존 사고)
