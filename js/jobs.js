@@ -477,7 +477,7 @@ function renderToggle(sel, label, key) {
 }
 
 function renderAll() {
-  renderToggle("#filter-new", "🔵 NEW", "newOnly");   // 맨 위 — 최근 3일 내 새 공고
+  renderToggle("#filter-new", "NEW", "newOnly");   // 맨 위 — 최근 3일 내 새 공고
   renderChips("#filter-tier", TIERS, state.tiers);
   renderToggle("#filter-obri", "교회 공고만", "obri");   // 크롤 필드명(obri)은 유지 — 크롤러 무수정
   renderToggle("#filter-ipsi", "입시 관련만", "ipsi");   // 옛 '입시전공' 칸의 자리 — 이제는 태그
