@@ -2409,5 +2409,166 @@
   "needs_js": false,
   "note": "2026-12-08 핵심 연결 — 메뉴 함수가 넘기는 실제 게시판 주소(PageLink.do forward·GoPage) 확인 후 범용 파서 검증",
   "cov_scope": "gangnam.go.kr/office/gfac"
+ },
+ {
+  "id": "i_mfacorkr",
+  "name": "마포문화재단",
+  "region": "서울",
+  "board_url": "https://www.mfac.or.kr/communication/notice_all_list.jsp?sc_type=3",
+  "board_label": "모집(채용)",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증",
+  "view_tpl": {
+   "attr": "seq",
+   "tpl": "notice_all_view.jsp?sc_b_code=BOARD_1207683401&sc_type=3&pk_seq={0}"
+  }
+ },
+ {
+  "id": "i_mfacorkr_a",
+  "name": "마포문화재단",
+  "region": "서울",
+  "board_url": "https://www.mfac.or.kr/academy/recruit.jsp",
+  "board_label": "강습수임인 및 강좌수시공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증",
+  "view_tpl": {
+   "attr": "seq",
+   "tpl": "recruit_view.jsp?sc_b_code=BOARD_1802050000&pk_seq={0}"
+  }
+ },
+ {
+  "id": "i_guriartorkr",
+  "name": "구리문화재단",
+  "region": "경기",
+  "board_url": "https://www.guriart.or.kr/cop/bbs/selectBoardList.do?bbsId=announcement_main",
+  "board_label": "공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_guriartorkr_r",
+  "name": "구리문화재단",
+  "region": "경기",
+  "board_url": "https://www.guriart.or.kr/cop/bbs/selectBoardList.do?bbsId=recruitment_main",
+  "board_label": "채용",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_bdgccorkr",
+  "name": "부산동구문화원",
+  "region": "부산",
+  "board_url": "http://bdgcc.or.kr/sb51.php",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_ptycckr",
+  "name": "평택청소년문화센터",
+  "region": "경기",
+  "board_url": "https://www.ptycc.kr/ptycc/cop/bbs/selectBoardList.do?bbsId=notice_main",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_tbcforkr",
+  "name": "태백시문화재단",
+  "region": "강원",
+  "board_url": "http://tbcf.or.kr/sub/sub04_01.php",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_articorkr",
+  "name": "이천문화재단",
+  "region": "경기",
+  "board_url": "https://www.artic.or.kr/base/board/list?boardManagementNo=1&menuLevel=3&menuNo=48",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_gdctforkr",
+  "name": "광주광역시동구 문화관광재단",
+  "region": "광주·전남",
+  "board_url": "https://gdctf.or.kr/front/M0000182/article/list.do",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_gdctforkr_n",
+  "name": "광주광역시동구 문화관광재단",
+  "region": "광주·전남",
+  "board_url": "https://gdctf.or.kr/front/M0000184/article/list.do",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_ssartpiakr",
+  "name": "수성아트피아",
+  "region": "대구",
+  "board_url": "https://ssartpia.kr/contents/05_news/page.html?mid=287288296",
+  "board_label": "공지사항",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_dbfacorkr",
+  "name": "도봉문화재단",
+  "region": "서울",
+  "board_url": "https://www.dbfac.or.kr/front/board/boardContentsList.do?board_id=7&mode=W&miv_pageSize=10",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증",
+  "view_tpl": {
+   "re": "contentsViewAll\\('(\\w+)'\\s*,\\s*'(\\d+)'\\)",
+   "tpl": "/front/board/boardContentsView.do?contents_id={0}&board_id={1}"
+  }
+ },
+ {
+  "id": "i_uwcforkr",
+  "name": "고래문화재단",
+  "region": "울산",
+  "board_url": "https://www.uwcf.or.kr/menu_05/04.jsp",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_shyouthorkr",
+  "name": "시흥시청소년재단",
+  "region": "경기",
+  "board_url": "https://www.shyouth.or.kr:443/base/menu/baseView?menuLevel=2&menuNo=43",
+  "board_label": "채용정보",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_wfacorkr",
+  "name": "완주문화재단",
+  "region": "전북",
+  "board_url": "https://wfac.or.kr/main/?menu=149",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 손파서 — 사이트별 게시판 주소·글 링크 방식 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_osanarts",
+  "name": "오산문화재단",
+  "region": "경기",
+  "board_url": "https://www.osan.go.kr/arts/contents.do?mId=0601030000",
+  "board_label": "채용안내",
+  "needs_js": false,
+  "view_tpl": {
+   "re": "goTo\\.view\\('\\w*'\\s*,\\s*'(\\d+)'\\s*,\\s*'(\\d+)'\\s*,\\s*'(\\d+)'",
+   "tpl": "/arts/bbs/view.do?mId={2}&bIdx={0}&ptIdx={1}"
+  },
+  "cov_scope": "osan.go.kr/arts",
+  "note": "2026-12-08 핵심 연결 손파서 — 오산시청 도메인 하위 경로(/arts)의 재단 사이트, 칠곡과 같은 goTo.view 업체"
  }
 ]

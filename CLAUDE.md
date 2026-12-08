@@ -138,6 +138,11 @@ lessons/market/community.html은 리다이렉트 스텁 — 되살리지 말 것
   - 행 클릭을 jQuery 로 묶은 게시판(`<tr data-idx>` + `$(this).data("idx")` 처리기, 김해·군포)은 `jslink.resolve_row`,
     `<button onclick>` 제목(강진)·제목+본문 미리보기를 통째로 감싼 링크(남해, 안쪽 <strong> 을 제목으로)도 범용 파서가 받는다.
   - 함수가 사이트 전역 변수로 주소를 만들면(칠곡 `goTo.view` + `yh.siteCodeFull`) 소스 항목에 `view_tpl: {re, tpl}` 손 설정.
+    글번호가 속성에만 있으면(마포 `<a seq="9226">` + 자체 프레임워크 submitForm3) `view_tpl: {attr, tpl}`. 같은 `goTo.view` 업체가 오산에도 있다.
+  - `<td onclick="location.href='…'">` 칸 링크(부산동구문화원)도 받는다. 함수 안 action 대입이 분기마다 여럿이면 상세(view·article·detail) 쪽을 고른다(평택청소년 goBbs).
+- **마포문화재단은 `mfac.or.kr`** — `mapoartcenter.or.kr` 은 마포아트센터이고 봇 차단(브라우저 확인·403)이 있다. 우회하지 말고 재단 도메인으로 받는다.
+  구리(guriart)는 헤드리스 브라우저만 '개발자도구 감지'로 막고 일반 요청은 정상이다 — eGov `cop/bbs/selectBoardList.do?bbsId=announcement_main`.
+- 이 PC 에서 일부 http 사이트(순창 sftf·청도 cdws)는 **통신사(KT) 안내 페이지**(`59.18.34.175/tm`)가 끼어든다 — 사이트 차단이 아니다(보류).
 - 명부 홈페이지에 `http` 가 빠진 행(`www.gangjin.or.kr`)은 discovery 후보에서 조용히 빠진다 — 돌릴 때 스킴을 붙일 것.
 - **상대 링크는 리디렉트 뒤의 최종 주소로 푼다** — `discovery.FINAL`·`jsfetch.render(with_url=True)`. 원래 주소로 풀어
   전주(→/main/inner.php)·아산·양양·영동 게시판을 '404'로 잘못 보고했다(사용자가 브라우저로 열어 반박, 2026-12-08).

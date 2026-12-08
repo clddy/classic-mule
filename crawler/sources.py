@@ -982,7 +982,7 @@ def _make_generic_parser(entry):
     # 가는 주소라 서버에 따라 거절·리다이렉트될 수 있고, 공고 주소에도 그대로 전염된다
     # (순천시립합창단, 2026-11-14). 같은 이유로 공고 링크에서도 뗀다.
     board_url = re.sub(r";jsessionid=[^?#/]*", "", entry["board_url"], flags=re.I)
-    view_re = re.compile(entry["view_tpl"]["re"]) if entry.get("view_tpl") else None
+    view_re = re.compile(entry["view_tpl"]["re"]) if entry.get("view_tpl", {}).get("re") else None
 
     def parse(s):
         if entry.get("needs_js"):
@@ -998,10 +998,11 @@ def _make_generic_parser(entry):
                        if 10 <= len(x.get_text(" ", strip=True)) <= 90 and _GENERIC_PAT.search(x.get_text(" ", strip=True))][:40]
         # href 없는 앵커도 본다 — 거제는 <a onclick="onview('405','D130')"> 로 href 자체가 없다
         # <button onclick="fn_search_detail('B0000…')"> 제목 버튼도 링크다 (강진군문화관광재단)
-        for a in soup.find_all(["a", "button"]):
+        # <td onclick="location.href='/sb51.php?md=V&idx=339'"> 처럼 칸 자체가 링크인 게시판도(부산동구문화원)
+        for a in soup.find_all(lambda el: el.name in ("a", "button") or (el.name == "td" and el.get("onclick"))):
             if not (a.get("href") or a.get("onclick")) and not a.find_parent(["tr", "li"], onclick=True):
                 continue
-            if a.name == "button" and not a.get("onclick"):
+            if a.name in ("button", "td") and not a.get("onclick"):
                 continue
             t = a.get_text(" ", strip=True)
             if len(t) > 90:       # 링크가 제목+본문 미리보기를 통째로 감쌌다(남해 <strong class="t1">제목</strong><span>본문…)
@@ -1022,11 +1023,17 @@ def _make_generic_parser(entry):
                 if not href or href.startswith(("javascript", "#", "mailto")):
                     # icms 게시판: 링크가 onclick 의 글번호뿐이다 — 조립해서 쓴다
                     href = _icms_view_url(soup, a, board_url) or ""
-                if (not href or href.startswith(("javascript", "#", "mailto"))) and view_re:
-                    # 소스별 손 설정 — 함수가 사이트 전역 변수(yh.siteCodeFull 등)로 주소를 만들어 정적 조립이 안 될 때
-                    # (칠곡 goTo.view). generic_sources.json 의 view_tpl: {"re": 호출 정규식, "tpl": "…{0}…{1}"}
-                    vm = view_re.search((a.get("onclick") or "") + " " + (a.get("href") or ""))
-                    href = urljoin(board_url, entry["view_tpl"]["tpl"].format(*vm.groups())) if vm else ""
+                if (not href or href.startswith(("javascript", "#", "mailto"))) and entry.get("view_tpl"):
+                    # 소스별 손 설정 — 함수가 사이트 전역 변수(yh.siteCodeFull 등)로 주소를 만들어 정적 조립이 안 될 때.
+                    # generic_sources.json 의 view_tpl: {"re": 호출 정규식, "tpl": "…{0}…{1}"} (칠곡 goTo.view)
+                    #                               또는 {"attr": 글번호 속성, "tpl": "…{0}"} (마포 <a seq="9226">, 2026-12-08)
+                    vt = entry["view_tpl"]
+                    if vt.get("attr"):
+                        v = a.get(vt["attr"]) or ""
+                        href = urljoin(board_url, vt["tpl"].format(v)) if v else ""
+                    else:
+                        vm = view_re.search((a.get("onclick") or "") + " " + (a.get("href") or ""))
+                        href = urljoin(board_url, vt["tpl"].format(*vm.groups())) if vm else ""
                 if not href or href.startswith(("javascript", "#", "mailto")):
                     # 그 밖의 함수 호출(reg_view·onview·goView·pageviewform…) — 함수 정의에서 폼 제출을
                     # GET 주소로 조립하고, 열어서 제목이 보일 때만 쓴다 (crawler/jslink.py, 2026-12-08)

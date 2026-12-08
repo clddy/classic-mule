@@ -153,8 +153,11 @@ def _build(soup, page_url, params, args, body):
     for name, expr in re.findall(r"input\[name=['\"]?(\w+)['\"]?\]['\"]?\s*\)\s*\.val\(\s*((?:[^()]|\([^()]*\))*)\)", body):
         if expr.strip():
             fields[name] = _eval(expr, env)
-    am = (re.search(r"\.action\s*=\s*([^;\n]+)", body)
-          or re.search(r"\.(?:attr|prop)\(\s*['\"]action['\"]\s*,\s*([^)]+)\)", body))
+    # action 대입이 분기마다 여럿이면(목록/상세) 상세 쪽을 고른다 — 평택청소년 goBbs: nttId 가 비면 selectBoardList,
+    # 있으면 selectBoardArticle (2026-12-08)
+    ams = (list(re.finditer(r"\.action\s*=\s*([^;\n]+)", body))
+           + list(re.finditer(r"\.(?:attr|prop)\(\s*['\"]action['\"]\s*,\s*([^)]+)\)", body)))
+    am = next((x for x in ams if re.search(r"view|article|detail|read", x.group(1), re.I)), ams[0] if ams else None)
     action = _eval(am.group(1), env) if am else (form.get("action") or "")
     if am and not action:          # var url = _contextPath + "/index.do"; .attr("action", url)
         vm = re.search(re.escape(am.group(1).strip()) + r"\s*=\s*([^;\n]+)", body)
