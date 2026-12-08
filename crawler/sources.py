@@ -988,7 +988,10 @@ def _make_generic_parser(entry):
         soup = BeautifulSoup(html, "lxml")
         items, seen = [], set()
         n_links = n_posts = 0
-        for a in soup.find_all("a", href=True):
+        # href 없는 앵커도 본다 — 거제는 <a onclick="onview('405','D130')"> 로 href 자체가 없다
+        for a in soup.find_all("a"):
+            if not (a.get("href") or a.get("onclick")) and not a.find_parent(["tr", "li"], onclick=True):
+                continue
             t = a.get_text(" ", strip=True)
             if not (10 <= len(t) <= 90) or t in seen:
                 continue
@@ -998,13 +1001,18 @@ def _make_generic_parser(entry):
             n_posts += 1
             if not music_pat.search(t):
                 continue
-            href = a["href"]
-            if href.startswith(("javascript", "#", "mailto")):
+            href = (a.get("href") or "").strip()
+            if not href or href.startswith(("javascript", "#", "mailto")):
                 # 새올(표준 지자체 게시판) 등: 실제 permalink가 data-action에 있음
                 href = a.get("data-action") or ""
                 if not href or href.startswith(("javascript", "#", "mailto")):
                     # icms 게시판: 링크가 onclick 의 글번호뿐이다 — 조립해서 쓴다
                     href = _icms_view_url(soup, a, board_url) or ""
+                if not href or href.startswith(("javascript", "#", "mailto")):
+                    # 그 밖의 함수 호출(reg_view·onview·goView·pageviewform…) — 함수 정의에서 폼 제출을
+                    # GET 주소로 조립하고, 열어서 제목이 보일 때만 쓴다 (crawler/jslink.py, 2026-12-08)
+                    import jslink
+                    href = jslink.resolve(s, soup, a, board_url, t) or ""
                     if not href:
                         continue
             seen.add(t)
@@ -1012,6 +1020,33 @@ def _make_generic_parser(entry):
                                    urlparse(board_url).netloc.removeprefix("www."),
                                    t, re.sub(r";jsessionid=[^?#/]*", "", urljoin(board_url, href), flags=re.I),
                                    date=_row_date(a)))
+        # 제목에 앵커가 없고 행 전체가 링크인 게시판 — <tr onclick="pageviewform('5587')"><td><span>제목</span>
+        # (홍성군청소년복지재단, 2026-12-08). 제목 칸은 class 에 title 이 든 칸, 없으면 가장 긴 칸의 첫 덩어리.
+        for tr in soup.find_all("tr", onclick=True):
+            if tr.find("a", href=re.compile(r"^(?!javascript|#)\S")):
+                continue
+            tds = tr.find_all("td")
+            if not tds:
+                continue
+            cell = tr.find("td", class_=re.compile("title|subject|tit", re.I)) or max(tds, key=lambda c: len(c.get_text(strip=True)))
+            head = cell.find(["span", "a", "p", "strong"]) or cell
+            t = head.get_text(" ", strip=True)
+            if not (10 <= len(t) <= 90) or t in seen:
+                continue
+            n_links += 1
+            if not _GENERIC_PAT.search(t):
+                continue
+            n_posts += 1
+            if not music_pat.search(t):
+                continue
+            import jslink
+            href = jslink.resolve(s, soup, tr, board_url, t)
+            if not href:
+                continue
+            seen.add(t)
+            items.append(make_item(entry["name"], entry["region"],
+                                   urlparse(board_url).netloc.removeprefix("www."),
+                                   t, href, date=_row_date(cell)))
         BOARD_STATS["g_" + entry["id"]] = {"links": n_links, "posts": n_posts}
         return items
     return parse

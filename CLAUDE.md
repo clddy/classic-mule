@@ -131,6 +131,10 @@ lessons/market/community.html은 리다이렉트 스텁 — 되살리지 말 것
   시청 도메인(.go.kr)으로 등록하면 coverage 의 도메인 매칭(`_base`)이 그 시 소속 기관 전부를 '직접 연결'로 세어 구멍을 가린다.
 - 명부 홈페이지 칸에 **시청 주소가 들어간 재단**이 많았다 — 재단 자체 사이트를 찾아 고치고(페이지 <title> 로 확인),
   옛 이름 중복 행(포천·속초·밀양·거제)은 `제외`. `gfac.or.kr` 은 강남이 아니라 **관악문화재단**이다(강남은 gangnam.go.kr/office/gfac).
+- **자바스크립트 글 링크는 `crawler/jslink.py` 가 푼다**(범용 파서의 data-action·icms 다음 순서). `reg_view('5498')`·`onview(..)`·
+  `goView(..)`·`pageviewform(..)`·`fnBoraBbsPageMove(..)` 처럼 폼 칸에 글번호를 넣고 submit 하는 함수를 페이지 스크립트(없으면 외부 .js)
+  에서 찾아 **폼 칸 + 대입 + action 을 GET 주소로 조립**하고, **열어서 제목이 보일 때만** 쓴다. 제목에 앵커 없이 `<tr onclick>` 인 행도 본다.
+  못 풀면 그 글은 버린다 — 목록 주소로 대신 링크하지 않는다. 메뉴 함수(goSubMenuPage·GoPage 등 POST 이동)는 못 푼다 → 손파서.
 - 명부 홈페이지에 `http` 가 빠진 행(`www.gangjin.or.kr`)은 discovery 후보에서 조용히 빠진다 — 돌릴 때 스킴을 붙일 것.
 ## 버그 기록
 
