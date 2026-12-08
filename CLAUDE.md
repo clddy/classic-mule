@@ -167,8 +167,23 @@ lessons/market/community.html은 리다이렉트 스텁 — 되살리지 말 것
   3주 침묵은 사이트 이전·게시판 교체다. 음악 글만 남기는 파서는 0건이 평상시라 0건으론 못 가른다.
 - **전남·광주 교육청은 2026-07-01 통합(jge.go.kr)** — 옛 jne(bbsId 117)·gen(xboard) 게시판이 7월에 멈춘 채 다섯 달을 '정상·0건'으로
   돌았다. 통합 `채용정보`(mi 2102)·구 전남 `시간강사`(3185)·`기간제교사`(3184) 세 게시판을 na/ntt 로 받는다.
-- 제주는 상위 메뉴 페이지가 아니라 `채용정보` 게시판 BBS_0000985 를 본다. 충남 실제 구인은 '계약제 교원 채용 지원'(apply/list.do,
-  표 형식·상세는 POST 전용)이라 아직 못 받는다 — 옛 boardID 642 는 정체로 잡힌다(결정 대기).
+- 제주는 상위 메뉴 페이지가 아니라 `채용정보` 게시판 BBS_0000985 를 본다.
+- **충남은 '계약제 교원 채용 지원'(`sources.parse_cne_apply`)** — 표 행에서 학교·과목·접수 마감·채용기간을 뽑고, 상세는 POST 전용이라
+  `item['detailPost']` 로 넘기면 `main.enrich_deadline` 이 POST 로 받아 기존 추출기에 태운다. 카드 링크는 목록이다 — **'목록 링크 금지'의
+  사용자 승인 예외**(2026-12-08 "충남은 예외적으로 목록링크로"). `listLink` 표식이면 버튼이 '채용 시스템 목록에서 찾기'(jobs.js·staticgen 동시).
+  옛 boardID 642 는 정체 검사에서 뺐다.
+
+## 광역문화재단·청소년재단 (2026-12-08, 핵심 연결 4·5단계)
+
+광역문화재단 14곳 전부, 청소년재단 11곳을 범용 파서 또는 손파서로 붙였다. 새로 생긴 수단:
+- **API·SPA 사이트 손파서** — 서울문화재단(`parse_sfac`: 목록 ListSfac.do GET, 상세 ViewSfac.do POST → detailPost),
+  울산문화관광재단(`parse_uctf`: `/api/notices`), 제주문화예술재단(`parse_jfac`: `/api/archive/byPostType/NOTICE_RECRUITMENT`).
+  API 가 본문을 주면 `item['detailHtml']` 로 넘긴다 — enrich 가 상세를 다시 열지 않고 그 HTML 로 추출한다. detailPost·detailHtml 은
+  게시 전에 지운다(main). **제주는 API 주소를 짐작해 두드리면 웹 방화벽이 막는다** — 화면이 실제로 부르는 요청을 브라우저로 한 번 보고 쓸 것.
+- 범용 파서: 카드 전체를 감싼 링크는 안의 제목 칸(class title·subject·tit, blind 라벨 제거) 또는 안쪽 끝 덩어리를 제목으로(대구·인천),
+  `view_tpl` 의 `attr`+`re`(속성값을 쪼개 조립, 아산청소년 data-opt). jslink: `$("#subForm" + id).submit()` 글마다 폼(강원).
+- 명부에 홈페이지가 비어 있던 청소년재단은 검색·페이지 제목으로 확인해 채웠다. 첫 화면이 포털·허브인 곳이 많다(전북 /organ,
+  안산 ansan.ansanyouth.or.kr, 고래·시흥·완주 인트로) — 진짜 기관 사이트로 한 번 더 들어가 볼 것.
 
 ## 버그 기록
 

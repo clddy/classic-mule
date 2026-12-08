@@ -2659,5 +2659,118 @@
   "board_label": "채용공고",
   "needs_js": false,
   "note": "2026-12-08 핵심 연결 4단계 — 첫 화면은 '사이트 바로가기' 포털, 재단 대표 홈페이지는 /organ"
+ },
+ {
+  "id": "i_bscforkr",
+  "name": "부산문화재단",
+  "region": "부산",
+  "board_url": "https://www.bscf.or.kr/view.do?no=1025",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 4단계 — view.do?no=1025 는 상세가 아니라 채용공고 메뉴"
+ },
+ {
+  "id": "i_syforkr",
+  "name": "수원시청소년청년재단",
+  "region": "경기",
+  "board_url": "https://www.syf.or.kr/web/board.do?menuIdx=321&user_invisible",
+  "board_label": "채용/공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 5단계(청소년재단) — 홈페이지 검색·확인 후 채용 게시판 범용 파서 검증"
+ },
+ {
+  "id": "i_yiyforkr",
+  "name": "용인시 청소년 미래재단",
+  "region": "경기",
+  "board_url": "https://www.yiyf.or.kr/lay1/bbs/S1T61C84/A/36/list.do",
+  "board_label": "채용정보",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 5단계(청소년재단) — 홈페이지 검색·확인 후 채용 게시판 범용 파서 검증"
+ },
+ {
+  "id": "i_cayforkr",
+  "name": "천안시청소년재단",
+  "region": "충남",
+  "board_url": "https://cayf.or.kr/bbs/board.php?bo_table=employ",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 5단계(청소년재단) — 홈페이지 검색·확인 후 채용 게시판 범용 파서 검증"
+ },
+ {
+  "id": "i_gpyforkr",
+  "name": "군포시청소년재단",
+  "region": "경기",
+  "board_url": "https://www.gpyf.or.kr/front/boardList.do?brd_mgrno=621&menu_no=1313",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 5단계(청소년재단) — 홈페이지 검색·확인 후 채용 게시판 범용 파서 검증"
+ },
+ {
+  "id": "i_ayforkr",
+  "name": "안양시청소년재단",
+  "region": "경기",
+  "board_url": "https://www.ayf.or.kr/ayf/bbs/B0000024/list.do?menuNo=200048",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 5단계(청소년재단) — 홈페이지 검색·확인 후 채용 게시판 범용 파서 검증"
+ },
+ {
+  "id": "i_nsyouthorkr",
+  "name": "논산시 청소년청년재단",
+  "region": "충남",
+  "board_url": "https://www.nsyouth.or.kr/kr/html/sub07/0702.html",
+  "board_label": "채용정보",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 5단계(청소년재단) — 홈페이지 검색·확인 후 채용 게시판 범용 파서 검증"
+ },
+ {
+  "id": "i_bukguzzang",
+  "name": "대구북구청소년교육진흥재단",
+  "region": "대구",
+  "board_url": "https://www.bukguzzang.co.kr/bbs/board.php?bo_table=notice",
+  "board_label": "알림마당",
+  "needs_js": true,
+  "note": "2026-12-08 핵심 연결 5단계(청소년재단) — 홈페이지 검색·확인 후 채용 게시판 범용 파서 검증"
+ },
+ {
+  "id": "i_asyouthorkr",
+  "name": "아산시청소년재단",
+  "region": "충남",
+  "board_url": "https://www.asyouth.or.kr/main/index.php?m_cd=16",
+  "board_label": "채용정보",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 5단계(청소년재단) — 홈페이지 검색·확인 후 채용 게시판 범용 파서 검증",
+  "view_tpl": {
+   "attr": "data-opt",
+   "re": "(\\d+)\\.(\\d+)",
+   "tpl": "/main/index.php?m_cd=16&page=1&sp=2&wr_id={1}&chk={0}"
+  }
+ },
+ {
+  "id": "i_pcyorkr",
+  "name": "파주시청소년재단",
+  "region": "경기",
+  "board_url": "https://www.pcy.or.kr/bbs/board.php?bo_table=recruitment",
+  "board_label": "채용",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 5단계(청소년재단) — 홈페이지 검색·확인 후 채용 게시판 범용 파서 검증"
+ },
+ {
+  "id": "i_ansanyouth",
+  "name": "안산시청소년재단",
+  "region": "경기",
+  "board_url": "https://ansan.ansanyouth.or.kr/sub04/sub07.php",
+  "board_label": "채용정보",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 5단계(청소년재단) — 홈페이지 검색·확인 후 채용 게시판 범용 파서 검증"
+ },
+ {
+  "id": "i_bwyforkr",
+  "name": "부천여성청소년재단",
+  "region": "경기",
+  "board_url": "https://www.bwyf.or.kr/bwyf/selectBbsNttList.do?bbsNo=9&key=2535",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 5단계(청소년재단)"
  }
 ]

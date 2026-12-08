@@ -1125,7 +1125,8 @@ def _make_generic_parser(entry):
     # 가는 주소라 서버에 따라 거절·리다이렉트될 수 있고, 공고 주소에도 그대로 전염된다
     # (순천시립합창단, 2026-11-14). 같은 이유로 공고 링크에서도 뗀다.
     board_url = re.sub(r";jsessionid=[^?#/]*", "", entry["board_url"], flags=re.I)
-    view_re = re.compile(entry["view_tpl"]["re"]) if entry.get("view_tpl", {}).get("re") else None
+    view_re = (re.compile(entry["view_tpl"]["re"]) if entry.get("view_tpl", {}).get("re")
+               and not entry["view_tpl"].get("attr") else None)
 
     def parse(s):
         if entry.get("needs_js"):
@@ -1188,7 +1189,10 @@ def _make_generic_parser(entry):
                     vt = entry["view_tpl"]
                     if vt.get("attr"):
                         v = a.get(vt["attr"]) or ""
-                        href = urljoin(board_url, vt["tpl"].format(v)) if v else ""
+                        # 속성값을 쪼개야 하면 re 로 (아산시청소년재단 data-opt="0190361.20261123104020525" → chk·wr_id)
+                        vm = re.search(vt["re"], v) if v and vt.get("re") else None
+                        href = (urljoin(board_url, vt["tpl"].format(*vm.groups())) if vm
+                                else urljoin(board_url, vt["tpl"].format(v)) if v and not vt.get("re") else "")
                     else:
                         vm = view_re.search((a.get("onclick") or "") + " " + (a.get("href") or ""))
                         href = urljoin(board_url, vt["tpl"].format(*vm.groups())) if vm else ""
