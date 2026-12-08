@@ -85,6 +85,8 @@ def _apply(j):
         if j.get("applyPhone"):
             return f"전화 지원 ☎ {j['applyPhone']}", "tel:" + re.sub(r"-", "", j["applyPhone"])
         return None, None   # 지원 경로 없음 — 버튼을 만들지 않는다 (main.py가 이런 공고를 걸러낸다)
+    if j.get("listLink"):   # 상세가 POST 전용이라 목록으로 보내는 소스 — jobs.js 와 같은 라벨 (2026-12-08 사용자 승인 예외)
+        return "채용 시스템 목록에서 찾기 ↗", j.get("url")
     return "공고 보러가기 ↗", j.get("url")
 
 

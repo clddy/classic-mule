@@ -52,7 +52,7 @@ CHANNELS = {"대학": "hibrain", "교육대": "hibrain", "교회": "cjob"}
 REGION_CHANNELS = {"학교": {
     "서울": "edu_seoul", "경기": "edu_goe", "강원": "edu_gwe", "전북": "edu_jbe", "대전": "edu_dje", "인천": "edu_ice",
     "광주·전남": "edu_jne", "경북": "edu_gbe", "세종": "edu_sje", "대구": "edu_dge", "부산": "edu_pen", "충북": "edu_cbe",
-    "경남": "gne", "제주": "g_edu_jje", "울산": "g_edu_use", "충남": "g_edu_cne"}}
+    "경남": "gne", "제주": "g_edu_jje", "울산": "g_edu_use", "충남": "edu_cne_apply"}}
 
 
 def join_key(name):

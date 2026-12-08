@@ -2565,5 +2565,32 @@
   "needs_js": true,
   "cov_scope": "ptcf.hubst.co.kr",
   "note": "2026-12-08 핵심 연결 — 사용자 확인 주소(당진·진주)·검색(평창 채용 사이트) 후 범용 파서 검증 — hubst 는 여러 기관이 쓰는 채용 대행 도메인이라 경로(서브도메인) 단위로만 연결"
+ },
+ {
+  "id": "i_gcaforkr",
+  "name": "경남문화예술진흥원",
+  "region": "경남",
+  "board_url": "https://www.gcaf.or.kr/bbs/board.php?bo_table=sub3_8",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 4단계(광역문화재단) — 메뉴 펼침으로 채용 게시판 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_gacfkr",
+  "name": "경북문화재단",
+  "region": "경북",
+  "board_url": "https://www.gacf.kr/home/sub1/sub2.asp",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 4단계(광역문화재단) — 메뉴 펼침으로 채용 게시판 확인 후 범용 파서 검증"
+ },
+ {
+  "id": "i_jncforkr",
+  "name": "전남문화재단",
+  "region": "광주·전남",
+  "board_url": "https://www.jncf.or.kr/jact/open/hire.do",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 4단계(광역문화재단) — 메뉴 펼침으로 채용 게시판 확인 후 범용 파서 검증"
  }
 ]

@@ -790,6 +790,49 @@ def _make_nantt_parser(cfg):
 GWE_LIST = "https://www.gwe.go.kr/main/sub.do?key=bTIzMDcyMTA1ODUxNTU%3D"
 GWE_VIEW = "https://www.gwe.go.kr/main/bbs/view.do?key=bTIzMDcyMTA1ODU2MzM%3D&bbsSn={id}"
 
+# 충남 — '계약제 교원 채용 지원' 시스템 (2026-12-08 핵심 연결 3단계).
+# 충남 학교 강사·기간제 채용은 게시판(boardID 642, 11월 중순 정체)이 아니라 이 시스템에 올라온다.
+# 목록은 표(순·지역·학교급·기관명·공고차수·교과·상태·접수기간·채용기간·인원·지원현황)이고, 상세는
+# POST /apply/select.do (empmn_realm_no) 로만 열린다 — GET 은 404. 그래서 ①행에서 학교·과목·접수 마감을
+# 바로 뽑고 ②상세는 item['detailPost'] 로 main.enrich_deadline 이 POST 로 받아 기존 추출기에 태운다.
+# ③카드 링크는 목록 페이지다 — '목록 링크 금지'(2026-08-26)의 **사용자 승인 예외**(2026-12-08 "충남은 예외적으로
+# 목록링크로 넣자"). 화면은 listLink 표식을 보고 '채용 시스템에서 찾기'로 정직하게 단다.
+CNE_APPLY = "https://www.cne.go.kr/apply/list.do?s=cne&m=032101"
+CNE_DETAIL = "https://www.cne.go.kr/apply/select.do?s=cne&m=032101"
+
+
+def parse_cne_apply(s):
+    items, seen = [], set()
+    for page in range(1, 9):
+        r = get(s, CNE_APPLY + (f"&nowPage={page}" if page > 1 else ""))
+        bodies = BeautifulSoup(r.text, "lxml").find_all("tbody")
+        rows = bodies[1].find_all("tr") if len(bodies) > 1 else []
+        if page == 1:
+            BOARD_STATS["edu_cne_apply"] = {"links": len(rows), "posts": len(rows),
+                                            "newest": _board_newest(" ".join(t.get_text(" ") for t in rows))}
+        if not rows:
+            break
+        for tr in rows:
+            c = [td.get_text(" ", strip=True) for td in tr.find_all("td")]
+            m = re.search(r"listAction\('(\d+)'\)", str(tr))
+            if len(c) < 9 or not m or m.group(1) in seen:
+                continue
+            seen.add(m.group(1))
+            _n, area, level, org, cha, subj, state, rcpt, term = c[:9]
+            if not EDU_MUSIC.search(subj) or "마감" in state:
+                continue
+            title = f"[{org}] {subj} 채용" + (f" ({cha}차)" if cha.strip() not in ("", "1") else "")
+            ds = re.findall(r"20\d\d-\d\d-\d\d", rcpt)
+            it = make_item(org, "충남", "cne.go.kr", title, f"{CNE_APPLY}#{m.group(1)}",
+                           date=ds[0] if ds else None, deadline=ds[-1] if ds else None)
+            it["listLink"] = True
+            it["detailPost"] = {"url": CNE_DETAIL, "data": {"empmn_realm_no": m.group(1)}, "referer": CNE_APPLY}
+            if term:
+                it["workPeriod"] = term
+            items.append(it)
+    return items
+
+
 def parse_gwe(s):
     items, seen = [], set()
     try:
@@ -939,6 +982,7 @@ SOURCES.append(S("edu_goe", "경기교육청(방과후·강사)", parse_goe, "go
 SOURCES.append(S("edu_gwe", "강원교육청(학교 채용)", parse_gwe, "gwe.go.kr", "C", "daily", (1, 4)))
 SOURCES.append(S("edu_jbe", "전북교육청(학교 채용)", parse_jbe, "jbe.go.kr", "C", "daily", (1, 4)))
 SOURCES.append(S("edu_dje", "대전교육청(학교 채용)", parse_dje, "dje.go.kr", "C", "daily", (1, 4)))
+SOURCES.append(S("edu_cne_apply", "충남교육청(계약제 교원 채용 지원)", parse_cne_apply, "cne.go.kr", "C", "daily"))
 # na/ntt 공통 벤더 교육청 (인천·전남·경북·세종)
 for _nb in NA_NTT_BOARDS:
     SOURCES.append(S(_nb["id"], _nb["name"], _make_nantt_parser(_nb), _nb["dom"], "C", "daily", (1, 4)))
@@ -1144,7 +1188,8 @@ except Exception:
 # 매일 새 글이 쌓이는 게시판(시도교육청 구인) — 최신 글이 오래되면 '정체'로 본다 (coverage.source_health).
 # 옛 전남·광주 교육청 게시판이 7월에 멈췄는데 '정상·0건'으로 다섯 달을 돌았다 (2026-12-08).
 for _s in SOURCES:
-    if _s["id"].startswith(("edu_", "g_edu_")):
+    # 충남 옛 게시판(boardID 642)은 계약제 교원 채용 지원 시스템으로 대체돼 드물게만 쓰인다 — 정체 검사에서 뺀다
+    if _s["id"].startswith(("edu_", "g_edu_")) and _s["id"] != "g_edu_cne":
         _s["busy"] = True
 
 # 하위 호환

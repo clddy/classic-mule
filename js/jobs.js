@@ -62,7 +62,7 @@ const OFFICIAL_ITEMS = ((window.CRAWLED && window.CRAWLED.items) || []).map(j =>
   perfPeriod: j.perfPeriod, perfPlace: j.perfPlace, perfSchedule: j.perfSchedule,
   teamComp: j.teamComp, dayOff: j.dayOff,
   addr: j.addr, lat: j.lat, lng: j.lng,
-  url: j.url, officialUrl: j.officialUrl, originIsList: j.originIsList,
+  url: j.url, officialUrl: j.officialUrl, originIsList: j.originIsList, listLink: j.listLink,
   isNew: j.isNew, firstSeen: j.firstSeen, source: j.source
 }));
 
@@ -711,7 +711,9 @@ function openOfficial(key) {
       act.style.display = "none";
     }
   } else {
-    act.textContent = "공고 보러가기 ↗";
+    // listLink: 상세가 POST 로만 열려 목록으로밖에 못 보내는 소스(충남 계약제 교원 채용 지원) — 사용자 승인 예외
+    // (2026-12-08). 목록이라는 걸 라벨에 정직하게 적는다. staticgen._apply 와 같은 규칙 — 같이 고칠 것.
+    act.textContent = j.listLink ? "채용 시스템 목록에서 찾기 ↗" : "공고 보러가기 ↗";
     act.href = j.url;
   }
   $("#detail-modal").classList.add("open");

@@ -2331,7 +2331,14 @@ def enrich_deadline(s, item, allow_render=True, details_only=False):
         return
     ry = _ref_year(item)
     try:
-        r = get(s, item["url"])
+        # 상세가 POST 로만 열리는 소스(충남 계약제 교원 채용 지원) — 파서가 detailPost 로 요청을 넘긴다 (2026-12-08)
+        pd = item.get("detailPost")
+        if pd:
+            r = s.post(pd["url"], data=pd["data"], timeout=30, verify=False,
+                       headers={"Referer": pd.get("referer") or item["url"]})
+            r.encoding = r.apparent_encoding if r.encoding in (None, "ISO-8859-1") else r.encoding
+        else:
+            r = get(s, item["url"])
         if r.status_code != 200:
             return
         soup = BeautifulSoup(r.text, "lxml")
