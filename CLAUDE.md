@@ -135,6 +135,9 @@ lessons/market/community.html은 리다이렉트 스텁 — 되살리지 말 것
   `goView(..)`·`pageviewform(..)`·`fnBoraBbsPageMove(..)` 처럼 폼 칸에 글번호를 넣고 submit 하는 함수를 페이지 스크립트(없으면 외부 .js)
   에서 찾아 **폼 칸 + 대입 + action 을 GET 주소로 조립**하고, **열어서 제목이 보일 때만** 쓴다. 제목에 앵커 없이 `<tr onclick>` 인 행도 본다.
   못 풀면 그 글은 버린다 — 목록 주소로 대신 링크하지 않는다. 메뉴 함수(goSubMenuPage·GoPage 등 POST 이동)는 못 푼다 → 손파서.
+  - 행 클릭을 jQuery 로 묶은 게시판(`<tr data-idx>` + `$(this).data("idx")` 처리기, 김해·군포)은 `jslink.resolve_row`,
+    `<button onclick>` 제목(강진)·제목+본문 미리보기를 통째로 감싼 링크(남해, 안쪽 <strong> 을 제목으로)도 범용 파서가 받는다.
+  - 함수가 사이트 전역 변수로 주소를 만들면(칠곡 `goTo.view` + `yh.siteCodeFull`) 소스 항목에 `view_tpl: {re, tpl}` 손 설정.
 - 명부 홈페이지에 `http` 가 빠진 행(`www.gangjin.or.kr`)은 discovery 후보에서 조용히 빠진다 — 돌릴 때 스킴을 붙일 것.
 ## 버그 기록
 

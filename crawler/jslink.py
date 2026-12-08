@@ -21,7 +21,7 @@ location.href 템플릿 복원)을 글 보기까지 넓힌 것이다.
 import re
 from urllib.parse import urljoin, urlencode, urlparse, parse_qsl
 
-_CALL = re.compile(r"(\w+)\s*\((.*)\)", re.S)
+_CALL = re.compile(r"([\w.]+)\s*\((.*?)\)\s*;?\s*(?:return\s+false\s*;?)?\s*$", re.S)
 _STR = re.compile(r"""'([^']*)'|"([^"]*)"|(-?\d+(?:\.\d+)?)""")
 _SCRIPT_CACHE = {}
 
@@ -85,6 +85,7 @@ def _scripts(s, soup, page_url):
 
 
 def _func(texts, name):
+    name = name.split(".")[-1]          # goTo.view(...) — 객체 메서드 'view : function(' 로 찾는다 (칠곡)
     pat = re.compile(r"(?:function\s+" + re.escape(name) + r"|\b" + re.escape(name)
                      + r"\s*[:=]\s*function)\s*\(([^)]*)\)\s*\{", re.S)
     for t in texts:
@@ -127,7 +128,8 @@ def _build(soup, page_url, params, args, body):
     form = None
     fm = (re.search(r"document\.forms\[\s*['\"](\w+)", body) or re.search(r"document\.(\w+)\.", body)
           or re.search(r"document\.getElementById\(\s*['\"](\w+)", body)
-          or re.search(r"\$\(\s*['\"]#(\w+)['\"]\s*\)\s*\.\s*(?:attr|prop|submit)\s*\(", body))
+          or re.search(r"\$\(\s*['\"]#(\w+)['\"]\s*\)\s*\.\s*(?:attr|prop|submit)\s*\(", body)
+          or re.search(r"\$\(\s*['\"]form\[name=['\"]?(\w+)", body))
     if fm:
         nm = fm.group(1)
         form = soup.find("form", attrs={"name": nm}) or soup.find("form", id=nm)
@@ -144,11 +146,11 @@ def _build(soup, page_url, params, args, body):
     fields = _form_fields(form)
     for name, expr in re.findall(r"\.(\w+)\.value\s*=\s*([^;\n]+)", body):
         fields[name] = _eval(expr, env)
-    for fid, expr in re.findall(r"\$\(\s*['\"]#(\w+)['\"]\s*\)\s*\.val\(\s*([^)]*)\)", body):
+    for fid, expr in re.findall(r"\$\(\s*['\"](?:#\w+\s+)?#(\w+)['\"]\s*\)\s*\.val\(\s*((?:[^()]|\([^()]*\))*)\)", body):
         el = soup.find(id=fid)
         if el is not None and el.get("name") and expr.strip():
             fields[el["name"]] = _eval(expr, env)
-    for name, expr in re.findall(r"input\[name=['\"]?(\w+)['\"]?\]['\"]?\s*\)\s*\.val\(\s*([^)]*)\)", body):
+    for name, expr in re.findall(r"input\[name=['\"]?(\w+)['\"]?\]['\"]?\s*\)\s*\.val\(\s*((?:[^()]|\([^()]*\))*)\)", body):
         if expr.strip():
             fields[name] = _eval(expr, env)
     am = (re.search(r"\.action\s*=\s*([^;\n]+)", body)
@@ -202,3 +204,39 @@ def verify(s, url, title):
     # 헤더의 charset 이 틀린 서버(경주 garts.kr) — 본문으로 다시 짐작해 본다
     r.encoding = r.apparent_encoding
     return key in re.sub(r"\s+", "", r.text)
+
+
+_DATA_CALL = re.compile(r"\$\(\s*this\s*\)\s*\.\s*(?:data\(\s*['\"]([\w-]+)['\"]\s*\)|attr\(\s*['\"]data-([\w-]+)['\"]\s*\))")
+
+
+def resolve_row(s, soup, row, page_url, title=None):
+    """행 클릭을 jQuery 로 묶은 게시판 — <tr data-idx="1758"> + `$("…tr").on("click", function(){ …
+    $(this).data("idx") … submit })` (김해 ghct·군포 gunpocf, 2026-12-08). 스크립트에서 이 행의 data-* 를
+    읽는 클릭 처리기를 찾아, `$(this).data("idx")` 자리에 행의 값을 넣고 _build 로 조립한다."""
+    data = {k[5:]: v for k, v in row.attrs.items() if k.startswith("data-") and isinstance(v, str)}
+    if not data:
+        return None
+    for t in _scripts(s, soup, page_url):
+        for m in _DATA_CALL.finditer(t):
+            key = m.group(1) or m.group(2)
+            if key not in data:
+                continue
+            st = t.rfind("function", 0, m.start())          # 감싼 function(){ … } 본문
+            ob = t.find("{", st)
+            if st < 0 or ob < 0 or ob > m.start():
+                continue
+            i, depth = ob + 1, 1
+            while i < len(t) and depth:
+                depth += {"{": 1, "}": -1}.get(t[i], 0)
+                i += 1
+            body = re.sub(r"/\*.*?\*/", "", t[ob + 1:i - 1], flags=re.S)
+            env = {}
+            def sub(mm):
+                k = mm.group(1) or mm.group(2)
+                env["__d_" + k.replace("-", "_")] = data.get(k, "")
+                return "__d_" + k.replace("-", "_")
+            body2 = _DATA_CALL.sub(sub, body)
+            url = _build(soup, page_url, list(env), list(env.values()), body2)
+            if url and url.rstrip("/") != page_url.rstrip("/") and verify(s, url, title):
+                return url
+    return None

@@ -971,6 +971,10 @@ def _icms_view_url(soup, a, board_url):
 BOARD_STATS = {}
 
 
+def len_text(el):
+    return len(el.get_text(strip=True))
+
+
 def _make_generic_parser(entry):
     music_pat = (re.compile(entry["title_pat"]) if entry.get("title_pat")
                  else STRICT_ENSEMBLE_PAT if entry.get("strict") else MUSIC_PAT)
@@ -978,6 +982,7 @@ def _make_generic_parser(entry):
     # 가는 주소라 서버에 따라 거절·리다이렉트될 수 있고, 공고 주소에도 그대로 전염된다
     # (순천시립합창단, 2026-11-14). 같은 이유로 공고 링크에서도 뗀다.
     board_url = re.sub(r";jsessionid=[^?#/]*", "", entry["board_url"], flags=re.I)
+    view_re = re.compile(entry["view_tpl"]["re"]) if entry.get("view_tpl") else None
 
     def parse(s):
         if entry.get("needs_js"):
@@ -989,10 +994,16 @@ def _make_generic_parser(entry):
         items, seen = [], set()
         n_links = n_posts = 0
         # href 없는 앵커도 본다 — 거제는 <a onclick="onview('405','D130')"> 로 href 자체가 없다
-        for a in soup.find_all("a"):
+        # <button onclick="fn_search_detail('B0000…')"> 제목 버튼도 링크다 (강진군문화관광재단)
+        for a in soup.find_all(["a", "button"]):
             if not (a.get("href") or a.get("onclick")) and not a.find_parent(["tr", "li"], onclick=True):
                 continue
+            if a.name == "button" and not a.get("onclick"):
+                continue
             t = a.get_text(" ", strip=True)
+            if len(t) > 90:       # 링크가 제목+본문 미리보기를 통째로 감쌌다(남해 <strong class="t1">제목</strong><span>본문…)
+                head = a.find(["strong", "b", "h3", "h4", "h5", "dt"])
+                t = head.get_text(" ", strip=True) if head else t
             if not (10 <= len(t) <= 90) or t in seen:
                 continue
             n_links += 1
@@ -1008,6 +1019,11 @@ def _make_generic_parser(entry):
                 if not href or href.startswith(("javascript", "#", "mailto")):
                     # icms 게시판: 링크가 onclick 의 글번호뿐이다 — 조립해서 쓴다
                     href = _icms_view_url(soup, a, board_url) or ""
+                if (not href or href.startswith(("javascript", "#", "mailto"))) and view_re:
+                    # 소스별 손 설정 — 함수가 사이트 전역 변수(yh.siteCodeFull 등)로 주소를 만들어 정적 조립이 안 될 때
+                    # (칠곡 goTo.view). generic_sources.json 의 view_tpl: {"re": 호출 정규식, "tpl": "…{0}…{1}"}
+                    vm = view_re.search((a.get("onclick") or "") + " " + (a.get("href") or ""))
+                    href = urljoin(board_url, entry["view_tpl"]["tpl"].format(*vm.groups())) if vm else ""
                 if not href or href.startswith(("javascript", "#", "mailto")):
                     # 그 밖의 함수 호출(reg_view·onview·goView·pageviewform…) — 함수 정의에서 폼 제출을
                     # GET 주소로 조립하고, 열어서 제목이 보일 때만 쓴다 (crawler/jslink.py, 2026-12-08)
@@ -1022,15 +1038,21 @@ def _make_generic_parser(entry):
                                    date=_row_date(a)))
         # 제목에 앵커가 없고 행 전체가 링크인 게시판 — <tr onclick="pageviewform('5587')"><td><span>제목</span>
         # (홍성군청소년복지재단, 2026-12-08). 제목 칸은 class 에 title 이 든 칸, 없으면 가장 긴 칸의 첫 덩어리.
-        for tr in soup.find_all("tr", onclick=True):
-            if tr.find("a", href=re.compile(r"^(?!javascript|#)\S")):
+        # 행 클릭을 jQuery 로 묶은 게시판도 — <tr data-idx="1758"> (김해·군포). jslink.resolve_row 가 처리기를 찾는다.
+        for tr in soup.find_all("tr"):
+            has_data = any(k.startswith("data-") for k in tr.attrs)
+            if not (tr.get("onclick") or has_data):
+                continue
+            if tr.find("a", href=re.compile(r"^(?!javascript|#)\S")) or tr.find(["a", "button"], onclick=True):
                 continue
             tds = tr.find_all("td")
             if not tds:
                 continue
-            cell = tr.find("td", class_=re.compile("title|subject|tit", re.I)) or max(tds, key=lambda c: len(c.get_text(strip=True)))
-            head = cell.find(["span", "a", "p", "strong"]) or cell
-            t = head.get_text(" ", strip=True)
+            cell = tr.find("td", class_=re.compile("title|subject|tit", re.I)) or max(tds, key=len_text)
+            # 칸 안의 가장 긴 덩어리 — 첫 <span> 은 '일반'·'공지' 같은 말머리일 수 있다(김해)
+            parts = [x.get_text(" ", strip=True) for x in cell.find_all(["span", "a", "p", "strong", "button"])]
+            parts = [x for x in parts if len(x) <= 90] or [cell.get_text(" ", strip=True)]
+            t = max(parts, key=len)
             if not (10 <= len(t) <= 90) or t in seen:
                 continue
             n_links += 1
@@ -1040,7 +1062,8 @@ def _make_generic_parser(entry):
             if not music_pat.search(t):
                 continue
             import jslink
-            href = jslink.resolve(s, soup, tr, board_url, t)
+            href = (jslink.resolve(s, soup, tr, board_url, t) if tr.get("onclick")
+                    else jslink.resolve_row(s, soup, tr, board_url, t))
             if not href:
                 continue
             seen.add(t)
