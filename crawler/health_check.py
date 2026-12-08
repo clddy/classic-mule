@@ -483,6 +483,12 @@ def check_coverage(rep):
     if empty:
         rep.add("MED", "커버리지",
                 f"빈 게시판 {len(empty)}곳 — 게시판 주소 확인 필요: " + "; ".join(b["name"] for b in empty[:5]))
+    # '정체' — 매일 새 글이 쌓이는 교육청 구인 게시판의 최신 글이 3주 넘게 묵었다. 사이트 이전·게시판 교체다
+    # (전남·광주 교육청이 2026-07 통합으로 옮겼는데 옛 게시판을 다섯 달 돌았다, 2026-12-08).
+    stale = [b for b in cov.get("badSources") or [] if b.get("status") == "정체"]
+    if stale:
+        rep.add("MED", "커버리지",
+                f"게시판 정체 {len(stale)}곳 — 새 게시판 주소 확인 필요: " + "; ".join(f"{b['name']}({b.get('why','')[:30]})" for b in stale[:5]))
 
 
 def check_sitemap(rep):

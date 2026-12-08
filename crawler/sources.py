@@ -701,8 +701,15 @@ def parse_goe(s):
 NA_NTT_BOARDS = [
     {"id": "edu_ice", "name": "인천교육청(학교 채용)", "region": "인천", "dom": "ice.go.kr",
      "base": "https://www.ice.go.kr/ice", "mi": "10997", "bbsId": "1981", "extra": ""},
-    {"id": "edu_jne", "name": "전남교육청(학교 채용)", "region": "기타", "dom": "jne.go.kr",
-     "base": "https://www.jne.go.kr/main", "mi": "265", "bbsId": "117", "extra": "&searchCate1=1"},
+    # 전남·광주 — 2026-07-01 통합특별시 출범으로 교육청도 합쳐져 jge.go.kr 로 옮겼다. 옛 jne(bbsId 117)·
+    # gen(xboard tbnum=32) 게시판은 7월 초에 멈췄는데 소스는 '정상·0건'으로 다섯 달을 돌았다 (2026-12-08 발견).
+    # 통합 '채용정보'가 광주·전남 학교 공고를 같이 받고, 구 전남 시간강사·기간제교사는 게시판이 따로다.
+    {"id": "edu_jne", "name": "전남광주교육청(채용정보)", "region": "광주·전남", "dom": "jge.go.kr",
+     "base": "https://www.jge.go.kr/jgemain", "mi": "2102", "bbsId": "1103", "extra": ""},
+    {"id": "edu_jge_t", "name": "전남광주교육청(시간강사)", "region": "광주·전남", "dom": "jge.go.kr",
+     "base": "https://www.jge.go.kr/jgemain", "mi": "3185", "bbsId": "1201", "extra": ""},
+    {"id": "edu_jge_k", "name": "전남광주교육청(기간제교사)", "region": "광주·전남", "dom": "jge.go.kr",
+     "base": "https://www.jge.go.kr/jgemain", "mi": "3184", "bbsId": "1200", "extra": ""},
     {"id": "edu_gbe", "name": "경북교육청(학교 채용)", "region": "기타", "dom": "gbe.kr",
      "base": "https://www.gbe.kr/main", "mi": "3636", "bbsId": "1890", "extra": ""},
     {"id": "edu_sje", "name": "세종교육청(학교 채용)", "region": "기타", "dom": "sje.go.kr",
@@ -718,6 +725,16 @@ NA_NTT_BOARDS = [
     {"id": "edu_cbe", "name": "충북교육청(구인정보)", "region": "기타", "dom": "cbe.go.kr",
      "base": "https://www.cbe.go.kr/cbe", "mi": "11716", "bbsId": "1798", "extra": ""},
 ]
+
+def _board_newest(text):
+    """목록 화면에 보이는 날짜 중 오늘 이하의 가장 늦은 날 — 게시판의 '최신 글' 근사치.
+    마감일·계약기간 같은 미래 날짜는 뺀다. 게시판이 멈췄는지 보는 데 쓴다(coverage '정체')."""
+    from datetime import date as _d
+    today = _d.today().isoformat()
+    ds = [f"{y}-{int(m):02d}-{int(d):02d}" for y, m, d in re.findall(r"(20\d\d)[.\-/]\s?(\d{1,2})[.\-/]\s?(\d{1,2})", text)]
+    ds = [x for x in ds if "2000-01-01" < x <= today]
+    return max(ds) if ds else None
+
 
 def _make_nantt_parser(cfg):
     def parse(s):
@@ -737,7 +754,10 @@ def _make_nantt_parser(cfg):
                     html = r.text
             except Exception:
                 break
-            rows = BeautifulSoup(html, "lxml").select(".nttInfoBtn[data-id]")
+            _soup = BeautifulSoup(html, "lxml")
+            rows = _soup.select(".nttInfoBtn[data-id]")
+            if page == 1:   # 게시판 생존·정체 계측 — 음악 글만 남기므로 0건만으론 '게시판이 멈췄다'를 못 가른다
+                BOARD_STATS[cfg["id"]] = {"links": len(rows), "posts": len(rows), "newest": _board_newest(_soup.get_text(" "))}
             if not rows:
                 break
             for a in rows:
@@ -1082,7 +1102,7 @@ def _make_generic_parser(entry):
             items.append(make_item(entry["name"], entry["region"],
                                    urlparse(board_url).netloc.removeprefix("www."),
                                    t, href, date=_row_date(cell)))
-        BOARD_STATS["g_" + entry["id"]] = {"links": n_links, "posts": n_posts}
+        BOARD_STATS["g_" + entry["id"]] = {"links": n_links, "posts": n_posts, "newest": _board_newest(soup.get_text(" "))}
         return items
     return parse
 
@@ -1120,6 +1140,12 @@ try:
     SOURCES.append(_sa)
 except Exception:
     pass
+
+# 매일 새 글이 쌓이는 게시판(시도교육청 구인) — 최신 글이 오래되면 '정체'로 본다 (coverage.source_health).
+# 옛 전남·광주 교육청 게시판이 7월에 멈췄는데 '정상·0건'으로 다섯 달을 돌았다 (2026-12-08).
+for _s in SOURCES:
+    if _s["id"].startswith(("edu_", "g_edu_")):
+        _s["busy"] = True
 
 # 하위 호환
 PARSERS = [(s["id"], s["name"], s["fn"]) for s in SOURCES]

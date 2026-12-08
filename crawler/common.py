@@ -836,7 +836,15 @@ def musician_relevant(title, kind, org=""):
     if _OTHER_SUBJECT_ROLE.search(title) and not _MUSIC_STRONG.search(_drop_org_tokens(title, org)):
         return False
     if POP_EXCLUDE.search(f"{title} {org}"):   # 실용음악(대중·재즈 전공) 전면 제외
-        return False
+        # 단 '실용음악'이 '음악'과 나란히 과목 목록에 들면 실용음악 전용 공고가 아니다 —
+        # '[세종예고] 전문교과(음악, 실용음악, 공연예술) 강사 채용'이 통째로 빠졌다 (2026-12-08).
+        # 범위 결정(scope-decisions.md)은 '실용음악 전용 공고 제외'다. 기타·밴드 같은 다른 대중음악
+        # 어휘가 걸린 경우는 그대로 뺀다(김포여중 기타 강사·교회 밴드는 아카이브 A/B 에서 확인).
+        pops = [m.group(0) for m in POP_EXCLUDE.finditer(f"{title} {org}")]
+        rest = POP_EXCLUDE.sub(" ", title)
+        if not (pops and all(re.fullmatch(r"실용\s*음악", p) for p in pops)
+                and re.search(r"(?:^|[(\[,·/\s])음악\s*[,·/)]", rest)):
+            return False
     # 음악 신호가 '영어음악'(영어 노래로 하는 영어 수업)뿐이면 영어 교육 공고다 — 서울포이초
     # 유치원 '영어그림책, 영어음악, 파닉스' 강사 (L4#92, 2026-11-14).
     # 영어 교육 어휘(파닉스·영어그림책·영어동화)가 함께 있을 때만 — '[용인신봉초] 영어음악 전담'은

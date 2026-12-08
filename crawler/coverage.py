@@ -31,6 +31,7 @@ ARCHIVE = os.path.join(BASE, "data", "archive.json")
 
 RECENT_DAYS = 14        # 작동 판정 창
 INDIRECT_DAYS = 180     # 간접 관측 창
+STALE_DAYS = 21         # 매일 새 글이 쌓이는 게시판(busy)이 이만큼 조용하면 '정체'
 
 # 우선순위 — 음악 일자리가 실제로 나오는 정도. 공백 목록은 이 순서로 정렬한다.
 CORE = {"예술단", "교육청"}
@@ -46,6 +47,12 @@ INDEPENDENT_SUB = {"기초문화재단", "광역문화재단", "청소년재단"
 # 범주별 지정 채널 — 개별 게시판 대신 집계 포털로 받기로 한 범주(CLAUDE.md 소스 판정).
 # 직접 커버와 섞지 않고 '채널' 상태로 따로 센다 — 채널이 놓치는 기관 게시판 전용 공고는 여전히 구멍이다.
 CHANNELS = {"대학": "hibrain", "교육대": "hibrain", "교회": "cjob"}
+# 학교(예술중·고 포함)는 시도교육청 구인 게시판이 지정 채널이다 (2026-12-08 핵심 연결 3단계) — 사립학교 교원 공개전형은
+# 교육청 홈페이지 공고가 의무라 예술고 대부분이 거기 올린다(세종예고·한국창의예고·봉의고 실측). 지역 → 소스 id.
+REGION_CHANNELS = {"학교": {
+    "서울": "edu_seoul", "경기": "edu_goe", "강원": "edu_gwe", "전북": "edu_jbe", "대전": "edu_dje", "인천": "edu_ice",
+    "광주·전남": "edu_jne", "경북": "edu_gbe", "세종": "edu_sje", "대구": "edu_dge", "부산": "edu_pen", "충북": "edu_cbe",
+    "경남": "gne", "제주": "g_edu_jje", "울산": "g_edu_use", "충남": "g_edu_cne"}}
 
 
 def join_key(name):
@@ -97,7 +104,7 @@ def _load_json(path, default):
 
 
 def source_health(sources, today_stats, hist, today):
-    """소스 id → (상태, 근거). 상태: 정상 / 실패 / 빈 게시판 / 미관측."""
+    """소스 id → (상태, 근거). 상태: 정상 / 실패 / 빈 게시판 / 정체 / 미관측."""
     H = (hist or {}).get("sources", {})
     cut = (today - timedelta(days=RECENT_DAYS)).isoformat()
     out = {}
@@ -117,6 +124,12 @@ def source_health(sources, today_stats, hist, today):
             out[sid] = ("실패", f"최근 {sum(1 for e in last if not e.get('ok'))}회 연속 실패")
             continue
         boards = [e["board"] for e in obs if e.get("ok") and e.get("board")]
+        # 매일 새 글이 쌓이는 게시판(교육청 구인, sources 의 busy)인데 최신 글이 STALE_DAYS 넘게 묵었으면 '정체' —
+        # 사이트를 옮겼거나 게시판을 바꿨다. 옛 전남·광주 교육청이 7월부터 멈춘 채 '정상·0건'이었다 (2026-12-08).
+        newest = boards[-1].get("newest") if boards else None
+        if s.get("busy") and newest and (today - date.fromisoformat(newest)).days > STALE_DAYS:
+            out[sid] = ("정체", f"게시판 최신 글이 {newest} — {(today - date.fromisoformat(newest)).days}일째 새 글 없음(사이트 이전·게시판 교체 의심)")
+            continue
         if len(boards) >= 3 and all(b.get("posts", 0) == 0 for b in boards[-3:]):   # 3회 연속일 때만
             out[sid] = ("빈 게시판", f"목록에 모집·채용 글 0개 (링크 {boards[-1].get('links', 0)}개) — 게시판 주소 확인 필요")
             continue
@@ -217,7 +230,7 @@ def compute(sources, today_stats, today, archive_items=None):
         else:
             hits = [(k, v) for k, v in seen_org.items()
                     if k == key or (len(key) >= 4 and key in k)]
-            ch = CHANNELS.get(inst["cat"])
+            ch = CHANNELS.get(inst["cat"]) or REGION_CHANNELS.get(inst["cat"], {}).get(inst["region"])
             if ch and health.get(ch, ("",))[0] in ("정상", "미관측"):
                 status, why = "채널", f"지정 채널 {src_by_id[ch]['name'] if ch in src_by_id else ch}"
                 used_src.add(ch)
@@ -249,7 +262,7 @@ def compute(sources, today_stats, today, archive_items=None):
     orphans = [{"id": s["id"], "name": s["name"]} for s in sources
                if s["id"] not in used_src and s.get("layer") != "A"]
     bad_sources = [{"id": sid, "name": src_by_id[sid]["name"], "status": h[0], "why": h[1]}
-                   for sid, h in health.items() if h[0] in ("실패", "빈 게시판")]
+                   for sid, h in health.items() if h[0] in ("실패", "빈 게시판", "정체")]
     return {
         "date": today.isoformat(), "version": 2,
         "summary": {"all": agg(rows), "core": agg([r for r in rows if r["priority"] == 1])},

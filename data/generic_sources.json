@@ -1131,45 +1131,11 @@
   ]
  },
  {
-  "id": "edu_gen",
-  "name": "광주교육청(구인)",
-  "region": "기타",
-  "board_url": "https://www.gen.go.kr/xboard/board.php?tbnum=32&mode=list",
-  "board_label": "채용게시판",
-  "needs_js": false,
-  "sample": [
-   {
-    "title": "단기 수업지원 시간강사 인력풀",
-    "url": "https://www.gen.go.kr/xboard/board.php?tbnum=463"
-   },
-   {
-    "title": "늘봄·방과후학교강사",
-    "url": "https://www.gen.go.kr/sub/page.php?page_code=news_11_04_01"
-   },
-   {
-    "title": "각종시험공고 바로가기",
-    "url": "http://www.gen.go.kr/xboard/board.php?tbnum=49"
-   },
-   {
-    "title": "기간제교사 및 시간강사 구인(중등) 바로가기",
-    "url": "https://giganje.gen.go.kr/site/?siteNo=05"
-   },
-   {
-    "title": "특수학교(급)강사구인",
-    "url": "https://www.gen.go.kr/xboard/board.php?mode=list&tbnum=32&sCat=0&page=1&keyset=&searchword=&sCat=12&page=1&keyset=&searchword="
-   },
-   {
-    "title": "교과교실강사/영어회화전문강사",
-    "url": "https://www.gen.go.kr/xboard/board.php?mode=list&tbnum=32&sCat=0&page=1&keyset=&searchword=&sCat=14&page=1&keyset=&searchword="
-   }
-  ]
- },
- {
   "id": "edu_jje",
   "name": "제주교육청(채용·시험)",
   "region": "기타",
-  "board_url": "https://www.jje.go.kr/index.jje?menuCd=DOM_000000103003000000",
-  "board_label": "채용게시판",
+  "board_url": "https://jje.go.kr/board/list.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&contentsSid=3708&cpath=",
+  "board_label": "채용정보",
   "needs_js": false,
   "sample": [
    {
@@ -1196,7 +1162,8 @@
     "title": "2026학년도 대기고등학교 (영어)기간제교사 채용 공고",
     "url": "https://www.jje.go.kr/board/view.jje?boardId=BBS_0000507&menuCd=DOM_000000103003009000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1475057"
    }
-  ]
+  ],
+  "note": "2026-12-08 상위 메뉴 페이지(8월에 멈춘 글)에서 실제 채용정보 게시판 BBS_0000985 로 교체"
  },
  {
   "id": "edu_use",
