@@ -265,7 +265,10 @@ def compute(sources, today_stats, today, archive_items=None):
                    for sid, h in health.items() if h[0] in ("실패", "빈 게시판", "정체")]
     return {
         "date": today.isoformat(), "version": 2,
-        "summary": {"all": agg(rows), "core": agg([r for r in rows if r["priority"] == 1])},
+        "summary": {"all": agg(rows), "core": agg([r for r in rows if r["priority"] == 1]),
+                    "aux": agg([r for r in rows if r["priority"] == 2])},
+        # 보조 등급 기관별 상태 — 월말 브리핑(coverage_brief.py)이 지난달과 견준다
+        "auxStatus": {r["name"]: r["status"] for r in rows if r["priority"] == 2},
         "byCategory": {k: agg(v) for k, v in sorted(by_cat.items(), key=lambda kv: -len(kv[1]))},
         "gaps": gaps, "badSources": bad_sources, "orphanSources": orphans,
     }

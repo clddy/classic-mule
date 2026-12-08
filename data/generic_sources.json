@@ -2772,5 +2772,14 @@
   "board_label": "채용공고",
   "needs_js": false,
   "note": "2026-12-08 핵심 연결 5단계(청소년재단)"
+ },
+ {
+  "id": "i_ycycorkr",
+  "name": "연천군청소년육성재단",
+  "region": "경기",
+  "board_url": "https://www.ycyc.or.kr/notification/recruit",
+  "board_label": "열린채용",
+  "needs_js": true,
+  "note": "2026-12-08 핵심 연결 5단계 — 사용자 확인 주소, 목록이 렌더 후에만 뜬다"
  }
 ]

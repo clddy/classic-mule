@@ -51,3 +51,6 @@ data/indexnow_state.json
 
 # L4 상식 검증 상태 — 보고 이력·토큰 사용량 (이 PC 로컬 운영 기록)
 data/l4_state.json
+
+# 월말 커버리지 브리핑 상태 (지난달 비교용, 로컬 전용)
+data/coverage_brief_state.json
