@@ -848,7 +848,8 @@ details[open] > .filter-summary::after { content: " −"; }
 #w-insts .chip { font-size: 0.8rem; padding: 5px 10px; }
 .form-field > .hint { display: block; font-size: 0.76rem; color: var(--ink-soft); margin-top: 4px; }
 /* 직접 등록 공고 — 태그 없이 배경만 옅게 (사용자: 태그는 싼티 난다) */
-.job-card.posted { background: var(--posted); }
+.job-card.posted { background: var(--posted); border-color: #dad1c0; }   /* 배경이 옅어 테두리만 살짝 진하게 (2026-12-08) */
+.job-card.posted:hover { border-color: var(--claret); }
 
 /* 학교 공고 제목 딱지 — [교과]·[방과후]… (2026-12-07). 제목의 일부로 읽히되 한 톤 낮춘다 */
 .title-tag { color: var(--ink-soft); font-weight: 500; margin-right: 1px; }
