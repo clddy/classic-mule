@@ -2333,7 +2333,12 @@ def enrich_deadline(s, item, allow_render=True, details_only=False):
     try:
         # 상세가 POST 로만 열리는 소스(충남 계약제 교원 채용 지원) — 파서가 detailPost 로 요청을 넘긴다 (2026-12-08)
         pd = item.get("detailPost")
-        if pd:
+        dh = item.get("detailHtml")
+        if dh:   # 파서가 API 로 본문을 이미 받아 둔 소스(울산문화관광재단 /api/notices) — 상세 페이지는 SPA 껍데기다
+            class _R:
+                status_code, text, url = 200, dh, item["url"]
+            r = _R()
+        elif pd:
             r = s.post(pd["url"], data=pd["data"], timeout=30, verify=False,
                        headers={"Referer": pd.get("referer") or item["url"]})
             r.encoding = r.apparent_encoding if r.encoding in (None, "ISO-8859-1") else r.encoding
@@ -3472,6 +3477,9 @@ def run(force_all=False):
     _apply_overrides(final, verbose=True)
     final.sort(key=lambda x: (x.get("date") or x["firstSeen"]), reverse=True)
 
+    for it in final:   # 상세 수신용 내부 필드 — 화면·배포 데이터에 싣지 않는다
+        it.pop("detailPost", None)
+        it.pop("detailHtml", None)
     payload = {
         "collectedAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
         # 게시를 보류한 건수 — 헬스체크 브리핑이 이걸 읽어 [보류]로 알린다 (워크오더 08-17 §6)

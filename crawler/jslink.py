@@ -133,6 +133,12 @@ def _build(soup, page_url, params, args, body):
     if fm:
         nm = fm.group(1)
         form = soup.find("form", attrs={"name": nm}) or soup.find("form", id=nm)
+    if form is None:                                   # $("#subForm" + nttId).submit() — 글마다 폼(강원문화재단)
+        m3 = re.search(r"\$\(\s*(['\"][^)]*?\+[^)]*?)\)\s*\.\s*submit", body)
+        if m3:
+            fid = _eval(m3.group(1), env)
+            if fid.startswith("#"):
+                form = soup.find("form", id=fid[1:])
     if form is None:                                   # $(formId) — 폼이 인자로 온다(경주 '#bbsForm')
         m2 = re.search(r"\$\(\s*(\w+)\s*\)", body)
         if m2 and env.get(m2.group(1), "").startswith("#"):

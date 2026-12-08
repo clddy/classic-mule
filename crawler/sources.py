@@ -833,6 +833,82 @@ def parse_cne_apply(s):
     return items
 
 
+# 서울문화재단 채용공고 (2026-12-08 핵심 연결 4단계) — 목록·상세가 둘 다 AJAX 조각이다.
+# 목록: GET ListSfac.do?cbIdx=964 의 doView('964','139090',…). 카드 링크는 브라우저가 여는 껍데기 주소
+# recruit_list.do?cbIdx=964&bcIdx=…&type=view, 본문은 POST ViewSfac.do 라 detailPost 로 넘긴다.
+SFAC_LIST = ("https://www.sfac.or.kr/site/SFAC_KOR/ex/bbs/ListSfac.do?cbIdx=964&pageIndex=1"
+             "&viewUrl=%2Fopensquare%2Fnotice%2Frecruit_list.do&listUrl=%2Fopensquare%2Fnotice%2Frecruit_list.do")
+
+
+def parse_sfac(s):
+    soup = BeautifulSoup(get(s, SFAC_LIST).text, "lxml")
+    items, n = [], 0
+    for a in soup.find_all("a", onclick=re.compile(r"doView\(")):
+        m = re.search(r"doView\('(\d+)'\s*,\s*'(\d+)'", a["onclick"])
+        if not m:
+            continue
+        n += 1
+        tt = a.find(class_=re.compile("tit|subject")) or a
+        title = re.sub(r"^(?:번호\s*\d+\s*)?(?:제목\s*)?", "", tt.get_text(" ", strip=True))
+        title = re.split(r"\s+작성일\s", title)[0].strip()
+        if not MUSIC_PAT.search(title) and not re.search(r"채용|모집", title):
+            continue
+        cb, bc = m.groups()
+        it = make_item("서울문화재단", "서울", "sfac.or.kr", title,
+                       f"https://www.sfac.or.kr/opensquare/notice/recruit_list.do?cbIdx={cb}&bcIdx={bc}&type=view",
+                       date=_row_date(a))
+        it["detailPost"] = {"url": "https://www.sfac.or.kr/site/SFAC_KOR/ex/bbs/ViewSfac.do",
+                            "data": {"cbIdx": cb, "bcIdx": bc, "viewUrl": "/opensquare/notice/recruit_list.do",
+                                     "listUrl": "/opensquare/notice/recruit_list.do", "type": ""},
+                            "referer": it["url"]}
+        items.append(it)
+    BOARD_STATS["sfac"] = {"links": n, "posts": n, "newest": _board_newest(soup.get_text(" "))}
+    return items
+
+
+# 울산문화관광재단 채용 (2026-12-08) — 화면은 SPA, 목록·본문이 JSON API(/api/notices)로 온다.
+# 상세 페이지(/board/employment/view/{id})는 껍데기라 본문은 API 의 content 를 detailHtml 로 넘긴다.
+def parse_uctf(s):
+    r = get(s, "https://www.uctf.or.kr/api/notices?page=0&category[]=%EC%B1%84%EC%9A%A9")
+    rows = (r.json() or {}).get("content") or []
+    BOARD_STATS["uctf"] = {"links": len(rows), "posts": len(rows),
+                           "newest": max((x.get("registrationDatetime") or "")[:10] for x in rows) if rows else None}
+    items = []
+    for x in rows:
+        title = (x.get("title") or "").strip()
+        if not title or x.get("hide"):
+            continue
+        it = make_item("울산문화관광재단", "울산", "uctf.or.kr", title,
+                       f"https://www.uctf.or.kr/board/employment/view/{x['id']}",
+                       date=(x.get("registrationDatetime") or "")[:10] or None)
+        it["detailHtml"] = f"<html><body><h1>{title}</h1>{x.get('content') or ''}<p>{x.get('part') or ''}</p></body></html>"
+        items.append(it)
+    return items
+
+
+# 제주문화예술재단 채용공고 (2026-12-08) — React 화면, 목록은 /api/archive/byPostType/NOTICE_RECRUITMENT.
+# 글 주소는 /notification/job/{id}. 본문(content)은 비고 첨부(hwp·pdf)에 공고가 있어 detailHtml 에 첨부 링크를 싣는다.
+# ※ 엔드포인트를 짐작해 두드리면 웹 방화벽이 막는다 — 화면이 실제로 부르는 이 주소만 쓸 것.
+def parse_jfac(s):
+    r = get(s, "https://www.jfac.kr/api/archive/byPostType/NOTICE_RECRUITMENT?posted=true&page=1&size=10",
+            headers={"Referer": "https://www.jfac.kr/notification/job"})
+    rows = (r.json() or {}).get("archives") or []
+    BOARD_STATS["jfac"] = {"links": len(rows), "posts": len(rows),
+                           "newest": max((x.get("createTime") or "")[:10] for x in rows) if rows else None}
+    items = []
+    for x in rows:
+        title = (x.get("title") or "").strip()
+        if not title or not x.get("posted", True):
+            continue
+        it = make_item("제주문화예술재단", "제주", "jfac.kr", title, f"https://www.jfac.kr/notification/job/{x['id']}",
+                       date=(x.get("createTime") or "")[:10] or None)
+        att = "".join(f'<a href="{a.get("filePath")}">{a.get("fileName") or a.get("originalName") or ""}</a>'
+                      for a in (x.get("attachments") or []) if isinstance(a, dict) and a.get("filePath"))
+        it["detailHtml"] = f"<html><body><h1>{title}</h1>{x.get('content') or x.get('plainContent') or ''}{att}</body></html>"
+        items.append(it)
+    return items
+
+
 def parse_gwe(s):
     items, seen = [], set()
     try:
@@ -983,6 +1059,9 @@ SOURCES.append(S("edu_gwe", "강원교육청(학교 채용)", parse_gwe, "gwe.go
 SOURCES.append(S("edu_jbe", "전북교육청(학교 채용)", parse_jbe, "jbe.go.kr", "C", "daily", (1, 4)))
 SOURCES.append(S("edu_dje", "대전교육청(학교 채용)", parse_dje, "dje.go.kr", "C", "daily", (1, 4)))
 SOURCES.append(S("edu_cne_apply", "충남교육청(계약제 교원 채용 지원)", parse_cne_apply, "cne.go.kr", "C", "daily"))
+SOURCES.append(S("sfac", "서울문화재단(채용공고)", parse_sfac, "sfac.or.kr", "B", "daily"))
+SOURCES.append(S("uctf", "울산문화관광재단(채용)", parse_uctf, "uctf.or.kr", "B", "daily"))
+SOURCES.append(S("jfac", "제주문화예술재단(채용공고)", parse_jfac, "jfac.kr", "B", "daily"))
 # na/ntt 공통 벤더 교육청 (인천·전남·경북·세종)
 for _nb in NA_NTT_BOARDS:
     SOURCES.append(S(_nb["id"], _nb["name"], _make_nantt_parser(_nb), _nb["dom"], "C", "daily", (1, 4)))
@@ -1071,9 +1150,22 @@ def _make_generic_parser(entry):
             if a.name != "a" and not a.get("onclick"):
                 continue
             t = a.get_text(" ", strip=True)
-            if len(t) > 90:       # 링크가 제목+본문 미리보기를 통째로 감쌌다(남해 <strong class="t1">제목</strong><span>본문…)
-                head = a.find(["strong", "b", "h3", "h4", "h5", "dt"])
-                t = head.get_text(" ", strip=True) if head else t
+            if len(t) > 90 or (a.name == "a" and (a.find(["div", "p", "dl"]) or len(a.find_all("span")) >= 3)):
+                # 링크가 제목+본문 미리보기를 통째로 감쌌다(남해 <strong class="t1">제목</strong><span>본문…),
+                # 또는 번호·날짜·부서까지 든 카드 전체를 감쌌다(대구문화예술진흥원 '268 2026-12-03 인사관리팀 … 공고')
+                # 제목 칸이 class 로 표시돼 있으면 그걸 쓴다(인천문화재단 <dl class="title"><dt class="blind">제목</dt><dd>…)
+                tcell = a.find(class_=re.compile(r"(?:^|[-_])(?:title|subject|tit)(?:$|[-_])"))
+                if tcell is not None:
+                    for junk in tcell.find_all(class_=re.compile(r"blind|sr-only|hidden|notice|new|icon")):
+                        junk.extract()
+                head = tcell if tcell is not None and 10 <= len(tcell.get_text(" ", strip=True)) <= 90                     else a.find(["strong", "b", "h3", "h4", "h5", "dt"])
+                if head and 10 <= len(head.get_text(" ", strip=True)) <= 90:
+                    t = head.get_text(" ", strip=True)
+                else:   # 카드 전체를 감싼 링크(대구문화예술진흥원 <div class="bottom">제목) — 모집·채용 어휘가 든 가장 긴 덩어리
+                    parts = [x.get_text(" ", strip=True) for x in a.find_all(["div", "p", "span"])
+                             if not x.find(["div", "p", "span"])]   # 안쪽 끝 덩어리만 — 감싼 칸은 번호·날짜까지 든다
+                    parts = [x for x in parts if 10 <= len(x) <= 90 and _GENERIC_PAT.search(x)]
+                    t = max(parts, key=len) if parts else t
             if not (10 <= len(t) <= 90) or t in seen:
                 continue
             n_links += 1
