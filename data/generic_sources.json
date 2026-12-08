@@ -2570,5 +2570,33 @@
   },
   "cov_scope": "osan.go.kr/arts",
   "note": "2026-12-08 핵심 연결 손파서 — 오산시청 도메인 하위 경로(/arts)의 재단 사이트, 칠곡과 같은 goTo.view 업체"
+ },
+ {
+  "id": "i_dangjinart",
+  "name": "당진문화재단",
+  "region": "충남",
+  "board_url": "https://www.dangjinart.kr:444/djcf/bd/list.html?b_code=recruit",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 사용자 확인 주소(당진·진주)·검색(평창 채용 사이트) 후 범용 파서 검증"
+ },
+ {
+  "id": "i_jjctorkr",
+  "name": "진주문화관광재단",
+  "region": "경남",
+  "board_url": "https://jjct.or.kr/board/recruit",
+  "board_label": "채용공고",
+  "needs_js": false,
+  "note": "2026-12-08 핵심 연결 — 사용자 확인 주소(당진·진주)·검색(평창 채용 사이트) 후 범용 파서 검증"
+ },
+ {
+  "id": "i_ptcfhubst",
+  "name": "평창관광문화재단",
+  "region": "강원",
+  "board_url": "https://www.ptcf.hubst.co.kr/applicantMain/goMainPage.do",
+  "board_label": "채용 공고(채용 대행 hubst)",
+  "needs_js": true,
+  "cov_scope": "ptcf.hubst.co.kr",
+  "note": "2026-12-08 핵심 연결 — 사용자 확인 주소(당진·진주)·검색(평창 채용 사이트) 후 범용 파서 검증 — hubst 는 여러 기관이 쓰는 채용 대행 도메인이라 경로(서브도메인) 단위로만 연결"
  }
 ]

@@ -999,10 +999,12 @@ def _make_generic_parser(entry):
         # href 없는 앵커도 본다 — 거제는 <a onclick="onview('405','D130')"> 로 href 자체가 없다
         # <button onclick="fn_search_detail('B0000…')"> 제목 버튼도 링크다 (강진군문화관광재단)
         # <td onclick="location.href='/sb51.php?md=V&idx=339'"> 처럼 칸 자체가 링크인 게시판도(부산동구문화원)
-        for a in soup.find_all(lambda el: el.name in ("a", "button") or (el.name == "td" and el.get("onclick"))):
+        # <div onclick="retrieveJobOpeningDetailPage('15529')"> 카드형 목록도(채용 대행 hubst — 평창관광문화재단)
+        for a in soup.find_all(lambda el: el.name in ("a", "button")
+                               or (el.name in ("td", "div", "li", "span") and el.get("onclick"))):
             if not (a.get("href") or a.get("onclick")) and not a.find_parent(["tr", "li"], onclick=True):
                 continue
-            if a.name in ("button", "td") and not a.get("onclick"):
+            if a.name != "a" and not a.get("onclick"):
                 continue
             t = a.get_text(" ", strip=True)
             if len(t) > 90:       # 링크가 제목+본문 미리보기를 통째로 감쌌다(남해 <strong class="t1">제목</strong><span>본문…)
