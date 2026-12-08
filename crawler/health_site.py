@@ -139,91 +139,88 @@ def _check_one(rep, browser, path, must):
 
 
 def _check_submit(rep, browser):
-    """유저 제출 플로우 E2E — v2.0 스텝 폼(유형 선택 → 폼) 기준.
+    """공고 올리기 E2E — v3 (2026-12-07 개편: 구분 선택 → 폼 → 서버 접수) 기준.
 
-    '연주' 유형 경로로 필수 필드만 채워 등록하고 board 반영을 확인한다.
-    (js/write.js 의 매트릭스 M["연주"].req 가 이 목록의 원본 — 폼 스펙이 바뀌면
-    여기도 같이 바꿔야 한다. 전례 2건: 2026-07-18 옛 단일 폼 기준이 스펙 v1 배포 후
-    'w-tier 사라짐' 오검출, 2026-07-21 v1 기준이 v2.0(구직 Step1 삭제) 배포 후
-    "Step1 '구인' 버튼이 없다" 오검출.)
-    등록된 글은 이 헤드리스 브라우저의 localStorage에만 남고 세션 종료 시 사라진다.
+    '연주' 구분으로 필수 칸만 채워 제출하고 접수 완료 화면(#wd-preview)에 글이 뜨는지 본다.
+    ★ 접수는 실제 Worker(/api/post)로 가므로 **브라우저 안에서 가로채 가짜 성공을 돌려준다** —
+      매일 헬스체크가 진짜 승인 대기함(admin.html)에 가짜 공고를 쌓으면 안 된다.
+    (js/write.js 의 COMMON_REQ + M["연주"].req 가 필수 목록의 원본 — 폼이 바뀌면 여기도 같이.
+     전례 3건: 2026-07-18 'w-tier', 2026-07-21 구직 Step1, 2026-12-08 'w-cat 사라짐' — 셋 다 폼
+     개편 뒤 이 점검만 옛 이름을 찾은 오검출이었다.)
     """
     ctx = browser.new_context(viewport={"width": 390, "height": 844},
                               user_agent=_UA_MOBILE)
     page = ctx.new_page()
-    errors = []
+    errors, posted = [], []
     page.on("pageerror", lambda e: errors.append(str(e)))
+
+    def _fake_post(route):
+        posted.append(route.request.post_data or "")
+        route.fulfill(status=200, content_type="application/json", body='{"ok":true,"id":"healthcheck"}')
+    page.route("**/api/post", _fake_post)
     marker = "헬스체크 자동 점검 공고"
     try:
         page.goto(f"{BASE}/jobs.html", timeout=45000, wait_until="networkidle")
-        page.evaluate("localStorage.clear()")
-        page.reload(wait_until="networkidle")
         page.wait_for_timeout(800)
 
         form = page.locator("#write-form")
         if form.count() == 0:
             rep.add("HIGH", "제출", "글쓰기 폼(#write-form)이 없다")
             return
-
-        # 스텝 진입 (v2.0): 모달 열기 → 유형(연주) 선택 → 폼 조립. 구직 Step은 폐지됨.
         page.evaluate("window.PodiumWrite && PodiumWrite.reset();"
                       "document.querySelector('#write-modal').classList.add('open')")
         s2 = page.locator("#ws-2 button[data-wtype='연주']")
         if s2.count() == 0:
-            rep.add("HIGH", "제출", "유형 선택의 '연주' 버튼이 없다 (스텝 폼 구조 변경?)")
+            rep.add("HIGH", "제출", "구분 선택의 '연주' 버튼이 없다 (스텝 폼 구조 변경?)")
             return
         s2.click()
         page.wait_for_timeout(300)
+        # 구분을 골랐는데 폼이 안 열리면 방문자는 아무것도 못 올린다 — 2026-12-07~08 '연주'·'대학'이
+        # buildForm 예외로 그랬다. 30초 타임아웃 대신 원인(JS 에러)을 바로 보고한다.
+        if page.evaluate("getComputedStyle(document.querySelector('#write-form')).display") == "none":
+            rep.add("HIGH", "제출", "구분 '연주'를 골랐는데 폼이 열리지 않는다"
+                    + (f" — JS 에러: {errors[0][:100]}" if errors else ""))
+            return
 
-        # 연주 유형의 필수 블록이 실제로 조립됐는지 (공통 4 + 연주 매트릭스)
-        for name in ("w-title", "w-region", "w-org", "w-phone",
-                     "w-cat", "w-inst", "w-when", "w-pay-amt", "w-rehearsalCount"):
+        for name in ("w-title", "w-org", "w-region", "w-kind", "w-phone", "w-pay-amt", "w-concertDate"):
             if form.locator(f"[name='{name}']").count() == 0:
                 rep.add("HIGH", "제출", f"필수 항목 {name}가 폼에서 사라졌다")
                 return
+        kind_opts = [v for v in form.locator("[name='w-kind'] option").evaluate_all(
+            "els => els.map(e => e.value)") if v]
+        if not kind_opts:
+            rep.add("HIGH", "제출", "w-kind 선택지가 비었다 (구분별 유형 주입 실패)")
+            return
+        chips = page.locator("#w-insts button[data-inst='바이올린']")
+        if chips.count() == 0:
+            rep.add("HIGH", "제출", "악기 선택 칩(#w-insts)이 비었다")
+            return
 
         form.locator("[name='w-title']").fill(marker)
-        form.locator("[name='w-region']").select_option("서울")
         form.locator("[name='w-org']").fill("헬스체크")
+        form.locator("[name='w-region']").select_option("서울")
+        form.locator("[name='w-kind']").select_option(kind_opts[0])
+        chips.first.click()
         form.locator("[name='w-phone']").fill("010-0000-0000")
-        cat_opts = [v for v in form.locator("[name='w-cat'] option").evaluate_all(
-            "els => els.map(e => e.value)") if v]
-        if not cat_opts:
-            rep.add("HIGH", "제출", "w-cat 선택지가 비었다 (유형별 옵션 주입 실패)")
-            return
-        form.locator("[name='w-cat']").select_option(cat_opts[0])
-        # 현악 고정 — 타악·건반을 고르면 '악기 제공' 블록이 필수로 추가돼 시나리오가 달라진다
-        form.locator("[name='w-inst']").select_option("현악")
-        # 날짜 숫자를 넣으면 급구 힌트 경로가 끼어든다 — 숫자 없는 문구로 고정
-        form.locator("[name='w-when']").fill("헬스체크 점검용 일정")
         form.locator("[name='w-pay-amt']").fill("10")
-        form.locator("[name='w-rehearsalCount']").fill("1")
+        form.locator("[name='w-concertDate']").fill("헬스체크 점검용 일정")
 
         submit = page.locator("#wf-submit")
         if submit.is_disabled():
-            rep.add("HIGH", "제출", "필수를 다 채웠는데 등록 버튼이 비활성 — validate() 로직 확인")
+            rep.add("HIGH", "제출", "필수를 다 채웠는데 게재 신청 버튼이 비활성 — validate() 로직 확인")
             return
         submit.click()
         page.wait_for_timeout(1200)
 
-        # 저장 → 완료 화면 미리보기 → (닫은 뒤) 목록 반영을 따로 본다.
-        # 목록(#job-list)을 콕 집어 확인해야 한다 — body 전체를 보면 완료 화면에
-        # 제목이 떠 있는 것만으로 통과해서, 목록 렌더가 죽어도 못 잡는다.
-        stored = page.evaluate(
-            "JSON.parse(localStorage.getItem('podium_user_posts_v2') || '[]').length")
+        if not posted:
+            rep.add("HIGH", "제출", "게재 신청을 눌렀는데 /api/post 로 접수 요청이 나가지 않았다")
+            return
+        if marker not in posted[0]:
+            rep.add("HIGH", "제출", "접수 요청 본문에 입력한 제목이 없다 — collect() 확인")
         in_preview = page.evaluate(
             "(m) => (document.querySelector('#wd-preview')?.innerText || '').includes(m)", marker)
-        if stored < 1:
-            rep.add("HIGH", "제출", "등록 후 localStorage에 공고가 저장되지 않았다")
-            return
         if not in_preview:
-            rep.add("MED", "제출", "등록 후 완료 화면 미리보기(#wd-preview)에 글이 안 보인다")
-        page.locator("#wd-close").click()
-        page.wait_for_timeout(500)
-        in_list = page.evaluate(
-            "(m) => (document.querySelector('#job-list')?.innerText || '').includes(m)", marker)
-        if not in_list:
-            rep.add("HIGH", "제출", "등록은 됐으나 목록(#job-list)에 반영되지 않았다")
+            rep.add("HIGH", "제출", "접수 후 완료 화면 미리보기(#wd-preview)에 글이 안 보인다")
         if errors:
             rep.add("HIGH", "제출", f"제출 중 JS 에러 — {errors[0][:110]}")
     except Exception as e:

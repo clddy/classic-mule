@@ -751,7 +751,9 @@ STAFF_EXCLUDE = re.compile(
     r"|코디네이터|코디네이션|운영\s*인력|운영\s*요원|운영\s*스태프|진행\s*요원|보조\s*인력"
     # 공연 현장 스태프 — 무대 세팅·전환 보조, 대기실 안내 (CNCITY에너지 '클래식 공연스태프',
     # L4#86 2026-11-14). '클래식'이 붙어도 연주·지도 기술이 쓰이는 자리가 아니다.
-    r"|공연\s*스태프|행사\s*스태프|무대\s*스태프")
+    r"|공연\s*스태프|행사\s*스태프|무대\s*스태프"
+    # 안전관리자 — 광역문화재단 채용 게시판에서 들어온다 (울산문화관광재단, 2026-12-09)
+    r"|안전\s*관리|소방|전기\s*기사|기계\s*설비")
 _MUSIC_KEEP = re.compile(r"악기|악보|조율|지휘|반주|연주|성악|합창|오케스트라|(?<![사무])단원|수석|악장|강사")
 # 타 장르(무용·미술·연극 등) 공고 — '단원'만으로는 음악 공고로 인정하지 않음
 # 공예·도예 추가(2026-08-03): 창원 '공예공간 기록 프로젝트 <산단사이 2기> 모집'이 통과했다
@@ -2402,6 +2404,29 @@ def program_table(text):
         rows = re.findall(r"([가-힣]{2,8})\s+(\d{1,2})\s*(?:¦|$)", win)
         if rows:
             return {"duty": " · ".join(f"{p} {int(n)}명" for p, n in rows[:6])}
+    # 2026-12-08 [미추출 분야] 세 꼴. 셋 다 타 장르·타 교과가 섞이므로 우리 범위 행만 남긴다.
+    #  ④ '순번 모집분야 강사인원 비고 1 피아노 2 2 성악 ( 남 ) 1 …' (봉의고 — 순번·분야·인원)
+    m = re.search(r"순번\s+모집\s*분야\s+(?:강사\s*)?인원", t)
+    if m:
+        win = re.split(r"채용\s*예정\s*인원|\s\d\s*\.\s+[가-힣]", t[m.end():m.end() + 500], 1)[0]
+        rows = re.findall(r"(?:^|\s)\d{1,2}\s+([가-힣][가-힣()\s]{0,14}?)\s+(\d{1,2})(?=\s+\d{1,2}\s+[가-힣]|\s*$)", win)
+        rows = [(re.sub(r"\s*\(\s*", "(", re.sub(r"\s*\)", ")", p.strip())), n) for p, n in rows]
+        rows = [(p, n) for p, n in rows if not (GUGAK_EXCLUDE.search(p) or POP_EXCLUDE.search(p) or re.search(r"실용", p))]
+        if rows:
+            return {"duty": " · ".join(f"{p} {int(n)}명" for p, n in rows[:10])}
+    #  ⑤ '모집분야 인원 위탁기간 수업횟수 영어 , 음악 , 체육 각 1 명' (인천연학초 — 쉼표 나열 + 각 N명)
+    m = re.search(r"모집\s*분야\s+인원\s+(?:위탁|계약|근무|운영)\s*기간\s+\S+\s+(.{2,40}?)\s+각\s*(\d{1,2})\s*명", t)
+    if m:
+        mus = [x.strip() for x in re.split(r"\s*[,·]\s*", m.group(1)) if re.search(r"음악|합창|오케스트라|악기|" + _INST_WORD, x)]
+        if mus:
+            return {"duty": " · ".join(f"{x} {int(m.group(2))}명" for x in mus)}
+    #  ⑥ '순 부서 편성 요일 모집 인원 1 피아노 A 반 … 2 축구 A 반 …' (창용초 — 부서 행, 반 편성)
+    m = re.search(r"순\s+부서\s+편성\s+요일\s+모집\s*인원", t)
+    if m:
+        names = re.findall(r"(?:^|\s)\d{1,2}\s+([가-힣]{2,10})\s+[A-Z가-힣]\s*반", t[m.end():m.end() + 500])
+        mus = [x for x in names if re.search(r"음악|합창|오케스트라|악기|" + _INST_WORD, x)]
+        if mus:
+            return {"duty": " · ".join(mus)}
     # '응시분야 (악기) 유틸리티 트롬본 기획·홍보담당(…)' — 두 열 표의 첫 열이 연주 자리다
     # (인천시향 출연단원, 2026-11-11). 악기 이름까지만 읽는다(수식어 한 낱말 허용).
     m = re.search(r"응시\s*분야\s*\(\s*악기\s*\)\s*((?:[가-힣]{2,6}\s+)?(?:"

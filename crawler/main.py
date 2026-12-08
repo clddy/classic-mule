@@ -318,7 +318,7 @@ def find_attachments(soup, base_url):
                     cands.append((full, el.get_text(" ", strip=True)))
     return cands[:4]
 
-EXT_VER = 127         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
+EXT_VER = 128         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
                      # v32(2026-08-02): 모집분야 구획 악기 추출(insts_from_recruit_text) + 원문 보관층
                      # 24: work.sen 등록일(게시일) 추출 추가 — date=None이던 승계분을 다시 뽑게
                      # 25: body_text 도입 — 본문을 <header>에 넣는 사이트(대전교육청)의 마감일을
@@ -1018,6 +1018,8 @@ def _body_from_attachments(s, soup, r, item):
             name = m.group(1) if m else (fname or furl)
             atext = attach.extract_any(name, fr.content)
             rawstore.stash(item.get("id"), "attach", atext, name=name)
+            if rawstore._is_template(atext):   # 교육청 '공고문 예시' 서식 — 값을 읽지 않는다 (2026-12-08)
+                continue
             _apply_details_from_text(atext, item)
         except Exception:
             continue
@@ -1565,7 +1567,8 @@ def _music_from_origin(s, item):
             name = m.group(1) if m else (fname or furl)
             atext = attach.extract_any(name, fr.content)
             rawstore.stash(item.get("id"), "attach", atext, name=name)
-            texts.append(atext)
+            if not rawstore._is_template(atext):
+                texts.append(atext)
         except Exception:
             continue
         if len(texts) >= 6:
@@ -2426,6 +2429,8 @@ def enrich_deadline(s, item, allow_render=True, details_only=False):
                 name = m.group(1) if m else (fname or furl)
                 atext = attach.extract_any(name, fr.content)
                 rawstore.stash(item.get("id"), "attach", atext, name=name)
+                if rawstore._is_template(atext):   # 교육청 '공고문 예시' 서식 — 값·마감을 읽지 않는다 (2026-12-08)
+                    continue
                 _apply_details_from_text(atext, item)  # 첨부 공고문에서 자격·인원·요약
                 dl = extract_deadline(atext, ref_year=ry)
                 if dl:

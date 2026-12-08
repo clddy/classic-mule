@@ -169,7 +169,8 @@ def attach_text(iid):
     doc = load(iid)
     if not doc:
         return ""
-    return "\n".join(a.get("text") or "" for a in (doc.get("attach") or []) if a.get("text"))
+    return "\n".join(a.get("text") or "" for a in (doc.get("attach") or [])
+                     if a.get("text") and not _is_template(a["text"]))
 
 
 def all_text(iid):
@@ -184,5 +185,16 @@ def all_text(iid):
     if not doc:
         return ""
     parts = [doc.get("title") or "", doc.get("page") or ""]
-    parts += [a.get("text") or "" for a in doc.get("attach") or []]
+    parts += [a.get("text") or "" for a in doc.get("attach") or [] if not _is_template(a.get("text") or "")]
     return "\n".join(p for p in parts if p)
+
+
+# 교육청이 공고마다 붙여 주는 '기간제교원 채용 공고문 예시' 서식 — '예시이므로 지침 내용(참고 5~7쪽)을
+# 근거하여 학교 사정에 따라 추가 및 수정하여 공고 게시'. 학교가 고치지 않은 예시값(전일제 근무(1일 8시간)·
+# 나이 제한 없음)이 방과후·시간강사 공고의 근무시간을 덮었다 — 전북교육청 [붙임2], 64건 중 근무시간 41건
+# (전주하가초 L4#109·자유중 L4#2, 2026-12-08). 공고 본문이 아니므로 재추출 원문에서 뺀다.
+_TEMPLATE_MARK = re.compile(r"예시이므로\s*지침\s*내용")
+
+
+def _is_template(text):
+    return bool(_TEMPLATE_MARK.search(re.sub(r"\s+", " ", text or "")))
