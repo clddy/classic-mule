@@ -1274,7 +1274,11 @@ _CERT_ALT_BEFORE = re.compile(r"(?:전공자|졸업자|경력자|자격증\s*소
 # 법령 정의문 — '교원자격증 소지자를 한시적으로 활용하는 교원을 말함'. 공고 지침 첨부에 딸려 오는
 # 일반 문장이라 이 공고의 요건이 아니다.
 _CERT_DEFN = re.compile(r"^[^.\n]{0,20}?(?:활용하는|중에서\s*기간을\s*정하여|을\s*말함|를\s*말함)")
-_CLAUSE_CUT = re.compile(r"\n|(?<=[.。])\s|\s[-※◦○▶■□●•·]\s?|\s\d\)\s|\s[가-하]\.\s|\s[①-⑩]\s?")
+# '*' 글머리표와 포털 화면 부속물('참고파일 미리보기 다운로드 시간표.hwpx 근무지역 주소 …')도 조항 경계다 —
+# 근거가 '11.(금)/ 1~4교시 * 지도 시간 … 자격: 초등교사자격증 소지자 참고파일 미리보기 … 주소 서울…'로
+# 통째로 실렸다 (서울잠실초, L4#110 2026-12-09).
+_CLAUSE_CUT = re.compile(r"\n|(?<=[.。])\s|\s[-※◦○▶■□●•·*]\s?|\s\d\)\s|\s[가-하]\.\s|\s[①-⑩]\s?"
+                         r"|\s(?:참고\s*파일|첨부\s*파일|미리\s*보기|다운\s*로드|근무\s*지역|상세\s*요강)")
 
 
 def _cert_clause(text, m):
@@ -1293,7 +1297,8 @@ def _cert_clause(text, m):
 
 def _cert_ev(s):
     """근거 문장 정리 — 공백을 줄이고 hwp 표 꺾쇠('<중등학교 교사>')를 걷어 낸다."""
-    return re.sub(r"\s+", " ", re.sub(r"[<>]", " ", s)).strip(" ,·")[:140]
+    s = re.sub(r"\s+", " ", re.sub(r"[<>]", " ", s)).strip(" ,·")
+    return re.sub(r"\s*자세한\s*(?:내용|사항)은?\s*$", "", s)[:140]   # '첨부파일' 경계에서 잘린 꼬리
 
 
 def cert_required(*texts):
@@ -2479,7 +2484,7 @@ def program_table(text):
         win = re.split(r"채용\s*예정\s*인원|\s\d\s*\.\s+[가-힣]", t[m.end():m.end() + 500], 1)[0]
         rows = re.findall(r"(?:^|\s)\d{1,2}\s+([가-힣][가-힣()\s]{0,14}?)\s+(\d{1,2})(?=\s+\d{1,2}\s+[가-힣]|\s*$)", win)
         rows = [(re.sub(r"\s*\(\s*", "(", re.sub(r"\s*\)", ")", p.strip())), n) for p, n in rows]
-        rows = [(p, n) for p, n in rows if not (GUGAK_EXCLUDE.search(p) or POP_EXCLUDE.search(p) or re.search(r"실용", p))]
+        rows = [(p, n) for p, n in rows if not (GUGAK_EXCLUDE.search(p) or POP_EXCLUDE.search(p) or re.search(r"실용|민요", p))]
         if rows:
             return {"duty": " · ".join(f"{p} {int(n)}명" for p, n in rows[:10])}
     #  ⑤ '모집분야 인원 위탁기간 수업횟수 영어 , 음악 , 체육 각 1 명' (인천연학초 — 쉼표 나열 + 각 N명)
@@ -2495,6 +2500,18 @@ def program_table(text):
         mus = [x for x in names if re.search(r"음악|합창|오케스트라|악기|" + _INST_WORD, x)]
         if mus:
             return {"duty": " · ".join(mus)}
+    #  ⑦ '분 야 주간시수 요일 강사비 모집인원 유아영어 주 1회 30분 이상 화 13:00 ~ 시간당 35,000원 1명 … 유아음악 …'
+    #     (전주하가초 병설유치원 — 예시 서식 첨부를 빼자 드러난 진짜 공고표, 2026-12-09). 음악 행의 분야·시간을 쓴다.
+    m = re.search(r"분\s*야\s+주간\s*시수\s+요일\s+강사비\s+모집\s*인원", t)
+    if m:
+        win = re.split(r"\s\d\s*\.\s+[가-힣]", t[m.end():m.end() + 500], 1)[0]
+        rows = re.findall(r"([가-힣]{2,8})\s+(주\s*\d\s*회.{0,40}?)\s+(?:시간당|회당|월)?\s*[\d,]+\s*원\s+(\d{1,2})\s*명", win)
+        mus = [(p, h, n) for p, h, n in rows if re.search(r"음악|합창|오케스트라|악기|" + _INST_WORD, p)]
+        if mus:
+            out = {"duty": " · ".join(f"{p} {int(n)}명" for p, h, n in mus)}
+            if len(mus) == 1:
+                out["workHours"] = mus[0][1].strip(" ~")
+            return out
     # '응시분야 (악기) 유틸리티 트롬본 기획·홍보담당(…)' — 두 열 표의 첫 열이 연주 자리다
     # (인천시향 출연단원, 2026-11-11). 악기 이름까지만 읽는다(수식어 한 낱말 허용).
     m = re.search(r"응시\s*분야\s*\(\s*악기\s*\)\s*((?:[가-힣]{2,6}\s+)?(?:"
