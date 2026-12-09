@@ -6,7 +6,12 @@ name: 직접 등록 공고 즉시 반영
 on:
   repository_dispatch:
     types: [post-changed]
-  workflow_dispatch: {}       # Actions 탭 수동 실행 (트리거가 안 왔을 때 대체)
+  workflow_dispatch:          # Actions 탭 수동 실행 (트리거가 안 왔을 때 대체)
+    inputs:
+      smtp_check:
+        description: '메일은 안 보내고 네이버 SMTP 로그인만 확인'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,6 +44,10 @@ jobs:
       # main.py 를 불러오기만 한다(카드 변환·슬러그) — OCR·브라우저 바이너리는 필요 없다
       - name: 파이썬 패키지 설치
         run: pip install -r requirements.txt
+
+      - name: 네이버 SMTP 로그인 확인 (수동 실행에서 고른 때만)
+        if: inputs.smtp_check
+        run: python crawler/post_notify.py --smtp-check
 
       - name: 반영 + 게재 메일
         run: |

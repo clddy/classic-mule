@@ -201,5 +201,21 @@ def main(items=None, send=None):
     return 0
 
 
+def smtp_check():
+    """보내지 않고 로그인만 — Actions(해외 IP)에서 네이버 SMTP 가 열리는지 확인용."""
+    cred = _smtp_cred()
+    if not cred:
+        print("smtp_check: 자격증명 없음")
+        return 1
+    try:
+        with smtplib.SMTP_SSL("smtp.naver.com", 465, context=ssl.create_default_context(), timeout=30) as s:
+            s.login(cred[0], cred[1])
+        print("smtp_check: 로그인 성공")
+        return 0
+    except Exception as e:
+        print(f"smtp_check: 실패 {type(e).__name__}: {str(e)[:120]}")
+        return 1
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(smtp_check() if "--smtp-check" in sys.argv else main())
