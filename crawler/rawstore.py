@@ -169,8 +169,9 @@ def attach_text(iid):
     doc = load(iid)
     if not doc:
         return ""
-    return "\n".join(a.get("text") or "" for a in (doc.get("attach") or [])
-                     if a.get("text") and not _is_template(a["text"]))
+    from attach import clean_hwp_text      # 옛 hwp 추출분의 컨트롤 ID 잡음('氠瑢')은 읽을 때 걷는다 (2026-12-09)
+    return clean_hwp_text("\n".join(a.get("text") or "" for a in (doc.get("attach") or [])
+                                    if a.get("text") and not _is_template(a["text"])))
 
 
 def all_text(iid):
@@ -186,7 +187,8 @@ def all_text(iid):
         return ""
     parts = [doc.get("title") or "", doc.get("page") or ""]
     parts += [a.get("text") or "" for a in doc.get("attach") or [] if not _is_template(a.get("text") or "")]
-    return "\n".join(p for p in parts if p)
+    from attach import clean_hwp_text
+    return clean_hwp_text("\n".join(p for p in parts if p))
 
 
 # 교육청이 공고마다 붙여 주는 '기간제교원 채용 공고문 예시' 서식 — '예시이므로 지침 내용(참고 5~7쪽)을

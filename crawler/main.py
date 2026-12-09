@@ -257,7 +257,9 @@ def _js_template_url(soup, base_url, href, text=""):
     # location.href="…"  또는  window.open("…")  또는  form.action="…"
     lm = (re.search(r"location(?:\.href)?\s*=\s*([^;\n]+)", body)
           or re.search(r"window\.open\s*\(\s*([^;,\n]+)", body)
-          or re.search(r"\.action\s*=\s*([^;\n]+)", body))
+          or re.search(r"\.action\s*=\s*([^;\n]+)", body)
+          # jQuery 꼴 — $("#nttViewForm").attr("action", "/comm/nttFileDownload.do?fileKey="+dwldUrl) (교육청 na/ntt, 2026-12-09)
+          or re.search(r"""\.attr\(\s*['"]action['"]\s*,\s*([^)]+)\)""", body))
     if not lm:
         return None
     argmap = dict(zip(params, args))
@@ -271,9 +273,36 @@ def _js_template_url(soup, base_url, href, text=""):
         elif ident in argmap:
             url += quote(argmap[ident], safe="/")
     ok = "?" in url or re.search(r"\.(pdf|hwpx?|xlsx?|docx?|zip)", url, re.I)
-    return urljoin(base_url, url) if ok else None
+    if not ok:
+        return None
+    full = urljoin(base_url, url)
+    # 함수가 폼을 POST 로 보내면(.submit()) 그 폼의 숨은 칸을 기억해 둔다 — GET 을 404 로 거절하는 곳이 있다
+    # (세종교육청 na/ntt nttFileDownload.do: GET 404, 폼 칸 POST 200. 인천은 GET 도 받는다). _fetch_att 가 쓴다.
+    if ".submit(" in body:
+        fsel = re.search(r"""\$\(\s*['"]#([\w-]+)['"]|document\.(?:forms\[['"])?(\w+)""", body)
+        form = None
+        if fsel:
+            fid = fsel.group(1) or fsel.group(2)
+            form = soup.find("form", id=fid) or soup.find("form", attrs={"name": fid})
+        if form:
+            _ATT_POST[full] = {i.get("name"): i.get("value", "") for i in form.find_all("input") if i.get("name")}
+    return full
 
-_SAEOL_DL = re.compile(r"goDownLoad\(\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'([^']*)'\s*\)")
+
+_ATT_POST = {}
+
+
+def _fetch_att(s, furl, referer, timeout=30):
+    """첨부 내려받기 — GET 이 거절되고(오류·HTML) 그 주소가 폼 POST 함수에서 나온 것이면 폼 칸으로 POST 재시도."""
+    fr = s.get(furl, timeout=timeout, verify=False, headers={"Referer": referer})
+    if furl in _ATT_POST and (fr.status_code != 200 or "text/html" in (fr.headers.get("Content-Type") or "")):
+        fr = s.post(furl, data=_ATT_POST[furl], timeout=timeout, verify=False, headers={"Referer": referer})
+    return fr
+
+_SAEOL_DL =re.compile(r"goDownLoad\(\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'([^']*)'\s*\)")
+# 누리집 꼬리말·약관 파일 — 공고 첨부가 아니다(교육청 na/ntt 상세의 '홈페이지운영지침'·'홈페이지이용약관')
+_SITE_CHROME_FILE = re.compile(r"이용\s*약관|운영\s*지침|개인\s*정보\s*처리\s*방침|저작권\s*(?:정책|보호)|이메일\s*무단\s*수집")
+_ANYBOARD_DL = re.compile(r"anyboard\.fileDown\(\s*['\"]?(\d+)['\"]?\s*\)")
 
 
 def find_attachments(soup, base_url):
@@ -282,17 +311,20 @@ def find_attachments(soup, base_url):
     for a in soup.find_all("a", href=True):
         href = a["href"]
         text = a.get_text(" ", strip=True)
-        if href.startswith(("#", "mailto")):
+        if href.startswith(("#", "mailto")) or _SITE_CHROME_FILE.search(text):
             continue
+        # 'javaScript:goFileDown(…)' 처럼 대문자가 섞인 스킴이 있다 — 소문자로만 보던 탓에 교육청 na/ntt 게시판의
+        # 첨부가 통째로 가짜 주소가 됐고, 그 자리를 누리집 꼬리말의 '홈페이지운영지침'·'이용약관'이 차지했다 (2026-12-09)
+        is_js = href.lower().startswith("javascript")
         full = None
-        mg = _SAEOL_DL.search(href) if href.startswith("javascript") else None
+        mg = _SAEOL_DL.search(href) if is_js else None
         if mg:
             # 새올 고시공고: goDownLoad(원파일명, 저장파일명, 경로) — 함수 본문이 encodeURI 한 지역변수를
             # 이어 붙이는 꼴이라 _js_template_url 이 못 푼다(인자명이 아닌 enc_* 를 쓴다). 2026-12-08
             full = urljoin(base_url, "/emwp/jsp/ofr/FileDown.jsp?user_file_nm=" + quote(mg.group(1), safe="/")
                            + "&sys_file_nm=" + quote(mg.group(2), safe="/") + "&file_path=" + quote(mg.group(3), safe="/"))
             text = text or mg.group(1)
-        elif href.startswith("javascript"):
+        elif is_js:
             m = _JS_FILEARG.search(href)
             if m:
                 full = urljoin(base_url, re.sub(r";jsessionid=[^?&'\"]*", "", m.group(1), flags=re.I))
@@ -304,6 +336,39 @@ def find_attachments(soup, base_url):
                 or re.search(r"\.(pdf|hwpx?|zip)\b", text, re.I)
                 or ATTACH_LINK.search(href)):
             full = urljoin(base_url, href)
+        if full and full not in seen:
+            seen.add(full)
+            cands.append((full, text))
+    # 링크가 <a href> 가 아니라 다른 태그의 onclick 인 첨부 — 지방문화원 공용 누리집(*.kccf.or.kr, anyboard)은
+    # <p onclick="javascript:anyboard.fileDown('238')">파일.hwp</p> 로 그린다. href 만 보던 탓에 임실문화원
+    # '꿈의 오케스트라 임실 음악감독 모집'이 마감·급여가 hwp 에만 있는데 내용 없이 '기한 미정'으로 실렸다 (2026-12-09).
+    for el in soup.find_all(onclick=True):
+        oc = (el.get("onclick") or "").strip()
+        text = el.get_text(" ", strip=True)
+        if el.name == "a" and (el.get("href") or "").lower().startswith("javascript") and el["href"].strip() != "javascript:;":
+            continue                                   # 위 href 경로가 이미 봤다
+        if _SITE_CHROME_FILE.search(text):
+            continue
+        if not (re.search(r"\.(pdf|hwpx?|xlsx?|docx?|zip)\b", text, re.I) or re.search(r"down|file|atch", oc, re.I)):
+            continue
+        # fileDwld(this.getAttribute('data-filelist-filekey')) — 인자가 그 요소의 속성값이다(경기교육청 구인, 2026-12-09).
+        # 속성 이름을 글자 그대로 넘기면 'fileKey=data-filelist-filekey' 같은 가짜 주소가 된다.
+        oc = re.sub(r"""this\.getAttribute\(\s*['"]([\w-]+)['"]\s*\)""",
+                    lambda m: "'" + (el.get(m.group(1)) or "") + "'", oc)
+        if re.search(r"\(\s*''\s*\)", oc):
+            continue
+        full = None
+        ma = _ANYBOARD_DL.search(oc)
+        if ma:
+            # 폼(fileForm)을 POST 로 보내지만 같은 주소 GET 으로도 파일이 온다. boardID 는 글 주소 또는 페이지 스크립트에 있다
+            bm = (re.search(r"[?&]boardID=(\w+)", base_url)
+                  or re.search(r"""boardID\s*[=:]\s*['"](\w+)""", str(soup)[:200_000]))
+            if bm:
+                full = urljoin(base_url, f"/core/anyboard/download.php?boardID={bm.group(1)}&fileNum={ma.group(1)}")
+        else:
+            js = oc if oc.lower().startswith("javascript:") else "javascript:" + oc
+            m = _JS_FILEARG.search(js)
+            full = (urljoin(base_url, m.group(1)) if m else _js_template_url(soup, base_url, js, text))
         if full and full not in seen:
             seen.add(full)
             cands.append((full, text))
@@ -1010,7 +1075,7 @@ def _body_from_attachments(s, soup, r, item):
     for furl, fname in files[:MAX_ATTACH_PER_ITEM]:
         try:
             fr = (curl_get(furl, referer=item["url"], timeout=30) if tls_blocked(furl)
-                  else s.get(furl, timeout=30, verify=False, headers={"Referer": item["url"]}))
+                  else _fetch_att(s, furl, item["url"], 30))
             if fr.status_code != 200 or not (200 < len(fr.content) < 20_000_000):
                 continue
             cd = fr.headers.get("Content-Disposition", "")
@@ -1563,7 +1628,7 @@ def _read_bundle(s, item):
             continue
         seen.add(furl)
         try:
-            fr = s.get(furl, timeout=40, verify=False, headers={"Referer": item["url"]})
+            fr = _fetch_att(s, furl, item["url"], 40)
             if fr.status_code != 200 or not (200 < len(fr.content) < 40_000_000):
                 continue
             cd = fr.headers.get("Content-Disposition", "")
@@ -1661,7 +1726,7 @@ def _music_from_origin(s, item):
             continue
         seen.add(furl)
         try:
-            fr = s.get(furl, timeout=40, verify=False, headers={"Referer": url})
+            fr = _fetch_att(s, furl, url, 40)
             if fr.status_code != 200 or not (200 < len(fr.content) < 40_000_000):
                 continue
             cd = fr.headers.get("Content-Disposition", "")
@@ -2523,7 +2588,7 @@ def enrich_deadline(s, item, allow_render=True, details_only=False):
             try:
                 # 일부 CMS(부천 등)는 Referer 없으면 다운로드 거부. TLS 차단 호스트는 curl 우회
                 fr = (curl_get(furl, referer=item["url"], timeout=30) if tls_blocked(furl)
-                      else s.get(furl, timeout=30, verify=False, headers={"Referer": item["url"]}))
+                      else _fetch_att(s, furl, item["url"], 30))
                 if fr.status_code != 200 or not (200 < len(fr.content) < 20_000_000):
                     continue
                 cd = fr.headers.get("Content-Disposition", "")
@@ -2659,7 +2724,7 @@ def _deep_recheck(final, today):
         # 첨부 — 평소 실패했던 것까지 전부 다시
         for furl, fname in find_attachments(soup, url)[:8]:
             try:
-                fr = s.get(furl, timeout=40, verify=False, headers={"Referer": url})
+                fr = _fetch_att(s, furl, url, 40)
                 if fr.status_code == 200 and 200 < len(fr.content) < 40_000_000:
                     atext = attach.extract_any(fname or furl, fr.content)
                     if atext:
@@ -2979,7 +3044,7 @@ def _ensure_raw_attachments(final, cap=50):
             for furl, fname in atts[:rawstore.MAX_ATTACH]:
                 try:
                     fr = (curl_get(furl, referer=target, timeout=30) if tls_blocked(furl)
-                          else s.get(furl, timeout=30, verify=False, headers={"Referer": target}))
+                          else _fetch_att(s, furl, target, 30))
                     if fr.status_code != 200 or not (200 < len(fr.content) < 20_000_000):
                         continue
                     cd = fr.headers.get("Content-Disposition", "")

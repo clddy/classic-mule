@@ -8,15 +8,24 @@ def _soup(r):
     return BeautifulSoup(r.text, "lxml")
 
 def _row_date(el):
-    """앵커가 속한 행(tr/li/div)에서 게시일 추출"""
+    """앵커가 속한 행(tr/li/div)에서 게시일 추출.
+
+    날짜가 보이는 가장 가까운 조상에서 멈춘다. 글이 여럿 든 조상(목록 전체)까지 올라가면 맨 윗글의 날짜를
+    모든 글이 나눠 갖는다 — 지방문화원 누리집(anyboard)은 <div>행 안 <p>제목 · <p class="jmN_date"> 꼴이라
+    네 칸을 오르면 목록 상자에 닿았고, 2025-12-19 글이 2026-12-04 로 잡혀 마감 2026-01-09 가 '연도 보정'으로
+    2027-01-09 가 됐다 — 지난해 공고가 살아 있는 카드로 실렸다 (임실문화원, 2026-12-09)."""
     node = el
     for _ in range(4):
         if node.parent is None:
             break
         node = node.parent
-        if node.name in ("tr", "li"):
-            break
-    return find_date(node.get_text(" ", strip=True))
+        posts = {a.get("href") for a in node.find_all("a", href=True) if len(a.get_text(strip=True)) >= 6}
+        if len(posts) > 1 and node.name not in ("tr", "li"):
+            return None                     # 다른 글까지 품은 상자 — 여기서 읽는 날짜는 남의 것이다
+        d = find_date(node.get_text(" ", strip=True))
+        if d or node.name in ("tr", "li"):
+            return d
+    return None
 
 # ---------- 1. 서울시향 (JSON API) ----------
 def parse_seoulphil(s):

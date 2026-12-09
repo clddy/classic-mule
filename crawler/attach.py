@@ -106,10 +106,50 @@ def _hwp_bodytext(ole) -> str:
             if size < 0 or i + size > n:
                 break
             if tag == 67:  # HWPTAG_PARA_TEXT
-                t = raw[i:i + size].decode("utf-16-le", errors="ignore")
-                out.append(re.sub(r"[\x00-\x1f]", " ", t))
+                out.append(_para_text(raw[i:i + size]))
             i += size
     return "\n".join(out)
+
+
+# HWP 문단 텍스트의 제어 문자 — 문자형(1칸)은 0·10(줄바꿈)·13(문단 끝)·24~31(하이픈·묶음 빈칸 등)뿐이고,
+# 나머지(1~9·11~12·14~23: 표·그림·구역 정의·필드 등)는 8칸을 차지한다. 뒤 7칸에 컨트롤 ID('tbl '·'secd'·'cold')와
+# 정보가 들어 있어 그대로 UTF-16 으로 풀면 '氠瑢'(tbl)·'捤獥'(secd)·'汤捯'(cold) 같은 한자 꼴 잡음이 본문에 박힌다.
+# 임실문화원 음악감독 공고의 자격이 '氠瑢 필수사항 …'으로 실렸다 (2026-12-09).
+_HWP_CHAR_CTRL = {0, 10, 13} | set(range(24, 32))
+
+
+def _para_text(b: bytes) -> str:
+    import array
+    w = array.array("H")
+    w.frombytes(b[: len(b) // 2 * 2])
+    out, k, n = [], 0, len(w)
+    while k < n:
+        c = w[k]
+        if c < 32:
+            out.append("\n" if c in (10, 13) else " ")
+            k += 1 if c in _HWP_CHAR_CTRL else 8
+            continue
+        out.append(chr(c))
+        k += 1
+    return re.sub(r"[\ud800-\udfff]", "", "".join(out))
+
+
+# 위 수정 전에 뽑아 둔 원문(data/raw)에 박힌 잡음은 읽을 때 걷는다 — 컨트롤 ID 를 UTF-16 으로 잘못 푼 글자 쌍.
+_HWP_CTRL_IDS = ["secd", "cold", "tbl ", "gso ", "eqed", "atno", "nwno", "pgnp", "head", "foot", "fn  ", "en  ",
+                 "tcmt", "tdut", "bokm", "pghd", "pgct", "klnd", "idxm", "tcps", "%dte", "%ddt", "%hlk", "%bmk",
+                 "%clk", "%fmu", "%unk", "%mmg", "%xrf", "%sig", "%cpr", "%spl", "%%me", "%tbl", "%usr", "%pp ",
+                 "form"]
+_HWP_CTRL_JUNK = re.compile("|".join(re.escape(s[::-1].encode("ascii").decode("utf-16-le")) for s in _HWP_CTRL_IDS))
+
+
+def clean_hwp_text(text: str) -> str:
+    """hwp 에서 뽑은 텍스트의 잡음 정리 — 컨트롤 ID 글자 쌍을 지우고, 사용자 정의 영역(PUA) 글머리표는
+    한글 사이면 가운뎃점(아동청소년 → 아동·청소년), 아니면 빈칸으로."""
+    if not text:
+        return text
+    text = _HWP_CTRL_JUNK.sub(" ", text)
+    text = re.sub(r"(?<=[가-힣])[-](?=[가-힣])", "·", text)
+    return re.sub(r"[-\U000f0000-\U0010ffff]", " ", text)
 
 def _hwp_bindata_images(ole, limit=2):
     """HWP 안에 삽입된 이미지(BinData) 추출 — 스캔 공고문 대응"""
