@@ -61,6 +61,9 @@ def _key():
 
 
 def _smtp_cred():
+    # GitHub Actions(post-publish.yml)에선 저장소 Secret 이 환경변수로 들어온다
+    if os.environ.get("NAVER_ID") and os.environ.get("NAVER_APP_PW"):
+        return os.environ["NAVER_ID"].strip(), os.environ["NAVER_APP_PW"].strip()
     env = {}
     try:
         for line in open(ENVFILE, encoding="utf-8"):
@@ -160,7 +163,7 @@ def main(items=None, send=None):
             return 1
     due = [p for p in items if not p.get("notifiedAt")]
     if not due:
-        return 0   # 3분마다 도는 회차가 로그를 채우지 않게 조용히
+        return 0   # 반복 회차가 로그를 채우지 않게 조용히
     cred = _smtp_cred() if send else None
     if send and not cred:
         print("post_notify: tools/.env 의 네이버 SMTP 자격증명 없음 — 스킵")

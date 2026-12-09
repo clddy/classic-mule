@@ -22,7 +22,7 @@ post_notify 가 게재 메일을 보낸다.
   python crawler/post_publish.py          # 드라이런 — 바뀔 내용만 보여 줌
   python crawler/post_publish.py --push   # 반영 + 메일
 """
-import json, os, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile, time
 from datetime import date, datetime
 
 import requests
@@ -113,12 +113,13 @@ def push(items):
     git("fetch", "-q", "origin", "main")
 
 
-def main_():
-    do = "--push" in sys.argv
-    key = post_notify._key()
-    if not key:
-        log("관리자 열쇠 없음 — 스킵")
-        return 0
+def pending_mail(approved):
+    """아직 게재 메일을 안 보낸 공고(보낼 주소가 있는 것만)."""
+    return [p for p in approved if not p.get("notifiedAt") and (p.get("notifyEmail") or p.get("email"))]
+
+
+def once(do, key):
+    """한 회차: 승인 목록 → 바뀌었으면 반영 → 사이트에 뜬 것 메일. 실패면 None, 아니면 남은 메일 수."""
     try:
         r = requests.get(post_notify.API + "/api/post/admin?status=approved",
                          headers={"X-Admin-Key": key}, timeout=20)
@@ -127,7 +128,7 @@ def main_():
     except Exception as e:
         # 목록을 못 받았을 때 빈 목록으로 밀면 게시 중인 공고가 전부 내려간다 — 아무것도 안 한다
         log(f"승인 목록 수신 실패 {type(e).__name__} — 이번 회차 건너뜀")
-        return 1
+        return None
     try:
         git("fetch", "-q", "origin", "main")
         want = build(approved, date.today())
@@ -139,10 +140,35 @@ def main_():
                 print(f"[드라이런] 바뀜 — 반영할 등록 공고 {len(want)}건")
     except Exception as e:
         log(f"반영 실패 {type(e).__name__}: {e!s:.200}")
-        return 1
-    if do:
-        post_notify.main(approved, send=True)
-    return 0
+        return None
+    if not do:
+        return 0
+    post_notify.main(approved, send=True)
+    return len(pending_mail(approved))   # 방금 보낸 것도 세지만, 다음 회차에 0 이 된다
+
+
+def main_():
+    do = "--push" in sys.argv
+    key = post_notify._key()
+    if not key:
+        log("관리자 열쇠 없음 — 스킵")
+        return 0
+    if "--loop" not in sys.argv:
+        return 0 if once(do, key) is not None else 1
+    # 승인 트리거(Actions) 모드 — KV 목록은 쓴 뒤 최대 1분 옛 값이고, Pages 배포에 1~2분 걸린다.
+    # 그래서 한 번 보고 끝내지 않고 20초마다 반영·메일을 되풀이한다. 최소 90초(KV 지연)는 보고,
+    # 그 뒤 보낼 메일이 없으면 끝. 최대 7분.
+    t0, left = time.time(), None
+    while True:
+        left = once(do, key)
+        el = time.time() - t0
+        if el >= 90 and left == 0:
+            log("끝 — 반영·메일 모두 처리됨")
+            return 0
+        if el >= 420:
+            log(f"7분 경과 — 남은 메일 {left}건은 다음 트리거·저녁 크롤 때 보낸다")
+            return 0 if left is not None else 1
+        time.sleep(20)
 
 
 if __name__ == "__main__":

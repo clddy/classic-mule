@@ -648,7 +648,23 @@ async function jpAdminList(req, url, env, origin) {
 
 // 게재·보류·내림. 관리자는 승인 전에 칸을 고칠 수 있다(patch) — 메일로 받은 신청을 대신
 // 넣거나 오타를 바로잡을 때. 고친 값도 같은 검증을 통과해야 한다.
-async function jpAdminSet(req, env, origin) {
+// 직접 등록 공고가 사이트에 보이는 모양이 바뀌면 GitHub Actions(post-publish.yml)를 깨운다 —
+// 승인 즉시 반영 + 게재 메일 (2026-12-09 사용자 지시 "승인을 누르면 그때 트리거"). 응답은 기다리지 않는다.
+// 토큰: `npx.cmd wrangler secret put GH_DISPATCH_TOKEN` (clddy/classic-mule 전용 fine-grained, Contents 쓰기).
+// 실패해도 승인 자체는 된다 — 저녁 크롤이 같은 목록을 받아 싣는다.
+const GH_REPO = "clddy/classic-mule";
+function dispatchPublish(env, ctx, why) {
+  if (!env.GH_DISPATCH_TOKEN || !ctx) return false;
+  ctx.waitUntil(fetch(`https://api.github.com/repos/${GH_REPO}/dispatches`, {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${env.GH_DISPATCH_TOKEN}`, "Accept": "application/vnd.github+json",
+               "User-Agent": "podium-feedback-worker", "Content-Type": "application/json" },
+    body: JSON.stringify({ event_type: "post-changed", client_payload: { why } }),
+  }).catch(() => {}));
+  return true;
+}
+
+async function jpAdminSet(req, env, origin, ctx) {
   if (!keyOk(req.headers.get("X-Admin-Key"), env.ADMIN_KEY)) {
     return json({ ok: false, error: "열쇠가 맞지 않습니다" }, 401, origin);
   }
@@ -662,6 +678,7 @@ async function jpAdminSet(req, env, origin) {
   } else {
     rec = await jpLoad(env, String(body.id || "").slice(0, 40));
     if (!rec) return json({ ok: false, error: "없는 공고" }, 404, origin);
+    var wasLive = rec.status === "approved";
     if (body.patch) {
       const { data, err } = JP.validate({ ...JP.publicView(rec), notifyEmail: rec.notifyEmail, ...body.patch });
       if (err.length) return json({ ok: false, error: err[0] }, 400, origin);
@@ -680,19 +697,28 @@ async function jpAdminSet(req, env, origin) {
   }
   rec.reviewedAt = new Date().toISOString();
   await env.PROFILES.put(JP.KEY(rec.id), JSON.stringify(rec));
-  return json({ ok: true, id: rec.id, status: rec.status }, 200, origin);
+  // 게재·내림, 또는 게재 중인 공고의 수정일 때만. 메일 발송 표시(notified)만 바뀐 건 깨우지 않는다 —
+  // 그 표시는 Actions 잡이 하므로 깨우면 잡이 잡을 부르는 고리가 된다.
+  const isLive = rec.status === "approved";
+  let published = false;
+  if ((body.status && isLive !== !!wasLive) || (isLive && body.patch)) {
+    published = dispatchPublish(env, ctx, body.status ? `status:${rec.status}` : "edit");
+  }
+  return json({ ok: true, id: rec.id, status: rec.status, published }, 200, origin);
 }
 
-async function jpAdminDelete(req, env, origin) {
+async function jpAdminDelete(req, env, origin, ctx) {
   if (!keyOk(req.headers.get("X-Admin-Key"), env.ADMIN_KEY)) {
     return json({ ok: false, error: "열쇠가 맞지 않습니다" }, 401, origin);
   }
   let body;
   try { body = await req.json(); } catch { return json({ ok: false }, 400, origin); }
   const id = String(body.id || "").slice(0, 40);
-  if (!(await jpLoad(env, id))) return json({ ok: false, error: "없는 공고" }, 404, origin);
+  const old = await jpLoad(env, id);
+  if (!old) return json({ ok: false, error: "없는 공고" }, 404, origin);
   await env.PROFILES.delete(JP.KEY(id));
-  return json({ ok: true, deleted: true }, 200, origin);
+  const published = old.status === "approved" ? dispatchPublish(env, ctx, "delete") : false;
+  return json({ ok: true, deleted: true, published }, 200, origin);
 }
 
 // 공개 목록 — 게재 승인된 것만. 크롤러(main._merge_posts)가 열쇠 없이 받아 간다
@@ -713,7 +739,7 @@ async function jpPublic(req, env, origin) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const origin = req.headers.get("Origin") || "";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
@@ -722,8 +748,8 @@ export default {
     if (url.pathname === "/api/post" && req.method === "POST") return jpSubmit(req, env, origin);
     if (url.pathname === "/api/posts" && req.method === "GET") return jpPublic(req, env, origin);
     if (url.pathname === "/api/post/admin" && req.method === "GET") return jpAdminList(req, url, env, origin);
-    if (url.pathname === "/api/post/admin" && req.method === "POST") return jpAdminSet(req, env, origin);
-    if (url.pathname === "/api/post/admin/delete" && req.method === "POST") return jpAdminDelete(req, env, origin);
+    if (url.pathname === "/api/post/admin" && req.method === "POST") return jpAdminSet(req, env, origin, ctx);
+    if (url.pathname === "/api/post/admin/delete" && req.method === "POST") return jpAdminDelete(req, env, origin, ctx);
     if (url.pathname === "/api/profile" && req.method === "POST") return pfSubmit(req, env, origin);
     if (url.pathname === "/api/profile/view" && req.method === "POST") return pfView(req, env, origin);
     if (url.pathname === "/api/profile/update" && req.method === "POST") return pfUpdate(req, env, origin);

@@ -1,0 +1,47 @@
+name: 직접 등록 공고 즉시 반영
+
+# 관리자가 admin.html 에서 '게재'·내림·수정·삭제를 하면 Worker(feedback/src/worker.js 의 dispatchPublish)가
+# repository_dispatch 로 이 잡을 깨운다 (2026-12-09 사용자 지시 — "승인을 누르면 그때 트리거").
+# 승인 목록 → data/posts-data.js 만 커밋·푸시 → 사이트에 뜨면 게재 메일. 크롤(18시)을 기다리지 않는다.
+on:
+  repository_dispatch:
+    types: [post-changed]
+  workflow_dispatch: {}       # Actions 탭 수동 실행 (트리거가 안 왔을 때 대체)
+
+permissions:
+  contents: write
+
+# 승인을 연달아 누르면 뒤 잡이 앞 잡 끝나길 기다린다 — 둘이 동시에 푸시하지 않게.
+# 뒤 잡이 최신 목록을 다시 받으므로 중간 것을 건너뛰어도 결과는 같다.
+concurrency:
+  group: podium-post-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TZ: Asia/Seoul
+      PYTHONIOENCODING: utf-8
+      # 저장소 Settings → Secrets and variables → Actions (코드엔 없음)
+      PODIUM_ADMIN_KEY: ${{ secrets.PODIUM_ADMIN_KEY }}
+      NAVER_ID: ${{ secrets.NAVER_ID }}
+      NAVER_APP_PW: ${{ secrets.NAVER_APP_PW }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      # main.py 를 불러오기만 한다(카드 변환·슬러그) — OCR·브라우저 바이너리는 필요 없다
+      - name: 파이썬 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: 반영 + 게재 메일
+        run: |
+          git config user.name  "podium-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python crawler/post_publish.py --push --loop
