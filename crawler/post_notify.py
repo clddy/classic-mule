@@ -3,7 +3,10 @@
 
 "고치는 건 고치는 건데 메일로 보내자. 고쳐서 올린다고. 올렸다는 것도 알려줘야 할 듯."
 
-승인된 공고가 **실제로 사이트에 뜬 뒤**(배포된 상세 페이지가 200) 신청자에게 한 번 보낸다.
+승인된 공고가 **실제로 사이트에 뜬 뒤** 신청자에게 한 번 보낸다. 뜬 것의 기준(2026-12-09):
+상세 페이지(크롤이 만든다)가 200 이면 그 주소, 아직 없으면 승인 즉시 반영본(data/posts-data.js,
+post_publish.py 가 3분마다 푸시)에 들어가 있을 때 구인 목록 딥링크(jobs.html#post=o…)로 보낸다.
+post_publish.py 가 매 회차 끝에 이걸 부른다 — 승인 후 대략 3~6분이면 메일이 나간다.
 관리자가 칸을 고쳤으면(Worker 가 남긴 edits) '이렇게 고쳐 올렸어요'를 함께 적는다.
 보낸 뒤 Worker 에 notified 표시 — 두 번 보내지 않는다.
 
@@ -18,7 +21,8 @@ Actions 백업 크롤엔 자격증명이 없으므로 그날 건은 다음 국�
   python crawler/post_notify.py            # 드라이런 — 보낼 메일을 보여 주기만
   python crawler/post_notify.py --send     # 실제 발송
 """
-import json, os, smtplib, ssl, sys
+import os, smtplib, ssl, sys
+from datetime import date
 from email.header import Header
 from email.mime.text import MIMEText
 from email.utils import formataddr
@@ -118,40 +122,45 @@ def _compose(p, url):
 
 
 def _live_url(p):
-    """배포된 사이트에 이 공고의 상세 페이지가 떠 있으면 그 주소 — 아니면 None.
-    로컬 official.json 에서 같은 등록 공고(postId)를 찾아 슬러그를 만들고 실제로 열어 본다."""
+    """배포된 사이트에서 이 공고가 보이면 그 주소 — 아니면 None.
+    크롤과 같은 카드 변환(main._post_item)·슬러그로 상세 주소를 만들어 열어 보고(크롤 뒤),
+    없으면 승인 즉시 반영본(posts-data.js)에 들었는지 본다(크롤 전)."""
     try:
-        with open(os.path.join(BASE, "data", "official.json"), encoding="utf-8") as f:
-            items = json.load(f)["items"]
+        import main
+        it = main._post_item(p, date.today())
     except Exception:
-        return None
-    it = next((i for i in items if i.get("postId") == p["id"]), None)
-    if not it:
         return None
     url = f"{SITE}/p/{build_slug(it)}.html"
     try:
         r = requests.get(url, timeout=20)
-        return url if r.status_code == 200 and p["title"][:10] in r.text else None
+        if r.status_code == 200 and p["title"][:10] in r.text:
+            return url
+        r = requests.get(f"{SITE}/data/posts-data.js", params={"t": os.urandom(4).hex()}, timeout=20)
+        if r.status_code == 200 and f'"postId": "{p["id"]}"' in r.text:
+            return it["url"]
     except Exception:
-        return None
+        pass
+    return None
 
 
-def main():
-    send = "--send" in sys.argv
+def main(items=None, send=None):
+    """items: 이미 받아 둔 승인 목록(post_publish 가 넘긴다 — KV 목록 조회를 한 번으로 줄이려고)."""
+    if send is None:
+        send = "--send" in sys.argv
     key = _key()
     if not key:
         print("post_notify: 관리자 열쇠 없음 — 스킵")
         return 0
     H = {"X-Admin-Key": key, "Content-Type": "application/json"}
-    try:
-        items = requests.get(API + "/api/post/admin?status=approved", headers=H, timeout=20).json()["items"]
-    except Exception as e:
-        print(f"post_notify: 목록 수신 실패 {type(e).__name__}")
-        return 1
+    if items is None:
+        try:
+            items = requests.get(API + "/api/post/admin?status=approved", headers=H, timeout=20).json()["items"]
+        except Exception as e:
+            print(f"post_notify: 목록 수신 실패 {type(e).__name__}")
+            return 1
     due = [p for p in items if not p.get("notifiedAt")]
     if not due:
-        print("post_notify: 보낼 알림 없음")
-        return 0
+        return 0   # 3분마다 도는 회차가 로그를 채우지 않게 조용히
     cred = _smtp_cred() if send else None
     if send and not cred:
         print("post_notify: tools/.env 의 네이버 SMTP 자격증명 없음 — 스킵")

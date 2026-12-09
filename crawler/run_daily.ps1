@@ -119,7 +119,15 @@ if ($changed) {
     git -c user.name="ohmjin" -c user.email="ohmjin3141@naver.com" commit -m "auto: crawl $today"
     if ($LASTEXITCODE -ne 0) { Alert "커밋 실패"; exit 1 }
     git push origin main
-    if ($LASTEXITCODE -ne 0) { Alert "푸시 실패 — 사이트에 반영 안 됨"; exit 1 }
+    if ($LASTEXITCODE -ne 0) {
+        # 크롤 도중 post_publish.py(승인 즉시 반영, 3분 주기)가 data/posts-data.js 커밋을 올렸으면
+        # 거부된다. 그 커밋은 이 파일 하나만 바꾸므로 rebase 가 충돌 없이 끝난다 (2026-12-09).
+        Note "푸시 거부 — 원격을 당겨 rebase 후 재시도"
+        git -c user.name="ohmjin" -c user.email="ohmjin3141@naver.com" pull --rebase --autostash origin main
+        if ($LASTEXITCODE -ne 0) { git rebase --abort 2>&1 | Out-Null; Alert "rebase 실패 — 사이트에 반영 안 됨"; exit 1 }
+        git push origin main
+        if ($LASTEXITCODE -ne 0) { Alert "푸시 실패 — 사이트에 반영 안 됨"; exit 1 }
+    }
     Note "크롤 완료 · 커밋+푸시됨"
 
     # 구글에 '이 공고 바뀌었다/내렸다'를 직접 알린다. 푸시 뒤에 두는 이유는, 구글이

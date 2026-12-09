@@ -45,6 +45,8 @@ data/gindex_state.json
 
 # wrangler 로컬 캐시 (계정 정보·빌드 산출물) — 저장소에 들어갈 이유가 없다
 feedback/.wrangler/
+# wrangler dev 로컬 비밀값 (ADMIN_KEY 등) — 2026-12-09 추적 안 된 채 놓여 있었다
+feedback/.dev.vars
 
 # IndexNow 통보 기록 (로컬 상태 — 어느 주소까지 알렸는지)
 data/indexnow_state.json
@@ -55,3 +57,6 @@ data/l4_state.json
 # 월말 커버리지 브리핑 상태 (지난달 비교용, 로컬 전용)
 data/coverage_brief_state.json
 data/music_check.json
+
+# 승인 즉시 반영(post_publish.py) 로그 — 로컬 전용
+data/post_publish.log

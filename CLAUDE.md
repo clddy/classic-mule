@@ -61,7 +61,14 @@ lessons/market/community.html은 리다이렉트 스텁 — 되살리지 말 것
 ## 공고 직접 등록 (2026-12-07)
 
 '공고 올리기' 폼(js/write.js) → Worker `POST /api/post` → 텔레그램 알림 → admin.html **공고 승인**에서 '게재'
-→ 다음 크롤의 `main._merge_posts` 가 `GET /api/posts`(승인분만, 열쇠 불필요 — Actions 백업 크롤도 받는다)로 받아 카드로 싣는다.
+→ **3분 안에 사이트에 뜬다**(2026-12-09 사용자 지시 "게재 승인을 내가 누르면 바로 사이트에 반영되게").
+`crawler/post_publish.py`(작업 PodiumPostPublish, 3분마다, `post_publish.bat` 를 hidden.vbs 경유)가 승인 목록을
+`data/posts-data.js` 로 만들어 **그 파일 하나만** origin/main 위에 커밋·푸시한다(임시 인덱스+commit-tree — 작업 폴더 안 건드림).
+index.html·jobs.html 이 official-data.js 다음에 이걸 읽고, **`POSTED.at` 이 크롤 `collectedAt` 보다 새것일 때만** 등록 공고를 바꿔 끼운다.
+내림·삭제·수정도 같은 길로 바로 반영된다. 상세 페이지(p/*.html)·사이트맵은 여전히 다음 크롤의 `main._merge_posts` 가 만든다.
+- 크롤은 posts-data.js 를 쓰지 않는다. 크롤 도중 이게 푸시되면 크롤의 push 가 거부되므로 run_daily·crawl.yml 이 pull --rebase 후 다시 민다.
+- 승인 목록을 못 받으면 아무것도 안 한다(빈 목록으로 밀면 전부 내려간다). PC 가 꺼져 있으면 다음 크롤(18시·Actions 21시)까지 기다린다.
+- 회차당 KV list 1회(하루 480회, 무료 한도 1000) — 주기를 줄이기 전에 한도부터 볼 것. 로그는 data/post_publish.log(gitignore).
 **자동 게재 금지**(사용자 결정). 메일·전화로 받은 신청은 admin API 의 `create`(대리 등록)로 넣는다.
 - 등록 공고는 **분류기·추출기를 태우지 않는다** — 분류 재적용 루프 *뒤*에서 합친다. 앞으로 옮기면 classify_tier 가
   게시자가 고른 구분을 덮어쓴다. `posted=True` 가 표식이고, 크롤로 같은 원문을 잡았으면 등록본이 이긴다.
@@ -73,7 +80,8 @@ lessons/market/community.html은 리다이렉트 스텁 — 되살리지 말 것
   (그 규칙은 게시판 잡음 때문이고, 이건 게시자의 말이다). 접수 직후 관리자 목록에 안 보이면 KV 목록 지연(최대 1분)이다.
 - **관리자 '수정'은 칸마다 '처음 값 → 지금 값'을 `edits` 로 남기고, 게재 알림 메일에 '이렇게 고쳐 올렸어요'로 실린다**
   (2026-12-07 사용자 지시 — "고쳐서 올린다고 메일로, 올렸다는 것도 알려줘야"). 발송은 `crawler/post_notify.py`
-  (run_daily 끝, 네이버 SMTP = tools/.env) — **배포된 상세 페이지가 실제로 뜬 공고만**, 한 번씩(notifiedAt).
+  (post_publish 매 회차 끝 + run_daily 끝, 네이버 SMTP = tools/.env) — **사이트에 실제로 뜬 공고만**, 한 번씩(notifiedAt).
+  상세 페이지가 있으면 그 주소, 없으면(크롤 전) posts-data.js 에 들었을 때 구인 목록 딥링크(jobs.html#post=o…)로 보낸다 — 승인 후 3~6분.
   받는 주소는 비공개 `notifyEmail` → 없으면 공고 이메일. 공고 이메일이 지원 접수용일 수 있어 칸을 나눴다.
 - 목록 카드는 **배경만 아주 옅게 따뜻한 톤**(`--posted`, jobs.js·staticgen `_card` 의 `posted` 클래스)으로 구분한다.
   **태그는 붙이지 않는다**(사용자: "싼티 난다"). 정렬도 바꾸지 않는다 — 광고·상단 고정처럼 보이면 안 된다.
@@ -623,6 +631,7 @@ practice_yeyak(서울)·practice_sweep·build_practice_eshare는 run_daily가 **
 ## 자동 실행 (작업 스케줄러)
 
 - `PodiumCrawler` 18:00 → `crawler/run_daily.ps1` (크롤 → 커밋 → 푸시)
+- `PodiumPostPublish` 3분마다 → `crawler/post_publish.bat` (승인된 직접 등록 공고 즉시 반영 + 게재 메일)
 - `PodiumHealth` 21:30 → `crawler/run_health.ps1` → `health_check.py --site` (L4 상식 검증 포함)
 
 헬스체크는 **이상이 있을 때만** 텔레그램으로 알린다(HIGH·MED만; LOW는 로그만).

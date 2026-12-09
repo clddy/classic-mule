@@ -90,5 +90,6 @@ jobs:
             echo "변경 없음 — 커밋 생략"
           else
             git commit -m "auto: crawl $(date +%F) [skip ci]"
-            git push
+            # 크롤 도중 post_publish.py(승인 즉시 반영)가 data/posts-data.js 만 바꾼 커밋을 올렸을 수 있다
+            git push || { git pull --rebase origin main && git push; }
           fi
