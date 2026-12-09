@@ -455,6 +455,46 @@ def priority_deadlines(text, ref_year=None):
     return sorted(out)
 
 
+# ---------- 연장 접수 (2026-12-09 사용자 지시: "본접수로 표기하고 연장접수가 생기면 그때가서 추가") ----------
+# 마감은 본접수 날짜를 그대로 보이고, 공고에 연장 접수가 적혀 있으면 그 마감을 따로 덧붙인다(deadlineExt).
+# 세종예고 공고문은 '본 접수 ~12.4 / 연장 접수 12.7~12.10' 둘을 다 적는다 — 마감 추출이 앞의 것을 물었다.
+# 접수·모집·공고 기간의 연장만 본다. '계약 연장'·'근무 연장'·'미달 시 연장할 수 있음'(날짜 없음)은 아니다.
+_EXT_LABEL = re.compile(r"연\s*장\s*(?:접\s*수|모\s*집|공\s*고)|(?:접\s*수|모\s*집|공\s*고)\s*(?:기\s*간\s*)?연\s*장")
+_EXT_NOT = re.compile(r"계약|근무|임용|위촉|활동|운영|사업|협약")
+
+
+def extension_deadline(text, ref_year=None):
+    """공고문의 연장 접수 마감일 → 'YYYY-MM-DD' (없으면 None). 연장 표식 뒤 120자 안의 날짜만 본다."""
+    if not text:
+        return None
+    best = None
+    for m in _extension_windows(text):
+        d = extract_deadline(text[m.start():m.end() + 60], ref_year=ref_year)
+        if d and (best is None or d > best):
+            best = d
+    return best
+
+
+def _extension_windows(text):
+    """연장 접수 표식들 — 제목 꼬리표 '(…모집 기간 연장)' 뒤의 날짜는 게시일이라 뺀다(세종국악관현악단 연수단원 A/B)."""
+    out = []
+    for m in _EXT_LABEL.finditer((text or "")[:60_000]):
+        if _EXT_NOT.search(text[max(0, m.start() - 12):m.start()]):
+            continue
+        if text[m.end():m.end() + 3].lstrip().startswith(")"):
+            continue
+        out.append(m)
+    return out
+
+
+def main_deadline_without_extension(text, ref_year=None):
+    """연장 접수 구간을 가리고 다시 뽑은 마감 — 본접수 마감일."""
+    t = text or ""
+    for m in reversed(_extension_windows(t)):
+        t = t[:m.start()] + " " * (m.end() + 60 - m.start()) + t[m.end() + 60:]
+    return extract_deadline(t, ref_year=ref_year)
+
+
 def extract_deadline(text, ref_year=None, priority_only=False):
     """본문에서 접수 마감일 추출 — '원서접수/접수기간' 윈도를 최우선으로
 

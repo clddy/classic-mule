@@ -146,9 +146,15 @@ _QUAL_BOILER = re.compile(r"^(?:[^가-힣]*(?:결격|병역|성범죄|아동학�
 
 
 def _detail_rows(j):
-    rows = [("기관", j.get("org")), ("지역", j.get("region")),
-            ("마감", "접수중" if j.get("deadlineNote") == "상시"
-             else (j.get("deadline") or ("접수중" if j.get("obri") else "기한 미정")))]
+    rows = [("기관", j.get("org")), ("지역", j.get("region"))]
+    # 연장 접수: 마감 칸은 본접수, 바로 아래 연장 접수 (2026-12-09) — js/jobs.js metaRows 와 같은 규칙
+    if j.get("deadlineExt") and j.get("deadlineMain"):
+        rows += [("마감", f"{j['deadlineMain']} (본접수)"), ("연장 접수", f"~{j['deadlineExt']}")]
+    elif j.get("deadlineExt"):
+        rows.append(("마감", f"{j['deadlineExt']} (연장 접수)"))
+    else:
+        rows.append(("마감", "접수중" if j.get("deadlineNote") == "상시"
+                     else (j.get("deadline") or ("접수중" if j.get("obri") else "기한 미정"))))
     if j.get("subject"):
         rows.append(("전공", j["subject"]))
     if j.get("courses"):

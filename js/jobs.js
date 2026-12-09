@@ -48,6 +48,7 @@ const OFFICIAL_ITEMS = ((window.CRAWLED && window.CRAWLED.items) || []).map(j =>
   ageGroup: j.ageGroup || "성인",   // 지원자 연령: 성인 / 미성년
   region: j.region, title: j.title, org: j.org,
   deadline: j.deadline, deadlineText: j.deadlineNote, date: j.date || j.firstSeen,
+  deadlineMain: j.deadlineMain, deadlineExt: j.deadlineExt,   // 본접수·연장 접수 (2026-12-09) — deadline 은 실제 마감(연장 쪽)
   personnel: j.personnel, qualification: j.qualification, contract: j.contract, pay: j.pay,
   auditionDate: j.auditionDate, rehearsal: j.rehearsal, concertDate: j.concertDate, program: j.program,
   positions: j.positions, recruitSummary: j.recruitSummary, bodyExcerpt: j.bodyExcerpt,
@@ -539,7 +540,18 @@ function metaRows(j) {
   const dl = j.deadline
     ? `${j.deadline} <span style="color:var(--ink-soft)">(${st.label})</span>`
     : (j.deadlineText === "상시" ? "접수중" : (j.src === "공식" ? "기한 미정" : (j.deadlineText || "협의")));
-  const rows = [["기관", j.org], ["지역", regionOf(j)], ["마감", dl]];
+  const rows = [["기관", j.org], ["지역", regionOf(j)]];
+  // 연장 접수가 붙은 공고: 마감 칸은 본접수 날짜, 바로 아래 연장 접수 (2026-12-09 사용자 지시 — "본접수로 표기하고
+  // 연장접수가 생기면 그때가서 추가"). 상태(D-day)는 실제 마감인 연장 쪽 — staticgen._detail_rows 와 같이 고칠 것.
+  if (j.deadlineExt && j.deadlineMain) {
+    const past = j.deadlineMain < new Date().toISOString().slice(0, 10);
+    rows.push(["마감", `${j.deadlineMain} <span style="color:var(--ink-soft)">(본접수${past ? " · 지남" : ""})</span>`]);
+    rows.push(["연장 접수", `~${j.deadlineExt} <span style="color:var(--ink-soft)">(${st.label})</span>`]);
+  } else if (j.deadlineExt) {
+    rows.push(["마감", `${j.deadlineExt} <span style="color:var(--ink-soft)">(연장 접수 · ${st.label})</span>`]);
+  } else {
+    rows.push(["마감", dl]);
+  }
   const insts = (j.insts || []).join("·");
   const senior = (j.positions || []).filter(p => /수석|악장|차석/.test(p)).join("·");
   if (j.band && j.band !== "기타") rows.push(["형태", j.band]);

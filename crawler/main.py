@@ -14,7 +14,7 @@ from common import (new_session, get, relevant, extract_deadline, priority_deadl
                     region_from, EXCLUDE, compact_title, music_only_title, body_text, valid_addr,
                     insts_from_recruit_text, tls_blocked, curl_get, extract_fields, extract_contact, strip_navi,
                     extract_email, DECLARED_TOTALS, addr_from_text, pay_from_table_ref,
-                    program_table, music_in_bundle)
+                    program_table, music_in_bundle, extension_deadline, main_deadline_without_extension)
 from sources import SOURCES, BOARD_STATS
 from institutions import INSTITUTIONS
 from common import item_id
@@ -321,8 +321,16 @@ def find_attachments(soup, base_url):
         if mg:
             # 새올 고시공고: goDownLoad(원파일명, 저장파일명, 경로) — 함수 본문이 encodeURI 한 지역변수를
             # 이어 붙이는 꼴이라 _js_template_url 이 못 푼다(인자명이 아닌 enc_* 를 쓴다). 2026-12-08
-            full = urljoin(base_url, "/emwp/jsp/ofr/FileDown.jsp?user_file_nm=" + quote(mg.group(1), safe="/")
+            # ⚠ 이 주소로 GET 하면 '잘못된 경로 접근입니다' 알림(133바이트)만 온다 — 함수는 nnn 폼을 FileDownNew.jsp 로
+            # POST 한다. 그래서 2026-12-08 새올을 붙인 뒤 고시공고 첨부(합창단 공고문)가 한 건도 안 읽혔다 (2026-12-09 발견).
+            # 주소는 파일마다 달라야 _ATT_POST 열쇠가 겹치지 않으므로 값을 쿼리에도 싣고, 실제 내려받기는 _fetch_att 의 POST 다.
+            form = soup.find("form", attrs={"name": "nnn"})
+            act = (form.get("action") if form else None) or "/emwp/jsp/ofr/FileDownNew.jsp"
+            full = urljoin(base_url, act + "?user_file_nm=" + quote(mg.group(1), safe="/")
                            + "&sys_file_nm=" + quote(mg.group(2), safe="/") + "&file_path=" + quote(mg.group(3), safe="/"))
+            post = {i.get("name"): i.get("value", "") for i in form.find_all("input") if i.get("name")} if form else {}
+            post.update(user_file_nm=mg.group(1), sys_file_nm=mg.group(2), file_path=mg.group(3))
+            _ATT_POST[full] = post
             text = text or mg.group(1)
         elif is_js:
             m = _JS_FILEARG.search(href)
@@ -1761,6 +1769,32 @@ def _music_from_origin(s, item):
         item["nonMusic"] = True
     else:
         item["musicUnverified"] = True
+
+
+def _apply_extension(it):
+    """연장 접수 — 마감 칸은 본접수(deadlineMain), 연장이 적혀 있으면 deadlineExt 를 덧붙이고 실제 마감(deadline)은 연장 쪽.
+
+    2026-12-09 사용자 지시("본접수로 표기하고 연장접수가 생기면 그때가서 추가"). 만료·정렬·D-day 는 deadline 을 보므로
+    본접수가 지나도 연장 기간 중이면 카드가 남는다. 마감을 앞당기지는 않는다 — 연장 마감이 지금 마감보다 늦을 때만 올린다."""
+    if it.get("posted"):
+        return
+    txt = rawstore.all_text(it.get("id")) or ""
+    ry = _ref_year(it)
+    ext = extension_deadline(txt, ref_year=ry)
+    if not ext:
+        it.pop("deadlineMain", None)
+        it.pop("deadlineExt", None)
+        return
+    cur = it.get("deadline")
+    if cur and ext < cur:            # 지금 마감이 더 늦다 — 연장 표식이 다른 공고의 것이거나 지난 연장이다. 손대지 않는다
+        return
+    # 본접수는 공고문(첨부)이 원본이다 — 연장 공고의 게시판 본문은 연장 마감만 적어 두는 일이 많다(세종예고: 본문 12-10, 첨부 '본 접수 ~12.4')
+    main = (main_deadline_without_extension(rawstore.attach_text(it.get("id")) or "", ref_year=ry)
+            or main_deadline_without_extension(txt, ref_year=ry))
+    it["deadlineExt"] = ext
+    it["deadlineMain"] = main if main and main < ext else None
+    if not cur or ext > cur:
+        it["deadline"], it["deadlineFrom"] = ext, "extension"
 
 
 def _refill_from_raw(items, today):
@@ -3202,6 +3236,8 @@ def run(force_all=False):
                     _music_from_origin(s, it)
                 else:
                     it["nonMusic"] = True   # 비대학·비음악 (예: 인사혁신처 개방형직위)
+            for it in kept:                 # 연장 접수 — 만료 판정 전에 (본접수가 지나도 연장 중이면 남긴다)
+                _apply_extension(it)
             # 마감이 게시일보다 '한참'(>180일) 앞서면 연말→연초 연도 오타로 보고 +1년 보정
             # (며칠 앞선 건 그냥 지난 공고 — 잘못 미래로 밀어올리지 않음)
             for it in kept:
@@ -3341,6 +3377,8 @@ def run(force_all=False):
     if n_stale:
         log(f"낡은 추출값 초기화 {n_stale}건 (추출기 v{EXT_VER})")
     _refill_from_raw(final, today)
+    for it in final:                    # 승계로 들어온 공고에도 연장 접수 반영
+        _apply_extension(it)
     # 새로 들어온 공고의 기관 위치를 이번 회차에 바로 찾는다. Nominatim 예의상 초당 1건이라
     # 회차당 12곳으로 묶는다(≈13초) — 못 찾은 곳은 다음 크롤에서 이어 찾는다.
     try:

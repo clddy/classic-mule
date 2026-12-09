@@ -21,6 +21,7 @@ RAW_DIR = os.path.join(BASE, "data", "raw")
 MAX_SECTION = 120_000   # 섹션당 텍스트 상한 (OCR 폭주·거대 xlsx 방어)
 MAX_ATTACH = 8
 RETRY_DAYS = 7          # 첨부 실패 후 재시도 간격
+ATTACH_FIXED = "2026-12-09"   # 첨부 찾기를 고친 날 — 이 날까지의 실패 기록은 재시도 대기에서 뺀다(tried_recently)
 
 _buf = {}               # id → {"url","title","page","attach":[...]} (크롤 중 메모리 버퍼)
 
@@ -76,6 +77,10 @@ def has_attach(iid):
 def tried_recently(iid):
     doc = load(iid)
     if not doc or not doc.get("attachTried"):
+        return False
+    # 첨부 찾기·내려받기를 고친 날 이전의 실패는 우리 쪽 버그였다 — 기다리지 않고 다시 연다.
+    # (2026-12-09: 새올 POST·교육청 javaScript:·지방문화원 onclick·경기 getAttribute. 그날 기록까지 무효)
+    if doc["attachTried"] <= ATTACH_FIXED:
         return False
     try:
         return (date.today() - date.fromisoformat(doc["attachTried"])).days < RETRY_DAYS
