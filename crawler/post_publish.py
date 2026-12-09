@@ -35,7 +35,6 @@ import main  # noqa: E402  크롤과 같은 카드 변환(_post_item)·게시 �
 import post_notify  # noqa: E402
 
 PATH = "data/posts-data.js"
-LOG = os.path.join(BASE, "data", "post_publish.log")
 ENV = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never")
 
 # 페이지에서 도는 부분 — 크롤보다 새로 만든 목록일 때만 등록 공고를 바꿔 끼운다
@@ -48,13 +47,8 @@ MERGE_JS = (
 
 
 def log(msg):
-    line = f"[{datetime.now():%Y-%m-%d %H:%M:%S}] {msg}"
-    print(line)
-    try:
-        with open(LOG, "a", encoding="utf-8") as f:
-            f.write(line + "\n")
-    except OSError:
-        pass
+    # 파일에는 post_publish.bat 가 표준출력을 통째로 붙인다 — 게재 메일 발송 줄(post_notify)도 같이 남게
+    print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] {msg}")
 
 
 def git(*args, inp=None, env=None):

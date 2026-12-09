@@ -14,6 +14,6 @@ if not defined PY (
 if /i "%~1"=="dry" (
   "%PY%" -I "%~dp0post_publish.py"
 ) else (
-  "%PY%" -I "%~dp0post_publish.py" --push
+  "%PY%" -I "%~dp0post_publish.py" --push >> "%~dp0..\data\post_publish.log" 2>&1
 )
 exit /b %errorlevel%
