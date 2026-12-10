@@ -554,7 +554,22 @@ def extract_deadline(text, ref_year=None, priority_only=False):
                  else _mk(m.group(4) or m.group(1), m.group(5), m.group(6)))
             if c:
                 return c
+    # 끝을 월까지만 적은 접수·모집·공고 기간 — '접수기간 : 2026년 10월 ~ 2026년 12월' → 그 달 말일.
+    # 부산 중구 참솔합창단이 공고문·고시공고 모두 이렇게 적어 '기한 미정'으로 사람에게 넘어왔다(사용자: 12월 31일까지,
+    # 2026-12-10). 위 규칙들이 다 못 찾았을 때만, 라벨이 접수·모집·공고 기간일 때만 본다(근무·계약 기간은 아님).
+    m = _MONTH_ONLY_RANGE.search(text)
+    if m:
+        import calendar
+        y, mo = int(m.group(2) or m.group(1)), int(m.group(3))
+        if 1 <= mo <= 12:
+            return f"{y:04d}-{mo:02d}-{calendar.monthrange(y, mo)[1]:02d}"
     return None
+
+
+_MONTH_ONLY_RANGE = re.compile(
+    r"(?:접수|모집|공고)\s*기간\s*[:：]?\s*(20\d{2})\s*(?:년|\.)\s*\d{1,2}\s*월\s*[~∼～\-]\s*"
+    r"(?:(20\d{2})\s*(?:년|\.)\s*)?(\d{1,2})\s*월(?!\s*\d)")
+
 
 def deadline_from_title(title, ref_year=None):
     """제목 안의 마감 표기: '(~7.7)', '~2026.7.13', '7.7까지', '마감 7/13'"""
