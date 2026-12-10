@@ -1,18 +1,19 @@
 {
  "https://premiermusic.kr/home/partner_recruit.php": {
   "firstSeen": "2026-12-09",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
-  "lastTry": "2026-12-09",
+  "lastTry": "2026-12-10",
   "title": "프리미어뮤직 방문레슨 전문교사 모집 (피아노·현악기·관악기·성악)",
   "org": "프리미어뮤직"
  },
  "https://eminwon.bsjunggu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=30182&homepage_pbs_yn=Y&subCheck=N": {
   "firstSeen": "2026-12-08",
-  "tries": 2,
-  "reported": false,
-  "lastTry": "2026-12-09",
+  "tries": 3,
+  "reported": true,
+  "lastTry": "2026-12-10",
   "title": "부산광역시 중구 참솔여성합창단 단원 모집",
-  "org": "부산 중구청"
+  "org": "부산 중구청",
+  "lastReported": "2026-12-10"
  }
 }
