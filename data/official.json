@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-12 18:22",
+ "collectedAt": "2026-12-13 18:24",
  "heldNoOrigin": 2,
  "sourceCount": 285,
  "okCount": 285,
@@ -396,8 +396,8 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 27,
-   "kept": 21,
+   "raw": 25,
+   "kept": 19,
    "carried": 1,
    "drop": {
     "비음악": 3,
@@ -460,7 +460,7 @@
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-11"
+    "newest": "2026-12-13"
    }
   },
   {
@@ -593,7 +593,7 @@
    "board": {
     "links": 10,
     "posts": 0,
-    "newest": "2026-12-11"
+    "newest": "2026-12-12"
    }
   },
   {
@@ -720,7 +720,7 @@
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-12"
+    "newest": "2026-12-13"
    }
   },
   {
@@ -748,7 +748,7 @@
    "poll": "daily",
    "ok": true,
    "raw": 0,
-   "kept": 2,
+   "kept": 0,
    "drop": {
     "만료": 0,
     "오래됨": 0
@@ -792,7 +792,7 @@
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-11"
+    "newest": "2026-12-13"
    }
   },
   {
@@ -1124,7 +1124,7 @@
    "board": {
     "links": 73,
     "posts": 29,
-    "newest": "2026-12-12"
+    "newest": "2026-12-13"
    }
   },
   {
@@ -1398,7 +1398,7 @@
    "board": {
     "links": 284,
     "posts": 13,
-    "newest": "2026-12-11"
+    "newest": "2026-12-13"
    }
   },
   {
@@ -1747,7 +1747,7 @@
    "board": {
     "links": 120,
     "posts": 8,
-    "newest": "2026-12-11"
+    "newest": "2026-12-13"
    }
   },
   {
@@ -1759,9 +1759,9 @@
    "raw": 4,
    "kept": 1,
    "drop": {
+    "오래됨": 2,
     "무관": 1,
-    "오래됨": 1,
-    "만료": 1
+    "만료": 0
    },
    "board": {
     "links": 31,
@@ -2237,9 +2237,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 50,
+    "links": 48,
     "posts": 3,
-    "newest": "2026-12-12"
+    "newest": "2026-12-09"
    }
   },
   {
@@ -3014,7 +3014,7 @@
    "board": {
     "links": 122,
     "posts": 18,
-    "newest": "2026-12-12"
+    "newest": "2026-12-13"
    }
   },
   {
@@ -3779,7 +3779,7 @@
    "board": {
     "links": 15,
     "posts": 10,
-    "newest": "2026-12-12"
+    "newest": "2026-12-13"
    }
   },
   {
@@ -3923,8 +3923,8 @@
     "오래됨": 0
    },
    "board": {
-    "links": 34,
-    "posts": 7,
+    "links": 33,
+    "posts": 6,
     "newest": "2026-12-10"
    }
   },
@@ -4521,7 +4521,7 @@
    "board": {
     "links": 56,
     "posts": 13,
-    "newest": "2026-12-12"
+    "newest": "2026-12-13"
    }
   },
   {
@@ -4684,7 +4684,7 @@
    "board": {
     "links": 34,
     "posts": 4,
-    "newest": "2026-12-12"
+    "newest": "2026-12-13"
    }
   },
   {
@@ -5052,11 +5052,11 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 19,
+   "raw": 17,
    "kept": 12,
-   "carried": 1,
+   "carried": 2,
    "drop": {
-    "무관": 7,
+    "무관": 6,
     "비음악": 1,
     "만료": 0,
     "오래됨": 0
@@ -5064,43 +5064,6 @@
   }
  ],
  "items": [
-  {
-   "id": "9631ebd8dec77c47",
-   "org": "극동대학교",
-   "region": "충북",
-   "source": "hibrain.net",
-   "title": "[극동대학교] 전임교원 초빙",
-   "nonMusic": null,
-   "url": "https://www.hibrain.net/recruitment/recruits/3609243",
-   "date": null,
-   "deadline": "2026-12-17",
-   "kind": "교수",
-   "tier": "교육 — 대학",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [],
-   "personnel": null,
-   "subject": null,
-   "deadlineFrom": "hibrain",
-   "officialUrl": "https://www.kdu.ac.kr/home/sub.do?mncd=184&mode=view&no=543169653",
-   "channel": "hibrain",
-   "layer": "B",
-   "musicUnverified": true,
-   "contact": "043-879-3700",
-   "email": "insa3683@kdu.ac.kr",
-   "firstSeen": "2026-12-12",
-   "isNew": true,
-   "extVer": 128,
-   "schoolType": null,
-   "titleTag": null,
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null
-  },
   {
    "id": "5fdc7f54491de7fe",
    "org": "서울고일초등학교",
@@ -5136,7 +5099,7 @@
    "deadlineFrom": "raw",
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": "교내활동",
    "titleTag": "방과후",
@@ -5160,7 +5123,7 @@
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
-   "inst": "전체",
+   "inst": "목관",
    "instDetails": [
     "관악"
    ],
@@ -5177,7 +5140,7 @@
    "bodyExcerpt": "자격 및 경력을 증빙할 수 있는 서류(해당자에 한함)",
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": "교내활동",
    "titleTag": "방과후",
@@ -5219,7 +5182,7 @@
    "lng": 126.9287948,
    "addrFrom": "geo",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": "교과",
    "titleTag": "교과",
@@ -5261,7 +5224,7 @@
    "deadlineFrom": "raw",
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": "교내활동",
    "titleTag": "방과후",
@@ -5299,7 +5262,7 @@
    "deadlineFrom": "raw",
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": "교내활동",
    "titleTag": "방과후",
@@ -5339,7 +5302,7 @@
    "deadlineFrom": "raw",
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": null,
    "titleTag": null,
@@ -5381,7 +5344,7 @@
    "lng": 126.9393747,
    "addrFrom": "geo",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": null,
    "titleTag": null,
@@ -5428,7 +5391,7 @@
    "contact": "063-324-4242",
    "email": "muju4242@naver.com",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": null,
    "titleTag": null,
@@ -5469,7 +5432,7 @@
    "lng": 128.0994027,
    "addrFrom": "geo",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": null,
    "titleTag": null,
@@ -5507,7 +5470,7 @@
    "lng": 126.953735,
    "addrFrom": "geo",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": null,
    "titleTag": null,
@@ -5546,7 +5509,7 @@
    "lng": 126.9468925,
    "addrFrom": "geo",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": null,
    "titleTag": null,
@@ -5584,7 +5547,7 @@
    "deadlineFrom": "raw",
    "orgBoard": "김포시청",
    "firstSeen": "2026-12-11",
-   "isNew": true,
+   "isNew": false,
    "extVer": 128,
    "schoolType": null,
    "titleTag": null,
@@ -5711,52 +5674,6 @@
    "addr": "경기 용인시 처인구 원삼면 하사로 1",
    "bodyExcerpt": "관련학과 졸업 및 관련 강좌 자격증 소지자, 지도 경력자(초등학생 지도 유경험자 우선) · 면접 대상자 통보 : 서류심사 결과 3 순위까지 면접 대상으로 공고함(개별 통보)☞ 면접 불참 시에는 1 차 합격이 취소됨 2 단계 면접 2026. · 반환 청구시기 : 채용자가 확정된 날로부터 14 일부터 180 일까지 신청 가능 · 기타 채용과 관련한 문의사항은 교무실(031-332-8014) 로 문의하시기 바랍니다",
    "deadline": "2026-12-18",
-   "deadlineFrom": "raw",
-   "orgAffil": "경기교육청",
-   "firstSeen": "2026-12-10",
-   "isNew": false,
-   "extVer": 128,
-   "schoolType": "교내활동",
-   "titleTag": "교내활동",
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null
-  },
-  {
-   "id": "200ace5334c94b2a",
-   "org": "동수원초등학교",
-   "region": "경기",
-   "source": "goe.go.kr",
-   "title": "[동수원초] 오케스트라 강사 모집",
-   "nonMusic": null,
-   "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=68460",
-   "date": "2026-12-10",
-   "kind": "강사",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "현악",
-   "instDetails": [
-    "더블베이스",
-    "바이올린",
-    "첼로",
-    "플루트",
-    "클라리넷",
-    "타악",
-    "금관",
-    "관악"
-   ],
-   "channel": "edu_goe",
-   "layer": "C",
-   "contact": "070-4021-7078",
-   "workPeriod": "2026.12.10 ~ 2026.12.12",
-   "workHours": "36시간",
-   "personnel": "8명",
-   "addr": "경기 수원시 영통구 매탄동 1358",
-   "deadline": "2026-12-12",
    "deadlineFrom": "raw",
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-10",
@@ -7268,46 +7185,6 @@
    "certEvidence": null
   },
   {
-   "id": "73376ba1d1d627fa",
-   "org": "화천군 소년소녀합창단",
-   "region": "강원",
-   "source": "eminwon.ihc.go.kr",
-   "title": "화천군 소년소녀합창단 지도강사 모집",
-   "nonMusic": null,
-   "url": "https://eminwon.ihc.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=34420&homepage_pbs_yn=Y&subCheck=N",
-   "date": "2026-12-08",
-   "kind": "강사",
-   "tier": "교육 — 교외",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "성악",
-   "instDetails": [
-    "소프라노"
-   ],
-   "channel": "saeol",
-   "layer": "B",
-   "qualification": "모집분야 응시자격 공통사항",
-   "contact": "033-440-4515",
-   "email": "heon25@korea.kr",
-   "workPeriod": "2027. 12. 31",
-   "personnel": "1명",
-   "bodyExcerpt": "이에 책임과 열정 있는 자세로 청소년의 비전을 제시할 수 있는 유능한 강사를 선발하오니 많은 지원 바랍니다",
-   "deadline": "2026-12-13",
-   "deadlineFrom": "raw",
-   "orgBoard": "화천군청",
-   "firstSeen": "2026-12-08",
-   "isNew": false,
-   "extVer": 128,
-   "schoolType": null,
-   "titleTag": null,
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null
-  },
-  {
    "id": "effb56a10bc2b102",
    "org": "달성군립합창단",
    "region": "대구",
@@ -7346,6 +7223,46 @@
    "titleRaw": null,
    "eduTags": null,
    "certEvidence": null
+  },
+  {
+   "id": "73376ba1d1d627fa",
+   "org": "화천군 소년소녀합창단",
+   "region": "강원",
+   "source": "eminwon.ihc.go.kr",
+   "title": "화천군 소년소녀합창단 지도강사 모집",
+   "nonMusic": null,
+   "url": "https://eminwon.ihc.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=34420&homepage_pbs_yn=Y&subCheck=N",
+   "date": "2026-12-08",
+   "kind": "강사",
+   "tier": "교육 — 교외",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "성악",
+   "instDetails": [
+    "소프라노"
+   ],
+   "channel": "saeol",
+   "layer": "B",
+   "email": "heon25@korea.kr",
+   "orgBoard": "화천군청",
+   "firstSeen": "2026-12-08",
+   "isNew": false,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null,
+   "qualification": "모집분야 응시자격 공통사항",
+   "contact": "033-440-4515",
+   "workPeriod": "2027. 12. 31",
+   "personnel": "1명",
+   "bodyExcerpt": "이에 책임과 열정 있는 자세로 청소년의 비전을 제시할 수 있는 유능한 강사를 선발하오니 많은 지원 바랍니다",
+   "deadline": "2026-12-13",
+   "deadlineFrom": "raw",
+   "extVer": 128
   },
   {
    "id": "c66b76d8b949aa33",
@@ -7418,48 +7335,6 @@
    "schoolType": null,
    "titleTag": null,
    "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null
-  },
-  {
-   "id": "accf2a422a1d7cf6",
-   "org": "한길학교",
-   "region": "경기",
-   "source": "goe.go.kr",
-   "title": "한길학교 교내방과후 프로그램(음악) 강사 채용",
-   "nonMusic": null,
-   "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=68133",
-   "date": "2026-12-07",
-   "kind": "강사",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "목관",
-   "instDetails": [
-    "관악"
-   ],
-   "channel": "edu_goe",
-   "layer": "C",
-   "contact": "070-4021-7078",
-   "duty": "(역할)> <프로그램 강사><2027",
-   "email": "hansh0421@korea.kr",
-   "pay": "시간당 45,000원",
-   "workPeriod": "2027.03.16 ~ 2027.12.30",
-   "workHours": "4시간",
-   "personnel": "6명",
-   "addr": "경기 안성시 고삼면 행복길 25",
-   "deadline": "2026-12-12",
-   "deadlineFrom": "raw",
-   "orgAffil": "경기교육청",
-   "firstSeen": "2026-12-07",
-   "isNew": false,
-   "extVer": 128,
-   "schoolType": "교내활동",
-   "titleTag": "방과후",
-   "titleRaw": "한길학교 교내방과후 프로그램(음악, 생활체육) 강사 채용",
    "eduTags": null,
    "certEvidence": null
   },
