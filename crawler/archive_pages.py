@@ -17,6 +17,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rawstore                                    # noqa: E402
 import staticgen as SG                             # noqa: E402
+import common as C                                # noqa: E402
 from common import classify_insts, extract_fields, region_from  # noqa: E402
 from slug import build as build_slug               # noqa: E402
 
@@ -49,8 +50,40 @@ def enrich(iid, v):
     return out
 
 
+def in_scope(v):
+    """지금의 수집 범위 안인가 — 크롤러가 게시 직전에 거르는 판정과 같다(main: relevant·nonMusic·
+    musician_relevant·EXCLUDE·self_promo).
+
+    아카이브는 '한 번 들어온 것은 지우지 않는다'라 범위 판정이 바뀌기 전에 들어온 글
+    (공연장 안내원·사무국 직원·입찰 평가위원·합격자 발표, 오늘 하루 게시됐던 법률자문 변호사)도
+    남아 있다. 그걸 '마감된 공고' 페이지로 만들어 사이트맵에 올리고 있었다 — 1,148쪽 중 96쪽
+    (2026-12-15 사용자 지시: "마감된 공고에서 내가 다루지 않은 범위는 모두 빼야지").
+    직접 등록 공고(posted)는 게시자가 고른 것이라 판정하지 않는다.
+    """
+    if v.get("posted"):
+        return True
+    if v.get("nonMusic"):
+        return False
+    title = v.get("title") or ""
+    t = v.get("titleRaw") or title
+    return (C.relevant(t)
+            and C.musician_relevant(t, v.get("kind", "기타"), v.get("org", ""))
+            and not C.EXCLUDE.search(title)
+            and not C.self_promo(title))
+
+
+def out_of_scope_ids(base=BASE):
+    """범위 밖 아카이브 id — staticgen 이 이 공고들의 옛 주소 스텁(/p/{id}.html)도 지운다.
+    스텁만 남기면 지워진 페이지로 넘기는 빈 주소가 된다."""
+    with open(os.path.join(base, "data", "archive.json"), encoding="utf-8") as f:
+        arc = json.load(f)["items"]
+    return {iid for iid, v in arc.items() if not in_scope(dict(v, id=iid))}
+
+
 def is_publishable(v):
-    """설명이 알맹이를 갖췄는가 — 제목만 되풀이하거나 너무 짧으면 제외."""
+    """범위 안이고, 설명이 알맹이를 갖췄는가 — 제목만 되풀이하거나 너무 짧으면 제외."""
+    if not in_scope(v):
+        return False
     d = SG.build_description(v)
     t = (v.get("title") or "").strip()
     if len(d) < MIN_DESC:
@@ -100,6 +133,10 @@ def generate(base=BASE, limit=None, verbose=True):
         arc = json.load(f)["items"]
     with open(os.path.join(base, "data", "official.json"), encoding="utf-8") as f:
         live = json.load(f).get("items", [])
+    # '살아 있다'는 staticgen 과 같은 기준이어야 한다 — 마감이 지났는데 다음 크롤 전이라 official.json 에
+    # 남아 있는 공고를 양쪽 다 건너뛰어, 자정부터 크롤까지 페이지가 사라졌다 (불곡중·인천남중, 2026-12-15).
+    _today = date.today().isoformat()
+    live = [j for j in live if not (j.get("deadline") and j["deadline"] < _today)]
     live_ids = {j.get("id") for j in live}
     live_by_org, live_by_kind = {}, {}
     for j in live:

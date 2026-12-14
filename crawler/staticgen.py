@@ -548,9 +548,12 @@ def generate(base=BASE):
     keep = {sl + ".html" for sl in slugs.values()}
     # 아카이브 페이지(마감분)도 보존 대상이다 — 여기 없으면 매 실행 지워졌다 다시 생기며
     # 검색엔진에는 URL 이 사라졌다 살아나는 것으로 보인다 (작업 D, 2026-08-20).
+    gone_ids = set()
     try:
         import archive_pages
         keep |= archive_pages.expected_files(base, {j["id"] for j in items})
+        # 범위 밖 공고는 옛 주소 스텁도 지운다 — 남기면 지워진 페이지로 넘기는 빈 주소다 (2026-12-15)
+        gone_ids = archive_pages.out_of_scope_ids(base) - {j["id"] for j in items}
     except Exception:
         pass
     # 옛 주소(/p/{id}.html)는 지우지 않는다 — 색인·북마크가 물려 있어 스텁으로 남긴다.
@@ -561,7 +564,7 @@ def generate(base=BASE):
         fp = os.path.join(pdir, f_)
         try:
             with open(fp, encoding="utf-8") as fh:
-                if STUB_MARK in fh.read(400):
+                if STUB_MARK in fh.read(400) and f_[:-5] not in gone_ids:
                     continue
         except OSError:
             pass
