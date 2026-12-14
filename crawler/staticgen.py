@@ -594,12 +594,15 @@ def generate(base=BASE):
     _write_sitemaps(base, urls, lastmod)
     with open(os.path.join(base, "robots.txt"), "w", encoding="utf-8") as f:
         # admin.html 은 열쇠로 막혀 있지만 검색결과에 뜰 이유가 없다 (sitemap 목록에도 없다).
-        # 관리·계측·프로필 계열은 검색결과에 뜰 이유가 없다. 프로필은 v0 라 색인을 열지
-        # 않는다 — 승인·삭제 프로세스가 안정된 뒤 v1 에서 연다 (지시서 v3 작업 H).
+        # 관리·계측 페이지는 검색결과에 뜰 이유가 없다 — 어디에도 링크가 없어 구글이 모르는 주소다.
+        # ⚠ 프로필 3종(profiles·profile-submit·profile-manage)은 여기서 막지 않는다 (2026-12-14).
+        #   12-07 메뉴에 '음악인' 링크를 단 뒤 구글이 모든 페이지에서 profiles.html 을 발견했고, robots.txt 로
+        #   막혀 있으니 서치콘솔이 '새로운 이유: robots.txt에 의해 차단됨' 메일을 보냈다. 막으면 구글이 페이지를
+        #   못 읽어 그 안의 noindex 메타도 못 본다. 색인 제외는 각 페이지의 <meta name="robots" content="noindex">
+        #   가 맡는다 — 프로필은 v0 라 검색에 안 띄운다는 결정(작업 H)은 그대로다.
         f.write("User-agent: *" + chr(10) + "Allow: /" + chr(10)
                 + chr(10).join("Disallow: /" + p_ for p_ in (
-                    "admin.html", "analytics.html",
-                    "profiles.html", "profile-submit.html", "profile-manage.html"))
+                    "admin.html", "analytics.html"))
                 + chr(10) + f"Sitemap: {SITE}/sitemap.xml" + chr(10))
     return len(items)
 
