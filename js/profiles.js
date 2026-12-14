@@ -271,8 +271,7 @@
     box.innerHTML =
       '<label class="pf-l">회신받을 이메일<input name="from" maxlength="200" required></label>' +
       '<label class="pf-l">기관·단체 (선택)<input name="org" maxlength="80"></label>' +
-      '<label class="pf-l">요청 내용<textarea name="message" rows="3" maxlength="1000" ' +
-      'placeholder="어떤 자리인지, 언제·어디인지 적어 주세요"></textarea></label>' +
+      '<label class="pf-l">요청 내용<textarea name="message" rows="3" maxlength="1000"></textarea></label>' +
       '<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" ' +
       'style="position:absolute;left:-9999px;width:1px;height:1px">' +
       '<button type="button" class="btn-primary pd-send">보내기</button>' +
