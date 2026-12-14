@@ -109,12 +109,26 @@ def parse_hibrain(s):
     dec = _declared_total(soup)
     if dec is not None:
         declare_total("hibrain", dec)
+    # 목록은 한 쪽에 25건(limit=25)이다. 음악학 공고가 25건을 넘자(2026-12-11, 표기 27건)
+    # 2쪽의 2건을 영영 못 읽었다 — 하단 쪽 번호 링크를 따라 나머지 쪽도 받는다.
+    pages = [soup]
+    more = []
+    for a in soup.select("ul.pagination a[href]"):
+        m = re.search(r"[?&]page=(\d+)", a["href"])
+        if m and int(m.group(1)) > 1 and "pagenav=" not in a["href"]:
+            u = "https://www.hibrain.net" + a["href"] if a["href"].startswith("/") else a["href"]
+            if u not in more:
+                more.append(u)
+    if more:
+        got = hibrain_auth.fetch_many(more[:5])
+        pages += [BeautifulSoup(got[u], "lxml") for u in more[:5] if got.get(u)]
     ids, seen = [], set()
-    for a in soup.find_all("a", href=True):
-        m = re.search(r"/categories/AP02/recruits/(\d+)", a["href"])
-        if m and m.group(1) not in seen:
-            seen.add(m.group(1))
-            ids.append((m.group(1), a.get_text(" ", strip=True)))
+    for pg in pages:
+        for a in pg.find_all("a", href=True):
+            m = re.search(r"/categories/AP02/recruits/(\d+)", a["href"])
+            if m and m.group(1) not in seen:
+                seen.add(m.group(1))
+                ids.append((m.group(1), a.get_text(" ", strip=True)))
     if not ids:
         return []
     dets = hibrain_auth.fetch_many([DETAIL + i for i, _ in ids])

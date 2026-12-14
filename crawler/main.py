@@ -391,7 +391,7 @@ def find_attachments(soup, base_url):
                     cands.append((full, el.get_text(" ", strip=True)))
     return cands[:4]
 
-EXT_VER = 128         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
+EXT_VER = 129         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
                      # v32(2026-08-02): 모집분야 구획 악기 추출(insts_from_recruit_text) + 원문 보관층
                      # 24: work.sen 등록일(게시일) 추출 추가 — date=None이던 승계분을 다시 뽑게
                      # 25: body_text 도입 — 본문을 <header>에 넣는 사이트(대전교육청)의 마감일을
@@ -1963,6 +1963,14 @@ def _refill_from_raw(items, today):
                 _ry = _ref_year(it)
                 _first = (extract_deadline(rawstore.attach_text(it["id"]), ref_year=_ry)
                           or extract_deadline(rawstore.all_text(it["id"]), ref_year=_ry))
+                # 첫 값이 게시일보다 이르면 지난해 공고문을 그대로 첨부한 것이다 — 자곡초는 첨부가
+                # 2025-12-19 공고문이라 그 날짜가 뽑혔고, 게시 관문에서 버려져 마감이 통째로 빈칸이 됐다
+                # (2026-12-14). 그때는 게시일 이후 후보 중 가장 이른 것을 쓴다(max 는 계약 종료일을 문다).
+                _p = _posted_date(it)
+                if _first and _p and _first < _p:
+                    _later = [c for c in _c if c >= _p]
+                    if _later:
+                        _first = min(_later)
                 if _first in _c:
                     dl = _first
             # 제목에만 마감이 적힌 공고('…모집(~8/14)')는 본문 규칙으로 안 잡힌다.

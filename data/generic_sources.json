@@ -37,9 +37,14 @@
   "id": "ansanart",
   "name": "안산문화재단",
   "region": "경기",
-  "board_url": "https://www.ansanart.com/lay1/bbs/S1T84C408/A/62/list.do",
+  "board_url": "https://www.ansanart.com/web/contents/ansanart0503.do",
   "board_label": "채용안내",
   "needs_js": false,
+  "note": "2026-12-14 누리집 개편(/lay1/bbs/… → /web/contents/…)으로 옛 게시판이 '웹 페이지를 찾을 수 없습니다'가 됐다. 글 링크는 fn_goView('번호') → ?schM=view&id=번호",
+  "view_tpl": {
+   "re": "fn_goView\\('(\\d+)'",
+   "tpl": "/web/contents/ansanart0503.do?schM=view&id={0}"
+  },
   "sample": [
    {
     "title": "2026년 안산문화재단 기간제근로자 모집 공고(미화, 미술행정_육아휴직대체, 안산국제거리극축제 공연PD, 장르별 시장 거점화 지원사업 운영PD)",
@@ -521,40 +526,6 @@
    {
     "title": "2025년 교향악단 정기연주회 객원지휘자 및 협연자 오디션 공고",
     "url": "https://www.gunsan.go.kr/gsart/m1950/view/1808229?"
-   }
-  ]
- },
- {
-  "id": "i_gbgokr",
-  "name": "경상북도도립교향악단",
-  "region": "경북",
-  "board_url": "https://www.gb.go.kr/Main/job/index.html",
-  "board_label": "일자리/채용 새창",
-  "needs_js": false,
-  "sample": [
-   {
-    "title": "출자출연기관 채용정보",
-    "url": "https://www.gb.go.kr/Main/economy2020/page.do?mnu_uid=15304&LARGE_CODE=1060&MEDIUM_CODE=50&SMALL_CODE=120&SMALL_CODE2=30&mnu_order=6"
-   },
-   {
-    "title": "출자출연 공공기관 경상북도 공공기관 직원 통합채용 바로가기",
-    "url": "https://www.gb.go.kr/Main/economy2020/page.do?mnu_uid=15304&LARGE_CODE=1060&MEDIUM_CODE=50&SMALL_CODE=120&SMALL_CODE2=30&mnu_order=6"
-   },
-   {
-    "title": "포스코동촌어린이집 포스코 동촌어린이집 조리사 채용 223만원 ~ 223만원 경북 포항시 남구 학력무관 | 관계없음 채용시까지 | 채용시까지  26-08-09",
-    "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=KF10832607100006&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet"
-   },
-   {
-    "title": "봄요양원 경산 봄요양원에서 함께 일하실 관리인 모집합니다 218만원 경북 경산시 학력무관 | 관계없음 채용시까지 | 26-07-24",
-    "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K140132607100033&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet"
-   },
-   {
-    "title": "주식회사 엠지스포츠 남안동컨트리클럽 코스관리 정직원 모집 3500만원 ~ 4000만원 경북 안동시 학력무관 | 경력 채용시까지 | 26-07-31",
-    "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141412607100007&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet"
-   },
-   {
-    "title": "(의료법인)동춘의료재단문경제일병원 문경제일병원 시설관리팀 직원 모집 243만원 경북 문경시 학력무관 | 관계없음 채용시까지 | 채용시까지  26-09-09",
-    "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K141332607100003&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet"
    }
   ]
  },

@@ -41,6 +41,23 @@ def parse_seoulphil(s):
                 "서울시립교향악단", "서울", "seoulphil.or.kr", title, url,
                 date=(row.get("startDate") or "").replace(".", "-") or None,
                 deadline=(row.get("endDate") or "").replace(".", "-") or None))
+    # 2026-12-11 사이트가 채용·오디션 게시판을 비웠다(옛 상세 postNo=842 → 500). 그 뒤 공고는
+    # '시향소식 > 기관공지'(srvc/bbs/4)에 합격자 발표·입찰 공고와 섞여 올라온다(부지휘자 공개모집
+    # 11-25). 목록을 통째로 넘기고 구인 여부는 relevant()가 가른다 — 여기서 거르면 raw 감시가 무뎌진다.
+    for page in (1, 2):
+        r = s.post("https://www.seoulphil.or.kr/srvc/bbs/4/search.json",
+                   data={"pageIndex": page, "searchKeyword": ""}, timeout=20, verify=False)
+        rows = json.loads(r.text).get("data") or []
+        for row in rows:
+            title = re.sub(r"&#\d+;", "", row.get("ttl") or "").strip()
+            if not title:
+                continue
+            items.append(make_item(
+                "서울시립교향악단", "서울", "seoulphil.or.kr", title,
+                f"https://www.seoulphil.or.kr/srvc/bbs/4/detail?dynmPstNo={row['dynmPstNo']}",
+                date=(row.get("regDt") or "")[:10] or None))
+        if len(rows) < 10:
+            break
     return items
 
 # ---------- 2. KBS교향악단 ----------
