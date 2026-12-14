@@ -1,6 +1,6 @@
 {
  "updatedAt": "2026-12-14",
- "count": 1872,
+ "count": 1875,
  "items": {
   "f7b1c263744b9ece": {
    "id": "f7b1c263744b9ece",
@@ -49064,8 +49064,7 @@
    "inst": "건반",
    "instDetails": [
     "피아노",
-    "지휘",
-    "성악"
+    "지휘"
    ],
    "ageGroup": "성인",
    "obri": false,
@@ -49094,7 +49093,7 @@
    "deadlineFrom": "hibrain",
    "kind": "교수",
    "tier": "교육 — 대학",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악",
     "피아노",
@@ -49333,8 +49332,7 @@
    "tier": "연주",
    "inst": "지휘",
    "instDetails": [
-    "지휘",
-    "성악"
+    "지휘"
    ],
    "ageGroup": "성인",
    "obri": false,
@@ -50001,7 +49999,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "현악",
+   "inst": "전체",
    "instDetails": [
     "바이올린",
     "비올라",
@@ -50340,7 +50338,7 @@
    "deadlineFrom": "raw",
    "kind": "단원",
    "tier": "연주",
-   "inst": "현악",
+   "inst": "전체",
    "instDetails": [
     "바이올린",
     "베이스(성악)"
@@ -51474,12 +51472,9 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "타악",
+   "inst": "목관",
    "instDetails": [
-    "타악",
-    "피아노",
-    "현악",
-    "성악"
+    "관악"
    ],
    "ageGroup": "성인",
    "obri": false,
@@ -51708,7 +51703,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -52606,7 +52601,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "미분류",
-   "inst": "금관",
+   "inst": "전체",
    "instDetails": [
     "색소폰"
    ],
@@ -52637,7 +52632,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 교외",
-   "inst": "현악",
+   "inst": "전체",
    "instDetails": [
     "바이올린",
     "비올라",
@@ -52719,7 +52714,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -52802,7 +52797,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -52978,7 +52973,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 교외",
-   "inst": "현악",
+   "inst": "전체",
    "instDetails": [
     "바이올린",
     "비올라",
@@ -53016,7 +53011,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "현악",
+   "inst": "전체",
    "instDetails": [
     "바이올린",
     "첼로",
@@ -53058,7 +53053,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -53095,7 +53090,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "현악",
+   "inst": "전체",
    "instDetails": [
     "바이올린",
     "플루트"
@@ -53275,7 +53270,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 교외",
-   "inst": "건반",
+   "inst": "전체",
    "instDetails": [
     "피아노"
    ],
@@ -53335,7 +53330,7 @@
    "deadlineFrom": "hibrain",
    "kind": "교수",
    "tier": "교육 — 대학",
-   "inst": "성악",
+   "inst": "전체",
    "instDetails": [
     "베이스(성악)"
    ],
@@ -53431,7 +53426,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -53471,7 +53466,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -53655,7 +53650,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 대학",
-   "inst": "지휘",
+   "inst": "전체",
    "instDetails": [
     "지휘",
     "성악"
@@ -53691,7 +53686,7 @@
    "deadlineFrom": "ocr",
    "kind": "강사",
    "tier": "교육 — 교외",
-   "inst": "현악",
+   "inst": "전체",
    "instDetails": [
     "더블베이스",
     "바이올린",
@@ -54032,7 +54027,7 @@
    "schoolType": "교내활동",
    "titleTag": "돌봄",
    "pay": "1시간(50분 기준) 40,000원",
-   "workPeriod": "2026.12.15 ~ 2026.12.21",
+   "workPeriod": "2027.03.04 ~ 2028.02.25(돌봄교실 특별프로그램 운영 기간과 일치)",
    "duty": "5개 분야, 분야별 각 1명",
    "contact": "070-4021-7078",
    "email": "orangesean7@korea.kr",
@@ -54056,7 +54051,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -54130,9 +54125,7 @@
    "tier": "교육 — 학교",
    "inst": "현악",
    "instDetails": [
-    "현악",
-    "바이올린",
-    "첼로"
+    "현악"
    ],
    "ageGroup": "성인",
    "obri": false,
@@ -54404,7 +54397,7 @@
    "title": "[해안초] 문화예술 특성화프로그램 강사 모집",
    "url": "https://jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1489636",
    "date": "2026-12-14",
-   "deadline": "2027-12-31",
+   "deadline": "2026-12-21",
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
@@ -54616,7 +54609,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "타악",
+   "inst": "목관",
    "instDetails": [
     "타악",
     "피아노",
@@ -54658,7 +54651,7 @@
    "deadlineFrom": "raw",
    "kind": "단원",
    "tier": "연주",
-   "inst": "현악",
+   "inst": "전체",
    "instDetails": [
     "바이올린",
     "베이스(성악)"
@@ -54696,8 +54689,7 @@
    "tier": "연주",
    "inst": "지휘",
    "instDetails": [
-    "지휘",
-    "현악"
+    "지휘"
    ],
    "ageGroup": "성인",
    "obri": false,
@@ -54804,6 +54796,89 @@
    "bodyExcerpt": "21.(월) 17:00 ~ / 창원시립소년소녀합창단 연습실(성산아트홀 내) 붙임 1",
    "qualification": "공고일 현재 창원시에 주소를 둔 관내 초등학교 2학년부터 중학교 2학년까지 연령의 청소년",
    "duty": "30명 이내(비상임단원)",
+   "firstSeen": "2026-12-14",
+   "lastSeen": "2026-12-14",
+   "days": 1
+  },
+  "9c4c582543a0514b": {
+   "id": "9c4c582543a0514b",
+   "org": "중구구립시니어합창단",
+   "region": "서울",
+   "source": "caci.or.kr",
+   "channel": "g_i_caciorkr",
+   "layer": "B",
+   "title": "중구구립시니어합창단 지휘자 모집",
+   "url": "https://www.caci.or.kr/community/notice/145099?q=null",
+   "date": "2026-12-14",
+   "kind": "지휘",
+   "tier": "연주",
+   "inst": "지휘",
+   "instDetails": [
+    "지휘"
+   ],
+   "ageGroup": "성인",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "contact": "02-2230-6670",
+   "firstSeen": "2026-12-14",
+   "lastSeen": "2026-12-14",
+   "days": 1
+  },
+  "d5115ef68ab8f32d": {
+   "id": "d5115ef68ab8f32d",
+   "org": "중구구립시니어합창단",
+   "region": "서울",
+   "source": "caci.or.kr",
+   "channel": "g_i_caciorkr",
+   "layer": "B",
+   "title": "중구구립시니어합창단 지휘자 모집",
+   "url": "https://www.caci.or.kr/community/notice/145099?q=null",
+   "date": "2026-12-14",
+   "kind": "지휘",
+   "tier": "연주",
+   "inst": "지휘",
+   "instDetails": [
+    "지휘"
+   ],
+   "ageGroup": "성인",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "contact": "02-2230-6670",
+   "firstSeen": "2026-12-14",
+   "lastSeen": "2026-12-14",
+   "days": 1
+  },
+  "eb6eab007bfb7ffd": {
+   "id": "eb6eab007bfb7ffd",
+   "org": "국립심포니오케스트라",
+   "region": "서울",
+   "source": "knso.or.kr",
+   "channel": "knso",
+   "layer": "D",
+   "title": "KNCO 국립심포니콘서트오케스트라 - 단원 모집",
+   "url": "https://www.knso.or.kr/front/M0000034/article/view.do?atcId=AT001266",
+   "date": "2026-12-14",
+   "deadline": "2026-12-28",
+   "deadlineFrom": "raw",
+   "kind": "단원",
+   "tier": "연주",
+   "inst": "지휘",
+   "instDetails": [
+    "지휘"
+   ],
+   "ageGroup": "성인",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "학사",
+   "careerReq": "미기재",
+   "personnel": "60명 지원기 모집파트덥첵늄기타",
+   "qualification": "우대사항 구분자격요건 - 만 39 세이하의재외동포포함대한민국국민 - 국내외대학음악관련학사학위이상취득자",
+   "contact": "02-523-8947",
+   "email": "knco@knso.or.kr",
    "firstSeen": "2026-12-14",
    "lastSeen": "2026-12-14",
    "days": 1

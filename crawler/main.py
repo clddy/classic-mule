@@ -92,7 +92,10 @@ _FIELD_TOK = re.compile(
     # 학교가 운영하는 프로그램 이름도 '어떤 자리인가'를 가른다 — 영신여고는 음악거점학교
     # 시간강사(시급 5만원)와 음악중점학급 시간강사(시급 2.5만원)를 따로 뽑는데, 악기 태그가
     # 양쪽 다 없어 '판별 불가 → 병합'으로 한 장이 돼 버렸다 (2026-08-21)
-    r"|거점학교|중점학급|중점학교|영재학급|특수학급|방과후|자율동아리|특성화|늘봄|돌봄")
+    r"|거점학교|중점학급|중점학교|영재학급|특수학급|방과후|자율동아리|특성화|늘봄|돌봄"
+    # 예고 실기강사는 '정규수업 실기지도강사'와 '전공실기지도(개인레슨)강사'를 같은 날 따로 뽑는다 —
+    # 둘 다 표식이 없어 한 장으로 접혔다 (계원예고, 2026-12-14). 공고문: '각각 별도로 지원 가능'.
+    r"|개인레슨|정규수업")
 
 
 def _discriminators(it):
@@ -129,6 +132,17 @@ def _ensembles_differ(a, b):
     """양쪽 제목이 모두 단체 이름을 대는데 서로 다른 단체인가."""
     ea, eb = _ensembles(a), _ensembles(b)
     return bool(ea and eb and not any(x in y or y in x for x in ea for y in eb))
+
+
+# 악기 이름은 뺀다 — 재공고는 악기가 늘어나는 게 정상이다(KBS '비올라·오보에' → '…·타악기', A/B 에서 갈릴 뻔했다)
+_ROLE_TOK = re.compile(r"거점학교|중점학급|중점학교|영재학급|특수학급|방과후|자율동아리|특성화|늘봄|돌봄|개인레슨|정규수업")
+
+
+def _roles_differ(a, b):
+    """악기를 뺀 자리 표식이 양쪽 다 있는데 서로 다른가."""
+    ra = {d for d in _discriminators(a) if d[0] == "grade" or (d[0] == "field" and _ROLE_TOK.fullmatch(d[1]))}
+    rb = {d for d in _discriminators(b) if d[0] == "grade" or (d[0] == "field" and _ROLE_TOK.fullmatch(d[1]))}
+    return bool(ra and rb and ra != rb)
 
 
 def _ensembles(it):
@@ -183,7 +197,10 @@ def dedup(items):
             s = set(small.get("instDetails") or [])
             # 이름이 다른 단체끼리는 재공고가 아니다 — 통영국제음악재단 게시판의 소년소녀합창단
             # {지휘} 가 시민합창단 {피아노, 지휘} 의 부분집합이라 '악기 추가 재공고'로 지워졌다 (2026-12-05).
+            # 악기 말고 자리 표식(과목·학년·'개인레슨'/'정규수업')이 양쪽 다 있고 다르면 역시 다른 자리다 — 계원예고
+            # 개인레슨 강사{타악·피아노·현악·성악}가 정규수업 강사{…+관악·지휘}의 부분집합이라 지워졌다 (2026-12-14).
             if s and any(s < set(big.get("instDetails") or []) and not _ensembles_differ(small, big)
+                         and not _roles_differ(small, big)
                          for big in group[:i]):
                 drop.add(small["id"])
     return [it for it in out if it["id"] not in drop]
@@ -391,7 +408,7 @@ def find_attachments(soup, base_url):
                     cands.append((full, el.get_text(" ", strip=True)))
     return cands[:4]
 
-EXT_VER = 129         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
+EXT_VER = 130         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
                      # v32(2026-08-02): 모집분야 구획 악기 추출(insts_from_recruit_text) + 원문 보관층
                      # 24: work.sen 등록일(게시일) 추출 추가 — date=None이던 승계분을 다시 뽑게
                      # 25: body_text 도입 — 본문을 <header>에 넣는 사이트(대전교육청)의 마감일을
