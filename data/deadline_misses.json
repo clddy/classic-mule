@@ -1,19 +1,27 @@
 {
- "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116283": {
-  "firstSeen": "2026-12-12",
-  "tries": 2,
+ "https://www.caci.or.kr/community/notice/145099?q=null": {
+  "firstSeen": "2026-12-14",
+  "tries": 1,
   "reported": false,
-  "lastTry": "2026-12-13",
-  "title": "[서울자곡초] 방과후 과정 특성화 프로그램 강사 채용(영어음악)",
-  "org": "서울자곡초등학교병설유치원"
+  "lastTry": "2026-12-14",
+  "title": "중구구립시니어합창단 지휘자 모집",
+  "org": "중구구립시니어합창단"
  },
  "https://premiermusic.kr/home/partner_recruit.php": {
   "firstSeen": "2026-12-09",
-  "tries": 5,
+  "tries": 6,
   "reported": true,
-  "lastTry": "2026-12-13",
+  "lastTry": "2026-12-14",
   "title": "프리미어뮤직 방문레슨 전문교사 모집 (피아노·현악기·관악기·성악)",
   "org": "프리미어뮤직",
   "lastReported": "2026-12-11"
+ },
+ "https://www.ggac.or.kr/ggac/M0000217/board/view.do?atcSn=63753": {
+  "firstSeen": "2026-12-14",
+  "tries": 1,
+  "reported": false,
+  "lastTry": "2026-12-14",
+  "title": "[사업공고] 2027년 경기아트센터 법률자문 변호사 공개모집",
+  "org": "경기아트센터(경기필하모닉)"
  }
 }

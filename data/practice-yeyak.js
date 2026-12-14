@@ -1,5 +1,5 @@
 window.YEYAK_ROOMS = {
- "fetched": "2026-12-13",
+ "fetched": "2026-12-14",
  "items": [
   {
    "name": "중랑생활문화센터 다목적연습실",
