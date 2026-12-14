@@ -314,45 +314,83 @@
         wrap.innerHTML = '<p style="color:#6b6154;font-size:0.9rem">해당하는 프로필이 없습니다.</p>';
         return;
       }
+      // 구인구직 카드와 같은 꼴 — 태그 · 이름 · 한 줄 소개 · '눌러서 상세보기'. 나머지는 상세 창에서 (2026-12-15)
       wrap.innerHTML = rows.map(function (p, i) {
-        var link = /^https?:/i.test(p.contact)
-          ? '<a href="' + esc(p.contact) + '" target="_blank" rel="noopener nofollow">' + esc(p.contact) + "</a>"
-          : '<a href="mailto:' + esc(p.contact) + '">' + esc(p.contact) + "</a>";
-        return '<article class="job-card" style="cursor:pointer" data-i="' + i + '">' +
-          '<div class="top-row"><span class="tag inst">' + esc(p.inst) + "</span>" +
-          '<span class="tag org">' + esc(p.region) + "</span>" +
-          (p.video ? '<span class="tag ok">🎬 연주 영상</span>' : "") + "</div>" +
+        return '<article class="job-card" data-i="' + i + '" tabindex="0" role="button" aria-haspopup="dialog">' +
+          '<div class="top-row">' + tagsHtml(p) + "</div>" +
           "<h3>" + esc(p.name) + "</h3>" +
-          '<div class="meta"><span>' + esc(p.intro) + "</span></div>" +
-          '<div class="pd-more" hidden style="margin-top:10px;font-size:0.9rem;line-height:1.7">' +
-          (p.career ? "<p>" + esc(p.career) + "</p>" : "") +
-          (videoHtml(p.video) || fileVideoHtml(p)) +
-          "<p>연락: " + link +
-          (p.phone ? ' · <a href="tel:' + esc(String(p.phone).replace(/-/g, "")) + '">' +
-            esc(p.phone) + "</a>" : "") + "</p>" +
-          '<button type="button" class="btn-primary pd-ask" data-i="' + i + '" ' +
-          'style="margin-top:8px">연락 요청 보내기</button>' +
-          "</div></article>";
+          (p.intro ? '<div class="meta"><span>' + esc(p.intro) + "</span></div>" : "") +
+          '<div class="source-line"><span></span><span>눌러서 상세보기</span></div>' +
+          "</article>";
       }).join("");
     }
 
-    // 개별 프로필에 별도 URL을 주지 않는다(v0) — 카드를 눌러 그 자리에서 펼친다
-    wrap.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") return;
-      var ask = e.target.closest(".pd-ask");
-      if (ask) {                       // 연락 요청 — 카드 접힘을 건드리지 않는다
-        e.stopPropagation();
-        var host = ask.parentNode;
-        if (host.querySelector(".pd-ask-box")) return;
-        host.appendChild(askForm(rowsShown[+ask.getAttribute("data-i")]));
-        ask.remove();
-        return;
-      }
+    function tagsHtml(p) {
+      return '<span class="tag inst">' + esc(p.inst) + "</span>" +
+        (p.region ? '<span class="tag org">' + esc(p.region) + "</span>" : "") +
+        (p.video || p.videoFile ? '<span class="tag ok">연주 영상</span>' : "");
+    }
+
+    // ---- 상세 창 — 구인구직 공고 상세와 같은 창(.modal-backdrop) ----
+    // 개별 프로필에 별도 URL 을 주지 않는다(v0) — 창은 이 페이지 안에서만 열린다
+    var modal = $("#pd-modal");
+    var cur = null;
+    function closeModal() {
+      if (modal) modal.classList.remove("open");
+      cur = null;
+    }
+    function openModal(p) {
+      if (!modal || !p) return;
+      cur = p;
+      $("#pd-m-tags").innerHTML = tagsHtml(p);
+      $("#pd-m-name").textContent = p.name || "";
+      var link = /^https?:/i.test(p.contact)
+        ? '<a href="' + esc(p.contact) + '" target="_blank" rel="noopener nofollow">' + esc(p.contact) + "</a>"
+        : (p.contact ? '<a href="mailto:' + esc(p.contact) + '">' + esc(p.contact) + "</a>" : "");
+      var contact = link + (p.phone ? (link ? " · " : "") + '<a href="tel:' +
+        esc(String(p.phone).replace(/-/g, "")) + '">' + esc(p.phone) + "</a>" : "");
+      var rows = [["악기·전공", esc(p.inst)], ["지역", esc(p.region)], ["소개", esc(p.intro)],
+        ["경력", esc(p.career)], ["연락", contact]];
+      $("#pd-m-meta").innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) {
+        return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>";
+      }).join("");
+      $("#pd-m-video").innerHTML = videoHtml(p.video) || fileVideoHtml(p);
+      $("#pd-m-ask").innerHTML = "";
+      var ab = $("#pd-m-askbtn");
+      if (ab) ab.hidden = false;
+      modal.classList.add("open");
+      var x = modal.querySelector(".modal-close");
+      if (x) x.focus();
+    }
+
+    function cardOf(e) {
+      if (e.target.closest("a")) return null;
       var card = e.target.closest(".job-card");
-      if (!card || e.target.closest(".pd-ask-box")) return;
-      var more = card.querySelector(".pd-more");
-      if (more) more.hidden = !more.hidden;
+      return card ? rowsShown[+card.getAttribute("data-i")] : null;
+    }
+    wrap.addEventListener("click", function (e) { openModal(cardOf(e)); });
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var p = cardOf(e);
+      if (p) { e.preventDefault(); openModal(p); }
     });
+    if (modal) {
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+      modal.querySelector(".modal-close").addEventListener("click", closeModal);
+      $("#pd-m-close").addEventListener("click", closeModal);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+      // 연락 요청 — 양식을 창 안에 펼친다(등록자 연락처를 몰라도 닿는 경로, 운영자가 확인해 전달)
+      $("#pd-m-askbtn").addEventListener("click", function () {
+        if (!cur) return;
+        var host = $("#pd-m-ask");
+        if (!host.querySelector(".pd-ask-box")) host.appendChild(askForm(cur));
+        this.hidden = true;
+        var first = host.querySelector("input");
+        if (first) first.focus();
+      });
+    }
 
     var ri = $("#pd-region");
     fillRegions(ri);

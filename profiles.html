@@ -62,12 +62,28 @@
   </div>
 </main>
 
+<!-- 프로필 상세 — 구인구직 공고 상세와 같은 창 (2026-12-15 사용자 지시: "구인구직처럼 카드가 뜨도록") -->
+<div class="modal-backdrop" id="pd-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pd-m-name">
+    <button class="modal-close" type="button" aria-label="닫기">✕</button>
+    <div class="top-row" id="pd-m-tags"></div>
+    <h2 id="pd-m-name"></h2>
+    <dl class="detail-meta" id="pd-m-meta"></dl>
+    <div id="pd-m-video"></div>
+    <div id="pd-m-ask"></div>
+    <div class="modal-actions">
+      <button class="btn-outline" type="button" id="pd-m-close">닫기</button>
+      <button class="btn-primary" type="button" id="pd-m-askbtn">연락 요청 보내기</button>
+    </div>
+  </div>
+</div>
+
 <footer class="site-footer">
   <div class="container">
     <span class="logo serif">포디엄<span class="accent">.</span></span><br>
     클래식 음악인을 위한 공고 집약 플랫폼 · v2.0 · <a href="sources.html" style="color:inherit">수집 원천</a> · <a href="privacy.html" style="color:inherit">개인정보 처리방침</a>
   </div>
 </footer>
-<script src="js/profiles.js?v=1"></script>
+<script src="js/profiles.js?v=2"></script>
 </body>
 </html>
