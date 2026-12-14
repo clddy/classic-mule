@@ -177,7 +177,7 @@
         say(msg, "");
         auth.hidden = true;
         $("#pm-edit").hidden = false;
-        ["name", "inst", "intro", "career", "contact", "phone", "video"].forEach(function (k) {
+        ["name", "inst", "intro", "career", "available", "contact", "phone", "video"].forEach(function (k) {
           var el = form.querySelector('[name="' + k + '"]');
           if (el) el.value = d.profile[k] || "";
         });
@@ -350,7 +350,7 @@
       var contact = link + (p.phone ? (link ? " · " : "") + '<a href="tel:' +
         esc(String(p.phone).replace(/-/g, "")) + '">' + esc(p.phone) + "</a>" : "");
       var rows = [["악기·전공", esc(p.inst)], ["지역", esc(p.region)], ["소개", esc(p.intro)],
-        ["경력", esc(p.career)], ["연락", contact]];
+        ["경력", esc(p.career)], ["가능 분야", esc(p.available)], ["연락", contact]];
       $("#pd-m-meta").innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) {
         return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>";
       }).join("");

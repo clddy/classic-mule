@@ -12,7 +12,7 @@
 //  · 자동 게시 금지 — 제출은 pending 으로만 들어가고 사람이 승인해야 published 가 된다.
 
 export const LIMITS = {
-  name: 40, intro: 100, career: 500, contact: 200, phone: 20, video: 300,
+  name: 40, intro: 100, career: 500, available: 300, contact: 200, phone: 20, video: 300,
   rateMax: 3, rateWindow: 3600,     // 같은 IP 시간당 3회 (공개 폼 최소 방어)
 };
 
@@ -96,7 +96,9 @@ export function validate(body) {
   out.intro = s(body.intro, LIMITS.intro);
   if (out.intro.length < 5) err.push("한 줄 소개를 적어 주세요");
 
-  out.career = s(body.career, LIMITS.career);   // 선택
+  out.career = s(body.career, LIMITS.career);   // 선택 — 해 온 일(학력·활동 이력)
+  // 선택 — 앞으로 맡을 수 있는 일('입시·콩쿠르·연주회 반주 가능'). 경력에 섞여 있던 것을 따로 받는다 (2026-12-15 사용자 제안)
+  out.available = s(body.available, LIMITS.available);
 
   out.contact = s(body.contact, LIMITS.contact);
   if (!(EMAIL_RE.test(out.contact) || URL_RE.test(out.contact))) {
@@ -138,7 +140,7 @@ export function newId() {
 export function publicView(p) {
   return {
     id: p.id, name: p.name, inst: p.inst, region: p.region,
-    intro: p.intro, career: p.career, contact: p.contact, phone: p.phone || "", at: p.at,
+    intro: p.intro, career: p.career, available: p.available || "", contact: p.contact, phone: p.phone || "", at: p.at,
     video: p.video || "", videoFile: p.videoFile || "",
   };
 }
