@@ -94,5 +94,11 @@
   "personnel": "60명",
   "verifiedAt": "2026-12-15",
   "internalNote": "첨부가 스캔 이미지라 OCR 이 '총모집인원 : 60 명 지원기 모집파트덥첵늄기타'처럼 표 머리를 깨뜨려 인원 칸에 실렸다 (L4#124). 총모집인원 60명만 남김."
+ },
+ "https://www.ptycc.kr/ptycc/main/cop/bbs/selectBoardArticle.do?bbsId=notice_main&nttId=3240&menuNo=&subMenuNo=&thirdMenuNo=": {
+  "deadline": "2026-12-23",
+  "verifiedAt": "2026-12-15",
+  "officialUrl": "https://www.pyf.or.kr/web/lay1/bbs/S1T42C45/A/78/view.do?article_seq=4011&cpage=1&rows=10&condition=&keyword=",
+  "internalNote": "평택시청소년재단 시설채용 게시판(pyf article_seq=4011)과 같은 공고(공고 제2027-1호, 같은 첨부 PDF). 원문을 pyf 로 두어 '연계 중복 접기'가 한 장으로 접게 했다. 마감은 PDF 일정표가 흩어져 신청서 서식의 '2027년 12월 8일'을 물었던 것 — 접수 12.10~12.23(pyf 건과 같은 원문 확인)."
  }
 }

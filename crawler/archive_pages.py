@@ -72,12 +72,38 @@ def in_scope(v):
             and not C.self_promo(title))
 
 
+_PAGING = re.compile(r"(?<=[?&])(?:startPage|pageIndex|page|cpage|curPage|currentPage|pageNo)=\d+&?|(?<=[?&])paging=ok&?")
+
+
+def _same_post_key(v):
+    u = re.sub(r"^https?://(?:www\.)?", "", (v.get("url") or "").strip())
+    u = _PAGING.sub("", u).rstrip("&?")
+    return u, re.sub(r"\s+", "", v.get("title") or "")
+
+
+def superseded_ids(arc):
+    """같은 글의 옛 사본 id — 주소·제목이 같은데 id 가 여럿인 아카이브 항목. 전북교육청은 목록 쪽 번호(startPage)가
+    글 주소에 섞여 공고가 밀릴 때마다 id 가 새로 생겼고(dataSid 39개 중 25개), 7~8월 수집분에도 같은 글이 여러 id 로
+    남아 있었다(예울마루 연수단원 14개). '마감된 공고' 페이지가 같은 글로 여러 장 나갔다(2026-12-15).
+    가장 늦게 본 것 하나만 남긴다."""
+    groups = {}
+    for iid, v in arc.items():
+        if v.get("url"):
+            groups.setdefault(_same_post_key(v), []).append((v.get("lastSeen") or "", v.get("firstSeen") or "", iid))
+    out = set()
+    for g in groups.values():
+        if len(g) > 1:
+            g.sort(reverse=True)
+            out |= {x[-1] for x in g[1:]}
+    return out
+
+
 def out_of_scope_ids(base=BASE):
     """범위 밖 아카이브 id — staticgen 이 이 공고들의 옛 주소 스텁(/p/{id}.html)도 지운다.
     스텁만 남기면 지워진 페이지로 넘기는 빈 주소가 된다."""
     with open(os.path.join(base, "data", "archive.json"), encoding="utf-8") as f:
         arc = json.load(f)["items"]
-    return {iid for iid, v in arc.items() if not in_scope(dict(v, id=iid))}
+    return {iid for iid, v in arc.items() if not in_scope(dict(v, id=iid))} | superseded_ids(arc)
 
 
 def is_publishable(v):
@@ -117,8 +143,9 @@ def expected_files(base=BASE, live_ids=frozenset()):
     with open(os.path.join(base, "data", "archive.json"), encoding="utf-8") as f:
         arc = json.load(f)["items"]
     out = set()
+    dup = superseded_ids(arc)
     for iid, v in arc.items():
-        if iid in live_ids:
+        if iid in live_ids or iid in dup:
             continue
         v = enrich(iid, dict(v, id=iid))
         if not is_publishable(v):
@@ -150,8 +177,12 @@ def generate(base=BASE, limit=None, verbose=True):
     os.makedirs(pdir, exist_ok=True)
     made = skipped = 0
     urls = []
+    dup = superseded_ids(arc)
     for iid, v in arc.items():
         if iid in live_ids:            # 아직 살아 있는 공고는 staticgen 이 만든다
+            continue
+        if iid in dup:                 # 같은 글의 옛 사본
+            skipped += 1
             continue
         v = enrich(iid, dict(v, id=iid))
         if not is_publishable(v):

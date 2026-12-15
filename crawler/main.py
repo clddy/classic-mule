@@ -119,7 +119,7 @@ def _same_position(a, b):
     # 둘 다 '합창' 표식뿐이라 한 장으로 합쳐졌다 (2026-12-04). 양쪽 다 이름이 있고 겹치지 않을 때만 가른다.
     # 같은 단체를 달리 쓰는 일은 흔하다('광주광역시립교향악단'·'광주시립교향악단') — 행정구역 꼬리를
     # 떼고, 한쪽 이름이 다른 쪽에 들어 있으면 같은 단체로 본다 (A/B 에서 광주시향 3건이 갈릴 뻔했다).
-    if _ensembles_differ(a, b):
+    if _ensembles_differ(a, b) or _school_tags_differ(a, b):
         return False
     da, db = _discriminators(a), _discriminators(b)
     return not (da and db and da != db)
@@ -143,6 +143,27 @@ def _roles_differ(a, b):
     ra = {d for d in _discriminators(a) if d[0] == "grade" or (d[0] == "field" and _ROLE_TOK.fullmatch(d[1]))}
     rb = {d for d in _discriminators(b) if d[0] == "grade" or (d[0] == "field" and _ROLE_TOK.fullmatch(d[1]))}
     return bool(ra and rb and ra != rb)
+
+
+# 제목 머리 학교 딱지('[대평초]'·'[동아고]') — 교육청 게시판 공고는 기관명이 게시판 이름으로 남는 일이 있어
+# (부산교육청(학교인력채용)) 같은 마감의 다른 학교 공고가 org|마감 키로 묶이고, 양쪽 다 악기·과목 표식이 없으면
+# 한 장으로 삼켜졌다 — 대평초 1인1악기 강사가 동아고 음악 시간강사에 먹혔다 (2026-12-15).
+_SCHOOL_TAG = re.compile(r"^\s*\[([^\]]{1,16})\]")
+_SCHOOL_TAIL = re.compile(r"(?:초|중|고|학교|유치원|대학|대)$")
+_NOT_SCHOOL = re.compile(r"공고|채용|모집|공지|안내|긴급|추가|변경|연장|마감|정정")
+
+
+def _school_tag(it):
+    m = _SCHOOL_TAG.match(it.get("title") or "")
+    if not m:
+        return None
+    t = re.sub(r"\s+", "", m.group(1))
+    return t if _SCHOOL_TAIL.search(t) and not _NOT_SCHOOL.search(t) else None
+
+
+def _school_tags_differ(a, b):
+    ta, tb = _school_tag(a), _school_tag(b)
+    return bool(ta and tb and ta != tb)
 
 
 def _ensembles(it):
@@ -200,6 +221,7 @@ def dedup(items):
             # 악기 말고 자리 표식(과목·학년·'개인레슨'/'정규수업')이 양쪽 다 있고 다르면 역시 다른 자리다 — 계원예고
             # 개인레슨 강사{타악·피아노·현악·성악}가 정규수업 강사{…+관악·지휘}의 부분집합이라 지워졌다 (2026-12-14).
             if s and any(s < set(big.get("instDetails") or []) and not _ensembles_differ(small, big)
+                         and not _school_tags_differ(small, big)
                          and not _roles_differ(small, big)
                          for big in group[:i]):
                 drop.add(small["id"])

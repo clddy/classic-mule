@@ -1064,6 +1064,12 @@ def parse_gwe(s):
 JBE_LIST = ("https://www.jbe.go.kr/board/list.jbe?boardId=BBS_0000130"
             "&menuCd=DOM_000000103004006000&startPage={page}")
 
+def _jbe_view(url):
+    """글 주소에서 목록 쪽 번호(startPage·paging)를 뗀다 — 공고가 쌓여 그 글이 2쪽→3쪽으로 밀리면 주소가 바뀌어
+    id 가 새로 생겼다. 같은 공고가 새 공고로 잡히고 아카이브에 사본이 쌓였다(dataSid 39개 중 25개, 2026-12-15)."""
+    return re.sub(r"&(?:startPage=\d+|paging=ok)", "", url)
+
+
 def parse_jbe(s):
     from urllib.parse import urljoin as _uj
     items = []
@@ -1092,7 +1098,7 @@ def parse_jbe(s):
                 dl = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
             items.append(make_item(f"{org}(전북교육청)", "기타", "jbe.go.kr",
                                    f"{org} {subject} 채용",
-                                   _uj("https://www.jbe.go.kr/", a["href"]),
+                                   _jbe_view(_uj("https://www.jbe.go.kr/", a["href"])),
                                    date=find_date(period), deadline=dl))
     return items
 
