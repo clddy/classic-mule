@@ -738,6 +738,9 @@ def _really_missing(t, pat, field):
         # (음성군립 청소년오케 경력기술서, 2026-12-14)
         if field == "workPeriod" and not re.search(r"\d", win[:40]):
             continue
+        # 지원서 작성 안내의 칸 이름 — '최종직급, 주요담당업무 입력 후 저장' (계명대 전임교원 지원서 안내, 2026-12-15)
+        if re.match(r"\s*(?:입력|기재|작성)", t[m.end():m.end() + 8]):
+            continue
         # '1 개의모집분야만지원가능' — 개수 뒤에 붙은 산문이다(한세대 OCR, 2026-12-14)
         if re.search(r"\d\s*개의\s*$", t[max(0, m.start() - 8):m.start()]):
             continue

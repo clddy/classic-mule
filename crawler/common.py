@@ -2501,6 +2501,71 @@ _TROUPE_HEAD = re.compile(r"소속\s*\(?\s*직책\s*\)?\s+분야\s+채용\s*인�
 _TROUPE_ROW = re.compile(r"(?<![가-힣])([가-힣]{2,8})\s+(\d{1,2})\s*명")
 
 
+# '모집 분야 및 인원' 표에서 음악 칸만 읽어 담당 분야로 쓴다 (2026-12-15, 미추출 '분야' 13건).
+# 방과후·특성화 강사 공고는 분야가 표로만 온다 — '<프로그램명><모집인원><계약기간>… <바둑><1>… <피아노><1>…'.
+# '라벨: 값'을 찾는 추출기들은 이 꼴에서 아무것도 못 뽑았다. 표에는 수학·바둑·배드민턴이 섞여 있으므로
+# 음악 칸만 남긴다 — 카드가 사이트에 올라온 이유가 그 칸이다. 음악 칸이 없으면 값을 만들지 않는다.
+_RT_HEAD = re.compile(r"(?:모집|채용)\s*분야(?:\s*및\s*인원)?(?:\s*,\s*근무\s*조건)?")
+# 표가 끝나는 자리 — 다음 번호 항목('2. 응시 자격'). 꺾쇠 표에선 칸 이름에 '자격요건'이 들어 있어 번호만 본다.
+_RT_END_CELL = re.compile(r"\s(?:[2-9]|Ⅱ|Ⅲ)\s*[.)]\s*[가-힣]")
+_RT_END_FLAT = re.compile(r"\s(?:[2-9]|Ⅱ|Ⅲ)\s*[.)]\s*[가-힣]|지원\s*자격|응시\s*자격|자격\s*요건|접수\s*기간|원서\s*접수")
+_RT_MUSIC = re.compile(
+    r"음악|합창|오케스트라|관현악|기악|성악|난타|합주|앙상블|중창|우쿨?렐레|오카리나|칼림바|리코더|핸드벨|팬\s*플[루룻]"
+    r"|피아노|바이올린|비올라|첼로|더블\s*베이스|콘트라베이스|하프|클라리넷|플[루룻]트?|오보에|바순|색소폰|호른"
+    r"|트럼펫|트롬본|튜바|타악|마림바|드럼|지휘|반주|소프라노|메조|알토|테너|바리톤|베이스|관악|현악|금관|목관")
+# 칸이 아니라 설명·자격 문구, 단체·시설 이름
+_RT_NOT = re.compile(r"대학(?!교)|전공|자격|경력|가능|이상|소지|[단당홀실]$|센터|법$|교육과정|줄넘기|대회|콩쿠르|참가|필진"
+                     r"|[음함다됨]$|[()¦]")
+
+
+def _rt_clean(c):
+    c = re.sub(r"\s*\(.*$", "", c).strip(" ,·-/")          # 괄호 꼬리('(총 2개반 운영) …')는 뗀다
+    c = re.sub(r"^\d+\s*명\s*,?\s*|(?<=[가-힣])\d+$", "", c)  # '1명,드럼'·'바이올린1' 의 인원 숫자
+    return re.sub(r"\s+", " ", c)
+
+
+def _rt_pick(pieces):
+    out = []
+    for p in pieces:
+        p = _rt_clean(p)
+        if p and len(p) <= 20 and len(p.split()) <= 3 and _RT_MUSIC.search(p) and not _RT_NOT.search(p) and p not in out:
+            out.append(p)
+    if len(out) > 1:                              # '음악'만 홀로 있고 더 구체적인 칸이 있으면 뺀다
+        out = [p for p in out if p != "음악"] or out
+    return out
+
+
+def recruit_table_duty(text):
+    t = re.sub(r"\s+", " ", text or "")
+    heads = list(_RT_HEAD.finditer(t))
+    # 꺾쇠 표가 있으면 그쪽이 칸 경계가 분명하다 — 같은 원문의 펴진 판보다 먼저 본다
+    for m in heads:
+        win = t[m.end():m.end() + 900]
+        e = _RT_END_CELL.search(win)
+        cells = re.findall(r"<([^<>]{1,80})>", win[:e.start()] if e else win)
+        if len(cells) >= 4:
+            out = _rt_pick(p for c in cells for p in re.split(r"\s*[,，、]\s*", c))
+            if out:
+                return ", ".join(out[:8])
+    # 꺾쇠 없이 펴진 표 — 낱말 하나가 칸 하나인 자리만 받는다: 뒤에 인원·반·숫자가 오거나,
+    # 음악 낱말이 이어지거나(머리 칸 '소프라노 알토 테너'), 쉼표 목록('한국사, 팬플룻, 난타')일 때.
+    for m in heads:
+        win = t[m.end():m.end() + 700]
+        e = _RT_END_FLAT.search(win)
+        toks = (win[:e.start()] if e else win).split(" ")
+        keep = []
+        for k, w in enumerate(toks):
+            nx = toks[k + 1] if k + 1 < len(toks) else ""
+            pv = toks[k - 1] if k else ""
+            if (re.match(r"\d|[A-Z]반|[0-9○]+명", nx) or _RT_MUSIC.search(nx)
+                    or w.endswith(",") or pv.endswith(",")):
+                keep.append(w)
+        out = _rt_pick(keep)
+        if out:
+            return ", ".join(out[:8])
+    return None
+
+
 def program_table(text):
     """학교·대학 공고의 모집 표 첫 행 → {'duty', 'workHours', 'personnel'} 중 읽힌 것. 없으면 빈 dict."""
     if not text:

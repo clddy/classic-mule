@@ -768,7 +768,12 @@ def _board_newest(text):
 def _make_nantt_parser(cfg):
     def parse(s):
         items = []
-        for page in (1, 2, 3):
+        # 세 쪽까지는 늘 읽고, 그 뒤로는 그 쪽에 최근 2일 안 게시 글이 있으면 다음 쪽으로 간다(상한 30쪽).
+        # 부산교육청은 연말 채용철에 하루 열 쪽(100건)이 쌓여 세 쪽만 읽으면 하루 지난 공고가 이미 5쪽에 있었다 —
+        # '[대평초] 1인 1악기 예술 강사'(마감 12-18)를 그렇게 잃었다 (2026-12-15).
+        from datetime import date as _d, timedelta as _td
+        recent = (_d.today() - _td(days=2)).isoformat()
+        for page in range(1, 31):
             url = (f"{cfg['base']}/na/ntt/selectNttList.do?mi={cfg['mi']}"
                    f"&bbsId={cfg['bbsId']}&currPage={page}{cfg['extra']}")
             try:
@@ -789,7 +794,18 @@ def _make_nantt_parser(cfg):
                 BOARD_STATS[cfg["id"]] = {"links": len(rows), "posts": len(rows), "newest": _board_newest(_soup.get_text(" "))}
             if not rows:
                 break
+            page_dates = []
             for a in rows:
+                _nd = a
+                for _ in range(4):
+                    if _nd.parent is None:
+                        break
+                    _nd = _nd.parent
+                    if _nd.name in ("tr", "li"):
+                        break
+                _ds = sorted(norm_date(m) for m in DATE_PAT.finditer(_nd.get_text(" ", strip=True)))
+                if _ds:
+                    page_dates.append(_ds[0])
                 title = a.get_text(" ", strip=True)
                 if len(title) < 8 or not EDU_MUSIC.search(title):
                     continue
@@ -812,6 +828,8 @@ def _make_nantt_parser(cfg):
                 org = f"{mo.group(1)}({cfg['name'][:2]}교육청)" if mo else cfg["name"]
                 items.append(make_item(org, cfg["region"], cfg["dom"], title, url,
                                        date=date, deadline=deadline))
+            if page >= 3 and not (page_dates and max(page_dates) >= recent):
+                break
         return items
     return parse
 

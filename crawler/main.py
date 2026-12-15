@@ -14,7 +14,7 @@ from common import (new_session, get, relevant, extract_deadline, priority_deadl
                     region_from, EXCLUDE, compact_title, music_only_title, body_text, valid_addr,
                     insts_from_recruit_text, tls_blocked, curl_get, extract_fields, extract_contact, strip_navi,
                     extract_email, DECLARED_TOTALS, addr_from_text, pay_from_table_ref,
-                    program_table, music_in_bundle, extension_deadline, main_deadline_without_extension)
+                    program_table, recruit_table_duty, music_in_bundle, extension_deadline, main_deadline_without_extension)
 from sources import SOURCES, BOARD_STATS
 from institutions import INSTITUTIONS
 from common import item_id
@@ -430,7 +430,7 @@ def find_attachments(soup, base_url):
                     cands.append((full, el.get_text(" ", strip=True)))
     return cands[:4]
 
-EXT_VER = 131         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
+EXT_VER = 133         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
                      # v32(2026-08-02): 모집분야 구획 악기 추출(insts_from_recruit_text) + 원문 보관층
                      # 24: work.sen 등록일(게시일) 추출 추가 — date=None이던 승계분을 다시 뽑게
                      # 25: body_text 도입 — 본문을 <header>에 넣는 사이트(대전교육청)의 마감일을
@@ -1950,6 +1950,13 @@ def _refill_from_raw(items, today):
                 rg = region_from(f"{it.get('title','')} {fields.get('perfPlace','')}")
                 if rg and rg != "기타" and rg != it.get("region"):
                     it["regionBoard"], it["region"] = it.get("region"), rg
+        # '모집 분야 및 인원' 표 — 음악 칸만 담당 분야로 (common.recruit_table_duty, 2026-12-15).
+        # 다른 분야 추출기(_find_duty·program_table·extract_fields)가 모두 못 찾았을 때만 —
+        # 먼저 두었더니 extract_fields 가 뽑던 '음악교육(1-2학년 칼림바, …)'을 짧은 칸 목록으로 덮었다.
+        if not it.get("duty"):
+            _rd = recruit_table_duty(_raw)
+            if _rd:
+                it["duty"] = _rd
         if not it.get("bodyExcerpt"):
             # 보관된 본문은 공백으로 이어붙인 한 덩어리다 — 줄 단위로 고르는 요약기가
             # 쓰도록 문장 끝·구분점에서 줄을 나눠 준다.
@@ -2240,6 +2247,12 @@ def _qc_fields(items):
             if why:
                 hits.append((f, why, it.get("title", "")[:22], v[:46]))
                 it.pop(f, None)
+                # 담당 분야가 표 머리를 물어 지워졌으면('강의일정 분야 강좌명 인원 강의 내용(27' — 수성아트피아)
+                # 그 표에서 음악 칸을 다시 읽는다. 재추출 단계의 대체 경로는 그 값이 '있어서' 건너뛰었다 (2026-12-15).
+                if f == "duty":
+                    _rd = recruit_table_duty(rawstore.all_text(it.get("id")) or "")
+                    if _rd:
+                        it["duty"] = _rd
     if hits:
         log(f"수상한 값 {len(hits)}건 제거:")
         for f, why, title, v in hits[:8]:

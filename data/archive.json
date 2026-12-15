@@ -1,6 +1,6 @@
 {
  "updatedAt": "2026-12-15",
- "count": 1888,
+ "count": 1892,
  "items": {
   "f7b1c263744b9ece": {
    "id": "f7b1c263744b9ece",
@@ -49849,7 +49849,8 @@
    "lastSeen": "2026-12-15",
    "days": 14,
    "schoolType": "교내활동",
-   "titleTag": "교내활동"
+   "titleTag": "교내활동",
+   "duty": "지휘, 바이올린, 첼로, 콘트라베이스, 플룻, 클라리넷, 금관파트"
   },
   "d59af778c0339d2b": {
    "id": "d59af778c0339d2b",
@@ -50028,7 +50029,8 @@
    "lastSeen": "2026-12-15",
    "days": 13,
    "schoolType": "교내활동",
-   "titleTag": "교내활동"
+   "titleTag": "교내활동",
+   "duty": "지휘, 합주, 바이올린, 첼로, 플룻, 클라리넷, 타악기, 지휘자 합주"
   },
   "b20bcdfc61041c37": {
    "id": "b20bcdfc61041c37",
@@ -51458,7 +51460,8 @@
    "firstSeen": "2026-12-08",
    "lastSeen": "2026-12-15",
    "days": 8,
-   "email": "yorinim@naver.com"
+   "email": "yorinim@naver.com",
+   "duty": "유아 바이올린"
   },
   "c1be01727d3c145f": {
    "id": "c1be01727d3c145f",
@@ -52741,7 +52744,8 @@
    "firstSeen": "2026-12-09",
    "lastSeen": "2026-12-15",
    "days": 7,
-   "workHours": "주 1회 30분 수업"
+   "workHours": "주 1회 30분 수업",
+   "duty": "음악"
   },
   "059e1a6ed0b7fd9c": {
    "id": "059e1a6ed0b7fd9c",
@@ -52786,7 +52790,8 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-09",
    "lastSeen": "2026-12-15",
-   "days": 7
+   "days": 7,
+   "duty": "지휘 및 합주, 바이올린, 첼로, 플루트, 클라리넷, 타악기, 트럼펫 파트/금관악기 기초반"
   },
   "b4d032037de22449": {
    "id": "b4d032037de22449",
@@ -53079,7 +53084,8 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-10",
    "lastSeen": "2026-12-15",
-   "days": 6
+   "days": 6,
+   "duty": "음악"
   },
   "6027709d0fa79a3c": {
    "id": "6027709d0fa79a3c",
@@ -53194,7 +53200,8 @@
    "addrFrom": "geo",
    "firstSeen": "2026-12-10",
    "lastSeen": "2026-12-15",
-   "days": 6
+   "days": 6,
+   "duty": "음악"
   },
   "f4fec61ad54bfdf2": {
    "id": "f4fec61ad54bfdf2",
@@ -53209,8 +53216,10 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "전체",
-   "instDetails": [],
+   "inst": "현악",
+   "instDetails": [
+    "바이올린"
+   ],
    "ageGroup": "성인",
    "obri": false,
    "certReq": "필요",
@@ -53227,7 +53236,8 @@
    "contact": "064-729-3797",
    "firstSeen": "2026-12-10",
    "lastSeen": "2026-12-15",
-   "days": 6
+   "days": 6,
+   "duty": "바이올린"
   },
   "0a406f8c8825fb14": {
    "id": "0a406f8c8825fb14",
@@ -53533,7 +53543,8 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-11",
    "lastSeen": "2026-12-15",
-   "days": 5
+   "days": 5,
+   "duty": "음악"
   },
   "5237d4c8daac1881": {
    "id": "5237d4c8daac1881",
@@ -53639,7 +53650,8 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-11",
    "lastSeen": "2026-12-15",
-   "days": 5
+   "days": 5,
+   "duty": "음악놀이"
   },
   "46d89faf3496ec39": {
    "id": "46d89faf3496ec39",
@@ -53716,7 +53728,8 @@
    "email": "muju4242@naver.com",
    "firstSeen": "2026-12-11",
    "lastSeen": "2026-12-15",
-   "days": 5
+   "days": 5,
+   "duty": "바이올린, 비올라, 첼로, 더블베이스, 플루트, 클라리넷, 바순, 트럼펫"
   },
   "448b49dbc5124b62": {
    "id": "448b49dbc5124b62",
@@ -54112,7 +54125,8 @@
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-14",
    "lastSeen": "2026-12-15",
-   "days": 2
+   "days": 2,
+   "duty": "난타"
   },
   "00c84c33a18d7eec": {
    "id": "00c84c33a18d7eec",
@@ -54393,7 +54407,8 @@
    "contact": "064-735-7814",
    "firstSeen": "2026-12-14",
    "lastSeen": "2026-12-15",
-   "days": 2
+   "days": 2,
+   "duty": "바이올린"
   },
   "c0d94491f60832eb": {
    "id": "c0d94491f60832eb",
@@ -54544,7 +54559,8 @@
    "contact": "041-730-6035",
    "firstSeen": "2026-12-14",
    "lastSeen": "2026-12-15",
-   "days": 2
+   "days": 2,
+   "duty": "팬플룻, 난타"
   },
   "5ae1484334020115": {
    "id": "5ae1484334020115",
@@ -54776,7 +54792,8 @@
    "addrFrom": "postal",
    "firstSeen": "2026-12-14",
    "lastSeen": "2026-12-15",
-   "days": 2
+   "days": 2,
+   "duty": "소프라노, 알토, 테너, 베이스"
   },
   "f43af27ab4da953e": {
    "id": "f43af27ab4da953e",
@@ -55033,7 +55050,8 @@
    "addrFrom": "geo",
    "firstSeen": "2026-12-15",
    "lastSeen": "2026-12-15",
-   "days": 1
+   "days": 1,
+   "duty": "음악"
   },
   "681dcfdbf787f799": {
    "id": "681dcfdbf787f799",
@@ -55065,7 +55083,8 @@
    "addrFrom": "geo",
    "firstSeen": "2026-12-15",
    "lastSeen": "2026-12-15",
-   "days": 1
+   "days": 1,
+   "duty": "음악"
   },
   "6a8fa52eef95020c": {
    "id": "6a8fa52eef95020c",
@@ -55100,7 +55119,8 @@
    "addrFrom": "geo",
    "firstSeen": "2026-12-15",
    "lastSeen": "2026-12-15",
-   "days": 1
+   "days": 1,
+   "duty": "음악"
   },
   "f395cb2a634e6895": {
    "id": "f395cb2a634e6895",
@@ -55134,7 +55154,8 @@
    "email": "t054@dong-a.hs.kr",
    "firstSeen": "2026-12-15",
    "lastSeen": "2026-12-15",
-   "days": 1
+   "days": 1,
+   "duty": "음악"
   },
   "915d921ca86b809e": {
    "id": "915d921ca86b809e",
@@ -55170,7 +55191,8 @@
    "email": "lisa2999@korea.kr",
    "firstSeen": "2026-12-15",
    "lastSeen": "2026-12-15",
-   "days": 1
+   "days": 1,
+   "duty": "피아노"
   },
   "b2c03512a83c883c": {
    "id": "b2c03512a83c883c",
@@ -55205,7 +55227,8 @@
    "contact": "064-766-5005",
    "firstSeen": "2026-12-15",
    "lastSeen": "2026-12-15",
-   "days": 1
+   "days": 1,
+   "duty": "피아노"
   },
   "ba42f454cc9298d6": {
    "id": "ba42f454cc9298d6",
@@ -55259,7 +55282,8 @@
    "careerReq": "미기재",
    "firstSeen": "2026-12-15",
    "lastSeen": "2026-12-15",
-   "days": 1
+   "days": 1,
+   "email": "kua@kua.ac.kr"
   },
   "50bda95b850eef9f": {
    "id": "50bda95b850eef9f",
@@ -55323,6 +55347,146 @@
    "contact": "063-717-2303",
    "email": "jayeon2300@korea.kr",
    "addr": "전북특별자치도 전주시 덕진구 세병로 150 병설유치원",
+   "firstSeen": "2026-12-15",
+   "lastSeen": "2026-12-15",
+   "days": 1
+  },
+  "88349e244435d5ec": {
+   "id": "88349e244435d5ec",
+   "org": "전주자연초등학교병설유치원",
+   "region": "전북",
+   "source": "jbe.go.kr",
+   "channel": "edu_jbe",
+   "layer": "C",
+   "title": "[전주자연초] 병설유치원 병설유치원 방과후 특성화프로그램 강사 (음악) 채용",
+   "url": "https://www.jbe.go.kr/board/view.jbe?boardId=BBS_0000130&menuCd=DOM_000000103004006000&searchOperation=AND&dataSid=1226725",
+   "date": "2026-12-14",
+   "deadline": "2026-12-18",
+   "deadlineFrom": "raw",
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "inst": "전체",
+   "instDetails": [],
+   "ageGroup": "성인",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "personnel": "강사 3명",
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "bodyExcerpt": "공고에 ‘채용의 제한’ 부분 명시 2. · 지침 [붙임 2] 기간제교원 채용 공고(예시) 다운로드 지침",
+   "pay": "시간당 35,000원",
+   "workPeriod": "2027.03.22 ~ 2028.02.29",
+   "contact": "063-717-2303",
+   "email": "jayeon2300@korea.kr",
+   "addr": "전북특별자치도 전주시 덕진구 세병로 150 병설유치원",
+   "firstSeen": "2026-12-15",
+   "lastSeen": "2026-12-15",
+   "days": 1
+  },
+  "12a6d155932b9550": {
+   "id": "12a6d155932b9550",
+   "org": "인천원당초등학교",
+   "region": "인천",
+   "source": "ice.go.kr",
+   "channel": "edu_ice",
+   "layer": "C",
+   "title": "[인천원당초] 윈드오케스트라 지휘자 모집",
+   "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?nttSn=3392225&mi=10997&bbsId=1981",
+   "date": "2026-12-14",
+   "deadline": "2026-12-21",
+   "deadlineFrom": "raw",
+   "kind": "지휘",
+   "tier": "교육 — 학교",
+   "inst": "지휘",
+   "instDetails": [
+    "지휘",
+    "타악",
+    "관악"
+   ],
+   "ageGroup": "성인",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "학사",
+   "careerReq": "미기재",
+   "personnel": "1명",
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "bodyExcerpt": "모집 분야 : 윈드오케스트라 지휘자 1명 2. · 지휘자 지원 자격 - 4년제 음악대학의 지휘 또는 관악기(타악기) 전공자이거나 이에 준하는 실력을 갖춘 자 - 학생 지도 경험이 있는 자 - 「아동",
+   "qualification": "4년제 음악대학의 지휘 또는 관악기(타악기) 전공자이거나 이에 준하는 실력을 갖춘 자 - 학생 지도 경험이",
+   "pay": "40,000원",
+   "workPeriod": "2027.03.02 ~ 2027.12.31",
+   "duty": "윈드오케스트라 지휘자 1명",
+   "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
+   "contact": "032-569-3084",
+   "email": "netea1119@ice.go.kr",
+   "addr": "인천광역시 검단구 원당대로820번1길",
+   "lat": 37.5924584,
+   "lng": 126.6911643,
+   "addrFrom": "geo",
+   "firstSeen": "2026-12-15",
+   "lastSeen": "2026-12-15",
+   "days": 1
+  },
+  "02377b33ec9f8e87": {
+   "id": "02377b33ec9f8e87",
+   "org": "부산교육청(학교인력채용)",
+   "region": "부산",
+   "source": "pen.go.kr",
+   "channel": "edu_pen",
+   "layer": "C",
+   "title": "[대평초] 1인 1악기 예술 강사 채용",
+   "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1186395&mi=30367&bbsId=2364",
+   "date": "2026-12-14",
+   "deadline": "2026-12-18",
+   "deadlineFrom": "raw",
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "inst": "전체",
+   "instDetails": [],
+   "ageGroup": "성인",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "학사",
+   "careerReq": "미기재",
+   "personnel": "1인 1악기 예술 강사 1명",
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중.. · 채용 기간 : 1학기 4월 ~ 7월, 2학기 8월 ~ 11월(채용 기간은 학사일정에 따라 변경될 수 있음)",
+   "pay": "시간당 40,000원",
+   "workPeriod": "1학기 4월 ~ 7월, 2학기 8월 ~ 11월(채용 기간은 학사일정에 따라 변경될 수 있음)",
+   "contact": "051-860-0643",
+   "email": "sou13245@naver.com",
+   "firstSeen": "2026-12-15",
+   "lastSeen": "2026-12-15",
+   "days": 1
+  },
+  "86d95cee3f6d4b76": {
+   "id": "86d95cee3f6d4b76",
+   "org": "부산교육청(학교인력채용)",
+   "region": "부산",
+   "source": "pen.go.kr",
+   "channel": "edu_pen",
+   "layer": "C",
+   "title": "[데레사여고] 기간제교사[음악] 및 시간강사채용",
+   "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1186387&mi=30367&bbsId=2364",
+   "date": "2026-12-14",
+   "deadline": "2026-12-18",
+   "deadlineFrom": "raw",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "inst": "전체",
+   "instDetails": [],
+   "ageGroup": "성인",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중.. · 채용 기간",
+   "contact": "051-860-0643",
    "firstSeen": "2026-12-15",
    "lastSeen": "2026-12-15",
    "days": 1
