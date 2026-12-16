@@ -54871,10 +54871,16 @@
    "certReq": "명시 없음",
    "degreeReq": "무관",
    "careerReq": "미기재",
-   "contact": "02-2230-6670",
+   "contact": "02-2230-6711",
    "firstSeen": "2026-12-14",
    "lastSeen": "2026-12-16",
-   "days": 3
+   "days": 3,
+   "deadline": "2026-12-29",
+   "deadlineFrom": "raw",
+   "qualification": "4년제 대학 이상에서 음악 전공 학사 이상(또는 동등 자격) · 국내외 합창단 지휘 경력이 풍부한 자 · 주 1회(매주 화요일 17:30~20:00) 이상 음악지도 가능한 자 · 구 공연·행사 시 지휘 가능한 자",
+   "workPeriod": "2년(재위촉가능)",
+   "duty": "지휘자 1명",
+   "email": "bebopst@gmail.com"
   },
   "eb6eab007bfb7ffd": {
    "id": "eb6eab007bfb7ffd",
@@ -55502,7 +55508,7 @@
    "deadlineFrom": "raw",
    "kind": "교원",
    "tier": "교육 — 학교",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -55555,7 +55561,7 @@
    "schoolType": "교내활동",
    "titleTag": "교내활동",
    "pay": "시간당 35,000원",
-   "workPeriod": "2027.03.03 ~ 2027.12.31",
+   "workPeriod": "2027.03 ~ 2027.12",
    "workHours": "80시간",
    "contact": "070-4021-7078",
    "email": "hyerini0401@naver.com",
@@ -55615,11 +55621,11 @@
    "title": "[마정초] 학교예술교육(음악) 강사모집",
    "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=69029",
    "date": "2026-12-16",
-   "deadline": "2026-12-28",
+   "deadline": "2026-12-23",
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -55675,7 +55681,11 @@
    "email": "simmae@ice.go.kr",
    "firstSeen": "2026-12-16",
    "lastSeen": "2026-12-16",
-   "days": 1
+   "days": 1,
+   "addr": "인천광역시 남동구 비류대로",
+   "lat": 37.4211907,
+   "lng": 126.7187439,
+   "addrFrom": "geo"
   },
   "4508de0d67bcb126": {
    "id": "4508de0d67bcb126",
@@ -55719,7 +55729,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 학교",
-   "inst": "현악",
+   "inst": "전체",
    "instDetails": [
     "바이올린"
    ],
@@ -55783,7 +55793,7 @@
    "deadlineFrom": "raw",
    "kind": "강사",
    "tier": "교육 — 교외",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "클라리넷"
    ],
@@ -55812,7 +55822,7 @@
    "title": "[숙명여중] 음악 기간제 교사 채용",
    "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116511",
    "date": "2026-12-15",
-   "deadline": "2026-12-21",
+   "deadline": "2026-12-20",
    "deadlineFrom": "raw",
    "kind": "교원",
    "tier": "교육 — 학교",
@@ -55834,7 +55844,7 @@
    "duty": "음악",
    "contact": "02-3462-0642",
    "email": "choregi@sen.go.kr",
-   "addr": "서울특별시 강남구 남부순환로 2807(도곡동)",
+   "addr": "서울특별시 강남구 남부순환로 2807(도곡동 91)",
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-12-16",
    "lastSeen": "2026-12-16",

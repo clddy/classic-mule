@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-16 18:21",
+ "collectedAt": "2026-12-16 18:56",
  "heldNoOrigin": 3,
  "sourceCount": 284,
  "okCount": 284,
@@ -199,10 +199,10 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 28,
+   "raw": 29,
    "kept": 0,
    "drop": {
-    "무관": 24,
+    "무관": 25,
     "비음악": 3,
     "만료": 1,
     "오래됨": 0
@@ -398,12 +398,12 @@
    "poll": "daily",
    "ok": true,
    "raw": 32,
-   "kept": 24,
+   "kept": 25,
    "carried": 2,
    "drop": {
     "무관": 5,
     "비음악": 4,
-    "만료": 1,
+    "만료": 0,
     "오래됨": 0
    }
   },
@@ -414,7 +414,7 @@
    "poll": "daily",
    "ok": true,
    "raw": 0,
-   "kept": 3,
+   "kept": 2,
    "drop": {
     "만료": 0,
     "오래됨": 0
@@ -749,8 +749,7 @@
    "poll": "daily",
    "ok": true,
    "raw": 4,
-   "kept": 5,
-   "carried": 1,
+   "kept": 4,
    "drop": {
     "만료": 0,
     "오래됨": 0
@@ -1466,8 +1465,8 @@
    "poll": "daily",
    "ok": true,
    "raw": 3,
-   "kept": 9,
-   "carried": 6,
+   "kept": 7,
+   "carried": 4,
    "drop": {
     "만료": 0,
     "오래됨": 0
@@ -1509,7 +1508,7 @@
     "오래됨": 0
    },
    "board": {
-    "links": 77,
+    "links": 76,
     "posts": 14,
     "newest": "2026-11-14"
    }
@@ -1821,7 +1820,7 @@
     "오래됨": 0
    },
    "board": {
-    "links": 39,
+    "links": 40,
     "posts": 17,
     "newest": "2026-12-16"
    }
@@ -3906,9 +3905,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 34,
-    "posts": 7,
-    "newest": "2026-12-15"
+    "links": 35,
+    "posts": 8,
+    "newest": "2026-12-16"
    }
   },
   {
@@ -4360,7 +4359,7 @@
    "board": {
     "links": 34,
     "posts": 10,
-    "newest": "2026-12-15"
+    "newest": "2026-12-16"
    }
   },
   {
@@ -4504,7 +4503,7 @@
    "board": {
     "links": 56,
     "posts": 14,
-    "newest": "2026-12-15"
+    "newest": "2026-12-16"
    }
   },
   {
@@ -4703,7 +4702,7 @@
    },
    "board": {
     "links": 206,
-    "posts": 38,
+    "posts": 39,
     "newest": "2026-12-16"
    }
   },
@@ -5035,11 +5034,11 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 15,
-   "kept": 15,
+   "raw": 18,
+   "kept": 16,
    "carried": 6,
    "drop": {
-    "무관": 6,
+    "무관": 8,
     "만료": 0,
     "오래됨": 0
    }
@@ -5062,12 +5061,13 @@
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
    "channel": "edu_seoul",
    "layer": "C",
+   "qualification": "초·중등교원자격증 소지자 및 교육공무원 임용 결격 사유가 없는 자 · 오케스트라 지도 경험자 우대",
    "contact": "02-2293-8732",
    "email": "hyees@sen.go.kr",
    "workPeriod": "2027.03.01 ~ 2028.02.29",
@@ -5079,7 +5079,6 @@
    "deadline": "2026-12-20",
    "deadlineFrom": "raw",
    "orgAffil": "서울시교육청",
-   "qualification": "초·중등교원자격증 소지자 및 교육공무원 임용 결격 사유가 없는 자 · 오케스트라 지도 경험자 우대",
    "firstSeen": "2026-12-16",
    "isNew": true,
    "extVer": 133,
@@ -5112,7 +5111,9 @@
    "channel": "edu_goe",
    "layer": "C",
    "contact": "070-4021-7078",
-   "workPeriod": "2027.03.03 ~ 2027.12.31",
+   "email": "hyerini0401@naver.com",
+   "pay": "시간당 35,000원",
+   "workPeriod": "2027.03 ~ 2027.12",
    "workHours": "80시간",
    "personnel": "2명",
    "deadline": "2026-12-23",
@@ -5122,8 +5123,6 @@
    "lat": 37.3883488,
    "lng": 126.8190255,
    "addrFrom": "geo",
-   "email": "hyerini0401@naver.com",
-   "pay": "시간당 35,000원",
    "firstSeen": "2026-12-16",
    "isNew": true,
    "extVer": 133,
@@ -5156,6 +5155,8 @@
    "channel": "edu_goe",
    "layer": "C",
    "contact": "070-4021-7078",
+   "email": "wlsgml0599@korea.kr",
+   "pay": "회당 40,000원",
    "workPeriod": "2026.12.17 ~ 2026.12.22",
    "workHours": "1시간",
    "personnel": "3명",
@@ -5163,8 +5164,6 @@
    "deadline": "2026-12-22",
    "deadlineFrom": "raw",
    "orgAffil": "경기교육청",
-   "email": "wlsgml0599@korea.kr",
-   "pay": "회당 40,000원",
    "firstSeen": "2026-12-16",
    "isNew": true,
    "extVer": 133,
@@ -5190,7 +5189,7 @@
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -5203,7 +5202,7 @@
    "personnel": "3명",
    "addr": "경기 파주시 문산읍 마정로142번길 12313",
    "bodyExcerpt": "채용방법 · 접수방법 : 인편 또는 이메일 접수(sehui@ssem.re.kr)",
-   "deadline": "2026-12-28",
+   "deadline": "2026-12-23",
    "deadlineFrom": "raw",
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-16",
@@ -5274,14 +5273,18 @@
    "instDetails": [],
    "channel": "edu_ice",
    "layer": "C",
-   "orgBoard": "인천교육청(학교 채용)",
    "contact": "032-622-2440",
    "email": "simmae@ice.go.kr",
+   "orgBoard": "인천교육청(학교 채용)",
    "personnel": "4명",
+   "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
    "bodyExcerpt": "임용 기간제교원 61. · 접수방법 : 방문 접수 또는 이메일 접수(simmae@ice.go.kr) · 제출서류 : 교원자격증 사본 1부 [ 붙임 1] 채용 지원서 1부 [ 붙임 2] 자기소개서 1부 5",
    "deadline": "2026-12-21",
    "deadlineFrom": "raw",
-   "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
+   "addr": "인천광역시 남동구 비류대로",
+   "lat": 37.4211907,
+   "lng": 126.7187439,
+   "addrFrom": "geo",
    "firstSeen": "2026-12-16",
    "isNew": true,
    "extVer": 133,
@@ -5340,7 +5343,7 @@
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
-   "inst": "현악",
+   "inst": "전체",
    "instDetails": [
     "바이올린"
    ],
@@ -5419,7 +5422,7 @@
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "클라리넷"
    ],
@@ -5551,16 +5554,16 @@
    ],
    "channel": "edu_seoul",
    "layer": "C",
+   "qualification": "4년제 대학 졸업자로서 해당 과목 중등 교원자격증 소지자 · 교육공무원 임용에 결격 사유가 없는 자",
    "contact": "02-3462-0642",
    "email": "choregi@sen.go.kr",
    "workPeriod": "2027.03.01 ~ 2027.08.16",
    "personnel": "1명",
-   "addr": "서울특별시 강남구 남부순환로 2807(도곡동)",
+   "addr": "서울특별시 강남구 남부순환로 2807(도곡동 91)",
    "duty": "음악",
-   "deadline": "2026-12-21",
+   "deadline": "2026-12-20",
    "deadlineFrom": "raw",
    "orgAffil": "서울시교육청",
-   "qualification": "4년제 대학 졸업자로서 해당 과목 중등 교원자격증 소지자 · 교육공무원 임용에 결격 사유가 없는 자",
    "firstSeen": "2026-12-16",
    "isNew": true,
    "extVer": 133,
@@ -6650,7 +6653,7 @@
    "nonMusic": null,
    "url": "https://www.caci.or.kr/community/notice/145099?q=null",
    "date": "2026-12-14",
-   "deadline": null,
+   "deadline": "2026-12-29",
    "kind": "지휘",
    "tier": "연주",
    "obri": false,
@@ -6665,8 +6668,13 @@
    "channel": "g_i_caciorkr",
    "layer": "B",
    "dlHint": null,
-   "contact": "02-2230-6670",
+   "contact": "02-2230-6711",
+   "duty": "지휘자 1명",
+   "email": "bebopst@gmail.com",
+   "workPeriod": "2년(재위촉가능)",
+   "deadlineFrom": "raw",
    "orgBoard": "서울중구문화재단",
+   "verifiedAt": "2026-12-16",
    "firstSeen": "2026-12-14",
    "isNew": false,
    "extVer": 133,
@@ -6674,7 +6682,8 @@
    "titleTag": null,
    "titleRaw": null,
    "eduTags": null,
-   "certEvidence": null
+   "certEvidence": null,
+   "qualification": "4년제 대학 이상에서 음악 전공 학사 이상(또는 동등 자격) · 국내외 합창단 지휘 경력이 풍부한 자 · 주 1회(매주 화요일 17:30~20:00) 이상 음악지도 가능한 자 · 구 공연·행사 시 지휘 가능한 자"
   },
   {
    "id": "c8cca14f7327bb26",
