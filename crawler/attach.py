@@ -21,13 +21,31 @@ def _ocr_tiled(pytesseract, Image, gray):
         h = int(gray.height * OCR_MAX_W / gray.width)
         gray = gray.resize((OCR_MAX_W, h), Image.LANCZOS)
     if gray.height <= OCR_TILE_H:
-        return pytesseract.image_to_string(gray, lang="kor+eng")
+        return _ocr_box(pytesseract, gray)
     parts, y = [], 0
     while y < gray.height:
         box = gray.crop((0, y, gray.width, min(y + OCR_TILE_H, gray.height)))
-        parts.append(pytesseract.image_to_string(box, lang="kor+eng"))
+        parts.append(_ocr_box(pytesseract, box))
         y += OCR_TILE_H - OCR_OVERLAP
     return "\n".join(parts)
+
+
+# '접수기간 :' 뒤가 바로 줄바꿈 — 기본 판독(psm 3)이 넓은 줄 간격을 단(段)으로 보고 꼬리표와 날짜를
+# 따로 떼어 읽은 흔적이다. 서울중구문화재단 시니어합창단 지휘자 공고(본문 이미지)는 '접수기간 :' 과
+# '2026.12.14.(월)~2026.12.29.(화) 18:00' 이 수십 줄 떨어져 마감을 못 찾았다 (2026-12-16).
+_ORPHAN_LABEL = re.compile(r"(?:접\s*수|신\s*청|응\s*시|제\s*출|모\s*집)\s*(?:기\s*간|기\s*한|마\s*감|일\s*시)\s*[:：]\s*\n")
+
+
+def _ocr_box(pytesseract, box):
+    """한 조각 판독. 날짜 꼬리표가 외톨이로 남았을 때만 줄 단위 판독(psm 4)을 덧붙인다 —
+    평소 결과는 그대로 두고, 놓친 줄만 보충한다."""
+    t = pytesseract.image_to_string(box, lang="kor+eng")
+    if _ORPHAN_LABEL.search(t):
+        try:
+            t += "\n" + pytesseract.image_to_string(box, lang="kor+eng", config="--psm 4")
+        except Exception:
+            pass
+    return t
 
 
 def ocr_image(data: bytes) -> str:

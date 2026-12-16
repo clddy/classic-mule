@@ -100,5 +100,14 @@
   "verifiedAt": "2026-12-15",
   "officialUrl": "https://www.pyf.or.kr/web/lay1/bbs/S1T42C45/A/78/view.do?article_seq=4011&cpage=1&rows=10&condition=&keyword=",
   "internalNote": "평택시청소년재단 시설채용 게시판(pyf article_seq=4011)과 같은 공고(공고 제2027-1호, 같은 첨부 PDF). 원문을 pyf 로 두어 '연계 중복 접기'가 한 장으로 접게 했다. 마감은 PDF 일정표가 흩어져 신청서 서식의 '2027년 12월 8일'을 물었던 것 — 접수 12.10~12.23(pyf 건과 같은 원문 확인)."
+ },
+ "https://www.caci.or.kr/community/notice/145099?q=null": {
+  "deadline": "2026-12-29",
+  "verifiedAt": "2026-12-16",
+  "duty": "지휘자 1명",
+  "contact": "02-2230-6711",
+  "email": "bebopst@gmail.com",
+  "qualification": "4년제 대학 이상에서 음악 전공 학사 이상(또는 동등 자격) · 국내외 합창단 지휘 경력이 풍부한 자 · 주 1회(매주 화요일 17:30~20:00) 이상 음악지도 가능한 자 · 구 공연·행사 시 지휘 가능한 자",
+  "internalNote": "본문이 통째로 이미지(공고문 jpg)이고 게시판이 자바스크립트 렌더라 원문 보관이 꼬리말만 받았다 → 마감 미정 알림. 이미지 원문 확인: 접수 2026.12.14~12.29 18:00, 이메일 접수, 문의 문화사업팀 02-2230-6711. 크롤러는 needs_js 렌더+OCR 줄단위 보충으로 마감·메일·보수는 스스로 읽지만, OCR 잡음('MA: 지휘자 1명')이 남아 분야·자격만 손으로 고정."
  }
 }

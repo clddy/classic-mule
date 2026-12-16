@@ -340,7 +340,8 @@ def _fetch_att(s, furl, referer, timeout=30):
 
 _SAEOL_DL =re.compile(r"goDownLoad\(\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'([^']*)'\s*\)")
 # 누리집 꼬리말·약관 파일 — 공고 첨부가 아니다(교육청 na/ntt 상세의 '홈페이지운영지침'·'홈페이지이용약관')
-_SITE_CHROME_FILE = re.compile(r"이용\s*약관|운영\s*지침|개인\s*정보\s*처리\s*방침|저작권\s*(?:정책|보호)|이메일\s*무단\s*수집")
+# 영상정보처리방침(CCTV 운영 방침) — 서울중구문화재단 꼬리말 PDF 가 공고 첨부로 붙어 시설지원팀 번호가 연락처가 됐다 (2026-12-16)
+_SITE_CHROME_FILE = re.compile(r"이용\s*약관|운영\s*지침|개인\s*정보\s*처리\s*방침|영상\s*정보\s*처리\s*(?:기기\s*)?(?:운영\s*)?방침|저작권\s*(?:정책|보호)|이메일\s*무단\s*수집")
 _ANYBOARD_DL = re.compile(r"anyboard\.fileDown\(\s*['\"]?(\d+)['\"]?\s*\)")
 
 
@@ -3084,6 +3085,21 @@ def _raw_url(it):
     return it.get("url")
 
 
+_JS_CH = None
+
+
+def _js_channels():
+    """자바스크립트 렌더가 필요한 범용 게시판 채널(g_<id>) 모음 — data/generic_sources.json 의 needs_js."""
+    global _JS_CH
+    if _JS_CH is None:
+        try:
+            with open(os.path.join(BASE, "data", "generic_sources.json"), encoding="utf-8") as f:
+                _JS_CH = {"g_" + e["id"] for e in json.load(f) if e.get("needs_js")}
+        except Exception:
+            _JS_CH = set()
+    return _JS_CH
+
+
 def _ensure_raw_attachments(final, cap=50):
     """원문 보관층 보완 패스 — 첨부를 아직 저장하지 못한 공고를 한 번씩 마저 긁는다.
 
@@ -3129,10 +3145,20 @@ def _ensure_raw_attachments(final, cap=50):
             if r.status_code != 200:
                 rawstore.mark_tried(iid)
                 continue
-            rawstore.stash(iid, "page", body_text(r.text), url=target, title=it.get("title"))
+            html = r.text
+            # 자바스크립트로 본문을 그리는 게시판(needs_js) — 정적 HTML 에는 본문이 스크립트 안 JSON 으로만
+            # 있어서 꼬리말만 저장되고 본문 이미지·첨부를 하나도 못 봤다. 서울중구문화재단 '시니어합창단
+            # 지휘자' 공고는 본문이 통째로 이미지라 마감(12.29)을 영영 못 읽었다 (2026-12-16).
+            if it.get("channel") in _js_channels():
+                try:
+                    from jsfetch import render
+                    html = render(target, wait_ms=3000) or html
+                except Exception:
+                    pass
+            rawstore.stash(iid, "page", body_text(html), url=target, title=it.get("title"))
             atts = []
             for parser in ("lxml", "html.parser"):   # 대형 페이지 lxml 앵커 누락 폴백
-                atts = find_attachments(BeautifulSoup(r.text, parser), r.url)
+                atts = find_attachments(BeautifulSoup(html, parser), r.url)
                 if atts:
                     break
             for furl, fname in atts[:rawstore.MAX_ATTACH]:
@@ -3150,7 +3176,7 @@ def _ensure_raw_attachments(final, cap=50):
             # 본문에 <img> 로 박힌 공고 이미지도 OCR 한다 — 첨부 링크가 없는 이미지 공고는
             # 이 경로가 유일한 텍스트화 기회다. OCR 비용 때문에 공고당 2장으로 묶는다.
             try:
-                for imurl in _find_content_images(BeautifulSoup(r.text, "lxml"), r.url, limit=2):
+                for imurl in _find_content_images(BeautifulSoup(html, "lxml"), r.url, limit=2):
                     try:
                         fr = (curl_get(imurl, referer=target, timeout=30) if tls_blocked(imurl)
                               else s.get(imurl, timeout=30, verify=False, headers={"Referer": target}))
