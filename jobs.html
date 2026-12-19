@@ -273,6 +273,10 @@
         <label id="duty-label">담당 업무</label>
         <input type="text" name="w-duty" maxlength="200" placeholder="예: 초등 방과후 플루트 반 지도">
       </div>
+      <div class="wf form-field" data-f="startWhen">
+        <label>시작 시기</label>
+        <input type="text" name="w-startWhen" maxlength="60" placeholder="예: 2027년 3월부터 (조정 가능) / 즉시">
+      </div>
       <div class="wf form-field" data-f="workPeriod">
         <label>근무 기간</label>
         <input type="text" name="w-workPeriod" maxlength="80" placeholder="예: 2027-01 ~ 2027-12">
@@ -319,8 +323,8 @@
 <!-- 승인 즉시 반영된 직접 등록 공고(crawler/post_publish.py) — 크롤보다 새것이면 등록 공고만 바꿔 끼운다. 1분 단위 캐시 -->
 <script>document.write('<scr'+'ipt src="data/posts-data.js?t='+Math.floor(Date.now()/60000)+'"></scr'+'ipt>');</script>
 <script src="js/data.js?v=4"></script>
-<script src="js/jobs.js?v=23"></script>
-<script src="js/write.js?v=7"></script>
+<script src="js/jobs.js?v=24"></script>
+<script src="js/write.js?v=8"></script>
 <script>
   // 상단: 최근 업데이트만 가볍게 / 하단: 수집처 상세(펼치면 어디서 모으는지)
   (function () {

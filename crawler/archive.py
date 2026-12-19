@@ -19,6 +19,8 @@ from datetime import date
 # (길이는 200자 안팎이라 파일 비대화 걱정보다 재추출 가능성이 크다)
 KEEP = (
     "id", "org", "region", "source", "channel", "layer",
+    # 직접 등록 공고 표식 — 크롤 공고와 갈라 보려고 (2026-12-19 사용자 지시 "구분은 할 수 있게")
+    "posted", "postId", "startWhen",
     "title", "url", "officialUrl",
     "date", "deadline", "deadlineFrom",
     "kind", "tier", "inst", "instDetails", "subject",

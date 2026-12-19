@@ -59,6 +59,7 @@ const OFFICIAL_ITEMS = ((window.CRAWLED && window.CRAWLED.items) || []).map(j =>
   //   조건 항목(급여·근무기간·공연조건…)과 위치를 만들어 두고도 카드가 그대로였던 이유가
   //   이것이다 (2026-08-09). 크롤러에 필드를 늘리면 반드시 여기도 같이 늘릴 것.
   workPeriod: j.workPeriod, workHours: j.workHours, workPlace: j.workPlace, duty: j.duty,
+  startWhen: j.startWhen,
   ageLimit: j.ageLimit, contact: j.contact, email: j.email,
   perfPeriod: j.perfPeriod, perfPlace: j.perfPlace, perfSchedule: j.perfSchedule,
   teamComp: j.teamComp, dayOff: j.dayOff,
@@ -587,6 +588,7 @@ function metaRows(j) {
   if (okPay(j.pay)) rows.push(["페이", cleanVal(j.pay)]);
   // 공고문이 '라벨 : 값'으로 적어 둔 근무 조건 (crawler/common.extract_fields).
   // 본문 발췌보다 이쪽이 먼저다 — 지원 여부를 가르는 건 결국 이 숫자들이다.
+  if (j.startWhen) rows.push(["시작 시기", cleanVal(j.startWhen)]);   // 직접 등록 공고 (2026-12-19)
   if (j.duty) rows.push(["담당 업무", cleanVal(j.duty)]);
   if (j.workPeriod) rows.push(["근무 기간", cleanVal(j.workPeriod)]);
   if (j.workHours) rows.push(["근무 시간", cleanVal(j.workHours)]);

@@ -27,7 +27,7 @@ const REGIONS = ["서울", "경기", "인천", "강원", "대전", "세종", "�
 // 칸 이름 → 최대 길이. 여기 없는 칸은 버린다(화이트리스트).
 const TEXT = {
   title: 60, org: 40, phone: 30, email: 80, chatLink: 200, officialUrl: 300,
-  pay: 60, personnel: 60, duty: 200, workPeriod: 80, workHours: 120, addr: 120,
+  pay: 60, personnel: 60, duty: 200, workPeriod: 80, workHours: 120, addr: 120, startWhen: 60,
   qualification: 200, concertDate: 80, rehearsal: 120, program: 200, body: 2000,
 };
 

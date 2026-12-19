@@ -28,24 +28,24 @@
                 req: ["concertDate", "pay"], opt: ["rehearsal", "program", "personnel", "deadline", "addr", "qualification", "body"] },
     "교회":   { tier: "연주", obri: true,
                 kinds: [["반주", "반주"], ["지휘", "지휘"], ["솔리스트", "솔리스트"]],
-                req: ["workHours", "pay"], opt: ["personnel", "qualification", "deadline", "addr", "body"] },
+                req: ["workHours", "pay"], opt: ["startWhen", "personnel", "qualification", "deadline", "addr", "body"] },
     "대학":   { tier: "교육 — 대학", obri: false,
                 kinds: [["교수", "교수"], ["강사", "강사·레슨"], ["반주", "반주"], ["직원", "직원·스태프"]],
-                req: ["deadline"], opt: ["duty", "workPeriod", "qualification", "degree", "career", "pay", "personnel", "body"] },
+                req: ["deadline"], opt: ["startWhen", "duty", "workPeriod", "qualification", "degree", "career", "pay", "personnel", "body"] },
     "학교":   { tier: "교육 — 학교", obri: false,
                 kinds: [["강사", "강사 (방과후·동아리·시간강사)"], ["교원", "교원 (정교사·기간제)"], ["반주", "반주"]],
-                req: ["workHours", "deadline"], opt: ["duty", "workPeriod", "pay", "personnel", "cert", "qualification", "addr", "body"] },
+                req: ["workHours", "deadline"], opt: ["startWhen", "duty", "workPeriod", "pay", "personnel", "cert", "qualification", "addr", "body"] },
     // 교외 = 학원·청소년센터·문화센터·교외 오케스트라 (옛 '취미입문', 2026-12-07 개칭)
     "교외":   { tier: "교육 — 교외", obri: false,
                 kinds: [["강사", "강사·레슨"], ["반주", "반주"], ["지휘", "지휘"]],
-                req: ["pay", "workHours"], opt: ["duty", "workPeriod", "personnel", "addr", "qualification", "career", "deadline", "body"] },
+                req: ["pay", "workHours"], opt: ["startWhen", "duty", "workPeriod", "personnel", "addr", "qualification", "career", "deadline", "body"] },
     // 개인레슨 = 학생·학부모가 선생님을 구하는 글 (옛 '입시전공' 자리, 2026-12-07). 입시는 태그로 붙는다.
     "개인레슨": { tier: "교육 — 개인레슨", obri: false,
                 kinds: [["강사", "강사·레슨"], ["반주", "반주"]],
-                req: ["pay", "workHours"], opt: ["addr", "qualification", "career", "deadline", "body"] },
+                req: ["pay", "workHours"], opt: ["startWhen", "addr", "qualification", "career", "deadline", "body"] },
     "그 외":  { tier: "그 외", obri: false,
                 kinds: [["직원", "직원·스태프"], ["기타", "기타"]],
-                req: ["duty"], opt: ["pay", "workPeriod", "workHours", "addr", "qualification", "deadline", "body"] },
+                req: ["duty"], opt: ["startWhen", "pay", "workPeriod", "workHours", "addr", "qualification", "deadline", "body"] },
   };
   // 악기 목록 — js/jobs.js INST_GROUPS 와 같은 이름이어야 필터에 걸린다
   const INSTS = [
@@ -143,6 +143,7 @@
       workHours: val("w-workHours"), concertDate: val("w-concertDate"), rehearsal: val("w-rehearsal"),
       program: val("w-program"), personnel: val("w-personnel"), duty: val("w-duty"),
       workPeriod: val("w-workPeriod"), addr: val("w-addr"), qualification: val("w-qualification"),
+      startWhen: val("w-startWhen"),
       certReq: val("w-cert") || "명시 없음", degreeReq: val("w-degree") || "무관", careerReq: val("w-career") || "미기재",
       body: val("w-body"), website: val("website"), notifyEmail: val("w-notify"),
     };
@@ -201,6 +202,7 @@
       insts: d.instDetails, group: d.inst, region: d.region, title: d.title, org: d.org,
       deadline: d.deadline, deadlineText: d.deadline ? null : "상시", date: TODAY, firstSeen: TODAY,
       pay: d.pay, personnel: d.personnel, duty: d.duty, workPeriod: d.workPeriod, workHours: d.workHours,
+      startWhen: d.startWhen,
       source: "podiumclassical.kr",
     };
   }
@@ -211,6 +213,7 @@
       `연락: ${[d.phone, d.email, d.chatLink, d.officialUrl].filter(Boolean).join(" / ")}`,
       d.pay ? `페이: ${d.pay}` : "", `마감: ${d.deadline || "충원 시 마감"}`,
       d.workHours ? `근무 시간: ${d.workHours}` : "", d.concertDate ? `연주일: ${d.concertDate}` : "",
+      d.startWhen ? `시작 시기: ${d.startWhen}` : "",
       d.duty ? `담당 업무: ${d.duty}` : "", d.workPeriod ? `근무 기간: ${d.workPeriod}` : "",
       d.qualification ? `자격: ${d.qualification}` : "", d.body ? `\n${d.body}` : "",
     ].filter(Boolean).join("\n");

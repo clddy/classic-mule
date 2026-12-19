@@ -51243,7 +51243,9 @@
    "workHours": "주 5일 14:30~19:00",
    "firstSeen": "2026-12-07",
    "lastSeen": "2026-12-19",
-   "days": 13
+   "days": 13,
+   "posted": true,
+   "postId": "mxczm9xkc6ca64bf97c7"
   },
   "p448fc76c4a1268c": {
    "id": "p448fc76c4a1268c",
@@ -51279,7 +51281,9 @@
    "addr": "경기 성남시 수정구 희망로533번길 21, 3층",
    "firstSeen": "2026-12-07",
    "lastSeen": "2026-12-18",
-   "days": 12
+   "days": 12,
+   "posted": true,
+   "postId": "mxczm9f277e68bf27179"
   },
   "pb3b172ed0abe997": {
    "id": "pb3b172ed0abe997",
@@ -51306,7 +51310,9 @@
    "workHours": "매주 일요일 1회 2시간",
    "firstSeen": "2026-12-07",
    "lastSeen": "2026-12-19",
-   "days": 13
+   "days": 13,
+   "posted": true,
+   "postId": "mxd0ya2pe28b3adf80f2"
   },
   "37f69a5849503526": {
    "id": "37f69a5849503526",
@@ -52531,7 +52537,9 @@
    "workHours": "주일오전 9시 예배",
    "firstSeen": "2026-12-09",
    "lastSeen": "2026-12-19",
-   "days": 11
+   "days": 11,
+   "posted": true,
+   "postId": "mxfhwnu4f016454263f5"
   },
   "8f37df3bd661a4c7": {
    "id": "8f37df3bd661a4c7",

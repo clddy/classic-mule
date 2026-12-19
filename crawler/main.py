@@ -2885,7 +2885,8 @@ POSTS_API = "https://podium-feedback.ohmjin314.workers.dev/api/posts"
 POST_TTL_DAYS = 60          # 마감일 없는 등록 공고는 승인 후 60일에 내린다
 _POST_FIELDS = ("title", "org", "region", "tier", "kind", "inst", "obri", "pay", "personnel", "duty",
                 "workPeriod", "workHours", "addr", "qualification", "concertDate", "rehearsal",
-                "program", "certReq", "degreeReq", "careerReq")
+                "program", "certReq", "degreeReq", "careerReq",
+                "startWhen")   # 시작 시기 (2026-12-19 — 연말에 다음 해 자리를 미리 뽑는 교회 공고)
 
 
 def _post_item(p, today):

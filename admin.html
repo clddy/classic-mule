@@ -253,12 +253,13 @@ const JP_REGIONS = ["서울", "경기", "인천", "강원", "대전", "세종", 
                     "부산", "울산", "경남", "광주·전남", "전북", "제주", "기타"];
 const JP_FIELD_LABEL = { title: "제목", org: "기관", region: "지역", tier: "구분", obri: "교회", kind: "유형",
   instDetails: "악기", pay: "페이", deadline: "마감", workHours: "근무 시간", concertDate: "연주일",
-  rehearsal: "리허설", personnel: "모집", duty: "담당 업무", workPeriod: "근무 기간", addr: "주소",
+  rehearsal: "리허설", personnel: "모집", duty: "담당 업무", workPeriod: "근무 기간", addr: "주소", startWhen: "시작 시기",
   qualification: "자격", program: "프로그램", phone: "전화", email: "이메일", chatLink: "오픈채팅",
   officialUrl: "원문 링크", body: "본문", certReq: "교원자격증", degreeReq: "학위", careerReq: "경력" };
 const JP_ROWS = [["구분", p => gubunOf(p)], ["유형", p => p.kind],
   ["악기", p => (p.instDetails || []).join(", ")], ["페이", p => p.pay], ["마감", p => p.deadline || "충원 시"],
   ["근무 시간", p => p.workHours], ["연주일", p => p.concertDate], ["리허설", p => p.rehearsal],
+  ["시작 시기", p => p.startWhen],
   ["모집", p => p.personnel], ["담당 업무", p => p.duty], ["근무 기간", p => p.workPeriod],
   ["주소", p => p.addr], ["자격", p => p.qualification], ["프로그램", p => p.program],
   ["연락", p => [p.phone, p.email, p.chatLink].filter(Boolean).join(" · ")],
@@ -305,7 +306,7 @@ function jpEditForm(p) {
       ${inp("instDetails", (p.instDetails || []).join(", "), "쉼표로 구분")}
       ${inp("pay", p.pay)}${inp("deadline", p.deadline, "YYYY-MM-DD, 비우면 충원 시")}
       ${inp("workHours", p.workHours)}${inp("concertDate", p.concertDate)}${inp("rehearsal", p.rehearsal)}
-      ${inp("personnel", p.personnel)}${inp("duty", p.duty)}${inp("workPeriod", p.workPeriod)}
+      ${inp("startWhen", p.startWhen)}${inp("personnel", p.personnel)}${inp("duty", p.duty)}${inp("workPeriod", p.workPeriod)}
       ${inp("addr", p.addr)}${inp("qualification", p.qualification)}${inp("program", p.program)}
       ${inp("phone", p.phone)}${inp("email", p.email)}${inp("chatLink", p.chatLink)}${inp("officialUrl", p.officialUrl)}
       <label style="display:block;font-size:.8rem;margin-top:8px"><span style="opacity:.6">알림 받을 이메일 (공개 안 됨)</span>

@@ -61,18 +61,28 @@ lessons/market/community.html은 리다이렉트 스텁 — 되살리지 말 것
 ## 공고 직접 등록 (2026-12-07)
 
 '공고 올리기' 폼(js/write.js) → Worker `POST /api/post` → 텔레그램 알림 → admin.html **공고 승인**에서 '게재'
-→ **3분 안에 사이트에 뜬다**(2026-12-09 사용자 지시 "게재 승인을 내가 누르면 바로 사이트에 반영되게").
-`crawler/post_publish.py`(작업 PodiumPostPublish, 3분마다, `post_publish.bat` 를 hidden.vbs 경유)가 승인 목록을
-`data/posts-data.js` 로 만들어 **그 파일 하나만** origin/main 위에 커밋·푸시한다(임시 인덱스+commit-tree — 작업 폴더 안 건드림).
-index.html·jobs.html 이 official-data.js 다음에 이걸 읽고, **`POSTED.at` 이 크롤 `collectedAt` 보다 새것일 때만** 등록 공고를 바꿔 끼운다.
-내림·삭제·수정도 같은 길로 바로 반영된다. 상세 페이지(p/*.html)·사이트맵은 여전히 다음 크롤의 `main._merge_posts` 가 만든다.
-- 크롤은 posts-data.js 를 쓰지 않는다. 크롤 도중 이게 푸시되면 크롤의 push 가 거부되므로 run_daily·crawl.yml 이 pull --rebase 후 다시 민다.
-- 승인 목록을 못 받으면 아무것도 안 한다(빈 목록으로 밀면 전부 내려간다). PC 가 꺼져 있으면 다음 크롤(18시·Actions 21시)까지 기다린다.
-- 회차당 KV list 1회(하루 480회, 무료 한도 1000) — 주기를 줄이기 전에 한도부터 볼 것. 로그는 data/post_publish.log(gitignore).
+→ **승인을 누르면 그때 반영된다**(2026-12-09 사용자 지시 — "3분마다 확인하지 말고 승인을 누르면 트리거").
+Worker(`dispatchPublish`)가 게재·내림·수정·삭제 때 GitHub `repository_dispatch`(post-changed)를 보내고,
+`.github/workflows/post-publish.yml` 이 `crawler/post_publish.py --push --loop` 로 승인 목록을 `data/posts-data.js` 로 만들어
+**그 파일 하나만** origin/main 위에 커밋·푸시한다(임시 인덱스+commit-tree). 20초마다 반영·메일을 되풀이하다(KV 목록 지연 1분·Pages 배포 1~2분)
+보낼 메일이 없으면 끝(최소 90초, 최대 7분). 메일 발송 표시(notified)만 바뀐 건 깨우지 않는다 — 깨우면 잡이 잡을 부르는 고리가 된다.
+- ⚠ **트리거 토큰 `GH_DISPATCH_TOKEN`(clddy/classic-mule 전용 fine-grained, Contents 쓰기)이 Worker 에 아직 없다**(2026-12-19 기준).
+  없으면 승인해도 아무 일도 안 일어난다 — 그때는 `gh workflow run post-publish.yml -R clddy/classic-mule` 로 손으로 돌린다.
+  등록: `feedback` 폴더에서 `npx.cmd wrangler secret put GH_DISPATCH_TOKEN`. 옛 3분 작업 `PodiumPostPublish` 는 꺼 둔 상태(지울 것).
+- Actions 쪽 비밀값: PODIUM_ADMIN_KEY·NAVER_ID·NAVER_APP_PW(저장소 Secret). 네이버 SMTP 는 해외 IP 에서도 로그인된다(2026-12-09 확인,
+  수동 실행 `-f smtp_check=true`).
+- index.html·jobs.html 이 official-data.js 다음에 posts-data.js 를 읽고, **`POSTED.at` 이 크롤 `collectedAt` 보다 새것일 때만** 등록 공고를 바꿔 끼운다.
+  상세 페이지(p/*.html)·사이트맵은 여전히 다음 크롤의 `main._merge_posts` 가 만든다. 크롤은 posts-data.js 를 쓰지 않는다 —
+  크롤 도중 이게 푸시되면 크롤 push 가 거부되므로 run_daily·crawl.yml 이 pull --rebase 후 다시 민다.
+- 승인 목록을 못 받으면 아무것도 안 한다(빈 목록으로 밀면 전부 내려간다).
+- **시작 시기(`startWhen`) 칸** (2026-12-19 사용자 지시) — 연말에 다음 해 자리를 미리 뽑는 교회 공고가 '시작 날짜'를 본문에만 적었다.
+  연주(일회성, 연주일이 있음)를 뺀 모든 구분의 선택 칸 맨 앞. 상세는 '담당 업무' 바로 위.
+- 아카이브(archive.KEEP)에 `posted`·`postId`·`startWhen` 을 남긴다 — 크롤 공고와 갈라 보려고("구분은 할 수 있게", 12-19). 게시자 본문(postBody)은 안 남긴다.
 **자동 게재 금지**(사용자 결정). 메일·전화로 받은 신청은 admin API 의 `create`(대리 등록)로 넣는다.
 - 등록 공고는 **분류기·추출기를 태우지 않는다** — 분류 재적용 루프 *뒤*에서 합친다. 앞으로 옮기면 classify_tier 가
   게시자가 고른 구분을 덮어쓴다. `posted=True` 가 표식이고, 크롤로 같은 원문을 잡았으면 등록본이 이긴다.
 - 칸 목록은 세 곳이 1:1 이다 — **feedback/src/posts.js(검증 화이트리스트)·crawler/main._post_item(카드 변환)·js/write.js(폼)**.
+  화면 쪽은 jobs.html(폼 칸)·js/jobs.js(상세 행)·staticgen._detail_rows·admin.html(JP_ROWS·수정 칸)·post_notify.LABEL 까지 — 새 칸은 이 여덟 곳.
   지원 버튼 순서(원문→이메일→전화→오픈채팅)는 staticgen._apply·jobs.js 두 곳.
 - 마감일이 있으면 지나서, 없으면 승인 60일(`POST_TTL_DAYS`)에 내려간다. Worker 수신 실패 날은 어제 게시분을 승계한다.
 - 서버 접수가 안 되면 폼이 메일 대체 버튼을 띄운다 — 신청이 조용히 사라지는 일(수정유스센터)이 다시 없게.
@@ -647,7 +657,7 @@ practice_yeyak(서울)·practice_sweep·build_practice_eshare는 run_daily가 **
 ## 자동 실행 (작업 스케줄러)
 
 - `PodiumCrawler` 18:00 → `crawler/run_daily.ps1` (크롤 → 커밋 → 푸시)
-- `PodiumPostPublish` 3분마다 → `crawler/post_publish.bat` (승인된 직접 등록 공고 즉시 반영 + 게재 메일)
+- (꺼짐) `PodiumPostPublish` — 승인 트리거(post-publish.yml)로 대체, 지울 것
 - `PodiumHealth` 21:30 → `crawler/run_health.ps1` → `health_check.py --site` (L4 상식 검증 포함)
 
 헬스체크는 **이상이 있을 때만** 텔레그램으로 알린다(HIGH·MED만; LOW는 로그만).

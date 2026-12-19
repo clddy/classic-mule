@@ -169,6 +169,8 @@ def _detail_rows(j):
         rows.append(("모집", insts))
     # 담당업무는 '무엇을 하는 자리인가'라 지원 판단의 핵심인데 정적 상세에만 빠져 있었다
     # (화면 모달에는 있었다). 검색 착지 페이지가 화면보다 적게 말할 이유가 없다 (2026-08-21).
+    if j.get("startWhen"):   # 직접 등록 공고의 시작 시기 (2026-12-19, jobs.js metaRows 와 같은 자리)
+        rows.append(("시작시기", j["startWhen"]))
     if j.get("duty"):
         rows.append(("담당업무", j["duty"]))
     if j.get("workPeriod"):

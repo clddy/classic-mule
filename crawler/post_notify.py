@@ -42,7 +42,7 @@ ENVFILE = os.path.join(BASE, "tools", ".env")
 
 LABEL = {"title": "제목", "org": "기관명", "region": "지역", "tier": "구분", "kind": "유형",
          "instDetails": "악기", "pay": "페이", "deadline": "마감일", "workHours": "근무 시간",
-         "concertDate": "연주일", "rehearsal": "리허설", "personnel": "모집 인원", "duty": "담당 업무",
+         "concertDate": "연주일", "startWhen": "시작 시기", "rehearsal": "리허설", "personnel": "모집 인원", "duty": "담당 업무",
          "workPeriod": "근무 기간", "addr": "주소", "qualification": "자격", "program": "프로그램",
          "phone": "전화", "email": "이메일", "chatLink": "오픈채팅", "officialUrl": "원문 링크",
          "body": "본문", "certReq": "교원자격증", "degreeReq": "학위", "careerReq": "경력"}
