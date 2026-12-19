@@ -431,7 +431,7 @@ def find_attachments(soup, base_url):
                     cands.append((full, el.get_text(" ", strip=True)))
     return cands[:4]
 
-EXT_VER = 133         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
+EXT_VER = 134         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
                      # v32(2026-08-02): 모집분야 구획 악기 추출(insts_from_recruit_text) + 원문 보관층
                      # 24: work.sen 등록일(게시일) 추출 추가 — date=None이던 승계분을 다시 뽑게
                      # 25: body_text 도입 — 본문을 <header>에 넣는 사이트(대전교육청)의 마감일을
@@ -2254,6 +2254,14 @@ def _qc_fields(items):
                     _rd = recruit_table_duty(rawstore.all_text(it.get("id")) or "")
                     if _rd:
                         it["duty"] = _rd
+        # '(과학,기가,미술,음악,체육,사회 각1명)' — 과목마다 N명이다. 채용 포털의 '채용인원 6명'은 여섯 과목
+        # 합계라 음악 자리 인원이 아니다 (정신여중 L4#131, 2026-12-19). 제목의 '각 N명'을 따른다.
+        _each = re.search(r"각\s*(\d{1,2})\s*명", it.get("title") or "")
+        _pn = [int(k) for k in re.findall(r"\d+", it.get("personnel") or "")]
+        if _each and _pn and max(_pn) != int(_each.group(1)):
+            _paren = re.search(r"[(（]([^()（）]*)각\s*\d", it.get("title") or "")
+            _multi = bool(_paren and re.search(r"[,·/]\s*\S", _paren.group(1).strip(" ,·/")))
+            it["personnel"] = (f"각 {_each.group(1)}명" if _multi else f"{_each.group(1)}명")
     if hits:
         log(f"수상한 값 {len(hits)}건 제거:")
         for f, why, title, v in hits[:8]:
@@ -3375,9 +3383,12 @@ def run(force_all=False):
             # 매 회차 도는 데다 승계분은 extVer 를 지워 재검증 대상으로 남으므로,
             # 취소된 공고가 유령으로 버티지는 못한다(마감이 지나면 어차피 걷힌다).
             _have = {i["id"] for i in kept}
+            # 같은 원문 주소가 이번 파싱에 이미 있으면 승계하지 않는다 — 제목 글자가 바뀌어 id 만 달라진
+            # 옛 카드가 '밀려난 공고'로 되살아나 같은 공고가 두 장이 됐다(인천 도림고, 2026-12-17~18).
+            _have_url = {i.get("url") for i in kept if i.get("url")}
             n_rot = 0
             for _p in prev_items:
-                if _p.get("channel") != src["id"] or _p["id"] in _have:
+                if _p.get("channel") != src["id"] or _p["id"] in _have or _p.get("url") in _have_url:
                     continue
                 if ((_p.get("deadline") and _p["deadline"] >= today.isoformat())
                         or _p.get("deadlineNote") == "상시"):

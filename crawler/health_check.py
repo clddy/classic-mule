@@ -762,6 +762,11 @@ def _really_missing(t, pat, field):
             continue
         if field == "workPeriod" and re.match(r"\s*[:：]?\s*20\d{2}\s*\.\s*[가-힣]", t[m.end():m.end() + 20]):
             continue
+        # 조사가 바로 붙으면 문장 속 낱말이다 — '신규채용 기간을 포함하여 통산 5년'(경기대). 값이 '파일 참조'면
+        # 뽑을 값이 원문에 없다 — '채용기간: 파일 참조'(대동고) (2026-12-19)
+        if field == "workPeriod" and (re.match(r"(?:을|를|이|은|는|과|의)\s", t[m.end():m.end() + 3])
+                                      or re.match(r"\s*[:：]?\s*(?:첨부\s*)?(?:파일|붙임|공고문)\s*참[조고]", t[m.end():m.end() + 16])):
+            continue
         val = _value_after(t, m.end())
         if len(val) < 2 or _PLACEHOLDER_VAL.match(val) or _FORM_BLANK.match(val):
             continue                      # 라벨만 있거나 칸 이름·서식 빈칸뿐인 자리

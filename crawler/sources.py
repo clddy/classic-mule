@@ -731,11 +731,9 @@ NA_NTT_BOARDS = [
     # gen(xboard tbnum=32) 게시판은 7월 초에 멈췄는데 소스는 '정상·0건'으로 다섯 달을 돌았다 (2026-12-08 발견).
     # 통합 '채용정보'가 광주·전남 학교 공고를 같이 받고, 구 전남 시간강사·기간제교사는 게시판이 따로다.
     {"id": "edu_jne", "name": "전남광주교육청(채용정보)", "region": "광주·전남", "dom": "jge.go.kr",
-     "base": "https://www.jge.go.kr/jgemain", "mi": "2102", "bbsId": "1103", "extra": ""},
-    {"id": "edu_jge_t", "name": "전남광주교육청(시간강사)", "region": "광주·전남", "dom": "jge.go.kr",
-     "base": "https://www.jge.go.kr/jgemain", "mi": "3185", "bbsId": "1201", "extra": ""},
-    {"id": "edu_jge_k", "name": "전남광주교육청(기간제교사)", "region": "광주·전남", "dom": "jge.go.kr",
-     "base": "https://www.jge.go.kr/jgemain", "mi": "3184", "bbsId": "1200", "extra": ""},
+     "base": "https://www.jge.go.kr/jgemain", "mi": "2102", "bbsId": "1103", "extra": "", "cols": True},
+    # 구 전남 시간강사(mi 3185)·기간제교사(mi 3184) 게시판은 2026-12-17 비워지고 위 통합 채용정보의 분류
+    # (searchCate11=2·1)로 합쳐졌다 — 메뉴도 그쪽을 가리킨다. 따로 돌던 두 소스는 지웠다 (2026-12-19).
     {"id": "edu_gbe", "name": "경북교육청(학교 채용)", "region": "기타", "dom": "gbe.kr",
      "base": "https://www.gbe.kr/main", "mi": "3636", "bbsId": "1890", "extra": ""},
     {"id": "edu_sje", "name": "세종교육청(학교 채용)", "region": "기타", "dom": "sje.go.kr",
@@ -806,7 +804,26 @@ def _make_nantt_parser(cfg):
                 _ds = sorted(norm_date(m) for m in DATE_PAT.finditer(_nd.get_text(" ", strip=True)))
                 if _ds:
                     page_dates.append(_ds[0])
+                # 새 글 딱지 <span class="new" title="새글">N</span> 는 제목이 아니다. 게시 첫날만 붙어서
+                # id(주소+제목 해시)가 이튿날 바뀌었고, 같은 공고가 두 장으로 실렸다 — 인천 '[도림고]
+                # 기간제교원(음악)'(2026-12-17~18), 부산 '[해동중] 시간강사(음악)' 등 (2026-12-19).
+                for _nb in a.select(".new, [title='새글']"):
+                    _nb.decompose()
                 title = a.get_text(" ", strip=True)
+                col_org = ""
+                if cfg.get("cols"):
+                    # 표가 '제목 | 과목 | 기관명 | …' 꼴 — 전남광주 통합 채용정보. 링크 글자에는 분류 딱지
+                    # '[시간강사(구 전남)] [나주]'가 붙어 title 속성(깨끗한 제목)을 쓴다. 방과후 강사 공고는 제목이
+                    # '방과후학교 개인위탁 외부강사 모집'뿐이고 악기는 과목 칸('바이올린, 타악기, …')에만 있어,
+                    # 제목만 보던 탓에 하나도 못 잡았다 (2026-12-19). 제목에 음악 낱말이 없을 때만 과목을 붙인다.
+                    _tr = a.find_parent("tr")
+                    _tds = _tr.find_all("td", recursive=False) if _tr else []
+                    _ti = next((k for k, td in enumerate(_tds) if a in td.descendants), None)
+                    subj = _tds[_ti + 1].get_text(" ", strip=True) if _ti is not None and len(_tds) > _ti + 2 else ""
+                    col_org = _tds[_ti + 2].get_text(" ", strip=True) if subj else ""
+                    title = re.sub(r"\s+", " ", a.get("title") or "").strip() or title
+                    if not EDU_MUSIC.search(title) and EDU_MUSIC.search(subj):
+                        title = f"{title} ({subj})"
                 if len(title) < 8 or not EDU_MUSIC.search(title):
                     continue
                 url = (f"{cfg['base']}/na/ntt/selectNttInfo.do?nttSn={a['data-id']}"
@@ -825,7 +842,8 @@ def _make_nantt_parser(cfg):
                 date = ds[0] if ds else None
                 deadline = ds[-1] if len(ds) >= 2 and ds[-1] > ds[0] else None
                 mo = re.match(r"^\d+\s+([가-힣A-Za-z\d]{2,20}(?:학교|유치원))\s", rowtxt)
-                org = f"{mo.group(1)}({cfg['name'][:2]}교육청)" if mo else cfg["name"]
+                org = (f"{col_org}({cfg['name'][:2]}교육청)" if col_org
+                       else f"{mo.group(1)}({cfg['name'][:2]}교육청)" if mo else cfg["name"])
                 items.append(make_item(org, cfg["region"], cfg["dom"], title, url,
                                        date=date, deadline=deadline))
             if page >= 3 and not (page_dates and max(page_dates) >= recent):
