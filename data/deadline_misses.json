@@ -1,17 +1,17 @@
 {
  "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5204879&mi=2102&bbsId=1103": {
   "firstSeen": "2026-12-19",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
-  "lastTry": "2026-12-19",
+  "lastTry": "2026-12-20",
   "title": "목포부설오케스트라 강사 채용",
   "org": "광주교육대학교"
  },
  "https://premiermusic.kr/home/partner_recruit.php": {
   "firstSeen": "2026-12-09",
-  "tries": 11,
+  "tries": 12,
   "reported": true,
-  "lastTry": "2026-12-19",
+  "lastTry": "2026-12-20",
   "title": "프리미어뮤직 방문레슨 전문교사 모집 (피아노·현악기·관악기·성악)",
   "org": "프리미어뮤직",
   "lastReported": "2026-12-18",
