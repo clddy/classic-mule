@@ -267,6 +267,23 @@ const JP_ROWS = [["구분", p => gubunOf(p)], ["유형", p => p.kind],
   ["알림 메일", p => (p.notifyEmail || p.email || "주소 없음 — 못 보냄") + (p.notifiedAt ? ` (보냄 ${p.notifiedAt.slice(5, 10)})` : "")]];
 let JP_ITEMS = [];
 
+// 쓴 사람이 보낸 수정·마감 요청 (2026-12-21 — "글 올리고 나서는 수정을 나를 거쳐서 해야 해").
+// 요청은 바로 반영되지 않는다 — 여기서 '수정 반영'을 눌러야 바뀐다(Worker applyRev).
+function jpRevBox(p) {
+  const at = p.revAt ? esc(p.revAt.slice(5, 16).replace("T", " ")) : "";
+  const box = (title, body, applyLabel) => `<div style="font-size:.84rem;margin-top:8px;padding:8px 10px;border-radius:8px;border:1px solid #c9a227;background:rgba(201,162,39,.12)">
+      <b>${title}</b> <span style="opacity:.6">${at}</span>${body}
+      <div class="act" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+        <button data-act="applyRev">${applyLabel}</button><button data-act="dropRev">요청 버림</button></div></div>`;
+  if (p.closeReq) return box("쓴 사람이 마감(내리기) 요청", "", "마감 반영");
+  if (!p.rev) return "";
+  const norm = v => Array.isArray(v) ? v.join(", ") : v === true ? "예" : v === false ? "" : (v ?? "");
+  const keys = [...Object.keys(JP_FIELD_LABEL), "notifyEmail"];
+  const diff = keys.filter(k => norm(p[k]) !== norm(p.rev[k])).map(k =>
+    `${k === "notifyEmail" ? "알림 메일" : JP_FIELD_LABEL[k]}: ${esc(norm(p[k]) || "(없음)")} → <b>${esc(norm(p.rev[k]) || "(없음)")}</b>`);
+  return box("쓴 사람 수정 요청 — 확인 대기", `<br>${diff.length ? diff.join("<br>") : "바뀐 칸 없음"}`, "수정 반영");
+}
+
 function jpView(p) {
   const edits = p.edits ? Object.entries(p.edits).map(([k, v]) =>
     `${JP_FIELD_LABEL[k] || k}: ${v.from || "(없음)"} → ${v.to || "(없음)"}`) : [];
@@ -280,6 +297,7 @@ function jpView(p) {
       ${p.body ? `<div class="body" style="font-size:.85rem;margin-top:6px;opacity:.85">${esc(p.body)}</div>` : ""}
       ${edits.length ? `<div style="font-size:.82rem;margin-top:8px;padding:6px 10px;border-radius:8px;background:rgba(128,128,128,.12)">
         <b>고친 칸</b> (게재 알림 메일에 실려요)<br>${edits.map(esc).join("<br>")}</div>` : ""}
+      ${jpRevBox(p)}
       <div class="act" style="display:flex;gap:6px;flex-wrap:wrap">
         <button data-act="edit">수정</button>
         ${p.status !== "approved" ? '<button data-act="approved">게재</button>' : '<button data-act="closed">내림</button>'}
@@ -336,7 +354,7 @@ function jpRender(items) {
   const box = $("#jp-out");
   if (!items.length) { box.innerHTML = '<div class="empty">해당하는 공고가 없습니다.</div>'; return; }
   box.innerHTML = items.map(p => `
-    <div class="fb-item ${p.status === "pending" ? "unread" : ""}" data-id="${esc(p.id)}">${jpView(p)}</div>`).join("");
+    <div class="fb-item ${p.status === "pending" || p.rev || p.closeReq ? "unread" : ""}" data-id="${esc(p.id)}">${jpView(p)}</div>`).join("");
 }
 async function jpLoad(status) {
   const box = $("#jp-out");
@@ -363,6 +381,8 @@ $("#jp-out").addEventListener("click", async (e) => {
   if (act === "delete") { url = "/api/post/admin/delete"; body = { id }; }
   else if (act === "save") body = { id, patch: jpPatchFrom(card) };
   else if (act === "save-approve") body = { id, patch: jpPatchFrom(card), status: "approved" };
+  else if (act === "applyRev") body = { id, applyRev: true };
+  else if (act === "dropRev") body = { id, dropRev: true };
   else body = { id, status: act };
   btn.disabled = true;
   try {
@@ -373,8 +393,10 @@ $("#jp-out").addEventListener("click", async (e) => {
     // 안 고쳐진 것처럼 보인다(2026-12-07 실제로 겪음). 서버가 받아 준 값을 화면에 그대로 반영한다.
     if (act === "delete") { card.remove(); return; }
     if (body.patch) Object.assign(p, body.patch);
+    if (body.applyRev) { if (p.closeReq) p.status = "closed"; else if (p.rev) Object.assign(p, p.rev); }
+    if (body.applyRev || body.dropRev) { p.rev = null; p.closeReq = false; }
     if (body.status) p.status = body.status;
-    card.classList.toggle("unread", p.status === "pending");
+    card.classList.toggle("unread", p.status === "pending" || !!p.rev || !!p.closeReq);
     card.innerHTML = jpView(p) + '<div style="font-size:.78rem;opacity:.6;margin-top:6px">저장됨 — 고친 칸 기록은 1분쯤 뒤 새로 불러오면 보여요</div>';
   } catch { alert("서버에 닿지 못했습니다."); btn.disabled = false; }
 });

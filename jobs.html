@@ -152,6 +152,14 @@
       작성해 보내 주시면 포디엄이 확인한 뒤 <b>하루 안에</b> 공고 목록에 올려 드립니다. 로그인은 필요 없어요.</p>
     <!-- Step 1: 구분 — 목록 필터의 '구분'과 같은 일곱 갈래 -->
     <div id="ws-2" class="write-step">
+      <!-- 임시 저장본이 있으면 (2026-12-21 사용자 지시 — "쓰는 사람 중간 저장 기능") -->
+      <div id="ws-draft" style="display:none;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:0.85rem;background:var(--posted, #fbf8f2)">
+        <div id="ws-draft-text"></div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          <button type="button" class="btn-primary" id="ws-draft-go" style="padding:6px 12px">이어서 쓰기</button>
+          <button type="button" class="btn-ghost" id="ws-draft-del" style="padding:6px 10px">지우고 새로 쓰기</button>
+        </div>
+      </div>
       <div style="display:grid;gap:8px">
         <button type="button" class="btn-outline ws-big" data-wtype="연주" style="padding:13px;text-align:left"><b>연주</b> <span class="ws-sub">— 단원·객원·반주·행사·지휘</span></button>
         <button type="button" class="btn-outline ws-big" data-wtype="교회" style="padding:13px;text-align:left"><b>교회</b> <span class="ws-sub">— 반주·지휘·솔리스트 (상시·정기)</span></button>
@@ -163,6 +171,22 @@
         <!-- 구직(선생님·연주자 본인 홍보)은 공고가 아니라 음악인 프로필로 받는다 (2026-12-07 금지어 해제·프로필 부활) -->
         <a class="btn-outline ws-big" href="profile-submit.html" style="padding:13px;text-align:left;text-decoration:none;display:block"><b>구직</b> <span class="ws-sub">— 레슨·연주 가능하다고 알리고 싶을 때 → 음악인 프로필 등록</span></a>
       </div>
+      <button type="button" class="btn-ghost" id="ws-edit-open" style="margin-top:12px;font-size:0.85rem">이미 올린 공고 고치기 · 마감 요청 →</button>
+    </div>
+    <!-- 올린 공고 불러오기 — 고친 내용·마감은 요청으로만 받고 포디엄이 확인한 뒤 반영한다 (2026-12-21 사용자 지시) -->
+    <div id="ws-edit" class="write-step" style="display:none">
+      <button type="button" class="btn-ghost" id="we-back" style="align-self:flex-start">← 처음으로</button>
+      <div id="we-mine" style="display:none;margin:8px 0 14px">
+        <div style="font-size:0.82rem;color:var(--ink-soft);margin-bottom:6px">이 기기에서 올린 공고</div>
+        <div id="we-mine-list" style="display:grid;gap:6px"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field"><label>공고 번호</label><input type="text" id="we-id" maxlength="40" placeholder="올릴 때 받은 번호"></div>
+        <div class="form-field"><label>확인 코드</label><input type="text" id="we-token" maxlength="40" placeholder="pxk2-9mfa-vt7d-3xqw"></div>
+      </div>
+      <p id="we-msg" style="display:none;color:#a33;font-size:0.82rem;margin:6px 0 0"></p>
+      <p style="font-size:0.78rem;color:var(--ink-soft);margin:8px 0 0">고친 내용은 포디엄이 확인한 뒤 반영돼요. 12월 21일 전에 올린 공고는 확인 코드가 없어요 — <a href="index.html#feedback">피드백</a>으로 알려 주시면 고쳐 드려요.</p>
+      <div class="modal-actions"><button type="button" class="btn-primary" id="we-load">불러오기</button></div>
     </div>
     <!-- Step 2: 폼 -->
     <form class="form-grid" id="write-form" style="display:none" novalidate>
@@ -173,15 +197,23 @@
       </details>
       <!-- 봇 덫 — 사람 눈에 안 보이는 칸 -->
       <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+      <p id="wf-edit-note" style="display:none;font-size:0.82rem;color:var(--navy);margin:0"></p>
       <p id="wf-err" style="display:none;color:#a33;font-size:0.82rem;margin:0"></p>
-      <div class="modal-actions">
-        <button type="button" class="btn-outline" onclick="document.getElementById('write-modal').classList.remove('open')">취소</button>
+      <div class="modal-actions" style="flex-wrap:wrap">
+        <span id="wf-saved" style="font-size:0.78rem;color:var(--ink-soft);margin-right:auto;align-self:center"></span>
+        <button type="button" class="btn-outline" id="wf-close-req" style="display:none">마감 요청</button>
+        <button type="button" class="btn-outline" id="wf-save">임시 저장</button>
+        <button type="button" class="btn-outline" onclick="document.getElementById('write-modal').classList.remove('open')">닫기</button>
         <button type="submit" class="btn-primary" id="wf-submit" disabled>게재 신청</button>
       </div>
     </form>
     <!-- 접수 직후 -->
     <div id="write-done" style="display:none">
       <p style="font-size:0.92rem;color:var(--navy);margin-top:0"><b>접수됐어요.</b> 확인 후 하루 안에 목록에 올라갑니다 — 올라가면 이렇게 보여요.</p>
+      <div id="wd-code" style="display:none;background:#fff8e6;border:1px solid #e6d9b8;border-radius:8px;padding:12px 14px;margin:0 0 12px;font-size:0.85rem;line-height:1.6">
+        <b>나중에 고칠 때 필요해요</b> — 이 기기에는 저장해 뒀어요. 다른 기기에서 고치려면 적어 두세요.<br>
+        공고 번호 <code id="wd-id" style="user-select:all"></code> · 확인 코드 <code id="wd-token" style="user-select:all;letter-spacing:1px"></code>
+      </div>
       <div id="wd-preview" class="job-list"></div>
       <div id="wd-fail" style="display:none;font-size:0.82rem;color:#a33;margin:10px 0"></div>
       <div class="modal-actions" style="justify-content:flex-start">
@@ -324,7 +356,7 @@
 <script>document.write('<scr'+'ipt src="data/posts-data.js?t='+Math.floor(Date.now()/60000)+'"></scr'+'ipt>');</script>
 <script src="js/data.js?v=4"></script>
 <script src="js/jobs.js?v=24"></script>
-<script src="js/write.js?v=8"></script>
+<script src="js/write.js?v=9"></script>
 <script>
   // 상단: 최근 업데이트만 가볍게 / 하단: 수집처 상세(펼치면 어디서 모으는지)
   (function () {

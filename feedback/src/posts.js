@@ -88,8 +88,11 @@ export function newId() {
 
 // 관리자용 — 공개 칸 + 알림 주소·고친 기록·알림 여부
 export function adminView(r) {
+  // rev = 쓴 사람이 보낸 수정 요청(확인 대기, closeReq 면 마감 요청). 관리자가 반영하거나 버린다.
   return { ...publicView(r), notifyEmail: r.notifyEmail || null, edits: r.edits || null,
-           notifiedAt: r.notifiedAt || null, status: r.status, tg: r.tg || null };
+           notifiedAt: r.notifiedAt || null, status: r.status, tg: r.tg || null,
+           rev: r.rev && !r.rev.closeReq ? { ...publicView({ ...r, ...r.rev }), notifyEmail: r.rev.notifyEmail || null } : null, closeReq: !!(r.rev && r.rev.closeReq), revAt: r.rev ? (r.revAt || null) : null,
+           posterEditedAt: r.posterEditedAt || null, closedBy: r.closedBy || null };
 }
 
 // 관리자가 고친 칸의 기록 — 게재 알림 메일에 "이렇게 고쳐 올렸어요"로 실린다.
@@ -108,4 +111,32 @@ export function recordEdits(before, after, edits) {
     else out[k] = { from, to: b };
   }
   return Object.keys(out).length ? out : null;
+}
+
+// ---------- 쓴 사람이 고치기 (2026-12-21 사용자 지시 "글 올리고 나서 수정 안되나") ----------
+// 접수할 때 확인 코드를 하나 주고(원문은 저장하지 않는다 — 해시만), 그 코드로 불러와 고치거나 마감한다.
+// 코드 모양·비교는 프로필과 같다(profiles.js newToken·hashEq). 해시 소금만 달리해 서로 못 쓰게 한다.
+export async function hashToken(token) {
+  const norm = String(token || "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+  if (!norm) return "";
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("podium:post:" + norm));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+export const EDIT_LIMITS = { rateMax: 30, rateWindow: 3600 };
+
+// 쓴 사람이 고친 칸은 관리자 수정 기록(edits — 게재 알림 메일에 실린다)에서 뺀다.
+// 쓴 사람이 직접 다시 적은 값을 "운영자가 고쳤다"고 알리면 틀린 말이 된다.
+export function dropEditsFor(rec, data) {
+  if (!rec.edits) return null;
+  const out = { ...rec.edits };
+  const norm = v => Array.isArray(v) ? v.join(", ") : (v === true ? "예" : v === false ? "" : (v ?? ""));
+  for (const k of Object.keys(out)) if (k in data && norm(rec[k]) !== norm(data[k])) delete out[k];
+  return Object.keys(out).length ? out : null;
+}
+
+// 쓴 사람에게 보여 주는 값 — 공개 칸 + 알림 주소. 보낸 수정 요청이 확인 대기면 그 수정본.
+export function ownerView(rec) {
+  const base = { ...publicView(rec), notifyEmail: rec.notifyEmail || "" };
+  return rec.rev && !rec.rev.closeReq
+    ? { ...base, ...publicView({ ...rec, ...rec.rev }), notifyEmail: rec.rev.notifyEmail || "" } : base;
 }

@@ -616,7 +616,10 @@ async function jpSubmit(req, env, origin) {
   if (sent >= JP.LIMITS.rateMax) return json({ ok: false, error: "잠시 후 다시 시도해 주세요" }, 429, origin);
   await env.PROFILES.put(rl, String(sent + 1), { expirationTtl: JP.LIMITS.rateWindow });
 
+  // 확인 코드 — 쓴 사람이 나중에 고치거나 마감할 때 쓴다. 원문은 응답으로 한 번만 주고 해시만 남긴다.
+  const token = PF.newToken();
   const rec = { ...data, id: JP.newId(), at: new Date().toISOString(), status: "pending", who,
+                tokenHash: await JP.hashToken(token),
                 ua: (req.headers.get("User-Agent") || "").slice(0, 200) };
   // 알림은 건당이다 — 공고는 하루 안에 올려 주겠다고 약속했으므로 바로 알아야 한다.
   // 폼 남용은 IP 당 시간 5건 제한이 막는다.
@@ -624,7 +627,68 @@ async function jpSubmit(req, env, origin) {
     + `\n연락: ${[rec.phone, rec.email, rec.chatLink, rec.officialUrl].filter(Boolean).join(" · ")}`
     + `\n\n관리자 페이지에서 '게재'를 누르면 다음 크롤에 올라가요.`);
   await env.PROFILES.put(JP.KEY(rec.id), JSON.stringify(rec));
-  return json({ ok: true, id: rec.id }, 200, origin);
+  return json({ ok: true, id: rec.id, token }, 200, origin);
+}
+
+// ---------- 쓴 사람이 고치기·마감하기 (2026-12-21) ----------
+// 코드가 맞으면 레코드를, 아니면 null. 없는 번호와 틀린 코드를 구분해 알리지 않는다.
+// 이 기능 전에 접수된 공고는 코드가 없어 열리지 않는다(tokenHash 없음 → 불일치).
+async function jpAuth(env, body) {
+  const rec = await jpLoad(env, String(body.id || "").replace(/\s/g, "").slice(0, 40));
+  if (!rec || !rec.tokenHash) return null;
+  return PF.hashEq(await JP.hashToken(body.token), rec.tokenHash) ? rec : null;
+}
+async function jpEditRate(req, env) {
+  const who = await ipHash(req.headers.get("CF-Connecting-IP") || "0.0.0.0");
+  const k = `jperl:${who}`;
+  const n = parseInt((await env.PROFILES.get(k)) || "0", 10);
+  if (n >= JP.EDIT_LIMITS.rateMax) return false;
+  await env.PROFILES.put(k, String(n + 1), { expirationTtl: JP.EDIT_LIMITS.rateWindow });
+  return true;
+}
+const JP_BAD_CODE = "공고 번호나 확인 코드가 맞지 않아요";
+
+async function jpView(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch { return json({ ok: false }, 400, origin); }
+  if (!(await jpEditRate(req, env))) return json({ ok: false, error: "잠시 후 다시 시도해 주세요" }, 429, origin);
+  const rec = await jpAuth(env, body);
+  if (!rec) return json({ ok: false, error: JP_BAD_CODE }, 403, origin);
+  return json({ ok: true, post: JP.ownerView(rec), status: rec.status, revPending: !!rec.rev,
+                closeReq: !!(rec.rev && rec.rev.closeReq) }, 200, origin);
+}
+
+// 쓴 사람이 보낸 수정·마감은 전부 '요청'이다 — 운영자를 거쳐야 바뀐다
+// (2026-12-21 사용자 지시 "글 올리고 나서는 수정을 나를 거쳐서 해야 해").
+// 수정본은 rev 에 따로 두고 지금 내용(대기 중이면 접수본, 게재 중이면 카드)은 그대로 둔다.
+// 관리자 화면 '수정 반영'(applyRev)을 눌러야 바뀐다. 마감 요청도 rev.closeReq 로 같은 길을 탄다.
+async function jpUpdate(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch { return json({ ok: false }, 400, origin); }
+  if (!(await jpEditRate(req, env))) return json({ ok: false, error: "잠시 후 다시 시도해 주세요" }, 429, origin);
+  const rec = await jpAuth(env, body);
+  if (!rec) return json({ ok: false, error: JP_BAD_CODE }, 403, origin);
+  const { data, err } = JP.validate(body);
+  if (err.length) return json({ ok: false, error: err[0], errors: err }, 400, origin);
+  rec.rev = data; rec.revAt = new Date().toISOString();
+  const where = rec.status === "approved" ? "게재 중" : rec.status === "pending" ? "승인 대기" : "내려간";
+  rec.tg = await tg(env, `✏️ 포디엄 ${where} 공고 — 쓴 사람이 수정 요청\n\n${data.title}\n${data.org} · ${data.region} · ${data.tier} · ${data.kind}`
+    + `\n\n관리자 페이지에서 '수정 반영'을 눌러야 바뀌어요.`);
+  await env.PROFILES.put(JP.KEY(rec.id), JSON.stringify(rec));
+  return json({ ok: true, status: rec.status, revPending: true }, 200, origin);
+}
+
+async function jpClose(req, env, origin) {
+  let body;
+  try { body = await req.json(); } catch { return json({ ok: false }, 400, origin); }
+  if (!(await jpEditRate(req, env))) return json({ ok: false, error: "잠시 후 다시 시도해 주세요" }, 429, origin);
+  const rec = await jpAuth(env, body);
+  if (!rec) return json({ ok: false, error: JP_BAD_CODE }, 403, origin);
+  rec.rev = { closeReq: true }; rec.revAt = new Date().toISOString();
+  rec.tg = await tg(env, `🔚 포디엄 공고 — 쓴 사람이 마감(내리기) 요청\n\n${rec.title}\n${rec.org}`
+    + `\n\n관리자 페이지에서 '마감 반영'을 눌러야 내려가요.`);
+  await env.PROFILES.put(JP.KEY(rec.id), JSON.stringify(rec));
+  return json({ ok: true, status: rec.status, revPending: true }, 200, origin);
 }
 
 async function jpAdminList(req, url, env, origin) {
@@ -685,6 +749,19 @@ async function jpAdminSet(req, env, origin, ctx) {
       rec.edits = JP.recordEdits(rec, data, rec.edits);
       Object.assign(rec, data);
     }
+    // 쓴 사람이 보낸 수정·마감 요청 — 반영(applyRev) 또는 버림(dropRev). 요청은 이 두 버튼으로만 닫힌다.
+    if (body.applyRev && rec.rev) {
+      if (rec.rev.closeReq) {
+        rec.status = "closed"; rec.closedBy = "poster"; rec.closedAt = new Date().toISOString();
+      } else {
+        rec.edits = JP.dropEditsFor(rec, rec.rev);
+        Object.assign(rec, rec.rev);
+        rec.posterEditedAt = new Date().toISOString();
+      }
+      delete rec.rev; delete rec.revAt;
+      var revApplied = true;
+    }
+    if (body.dropRev) { delete rec.rev; delete rec.revAt; }
     // 게재 알림 메일을 보낸 뒤 PC 쪽 발송기(crawler/post_notify.py)가 표시한다 — 두 번 보내지 않게
     if (body.notified) rec.notifiedAt = new Date().toISOString();
   }
@@ -701,7 +778,7 @@ async function jpAdminSet(req, env, origin, ctx) {
   // 그 표시는 Actions 잡이 하므로 깨우면 잡이 잡을 부르는 고리가 된다.
   const isLive = rec.status === "approved";
   let published = false;
-  if ((body.status && isLive !== !!wasLive) || (isLive && body.patch)) {
+  if (((body.status || revApplied) && isLive !== !!wasLive) || (isLive && (body.patch || revApplied))) {
     published = dispatchPublish(env, ctx, body.status ? `status:${rec.status}` : "edit");
   }
   return json({ ok: true, id: rec.id, status: rec.status, published }, 200, origin);
@@ -747,6 +824,9 @@ export default {
     if (url.pathname === "/api/feedback" && req.method === "POST") return submit(req, env, origin);
     if (url.pathname === "/api/post" && req.method === "POST") return jpSubmit(req, env, origin);
     if (url.pathname === "/api/posts" && req.method === "GET") return jpPublic(req, env, origin);
+    if (url.pathname === "/api/post/view" && req.method === "POST") return jpView(req, env, origin);
+    if (url.pathname === "/api/post/update" && req.method === "POST") return jpUpdate(req, env, origin);
+    if (url.pathname === "/api/post/close" && req.method === "POST") return jpClose(req, env, origin);
     if (url.pathname === "/api/post/admin" && req.method === "GET") return jpAdminList(req, url, env, origin);
     if (url.pathname === "/api/post/admin" && req.method === "POST") return jpAdminSet(req, env, origin, ctx);
     if (url.pathname === "/api/post/admin/delete" && req.method === "POST") return jpAdminDelete(req, env, origin, ctx);
