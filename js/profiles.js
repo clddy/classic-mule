@@ -99,12 +99,65 @@
     });
   }
 
+  // ---- 임시 저장 (2026-12-21 사용자 지시) ----
+  // '임시 저장'을 누르면 이 기기(localStorage)에 저장하고 음악인 목록으로 돌아간다. 다시 등록 페이지를 열면
+  // 저장본을 채워 넣는다. 서버에는 아무것도 안 보낸다. 영상 파일·동의 체크는 저장하지 않는다
+  // (파일은 브라우저가 다시 넣어 주지 못하고, 동의는 보낼 때 본인이 다시 해야 한다). 등록되면 지운다.
+  var DRAFT_KEY = "podium_profile_draft_v1";
+  var DRAFT_FIELDS = ["name", "inst", "region", "intro", "career", "available", "video", "contact", "phone"];
+  function loadDraft() {
+    try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (e) { return null; }
+  }
+  function removeDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+  function draftWhen(t) {
+    var d = new Date(t), hm = d.toTimeString().slice(0, 5);
+    return d.toDateString() === new Date().toDateString() ? hm : (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + hm;
+  }
+  function initDraft(form) {
+    var saveBtn = $("#pf-draft-save"), note = $("#pf-draft-note");
+    if (saveBtn) saveBtn.addEventListener("click", function () {
+      var vals = {}, any = false;
+      DRAFT_FIELDS.forEach(function (k) {
+        var el = form.querySelector('[name="' + k + '"]');
+        vals[k] = el ? el.value : "";
+        if (vals[k].trim()) any = true;
+      });
+      var fileEl = $("#pf-video-file");
+      if (!any) { say($("#pf-msg"), "저장할 내용이 없습니다.", true); return; }
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ vals: vals, savedAt: Date.now(),
+          hadFile: !!(fileEl && fileEl.files && fileEl.files[0]) }));
+      } catch (e) { say($("#pf-msg"), "이 브라우저에서는 임시 저장을 할 수 없습니다.", true); return; }
+      location.href = "profiles.html";
+    });
+    var d = loadDraft();
+    if (!d || !d.vals) return;
+    DRAFT_FIELDS.forEach(function (k) {
+      var el = form.querySelector('[name="' + k + '"]');
+      if (el && d.vals[k] != null) { el.value = d.vals[k]; el.dispatchEvent(new Event("input", { bubbles: true })); }
+    });
+    if (note) {
+      note.innerHTML = "<b>임시 저장한 내용을 불러왔어요</b> (" + esc(draftWhen(d.savedAt)) + " 저장)" +
+        (d.hadFile ? "<br>영상 파일은 저장되지 않아요 — 다시 골라 주세요." : "") +
+        ' <button type="button" class="btn-ghost" id="pf-draft-del" style="padding:2px 8px;font-size:0.82rem">지우고 새로 쓰기</button>';
+      note.hidden = false;
+      $("#pf-draft-del").addEventListener("click", function () {
+        removeDraft(); form.reset();
+        Array.prototype.forEach.call(form.querySelectorAll("input,textarea"), function (el) {
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        note.hidden = true;
+      });
+    }
+  }
+
   // ---- 제출 폼 ----
   function initSubmit() {
     var form = $("#pf-form");
     if (!form) return;
     fillRegions(form.querySelector('[name="region"]'));
     wireCounters(form.parentNode);
+    initDraft(form);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var btn = $("#pf-submit");
@@ -126,6 +179,9 @@
         }
         var fileEl = $("#pf-video-file");
         var file = fileEl && fileEl.files && fileEl.files[0];
+        removeDraft();   // 접수됐으니 임시 저장본은 필요 없다
+        var draftNote = $("#pf-draft-note");
+        if (draftNote) draftNote.hidden = true;
         var finish = function () {
           form.hidden = true;
           var done = $("#pf-done");
@@ -295,6 +351,9 @@
 
   function initDirectory() {
     var wrap = $("#pd-list");
+    // 임시 저장해 두고 돌아왔으면 등록 버튼이 '이어서 쓰기'가 된다
+    var reg = $("#pd-register");
+    if (reg && loadDraft()) reg.textContent = "✎ 프로필 이어서 쓰기";
     if (!wrap) return;
     var all = [];
     var rowsShown = [];      // 지금 화면에 그려진 것 — 필터가 걸리면 인덱스가 달라진다

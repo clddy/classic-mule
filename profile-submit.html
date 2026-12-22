@@ -49,6 +49,8 @@
     등록하면 승인을 거쳐 누구나 볼 수 있는 페이지에 실립니다.
   </p>
 
+  <p id="pf-draft-note" hidden style="font-size:0.85rem;line-height:1.6;background:#fff8e6;border:1px solid #e6d9b8;border-radius:8px;padding:10px 14px;margin-bottom:18px"></p>
+
   <form id="pf-form" novalidate>
     <label class="pf-l">이름 또는 활동명 <span class="pf-req">필수</span>
       <input name="name" maxlength="40" required></label>
@@ -98,7 +100,11 @@
     <input name="website" tabindex="-1" autocomplete="off"
            style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
 
-    <button type="submit" class="btn-primary" id="pf-submit" style="margin-top:8px">등록 신청</button>
+    <!-- 임시 저장 (2026-12-21 사용자 지시) — 이 기기에만 저장하고 음악인 목록으로 돌아간다 -->
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px">
+      <button type="submit" class="btn-primary" id="pf-submit">등록 신청</button>
+      <button type="button" class="btn-outline" id="pf-draft-save">임시 저장</button>
+    </div>
     <p id="pf-msg" style="margin-top:12px;font-size:0.88rem"></p>
   </form>
 
@@ -125,6 +131,6 @@
     클래식 음악인을 위한 공고 집약 플랫폼 · v2.0 · <a href="sources.html" style="color:inherit">수집 원천</a> · <a href="privacy.html" style="color:inherit">개인정보 처리방침</a>
   </div>
 </footer>
-<script src="js/profiles.js?v=4"></script>
+<script src="js/profiles.js?v=5"></script>
 </body>
 </html>
