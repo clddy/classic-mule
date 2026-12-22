@@ -14,7 +14,7 @@ from common import (new_session, get, relevant, extract_deadline, priority_deadl
                     region_from, EXCLUDE, compact_title, music_only_title, body_text, valid_addr,
                     insts_from_recruit_text, tls_blocked, curl_get, extract_fields, extract_contact, strip_navi,
                     extract_email, DECLARED_TOTALS, addr_from_text, pay_from_table_ref,
-                    program_table, recruit_table_duty, music_in_bundle, extension_deadline, main_deadline_without_extension)
+                    program_table, recruit_table_duty, table_work_period, music_in_bundle, extension_deadline, main_deadline_without_extension)
 from sources import SOURCES, BOARD_STATS
 from institutions import INSTITUTIONS
 from common import item_id
@@ -431,7 +431,7 @@ def find_attachments(soup, base_url):
                     cands.append((full, el.get_text(" ", strip=True)))
     return cands[:4]
 
-EXT_VER = 134         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
+EXT_VER = 135         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
                      # v32(2026-08-02): 모집분야 구획 악기 추출(insts_from_recruit_text) + 원문 보관층
                      # 24: work.sen 등록일(게시일) 추출 추가 — date=None이던 승계분을 다시 뽑게
                      # 25: body_text 도입 — 본문을 <header>에 넣는 사이트(대전교육청)의 마감일을
@@ -748,6 +748,10 @@ def _find_duty(text):
         # (인천시향, 2026-11-11). 이 라벨은 건너뛰고 다음 라벨 종류로 넘어간다.
         # ('가 . 창의음악활동…'의 '가'는 조사가 아니라 항목 기호다 — 뒤에 마침표가 오면 둔다)
         if re.match(r"(?:를|을|는|은|이|가|에|의|와|과|로)\s(?!\s*\.)", text[m.end():m.end() + 6]):
+            continue
+        # 제출 서류 안내의 칸 이름 — '경력증명서 … 직위, 직급 및 담당업무 정확히 기재(발급확인자의 날인…)'
+        # (YES구미합창단, 2026-12-22). 값이 아니라 서류를 어떻게 쓰라는 말이다.
+        if re.match(r"\s*(?:정확히\s*|구체적으로\s*)?(?:기재|명시|작성|입력|기입)", text[m.end():m.end() + 14]):
             continue
         seg = text[m.end():m.end() + 260]
         # 라벨 바로 밑이 하위 라벨 목록인 꼴 — '1. 모집분야 ○ 모집파트 : 베이스 ○ 모집인원 : 1명
@@ -1176,6 +1180,8 @@ def _cjob_detail(text, item):
         item["deadline"] = rem
         item["deadlineFrom"] = "cjob-남은기간"
     pay = grab(r"사례비\s*:?\s*([^:]{1,24}?)\s*(?:주소|연락처|제출|사진|상세|근무|문의|매주|주일|$)")
+    # 다음 항목 머리('■ 지원 방법')까지 딸려 온다 (십자가복음교회 L4#133, 2026-12-22)
+    pay = re.sub(r"\s*[■□▣◆◇▶▷].*$", "", pay or "").strip(" -·,")
     if pay and len(pay) >= 2 and "이곳" not in pay:
         item["pay"] = pay
     # '회사명, 교회명(교단) : 인덕원꿈의교회 대한예수교장로회 (예장대신)' 처럼 교회 이름과
@@ -1958,6 +1964,11 @@ def _refill_from_raw(items, today):
             _rd = recruit_table_duty(_raw)
             if _rd:
                 it["duty"] = _rd
+        # 근무기간도 같은 자리 — 표 칸·과목 목록 뒤의 날짜 범위 (common.table_work_period, 2026-12-19)
+        if not it.get("workPeriod"):
+            _tw = table_work_period(_raw)
+            if _tw:
+                it["workPeriod"] = _tw
         if not it.get("bodyExcerpt"):
             # 보관된 본문은 공백으로 이어붙인 한 덩어리다 — 줄 단위로 고르는 요약기가
             # 쓰도록 문장 끝·구분점에서 줄을 나눠 준다.
@@ -2254,6 +2265,12 @@ def _qc_fields(items):
                     _rd = recruit_table_duty(rawstore.all_text(it.get("id")) or "")
                     if _rd:
                         it["duty"] = _rd
+                # 근무기간도 같다 — '채용기간 : 1) 수학과, 과학과, 사회: 2027.03.08~… 2) 음악: …'에서
+                # 날짜 없는 '수학과, 과학과'를 물어 지워졌으면 음악 줄 날짜를 다시 읽는다 (장대현중고, 2026-12-22)
+                if f == "workPeriod":
+                    _tw = table_work_period(rawstore.all_text(it.get("id")) or "")
+                    if _tw:
+                        it["workPeriod"] = _tw
         # '(과학,기가,미술,음악,체육,사회 각1명)' — 과목마다 N명이다. 채용 포털의 '채용인원 6명'은 여섯 과목
         # 합계라 음악 자리 인원이 아니다 (정신여중 L4#131, 2026-12-19). 제목의 '각 N명'을 따른다.
         _each = re.search(r"각\s*(\d{1,2})\s*명", it.get("title") or "")
@@ -3127,6 +3144,12 @@ def _ensure_raw_attachments(final, cap=50):
         # 못했다 — 상명대는 접수기간이 본문 이미지 안에만 있어 영영 '기한 미정'이었다 (2026-08-17).
         if it.get("source") == "hibrain.net" and not it.get("officialUrl"):
             return False
+        # 주소가 '목록 쪽#번호' 꼴이면(충남교육청 계약제 교원 'list.do?…#12632') 다시 받아도 목록 쪽이 온다.
+        # 처음 수집 때 상세로 저장한 보관본을 목록 쪽으로 덮어써 검색 상자의 '가남초등학교'를 기관으로
+        # 읽었다 (용강중, 2026-12-22). 자바스크립트로 그리는 게시판만 해시 주소를 연다.
+        from urllib.parse import urlparse as _upf
+        if _upf(_raw_url(it)).fragment and it.get("channel") not in _js_channels():
+            return False
         # '마감을 아직 모르는 공고'는 첨부가 있어도 한 번 더 들러 나머지를 받는다 —
         # 첫 파일이 응시원서 서식이면 공고문을 영영 못 연다 (통영시립소년소녀합창단, 2026-08-09).
         no_deadline = not it.get("deadline") and it.get("deadlineNote") != "상시"
@@ -3588,6 +3611,31 @@ def run(force_all=False):
         final = [i for i in final if i not in _relay]
         log(f"연계 중복 접기 {len(_relay)}건 — "
             + "; ".join(f"{i.get('source')}/{i['title'][:20]}" for i in _relay[:4]))
+    # 같은 새올 공고를 시청 일자리 게시판(www.gumi.go.kr/job/saeol/…notAncmtMgtNo=75606)과 새올 민원
+    # 게시판(eminwon.gumi.go.kr/…not_ancmt_mgt_no=75606)이 각자 내보낸다. 기관 이름이 소스마다 달라
+    # (구미시청·구미시립예술단) 기관 기준 중복 제거를 빠져나갔다 — YES구미합창단 (2026-12-22).
+    from urllib.parse import urlparse as _ups
+    def _saeol_key(u):
+        m_ = re.search(r"(?:notAncmtMgtNo|not_ancmt_mgt_no)=(\d+)", u or "")
+        if not m_:
+            return None
+        return (".".join((_ups(u).hostname or "").split(".")[-3:]), m_.group(1))
+    def _filled(it_):
+        return -sum(1 for v in it_.values() if v)
+    _by_saeol = {}
+    for i in final:
+        k = _saeol_key(i.get("url"))
+        if k:
+            _by_saeol.setdefault(k, []).append(i)
+    _sdup = []
+    for grp in _by_saeol.values():
+        if len(grp) > 1:
+            grp.sort(key=_filled)
+            _sdup.extend(grp[1:])
+    if _sdup:
+        final = [i for i in final if i not in _sdup]
+        log(f"새올 같은 공고 접기 {len(_sdup)}건 — "
+            + "; ".join(f"{i.get('source')}/{i['title'][:20]}" for i in _sdup[:4]))
     # 집계 포털이 원문 대신 기관 **첫 화면**만 준 카드 — 같은 기관 사이트에서 직접 수집한
     # 같은 제목 카드가 있으면 같은 공고다. 클린아이 '서울시예술단 일반단원 공개채용'이
     # sejongpac.or.kr/ 만 가리킨 채 마감·내용 없이 세종문화회관 카드 옆에 한 장 더 떴다

@@ -850,7 +850,9 @@ GUGAK_EXCLUDE = re.compile(
     r"|정가|시조창|사물놀이|풍물|농악|시나위|병창|고법|꽹과리|정악|산조|장구|장고"
     # '한국음악과' = 국악과. 국립전통예고 방과후 강사(한국음악과)가 걸러지지 않고 게시됐다
     # (L4#70·71, 2026-10-24). 맨 '한국음악'은 한국음악협회(서양 음악 포함) 같은 이름에 걸리므로 과(科)까지 본다.
-    r"|한국음악과|한국\s*음악\s*전공")
+    r"|한국음악과|한국\s*음악\s*전공"
+    # 시립·도립 '전통예술단'은 국악 단체다(연희·무용·민요) — 광명시립전통예술단이 실려 있었다 (2026-12-22)
+    r"|전통\s*예술단")
 
 # 포디엄 = 서양 클래식(성악·기악·지휘·작곡·이론) 전용. 실용음악(대중·재즈)·무용은 범위 밖 → 제외.
 # 단, '무용 반주자'처럼 무용을 위해 연주하는 클래식 연주자(반주·피아노)는 음악인이므로 NONMUSIC_ART(약필터)로 별도 처리.
@@ -899,12 +901,40 @@ def _drop_org_tokens(title, org=""):
     return t
 
 
+# 국악 단체·국악 전공 자리를 가리키는 말 — 이게 있으면 서양 악기가 섞여 있어도 국악 공고다
+# ('○○국악관현악단 단원(타악, 대금)', '청소년국악단', '한국음악과').
+_GUGAK_HEAD = re.compile(r"(?:국악|전통\s*음악)\s*(?:관현악|오케스트라|합주|합창|악단|단|예술단|연주단|실내악)"
+                         r"|한국음악과|한국\s*음악\s*전공|국악\s*(?:과|전공|교사|교원)|전통\s*예술단")
+# 서양 클래식 종목으로 볼 수 있는 말 — 대중음악 종목(밴드·드럼·보컬·기타)은 뺀다
+_CLASSICAL_ITEM = re.compile(
+    r"음악|합창|오케스트라|관현악|현악|관악|타악|합주|앙상블|리코더|오카리나|피아노|건반|바이올린|비올라|첼로"
+    r"|콘트라베이스|더블\s*베이스|플루트|플룻|클라리넷|오보에|바순|색소폰|트럼펫|호른|트롬본|튜바|성악|동요"
+    r"|핸드벨|톤차임|악기|윈드|오르간|하프|지휘|작곡|반주|팀파니")
+
+
+def gugak_only(title, org=""):
+    """국악 낱말이 있는 공고 가운데 국악만 다루는 공고인지.
+
+    서양 악기와 국악 종목을 함께 뽑는 학교 방과후 공고('바이올린, 타악기, …, 사물놀이')는
+    클래식 강사 자리가 들어 있으므로 살린다 (2026-12-19 사용자 결정 — 세지초·광주광천초가
+    통째로 빠졌다). 종목 나열을 낱개로 쪼개서, 국악 낱말이 없는 낱개 가운데 클래식 종목이
+    하나라도 있으면 섞인 공고다. 국악 단체·국악 전공 자리이거나 기관 이름이 국악이면 국악 공고다."""
+    if GUGAK_EXCLUDE.search(org or "") or _GUGAK_HEAD.search(title or ""):
+        return True
+    rest = _drop_org_tokens(title, org)
+    for part in _ITEM_SPLIT.split(rest):
+        if not GUGAK_EXCLUDE.search(part) and _CLASSICAL_ITEM.search(part) \
+                and not POP_EXCLUDE.search(part):
+            return False
+    return True
+
+
 def musician_relevant(title, kind, org=""):
     """음악인(연주·지휘·반주·강사)이 대상인 공고인지 — 행정직·스태프는 제외.
     기관명 속 '오케스트라/합창단'이 음악 키워드로 오인되지 않도록 기관명을 제거 후 판정.
     ※ 무용은 NONMUSIC_ART 약필터로 처리 — 순수 무용(무용수·안무가)은 빼되
       '무용단 반주자'처럼 클래식 연주 역할은 살린다(고객=클래식 음악인)."""
-    if GUGAK_EXCLUDE.search(f"{title} {org}"):
+    if GUGAK_EXCLUDE.search(f"{title} {org}") and gugak_only(title, org):
         return False
     if music_minor_in_hours(title):     # 음악이 곁다리인 다과목 교사 채용
         return False
@@ -1399,6 +1429,11 @@ def cert_required(*texts):
                 continue                  # 우대 조건 — 필요하다는 말이 아니다
             if re.search(r"예\s*시|작성\s*요령|양식", l):
                 continue                  # 공고문 작성 예시(교육청 지침 첨부) — 이 공고의 요건이 아니다
+            # 심사 배점표의 칸 — '① 강사자격(10점) … 교원 자격증 소지자 / 전공 졸업자 / 관련 자격증 소지자 10 / 해당 없음 7'.
+            # 점수를 매기는 항목이지 지원 요건이 아니다 (하귀초 L4#136, 2026-12-22)
+            if re.search(r"배\s*점|평가\s*항목|심사\s*기준|\(\s*\d{1,3}\s*점\s*\)", text[max(0, m.start() - 160):m.start()]):
+                alt_ev = alt_ev or ev
+                continue
             if _CERT_ALT.search(r) or _CERT_ALT_BEFORE.search(l):
                 alt_ev = alt_ev or ev     # 다른 길이 있다 → 자격증 없이도 지원 가능
                 continue
@@ -1429,7 +1464,7 @@ _ITEM_NONMUSIC = re.compile(
     r"|야구|골프|탁구|배드민턴|줄넘기|태권도|요가|필라테스|수영|큐브|클레이|요리|쿠킹|제빵|베이킹|바둑|체스"
     r"|보드\s*게임|마술|드론|한자|주산|서예|캘리|도예|그리기|만들기|사진|영상|생태|숲|컴퓨터|소프트웨어"
     r"|중국어|일본어|스피치|토론|창의|놀이|레고|역사|한국사|진로|발명|게임|씨름|검도|유도|주짓수|스포츠"
-    r"|피구|티볼|뉴스포츠|방송\s*반|SW|AI|기술|가정|디자인|상담|실과|조리|종이\s*접기|보건|정보|사회|도덕", re.I)
+    r"|피구|티볼|뉴스포츠|방송\s*반|SW|AI|기술|가정|디자인|상담|실과|조리|종이\s*접기|보건|정보|사회|도덕|다문화|원어민|애니메이션|웹툰|만화|발레(?!\s*반주)", re.I)
 # 종목이 아닌 괄호 내용 — 인원('각 1명씩')·학교 이름('(서울율현초)')은 말없이 둔다
 _ITEM_NOT_SUBJECT = re.compile(r"^(?:각\s*)?\d+\s*명(?:씩)?$|(?:초|중|고|학교)$")
 _ITEM_SPLIT = re.compile(r"\s*(?:[,/·、&+]|및)\s*")
@@ -1440,7 +1475,7 @@ def _item_kind(item):
     it = re.sub(r"\s*(?:\d+\s*(?:명|시간|개\s*반|반|강좌|팀))+\s*$|\s*등$", "", item).strip()
     if not it or _ITEM_NOT_SUBJECT.search(it):
         return "keep"
-    if _ITEM_DROP_FORCE.search(it):
+    if _ITEM_DROP_FORCE.search(it) or GUGAK_EXCLUDE.search(it):   # 국악 종목은 제목에서 뺀다(풍류 몫)
         return "drop"
     if _ITEM_MUSIC.search(it) and not _ITEM_AMBIG.fullmatch(it):
         return "music"
@@ -1455,7 +1490,16 @@ def music_items_title(title, report=None):
     """괄호 안 종목 나열에서 비음악 종목을 뺀다. 음악 종목이 하나도 안 남으면 원본 그대로.
 
     report 에 list 를 넘기면 지우지 않고 남긴 애매·미지 종목을 담아 준다."""
-    if not title or not _PAREN_GROUP.search(title):
+    if not title:
+        return title
+    # 괄호 없이 밑줄 뒤에 종목을 늘어놓은 제목('…채용 공고_국악, 피아노듀오, 중창, 애니메이션' — 부산예중,
+    # 2026-12-22)은 그 꼬리를 괄호로 묶어 같은 규칙으로 정리한다. 바뀐 게 없으면 원래 제목 그대로.
+    _us = re.search(r"\s*_\s*([^_()（）\[\]]{2,90}[,·/][^_()（）\[\]]{1,90})$", title)
+    if _us:
+        wrapped = f"{title[:_us.start()]} ({_us.group(1).strip()})"
+        out = music_items_title(wrapped, report)
+        return out if out != wrapped else title
+    if not _PAREN_GROUP.search(title):
         return title
     kinds, groups = [], []
     for m in _PAREN_GROUP.finditer(title):
@@ -2361,6 +2405,10 @@ def parse_meta_table(text):
     # 전북처럼 '학교/기관'이 앞에 나오는 페이지에서 창이 엉뚱한 데서 시작해, 기관이
     # 교육청 이름으로 뭉치고 주소·연락처를 통째로 잃는다 (2026-09-08 A/B에서 발각).
     i = t.find("기관명")
+    # 목록 쪽 검색 상자('기관명 선택안함 가남초등학교 가람유치원 …')는 표가 아니다 — 첫 선택지를
+    # 기관으로 읽어 [용강중] 공고가 가남초로 바뀌었다 (충남교육청 계약제 교원, 2026-12-22)
+    while i >= 0 and re.match(r"기관명\s*(?:선택\s*안\s*함|전체|선택)", t[i:i + 14]):
+        i = t.find("기관명", i + 3)
     if i < 0:
         m_alt = re.search(r"학교\s*\(\s*기관\s*\)\s*명|학교\s*/\s*기관", t)
         if not m_alt:
@@ -2557,12 +2605,56 @@ def recruit_table_duty(text):
         for k, w in enumerate(toks):
             nx = toks[k + 1] if k + 1 < len(toks) else ""
             pv = toks[k - 1] if k else ""
+            # 뒤 칸이 요일('클라리넷 수 10:00~')이어도 칸 하나다 (구리시청소년문화의집, 2026-12-19)
             if (re.match(r"\d|[A-Z]반|[0-9○]+명", nx) or _RT_MUSIC.search(nx)
+                    or re.fullmatch(r"[월화수목금토일](?:요일)?(?:[,·/][월화수목금토일])*", nx)
                     or w.endswith(",") or pv.endswith(",")):
                 keep.append(w)
         out = _rt_pick(keep)
         if out:
             return ", ".join(out[:8])
+    return None
+
+
+# 근무기간이 '라벨: 값' 꼴이 아니라 표 칸·과목 목록 뒤에 있는 공고 (2026-12-19 [미추출 근무기간]):
+#   '채용 과목 및 기간 순 채용 분야 교과 채용 인원 근무 기간 비고 1 시간강사 영어 2 2027.3.2.~2027.7.16.'(인천뷰티예고)
+#   '채용 기간 가. 영어, 국어, 수학, 음악, …: 2027. 3. 1.~2028. 2. 29.(1년)'(대동중)
+# 라벨 뒤 90자 안의 첫 날짜 범위를 받되, 사이에 접수·면접 같은 다른 일정 낱말이 끼면 그 날짜가 아니다.
+_TWP_HEAD = re.compile(r"(?:근무|채용|계약|임용|위촉)\s*기간")
+_TWP_RANGE = re.compile(
+    r"20\d{2}\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2}\s*\.?\s*(?:\([월화수목금토일]\))?\s*[~∼～\-–]\s*"
+    r"(?:20\d{2}\s*[.\-/]\s*)?\d{1,2}\s*[.\-/]\s*\d{1,2}\s*\.?(?:\s*\([월화수목금토일]\))?")
+
+
+def table_work_period(text):
+    t = re.sub(r"\s+", " ", text or "")
+    for m in _TWP_HEAD.finditer(t):
+        win = t[m.end():m.end() + 90]
+        r = _TWP_RANGE.search(win)
+        if not r:
+            continue
+        gap, val = win[:r.start()], r.group(0).strip()
+        if re.search(r"접수|서류|면접|발표|공고|제출|전형|마감|시험|모집|신청|기간", gap):
+            continue
+        # 응시원서 경력 칸의 견본('ㅇㅇ합창단 2000.00.00.')·빈칸 — 날짜가 아니다
+        if re.search(r"(?:^|\D)0{1,2}\s*[.\-/]\s*0{1,2}(?:\D|$)|ㅇㅇ|○○", f"{gap} {val}"):
+            continue
+        # 목록 쪽에 딸린 다른 공고의 줄('채용기간 2026/09/01 ~ 2027/02/28 직무분야 중국어 상세보기')
+        if re.search(r"상세\s*보기|등록일", win[r.end():r.end() + 40]):
+            continue
+        # 표 첫 줄이 다른 과목이면('… 근무 기간 비고 1 시간강사 영어 2 2027.3.2.~') 음악 줄을 찾아 그 줄 날짜를 쓴다.
+        # 음악 줄에 날짜가 없으면 병합된 칸이라 첫 줄 날짜가 음악 줄 것이기도 하다(인천뷰티예고).
+        if _ITEM_NONMUSIC.search(gap) and not _RT_MUSIC.search(gap):
+            tail = t[m.end() + r.end():m.end() + r.end() + 200]
+            mm = _RT_MUSIC.search(tail)
+            if not mm:
+                continue
+            r2 = _TWP_RANGE.search(tail[mm.end():mm.end() + 90])   # 음악 줄의 시수 괄호 뒤까지 본다(부평동초)
+            if r2:
+                return r2.group(0).strip()
+            if _TWP_RANGE.search(tail[:mm.start()]):    # 음악 줄 앞에 다른 줄의 날짜가 또 있으면 병합 칸이 아니다
+                continue
+        return val
     return None
 
 
@@ -3021,6 +3113,12 @@ def _clean_field(key, raw):
     # 폭 없는 공백과 그 뒤의 한글 자모 글머리('ㅇ 근로시간')는 다음 항목 표시다 (에피파니모먼츠, 2026-12-19)
     val = re.sub(r"[\u200b-\u200d\u2060\ufeff]", "", val)
     val = re.sub(r"\s+[ㅇㅁ]\s*$", "", val)
+    # 네모·세모 글머리 뒤 짧은 낱말은 다음 항목 머리다 — '월 60만 원 (고정) ■ 지원 방법' (십자가복음교회 L4#133, 2026-12-22)
+    val = re.sub(r"\s*[■□▣◆◇▶▷]\s*[가-힣 ]{1,12}$", "", val)
+    # 담당업무 값 뒤에 바로 세부 표가 이어진다 — '… 음악제 참가 등 업무구분 담당 업무 정기연습 주 1회, …'
+    # (영도구 청소년오케스트라, 2026-12-22). 표 머리에서 끊는다.
+    if key == "duty":
+        val = re.split(r"\s+업무\s*구분\s+(?:담당\s*)?(?:업무|내용)", val)[0]
     if "[" not in val:
         val = val.replace("]", " ")      # 여는 짝을 위에서 뗐으니 닫는 짝만 남으면 지운다
     # hwp·OCR 추출이 숫자와 단위를 벌려 놓는다 — '2,299,000 원', '만 34 세', '4 대보험'

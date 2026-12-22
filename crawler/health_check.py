@@ -767,6 +767,14 @@ def _really_missing(t, pat, field):
         if field == "workPeriod" and (re.match(r"(?:을|를|이|은|는|과|의)\s", t[m.end():m.end() + 3])
                                       or re.match(r"\s*[:：]?\s*(?:첨부\s*)?(?:파일|붙임|공고문)\s*참[조고]", t[m.end():m.end() + 16])):
             continue
+        # 문장 속 낱말 세 꼴 (2026-12-19): 퇴직금 조건 '계약기간 1년 미 충족자'(경기대), 서약서 '계약기간중은 물론'(연송초),
+        # 개인정보 동의서 '인사담당 업무관계자에게 제공'(조원초) — 뽑을 값 자리가 아니다
+        _after = t[m.end():m.end() + 16]
+        if field == "workPeriod" and (re.match(r"\s*\d+\s*(?:년|개월)\s*(?:미\s*충족|미만|이상|초과|이내)", _after)
+                                      or re.match(r"중(?:은|에|이|\s)", _after)):
+            continue
+        if field == "duty" and re.match(r"\s*(?:관계자|담당자|처리자)", _after):
+            continue
         val = _value_after(t, m.end())
         if len(val) < 2 or _PLACEHOLDER_VAL.match(val) or _FORM_BLANK.match(val):
             continue                      # 라벨만 있거나 칸 이름·서식 빈칸뿐인 자리

@@ -122,5 +122,27 @@
   "officialUrl": "http://www.artsuwon.or.kr/?p=49&viewMode=view&reqIdx=202612171059234136",
   "verifiedAt": "2026-12-19",
   "internalNote": "아트모아 경유 공고의 원문(수원시립예술단 공지사항 '수원시립합창단 연주단원 채용공고', 2026-12-17). 원문 추적은 도메인 짐작이라 EXT_VER 를 올릴 때마다 지워지고 앵커 패스로는 다시 못 찾는다(12-19 EXT_VER 134에서 빠짐) — 손으로 고정."
+ },
+ "https://www.timf.org/kr/sub/timf/notice.asp?mode=view&bid=1&s_type=&s_keyword=&s_cate=&idx=3881&page=1": {
+  "deadline": "2027-01-14",
+  "verifiedAt": "2026-12-22",
+  "internalNote": "공고 그림 두 장 중 '항목 이름 줄 → 값 줄' 꼴로 읽히는 쪽을 먼저 OCR 하면 오디션일(1.15)을 마감으로 집는다. 그림 원문: 접수기간 2027년 1월 14일(목) 오후 5시까지, 오디션 1월 15일(금) (2026-12-22)"
+ },
+ "https://www.cne.go.kr/apply/list.do?s=cne&m=032101#12632": {
+  "title": "[용강중] 음악, 진로와 직업 채용",
+  "org": "용강중학교",
+  "deadline": "2026-12-18",
+  "verifiedAt": "2026-12-22",
+  "internalNote": "원문 보관본(12-15 상세): 지원서 접수기간 2026-12-15 08:39 ~ 2026-12-18 16:30. 12-28은 임용 대상자 결정 통지일이었다. 12-22 크롤이 '#12632' 주소를 다시 받아 목록 쪽으로 보관본을 덮어써 검색 상자의 '가남초등학교'를 기관으로 읽었다 (2026-12-22)"
+ },
+ "https://www.gumi.go.kr/job/saeol/gosi/view.do?notAncmtMgtNo=75606&mid=0101010000": {
+  "org": "구미정신건강복지센터",
+  "verifiedAt": "2026-12-22",
+  "internalNote": "구미시 새올 공고 75606 — 시청 일자리 게시판은 '구미시립예술단(구미시)', 새올 민원은 '구미시청'으로 기관을 달았다. 공고 주체는 제목대로 구미정신건강복지센터(YES구미합창단) (2026-12-22)"
+ },
+ "https://eminwon.gumi.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=75606&homepage_pbs_yn=Y&subCheck=N": {
+  "org": "구미정신건강복지센터",
+  "verifiedAt": "2026-12-22",
+  "internalNote": "구미시 새올 공고 75606 — 시청 일자리 게시판은 '구미시립예술단(구미시)', 새올 민원은 '구미시청'으로 기관을 달았다. 공고 주체는 제목대로 구미정신건강복지센터(YES구미합창단) (2026-12-22)"
  }
 }

@@ -442,8 +442,13 @@ def parse_artinfo(s):
         if len(full) < 10:
             continue
         # 카드 앵커가 제목+지역+악기+기관명을 통째로 담고 있어 첫 텍스트 노드만 제목으로
-        first = next((t.strip() for t in a.stripped_strings), "")
-        title = _artinfo_clean(first if len(first) >= 10 else full[:90])
+        _strs = [t.strip() for t in a.stripped_strings if t.strip()]
+        first = _strs[0] if _strs else ""
+        # 첫 글자가 기관 이름뿐인 카드('분당구여성합창단')는 둘째 줄이 제목이다. 카드 전체를 쓰면
+        # '… 분당구여성합창단 · 경기 · 3시간 전 베이스 · 바리톤 …' 꼬리가 제목에 붙었다 (2026-12-22)
+        if len(first) < 10 and len(_strs) > 1 and len(_strs[1]) >= 6:
+            first = _strs[1]
+        title = _artinfo_clean(first if len(first) >= 6 else full[:90])
         it = make_item(org_from_title(title, "직접 게시"), region_from(full), "artinfokorea.com",
                        title[:90], urljoin("https://www.artinfokorea.com", href),
                        date=_row_date(a))
