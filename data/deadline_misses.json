@@ -1,17 +1,17 @@
 {
  "http://www.klid.or.kr": {
   "firstSeen": "2026-12-21",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
-  "lastTry": "2026-12-21",
+  "lastTry": "2026-12-22",
   "title": "제주의료원 제20차 직원(장애인 연주단원) 채용 계획",
   "org": "제주의료원"
  },
  "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205080&mi=2102&bbsId=1103": {
   "firstSeen": "2026-12-21",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
-  "lastTry": "2026-12-21",
+  "lastTry": "2026-12-22",
   "title": "[순천효산고] 기간제교원 채용 사전 공고 (음악, 정컴, 연극영화)",
   "org": "순천효산고등학교",
   "hint": [
@@ -20,9 +20,9 @@
  },
  "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5204916&mi=2102&bbsId=1103": {
   "firstSeen": "2026-12-21",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
-  "lastTry": "2026-12-21",
+  "lastTry": "2026-12-22",
   "title": "[문태중] 기간제교원 채용 공고 (음악)",
   "org": "문태중학교",
   "hint": [
@@ -31,18 +31,18 @@
  },
  "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5204879&mi=2102&bbsId=1103": {
   "firstSeen": "2026-12-19",
-  "tries": 3,
+  "tries": 4,
   "reported": true,
-  "lastTry": "2026-12-21",
+  "lastTry": "2026-12-22",
   "title": "목포부설오케스트라 강사 채용",
   "org": "광주교육대학교",
   "lastReported": "2026-12-21"
  },
  "https://premiermusic.kr/home/partner_recruit.php": {
   "firstSeen": "2026-12-09",
-  "tries": 13,
+  "tries": 14,
   "reported": true,
-  "lastTry": "2026-12-21",
+  "lastTry": "2026-12-22",
   "title": "프리미어뮤직 방문레슨 전문교사 모집 (피아노·현악기·관악기·성악)",
   "org": "프리미어뮤직",
   "lastReported": "2026-12-18",
