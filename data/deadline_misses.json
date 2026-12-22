@@ -1,12 +1,4 @@
 {
- "http://www.klid.or.kr": {
-  "firstSeen": "2026-12-21",
-  "tries": 2,
-  "reported": false,
-  "lastTry": "2026-12-22",
-  "title": "제주의료원 제20차 직원(장애인 연주단원) 채용 계획",
-  "org": "제주의료원"
- },
  "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205080&mi=2102&bbsId=1103": {
   "firstSeen": "2026-12-21",
   "tries": 2,
