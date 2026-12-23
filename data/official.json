@@ -1,8 +1,8 @@
 {
- "collectedAt": "2026-12-22 18:25",
+ "collectedAt": "2026-12-23 18:26",
  "heldNoOrigin": 3,
  "sourceCount": 282,
- "okCount": 280,
+ "okCount": 281,
  "instTotal": 75,
  "sources": [
   {
@@ -54,13 +54,13 @@
    "layer": "A",
    "poll": "daily",
    "ok": true,
-   "raw": 28,
-   "kept": 0,
+   "raw": 27,
+   "kept": 1,
    "drop": {
     "무관": 4,
     "만료": 5,
-    "오래됨": 14,
-    "비음악": 5
+    "오래됨": 13,
+    "비음악": 4
    }
   },
   {
@@ -112,10 +112,10 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 14,
+   "raw": 15,
    "kept": 2,
    "drop": {
-    "무관": 8,
+    "무관": 9,
     "비음악": 2,
     "만료": 2,
     "오래됨": 0
@@ -384,10 +384,11 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 12,
-   "kept": 14,
-   "carried": 3,
+   "raw": 13,
+   "kept": 15,
+   "carried": 4,
    "drop": {
+    "무관": 1,
     "비음악": 1,
     "만료": 0,
     "오래됨": 0
@@ -399,11 +400,11 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 30,
-   "kept": 25,
-   "carried": 3,
+   "raw": 32,
+   "kept": 27,
+   "carried": 4,
    "drop": {
-    "무관": 6,
+    "무관": 7,
     "비음악": 2,
     "만료": 0,
     "오래됨": 0
@@ -464,7 +465,7 @@
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -476,15 +477,15 @@
    "raw": 10,
    "kept": 0,
    "drop": {
-    "비음악": 3,
     "무관": 7,
+    "비음악": 3,
     "만료": 0,
     "오래됨": 0
    },
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-11-16"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -625,17 +626,18 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 8,
-   "kept": 11,
-   "carried": 3,
+   "raw": 12,
+   "kept": 15,
+   "carried": 4,
    "drop": {
+    "무관": 1,
     "만료": 0,
     "오래됨": 0
    },
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -644,19 +646,19 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 13,
-   "kept": 20,
-   "carried": 9,
+   "raw": 19,
+   "kept": 23,
+   "carried": 8,
    "drop": {
+    "무관": 3,
     "비음악": 1,
-    "무관": 1,
     "만료": 0,
     "오래됨": 0
    },
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -692,7 +694,7 @@
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -710,7 +712,7 @@
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -719,9 +721,9 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 5,
-   "kept": 8,
-   "carried": 4,
+   "raw": 9,
+   "kept": 11,
+   "carried": 3,
    "drop": {
     "무관": 1,
     "만료": 0,
@@ -730,7 +732,7 @@
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -748,7 +750,7 @@
    "board": {
     "links": 11,
     "posts": 11,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -766,7 +768,7 @@
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -829,16 +831,17 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 0,
+   "raw": 1,
    "kept": 0,
    "drop": {
+    "무관": 1,
     "만료": 0,
     "오래됨": 0
    },
    "board": {
-    "links": 33,
-    "posts": 19,
-    "newest": "2026-12-19"
+    "links": 34,
+    "posts": 20,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -964,7 +967,7 @@
    },
    "board": {
     "links": 18,
-    "posts": 4,
+    "posts": 3,
     "newest": "2026-12-22"
    }
   },
@@ -974,18 +977,18 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 13,
+   "raw": 15,
    "kept": 3,
    "drop": {
+    "무관": 8,
     "비음악": 1,
-    "무관": 5,
-    "만료": 4,
+    "만료": 3,
     "오래됨": 0
    },
    "board": {
     "links": 28,
-    "posts": 13,
-    "newest": "2026-12-21"
+    "posts": 15,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1032,17 +1035,17 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 1,
-   "kept": 1,
+   "raw": 2,
+   "kept": 2,
    "carried": 1,
    "drop": {
     "만료": 1,
     "오래됨": 0
    },
    "board": {
-    "links": 33,
-    "posts": 3,
-    "newest": "2026-12-22"
+    "links": 34,
+    "posts": 4,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1090,16 +1093,16 @@
    "poll": "daily",
    "ok": true,
    "raw": 8,
-   "kept": 3,
+   "kept": 0,
    "drop": {
     "무관": 3,
-    "만료": 2,
+    "만료": 5,
     "오래됨": 0
    },
    "board": {
     "links": 73,
-    "posts": 39,
-    "newest": "2026-12-22"
+    "posts": 38,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1134,9 +1137,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 286,
+    "links": 301,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1300,7 +1303,7 @@
    "board": {
     "links": 46,
     "posts": 11,
-    "newest": "2026-12-21"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1353,9 +1356,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 284,
-    "posts": 15,
-    "newest": "2026-12-22"
+    "links": 282,
+    "posts": 14,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1372,8 +1375,8 @@
    },
    "board": {
     "links": 241,
-    "posts": 14,
-    "newest": "2026-12-22"
+    "posts": 15,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1437,8 +1440,8 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 3,
-   "kept": 10,
+   "raw": 7,
+   "kept": 14,
    "carried": 7,
    "drop": {
     "만료": 0,
@@ -1446,8 +1449,8 @@
    },
    "board": {
     "links": 101,
-    "posts": 20,
-    "newest": "2026-12-22"
+    "posts": 21,
+    "newest": null
    }
   },
   {
@@ -1481,7 +1484,7 @@
     "오래됨": 0
    },
    "board": {
-    "links": 76,
+    "links": 77,
     "posts": 14,
     "newest": "2026-11-14"
    }
@@ -1540,7 +1543,7 @@
    "board": {
     "links": 11,
     "posts": 7,
-    "newest": "2026-12-15"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1557,8 +1560,8 @@
    },
    "board": {
     "links": 28,
-    "posts": 13,
-    "newest": "2026-12-21"
+    "posts": 15,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1574,9 +1577,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 286,
+    "links": 301,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1592,8 +1595,8 @@
     "오래됨": 0
    },
    "board": {
-    "links": 29,
-    "posts": 3,
+    "links": 26,
+    "posts": 2,
     "newest": "2026-12-22"
    }
   },
@@ -1630,9 +1633,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 31,
-    "posts": 14,
-    "newest": "2026-12-21"
+    "links": 32,
+    "posts": 15,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1677,7 +1680,7 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 1,
+   "raw": 0,
    "kept": 1,
    "drop": {
     "만료": 0,
@@ -1686,7 +1689,7 @@
    "board": {
     "links": 82,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1703,8 +1706,8 @@
    },
    "board": {
     "links": 120,
-    "posts": 7,
-    "newest": "2026-12-22"
+    "posts": 9,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1723,7 +1726,7 @@
    "board": {
     "links": 31,
     "posts": 6,
-    "newest": "2026-12-08"
+    "newest": "2026-12-22"
    }
   },
   {
@@ -1813,7 +1816,7 @@
    "board": {
     "links": 27,
     "posts": 2,
-    "newest": "2026-12-19"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1868,7 +1871,7 @@
    "board": {
     "links": 24,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1903,9 +1906,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 56,
-    "posts": 17,
-    "newest": "2026-12-18"
+    "links": 58,
+    "posts": 16,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -1959,7 +1962,7 @@
    "board": {
     "links": 46,
     "posts": 23,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -2067,8 +2070,8 @@
    },
    "board": {
     "links": 27,
-    "posts": 14,
-    "newest": "2026-12-14"
+    "posts": 13,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -2193,9 +2196,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 40,
+    "links": 31,
     "posts": 1,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -2293,9 +2296,18 @@
    "name": "금정문화재단",
    "layer": "B",
    "poll": "daily",
-   "ok": false,
+   "ok": true,
+   "raw": 0,
    "kept": 0,
-   "error": "ReadTimeout: HTTPSConnectionPool(host='www.gjfac.org', port=443): Read timed out. (read timeout=20)"
+   "drop": {
+    "만료": 0,
+    "오래됨": 0
+   },
+   "board": {
+    "links": 15,
+    "posts": 10,
+    "newest": "2026-12-18"
+   }
   },
   {
    "id": "g_i_gcforkr",
@@ -2310,9 +2322,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 29,
-    "posts": 12,
-    "newest": "2026-12-16"
+    "links": 30,
+    "posts": 13,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -2328,9 +2340,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 43,
-    "posts": 21,
-    "newest": "2026-12-11"
+    "links": 44,
+    "posts": 22,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -2420,7 +2432,7 @@
    "board": {
     "links": 18,
     "posts": 15,
-    "newest": "2026-12-18"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -2544,9 +2556,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 9,
-    "posts": 0,
-    "newest": null
+    "links": 19,
+    "posts": 10,
+    "newest": "2026-12-18"
    }
   },
   {
@@ -2580,9 +2592,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 63,
-    "posts": 12,
-    "newest": "2026-12-22"
+    "links": 64,
+    "posts": 13,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -2798,7 +2810,7 @@
    "board": {
     "links": 22,
     "posts": 7,
-    "newest": "2026-12-11"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -2851,9 +2863,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 30,
+    "links": 29,
     "posts": 5,
-    "newest": "2026-12-22"
+    "newest": "2026-12-01"
    }
   },
   {
@@ -2869,9 +2881,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 16,
-    "posts": 13,
-    "newest": "2026-12-22"
+    "links": 17,
+    "posts": 14,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -2960,8 +2972,8 @@
    },
    "board": {
     "links": 118,
-    "posts": 18,
-    "newest": "2026-12-22"
+    "posts": 19,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -2970,10 +2982,9 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 1,
+   "raw": 0,
    "kept": 0,
    "drop": {
-    "무관": 1,
     "만료": 0,
     "오래됨": 0
    },
@@ -3032,9 +3043,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 17,
+    "links": 18,
     "posts": 4,
-    "newest": "2026-11-09"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -3196,9 +3207,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 0,
-    "posts": 0,
-    "newest": null
+    "links": 41,
+    "posts": 28,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -3232,8 +3243,8 @@
     "오래됨": 0
    },
    "board": {
-    "links": 45,
-    "posts": 24,
+    "links": 43,
+    "posts": 22,
     "newest": "2026-12-21"
    }
   },
@@ -3243,17 +3254,17 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 1,
+   "raw": 2,
    "kept": 0,
    "drop": {
-    "무관": 1,
+    "무관": 2,
     "만료": 0,
     "오래됨": 0
    },
    "board": {
-    "links": 40,
-    "posts": 17,
-    "newest": "2026-12-18"
+    "links": 39,
+    "posts": 18,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -3271,7 +3282,7 @@
    "board": {
     "links": 11,
     "posts": 9,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -3288,8 +3299,8 @@
     "오래됨": 0
    },
    "board": {
-    "links": 24,
-    "posts": 9,
+    "links": 22,
+    "posts": 8,
     "newest": null
    }
   },
@@ -3398,7 +3409,7 @@
    "board": {
     "links": 23,
     "posts": 10,
-    "newest": "2026-12-03"
+    "newest": "2026-12-22"
    }
   },
   {
@@ -3434,7 +3445,7 @@
    "board": {
     "links": 67,
     "posts": 21,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -3533,7 +3544,7 @@
    "board": {
     "links": 72,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -3587,7 +3598,7 @@
    "board": {
     "links": 69,
     "posts": 13,
-    "newest": "2026-12-17"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -3641,7 +3652,7 @@
    "board": {
     "links": 47,
     "posts": 11,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -3716,7 +3727,7 @@
    "board": {
     "links": 15,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -3753,7 +3764,7 @@
    "board": {
     "links": 48,
     "posts": 10,
-    "newest": "2026-12-08"
+    "newest": "2026-12-22"
    }
   },
   {
@@ -3805,9 +3816,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 25,
-    "posts": 11,
-    "newest": "2026-11-18"
+    "links": 26,
+    "posts": 12,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -3860,9 +3871,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 34,
-    "posts": 7,
-    "newest": "2026-12-17"
+    "links": 35,
+    "posts": 8,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -3879,8 +3890,8 @@
    },
    "board": {
     "links": 38,
-    "posts": 12,
-    "newest": "2026-12-14"
+    "posts": 11,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4024,7 +4035,7 @@
    "board": {
     "links": 145,
     "posts": 10,
-    "newest": "2026-12-21"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4060,7 +4071,7 @@
    "board": {
     "links": 73,
     "posts": 20,
-    "newest": "2026-12-10"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4221,9 +4232,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 41,
-    "posts": 8,
-    "newest": "2026-12-22"
+    "links": 38,
+    "posts": 6,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4313,7 +4324,7 @@
    "board": {
     "links": 34,
     "posts": 10,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4394,8 +4405,8 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 1,
-   "kept": 1,
+   "raw": 2,
+   "kept": 2,
    "drop": {
     "만료": 0,
     "오래됨": 0
@@ -4403,7 +4414,7 @@
    "board": {
     "links": 47,
     "posts": 17,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4457,7 +4468,7 @@
    "board": {
     "links": 56,
     "posts": 14,
-    "newest": "2026-12-21"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4511,7 +4522,7 @@
    "board": {
     "links": 10,
     "posts": 8,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4564,9 +4575,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 24,
+    "links": 23,
     "posts": 5,
-    "newest": "2026-12-15"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4620,7 +4631,7 @@
    "board": {
     "links": 34,
     "posts": 4,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4657,8 +4668,8 @@
    },
    "board": {
     "links": 206,
-    "posts": 34,
-    "newest": "2026-12-22"
+    "posts": 44,
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4692,9 +4703,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 14,
-    "posts": 10,
-    "newest": "2026-12-08"
+    "links": 4,
+    "posts": 0,
+    "newest": null
    }
   },
   {
@@ -4712,7 +4723,7 @@
    "board": {
     "links": 106,
     "posts": 20,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4784,7 +4795,7 @@
    "board": {
     "links": 40,
     "posts": 22,
-    "newest": "2026-12-21"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4802,7 +4813,7 @@
    "board": {
     "links": 43,
     "posts": 20,
-    "newest": "2026-12-17"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4874,7 +4885,7 @@
    "board": {
     "links": 52,
     "posts": 20,
-    "newest": "2026-12-18"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4892,7 +4903,7 @@
    "board": {
     "links": 32,
     "posts": 15,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4910,7 +4921,7 @@
    "board": {
     "links": 26,
     "posts": 20,
-    "newest": "2026-12-22"
+    "newest": "2026-12-23"
    }
   },
   {
@@ -4973,12 +4984,13 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 29,
-   "kept": 31,
-   "carried": 2,
-   "declared": 29,
+   "raw": 35,
+   "kept": 37,
+   "carried": 4,
+   "declared": 35,
    "drop": {
-    "만료": 0,
+    "비음악": 1,
+    "만료": 1,
     "오래됨": 0
    }
   },
@@ -4988,18 +5000,1329 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 24,
-   "kept": 17,
-   "carried": 4,
+   "raw": 30,
+   "kept": 18,
+   "carried": 3,
    "drop": {
-    "무관": 8,
-    "비음악": 2,
+    "무관": 11,
+    "비음악": 3,
     "만료": 1,
     "오래됨": 0
    }
   }
  ],
  "items": [
+  {
+   "id": "33f6245aee9e838e",
+   "org": "예천문화관광재단",
+   "region": "기타",
+   "source": "job.cleaneye.go.kr",
+   "title": "꿈의 예술단 운영진 채용",
+   "nonMusic": null,
+   "url": "http://www.klid.or.kr",
+   "date": "2026-12-23",
+   "kind": "기타",
+   "tier": "미분류",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "personnel": null,
+   "subject": null,
+   "officialUrl": "http://www.klid.or.kr",
+   "channel": "cleaneye",
+   "layer": "A",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "380eb8ad18828cec",
+   "org": "재단법인예천문화관광재단(나라일터)",
+   "region": "경북",
+   "source": "gojobs.go.kr",
+   "title": "꿈의 예술단 운영진 채용공고(꿈의 오케스트라)",
+   "nonMusic": null,
+   "url": "https://www.gojobs.go.kr/apmView.do?empmnsn=402858&empmnsecode=020&menuNo=401",
+   "date": "2026-12-23",
+   "kind": "기타",
+   "tier": "교육 — 교외",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "지휘",
+   "instDetails": [
+    "지휘"
+   ],
+   "channel": "gojobs",
+   "layer": "A",
+   "officialUrl": "http://www.yctf.kr/recruit/01a2a127-3ce6-725b-a213-01281cb28f8b",
+   "originTraced": true,
+   "originTraceVer": 135,
+   "applyEmail": "admin@yctf.kr",
+   "contact": "054-650-6031",
+   "duty": "꿈의 오케스트라 음악감독(1명) 꿈의 오케스트라 주강사(10명) 꿈의 오케스트라 코디네이터(1명) · 꿈의 오케스트라 음악감독",
+   "deadline": "2027-01-06",
+   "deadlineFrom": "meta",
+   "addr": "경북 예천군 예천읍 충효로 209-15",
+   "regionBoard": "기타",
+   "bodyExcerpt": "모집분야 : 꿈의 오케스트라 음악감독(1명)· 꿈의 오케스트라 주강사(10명)· 꿈의 오케스트라 코디네이터(1명)· 문화예술교육사 자격증 소지 대상자 가산점 부여",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "f8512e284cf1c99c",
+   "org": "서울홍제초등학교",
+   "region": "서울",
+   "source": "work.sen.go.kr",
+   "title": "[서울홍제초] 특수학급 방과후교실(음악활동부) 강사 채용",
+   "nonMusic": null,
+   "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116967",
+   "date": "2026-12-23",
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "목관",
+   "instDetails": [
+    "관악"
+   ],
+   "channel": "edu_seoul",
+   "layer": "C",
+   "contact": "02-396-7235",
+   "email": "bonaroma@sen.go.kr",
+   "pay": "시급 40,000원",
+   "workPeriod": "2027.03.08 ~ 2027.12.31",
+   "workHours": "매주 월요일 12:50~15:10(3시간)",
+   "personnel": "1명",
+   "addr": "서울특별시 서대문구 홍은중앙로 13(홍은동)",
+   "duty": "음악활동부(특수음악)",
+   "deadline": "2026-12-30",
+   "deadlineFrom": "raw",
+   "orgAffil": "서울시교육청",
+   "qualification": "해당 분야의 대학(원) 졸업(예정) 자 · 해당 분야에 전문적인 능력을 갖춘 자 또는 자격증 소지자",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "1e12ac40b1be68e9",
+   "org": "창현고등학교",
+   "region": "경기",
+   "source": "goe.go.kr",
+   "title": "[창현고] 기간제교원(물리학, 음악) 채용",
+   "nonMusic": null,
+   "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=69837",
+   "date": "2026-12-23",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_goe",
+   "layer": "C",
+   "contact": "070-4021-7078",
+   "email": "ymgong@korea.kr",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "personnel": "22명",
+   "addr": "경기 수원시 팔달구 월드컵로 216-1(우만동)",
+   "bodyExcerpt": "응시자격 · 모집 분야별 응시 자격 모집 분야 응 시 자 격 비고 과목별 1) 해당 교과 중등 교원자격증 소지자 · 응시자격제한 : 다음 각호에 해당하는 자는 응시할 수 없음 . · 교원 자격취득 예정 증 명서를 제출하였으나 임용예정일 전일 까지 해당 교원자격증을 취득하지 못한 자",
+   "deadline": "2026-12-31",
+   "deadlineFrom": "raw",
+   "orgAffil": "경기교육청",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "해당 교과 중등 교원자격증 소지자"
+  },
+  {
+   "id": "236befbacf830bb7",
+   "org": "동성중학교",
+   "region": "경기",
+   "source": "goe.go.kr",
+   "title": "[동성중] 기간제교원(음악) 채용",
+   "nonMusic": null,
+   "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=69824",
+   "date": "2026-12-23",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "목관",
+   "instDetails": [
+    "관악"
+   ],
+   "channel": "edu_goe",
+   "layer": "C",
+   "contact": "070-4021-7078",
+   "email": "limy113@korea.kr",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "personnel": "1명",
+   "addr": "경기 수원시 팔달구 월드컵로 293(우만동)",
+   "duty": "음악",
+   "bodyExcerpt": "메일 제목은 반드시 “(과목명) 기간제교원(홍길동)” 으로 기재 함",
+   "deadline": "2026-12-29",
+   "deadlineFrom": "raw",
+   "orgAffil": "경기교육청",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "내국인으로서 채용 분야 교원 자격증 소지자"
+  },
+  {
+   "id": "2ee62173cbcc095c",
+   "org": "안양부흥중학교",
+   "region": "경기",
+   "source": "goe.go.kr",
+   "title": "[안양부흥중] 기간제교원(음악) 채용",
+   "nonMusic": null,
+   "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=69778",
+   "date": "2026-12-23",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "목관",
+   "instDetails": [
+    "관악"
+   ],
+   "channel": "edu_goe",
+   "layer": "C",
+   "contact": "070-4021-7078",
+   "email": "aybh@korea.kr",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "personnel": "음악 1명",
+   "duty": "음악",
+   "bodyExcerpt": "채용 응시 자격 : 내국인으로서 채용 분야 교원자격증 소지자 2. · 대리 접수인 준비물 : 지원자 인장, 대리인 신분증, 위임증",
+   "deadline": "2026-12-28",
+   "deadlineFrom": "raw",
+   "orgAffil": "경기교육청",
+   "workHours": "전일제 근무",
+   "ageLimit": "임용 상한 연령(교육공무원의 정년 만 62세와 동일) 미 해당자",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "채용 응시 자격 : 내국인으로서 채용 분야 교원자격증 소지자 2."
+  },
+  {
+   "id": "93af94de20eff17e",
+   "org": "김포외국어고등학교",
+   "region": "경기",
+   "source": "goe.go.kr",
+   "title": "[김포외국어고] 시간강사 (음악, 총 3명) 채용 공고 (1차)",
+   "nonMusic": null,
+   "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=69887",
+   "date": "2026-12-23",
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "목관",
+   "instDetails": [
+    "관악"
+   ],
+   "channel": "edu_goe",
+   "layer": "C",
+   "contact": "070-4021-7078",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "workHours": "8시간",
+   "personnel": "3명",
+   "addr": "경기 김포시 월곶면 김포대로 2537",
+   "bodyExcerpt": "해당 교과 중등학교 정교사 자격 소지자 · 적격자가 없을 경우 채용하지 않을 수 있음 3. · 선발 방법 1 차 : 서류심사 2 차 : 시범강의 및 면접",
+   "deadline": "2027-01-04",
+   "deadlineFrom": "raw",
+   "orgAffil": "경기교육청",
+   "email": "kmj987@korea.kr",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "해당 교과 중등학교 정교사 자격 소지자"
+  },
+  {
+   "id": "386c51c36b5a4c80",
+   "org": "군포화산초등학교",
+   "region": "경기",
+   "source": "goe.go.kr",
+   "title": "[군포화산초] 방과후 개인위탁 외부강사 채용",
+   "nonMusic": null,
+   "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=69844",
+   "date": "2026-12-23",
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "현악",
+   "instDetails": [
+    "바이올린"
+   ],
+   "channel": "edu_goe",
+   "layer": "C",
+   "contact": "070-4021-7078",
+   "duty": "수익자 방과후 프로그램(1 개 부서 / 강사 1명) · 수업 전 · 후 준비 및 정리 시간은 각각 10 분으로 한다",
+   "email": "wooess78@korea.kr",
+   "workPeriod": "2027.03.10 ~ 2028.02.11",
+   "personnel": "1명",
+   "addr": "경기 군포시 오금로 48(금정동)",
+   "bodyExcerpt": "수익자 방과후 프로그램(1 개 부서 / 강사 1명)- 수업 전 · 28.(월) 10:00 ▪ 전자우편 또는 본교 2 층 교무실 접수 1 차 제안서 평가 2026. · 해당 분야에 전문적인 능력을 갖춘 자 또는 자격증 소지자 · 건강검진기관에서 발행한 채용신체검사서 또는 건강검진 대체 통보서 1부(검진일로부터 1 년 초과 시 결핵검진결과서 추가 제출)",
+   "deadline": "2026-12-28",
+   "deadlineFrom": "raw",
+   "orgAffil": "경기교육청",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "e35f75069695342f",
+   "org": "천안청수고등학교",
+   "region": "충남",
+   "source": "cne.go.kr",
+   "title": "[천안청수고] 음악 채용",
+   "nonMusic": null,
+   "url": "https://www.cne.go.kr/apply/list.do?s=cne&m=032101#12683",
+   "date": null,
+   "kind": "기타",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "listLink": true,
+   "channel": "edu_cne_apply",
+   "layer": "C",
+   "workPeriod": "2027.03.01 ~ 2027.08.03",
+   "deadline": "2027-01-06",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-23",
+   "applyFrom": "2026-12-28",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "0057b2442043617d",
+   "org": "덕신고등학교",
+   "region": "인천",
+   "source": "ice.go.kr",
+   "title": "[덕신고] 계약제교원 초빙 공고(음악)",
+   "nonMusic": null,
+   "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?nttSn=3393641&mi=10997&bbsId=1981",
+   "date": "2026-12-23",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "지휘",
+   "instDetails": [
+    "지휘"
+   ],
+   "channel": "edu_ice",
+   "layer": "C",
+   "orgBoard": "인천교육청(학교 채용)",
+   "qualification": "해당교과 중등정교사 자격증 소지자 · 국가공무원 임용 결격 사유가 없는",
+   "contact": "092-933-2974",
+   "email": "y012012@ice.go.kr",
+   "workPeriod": "2027.03.01 ~ 2028.02.29(1년)",
+   "personnel": "3명",
+   "duty": "음악",
+   "bodyExcerpt": "지원자격 · 해당교과 중등정교사 자격증 소지자 · 하여 결격 사유가 있을 경우 채용 취소함",
+   "deadline": "2027-01-05",
+   "deadlineFrom": "raw",
+   "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "해당교과 중등정교사 자격증 소지자"
+  },
+  {
+   "id": "b2c24528d6d7b5ad",
+   "org": "인천아라초등학교",
+   "region": "인천",
+   "source": "ice.go.kr",
+   "title": "[인천아라초] 문화예술 프로그램 악기분야 지도 강사 모집",
+   "nonMusic": null,
+   "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?nttSn=3393504&mi=10997&bbsId=1981",
+   "date": "2026-12-23",
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_ice",
+   "layer": "C",
+   "orgBoard": "인천교육청(학교 채용)",
+   "contact": "032-440-0662",
+   "email": "surim96@ice.go.kr",
+   "workPeriod": "2027.03.15 ~ 2027.12.31(교육과정 운영에 따라 변경가능)",
+   "personnel": "4명",
+   "duty": "문화 예술 프로그램 악기분야 지도강사 모집",
+   "bodyExcerpt": "핸드벨(1학년) 1명 · 실로폰(2학년) 1명 · 사물놀이(3,4학년) 1명 · 채용기간 : 2027년 3월 15일~ 2027년 12월 31일(교육과정 운영에 따라 변경가능) 4",
+   "deadline": "2026-12-30",
+   "deadlineFrom": "raw",
+   "pay": "1회당(40분) 40,000원",
+   "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
+   "addr": "인천광역시 서구 서로2로 42",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "8a5820ff3aafcbb8",
+   "org": "정석항공과학고등학교",
+   "region": "인천",
+   "source": "ice.go.kr",
+   "title": "[정석항공과학고] 기간제교원 채용",
+   "nonMusic": null,
+   "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?nttSn=3393475&mi=10997&bbsId=1981",
+   "date": "2026-12-23",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_ice",
+   "layer": "C",
+   "orgBoard": "인천교육청(학교 채용)",
+   "contact": "032-720-6530",
+   "email": "ytk6008@ice.go.kr",
+   "personnel": "9명",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "bodyExcerpt": "적임자가 없을 경우 채용하지 않을 수 있음",
+   "deadline": "2026-12-31",
+   "deadlineFrom": "raw",
+   "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "해당 과목 교원자격증 소지자"
+  },
+  {
+   "id": "5e995d1ab12c8dc5",
+   "org": "장흥초등학교",
+   "region": "광주·전남",
+   "source": "jge.go.kr",
+   "title": "윈드오케스트라(관악부) 겨울 캠프 개인 위탁 외부 강사 모집",
+   "nonMusic": null,
+   "url": "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205483&mi=2102&bbsId=1103",
+   "date": "2026-12-23",
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "목관",
+   "instDetails": [
+    "관악",
+    "플루트",
+    "타악",
+    "지휘",
+    "목관",
+    "금관"
+   ],
+   "channel": "edu_jne",
+   "layer": "C",
+   "orgBoard": "윈드오케스트라",
+   "personnel": "분야별 각 1명(총 3명)",
+   "duty": "플룻·지휘·타악, 목관·타악, 금관",
+   "bodyExcerpt": "접수방법: 응시자 직접 방문 및 전자우편 접수(jangheungcho@hanmail.net) 4. · 겨울방학 특기적성 프로그램 강사 채용 재공고 콘텐츠 만족도 조사 이 페이지에서 제공하는 정보에 대하여 어느 정도 만족하셨습니까?",
+   "deadline": "2026-12-31",
+   "deadlineFrom": "raw",
+   "email": "jangheungcho@hanmail.net",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "7f66263fda8862bf",
+   "org": "각화초등학교",
+   "region": "광주·전남",
+   "source": "jge.go.kr",
+   "title": "[각화초] 병설유치원 특성화프로그램 위탁 강사 모집 공고 (유아음악)",
+   "nonMusic": null,
+   "url": "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205471&mi=2102&bbsId=1103",
+   "date": "2026-12-23",
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_jne",
+   "layer": "C",
+   "orgBoard": "각화초등학교(전남교육청)",
+   "duty": "유아음악",
+   "deadline": "2026-12-30",
+   "deadlineFrom": "raw",
+   "email": "kakhwa2605@hanmail.net",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "titleRaw": "[각화초] 병설유치원 특성화프로그램 위탁 강사 모집 공고 (유아미술, 유아음악, 다문화언어, 유아체육)",
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "55d32959b4d0de78",
+   "org": "새별초등학교",
+   "region": "광주·전남",
+   "source": "jge.go.kr",
+   "title": "[새별초] 병설유치원 방과후 과정 특성화프로그램 위탁강사 모집 공고 (유아음악)",
+   "nonMusic": null,
+   "url": "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205428&mi=2102&bbsId=1103",
+   "date": "2026-12-23",
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "personnel": null,
+   "subject": null,
+   "channel": "edu_jne",
+   "layer": "C",
+   "orgBoard": "새별초등학교 병설유치원(전남교육청)",
+   "contact": "062-713-6296",
+   "duty": "유아음악",
+   "bodyExcerpt": "접수방법 : 방문 및 이메일 기타 자세한 사항은 붙임 파일 공고문을 참고하시고, 문의 사항은 062-713-6296 으로 전화하시기 바랍니다",
+   "deadline": "2026-12-29",
+   "deadlineFrom": "raw",
+   "email": "sbsb2014@hanmail.net",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": "[새별초] 병설유치원 방과후 과정 특성화프로그램 위탁강사 모집 공고 (유아음악, 유아체육, 다문화언어)",
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "ffc597076ea49c3c",
+   "org": "목포정명여자중학교",
+   "region": "광주·전남",
+   "source": "jge.go.kr",
+   "title": "[목포정명여중] 기간제교원 임용 공고 사전 공개 (., 음악)",
+   "nonMusic": null,
+   "url": "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205425&mi=2102&bbsId=1103",
+   "date": "2026-12-23",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_jne",
+   "layer": "C",
+   "orgBoard": "목포정명여자중학교(전남교육청)",
+   "qualification": "임용분야 교원",
+   "contact": "061-240-3161",
+   "workPeriod": "2027.03.01 ~ 2028.02.29(1년)",
+   "duty": "음악",
+   "bodyExcerpt": "지원자격 : 임용분야 교원자격증 소지자 4",
+   "deadline": "2026-12-31",
+   "deadlineFrom": "raw",
+   "email": "sck0070@korea.kr",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": "[목포정명여중] 기간제교원 임용 공고 사전 공개 (., 음악, 전문상담)",
+   "eduTags": null,
+   "certEvidence": "지원자격 : 임용분야 교원자격증 소지자 4"
+  },
+  {
+   "id": "9e226096667adcc6",
+   "org": "부산교육청(학교인력채용)",
+   "region": "부산",
+   "source": "pen.go.kr",
+   "title": "[장안중] 기간제교사 채용 공고(음악)",
+   "nonMusic": null,
+   "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1187236&mi=30367&bbsId=2364",
+   "date": "2026-12-23",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_pen",
+   "layer": "C",
+   "contact": "051-860-0643",
+   "email": "rmsmftkfkd@hanmail.net",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "workHours": "1일 8시간을 원칙으로 하며, 교원의 근무시간 동일",
+   "ageLimit": "만 62세 미만",
+   "duty": "기간제교사",
+   "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중.. · 자격 요건: 해당 과목 교원자격증 소지자 3. · 보수:「공무원보수규정」 제8조에 따라 산정된 호봉의 봉급을 지급하되, 고정급으로 함 · 응시 자격:(해당 과목) 중등학교 교원자격증 소지자",
+   "deadline": "2026-12-31",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "자격 요건: 해당 과목 교원자격증 소지자 3."
+  },
+  {
+   "id": "f520e143386cb10f",
+   "org": "부산교육청(학교인력채용)",
+   "region": "부산",
+   "source": "pen.go.kr",
+   "title": "[계성여고] 기간제교사(음악) 채용",
+   "nonMusic": null,
+   "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1187222&mi=30367&bbsId=2364",
+   "date": "2026-12-23",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_pen",
+   "layer": "C",
+   "contact": "051-860-0643",
+   "workPeriod": "2027.03.01 ~ 2028.02.29(1년)",
+   "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중.. · 컴퓨터 2명, 보건 1명, 상업 또는 상업정보 2명, 관광 1명, 조리 1명 2",
+   "deadline": "2026-12-29",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": "[계성여고] 기간제교사(음악, 상업정보) 채용",
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "c6061e966072f4cd",
+   "org": "부산교육청(학교인력채용)",
+   "region": "부산",
+   "source": "pen.go.kr",
+   "title": "[해연중] 기간제교사(음악)채용",
+   "nonMusic": null,
+   "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1187214&mi=30367&bbsId=2364",
+   "date": "2026-12-23",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_pen",
+   "layer": "C",
+   "contact": "051-860-0643",
+   "workPeriod": "2027.03.01 ~ 2028.02.29(1년)",
+   "personnel": "총 20명",
+   "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중",
+   "deadline": "2026-12-30",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "b4a1a098ee678ce2",
+   "org": "부산교육청(학교인력채용)",
+   "region": "부산",
+   "source": "pen.go.kr",
+   "title": "자유학기제 외부강사(음악예술, 학습코칭) 채용",
+   "nonMusic": null,
+   "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1187182&mi=30367&bbsId=2364",
+   "date": "2026-12-23",
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_pen",
+   "layer": "C",
+   "contact": "051-860-0643",
+   "email": "ddms5120@naver.com",
+   "addr": "부산시 사하구 을숙도대로709",
+   "duty": "음악예술",
+   "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중.. · 접수 방법: 본인이 직접 방문 및 우편 접수 또는 이메일",
+   "deadline": "2027-01-04",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "titleRaw": "자유학기제 외부강사(창의미술, 음악예술, 학습코칭, 독서논술, 외국어) 채용",
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "ccf942a50b2b01da",
+   "org": "통영시립소년소녀합창단",
+   "region": "경남",
+   "source": "timf.org",
+   "title": "통영시립소년소녀합창단 지휘자 및 통영시민합창단 합창지도자 모집",
+   "nonMusic": null,
+   "url": "https://www.timf.org/kr/sub/timf/notice.asp?mode=view&bid=1&s_type=&s_keyword=&s_cate=&idx=3885&page=1",
+   "date": "2026-12-23",
+   "kind": "강사",
+   "tier": "연주",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "지휘",
+   "instDetails": [
+    "지휘",
+    "성악"
+   ],
+   "channel": "g_timf",
+   "layer": "B",
+   "contact": "055-650-0472",
+   "duty": "지원 1명",
+   "email": "edu@timf.org",
+   "deadline": "2026-12-28",
+   "deadlineFrom": "raw",
+   "orgBoard": "통영국제음악재단",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "bcf2b1285d3440dd",
+   "org": "연세대학교",
+   "region": "서울",
+   "source": "music.yonsei.ac.kr",
+   "title": "[연세대학교] 1학기 음악대학 성악과 강사 채용",
+   "nonMusic": null,
+   "url": "https://music.yonsei.ac.kr/music/notice1.do?mode=view&articleNo=487996&article.offset=0&articleLimit=10",
+   "date": "2026-12-23",
+   "kind": "강사",
+   "tier": "교육 — 대학",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "성악",
+   "instDetails": [
+    "성악",
+    "지휘"
+   ],
+   "channel": "g_i_musicyonseiackr",
+   "layer": "B",
+   "duty": "소속 모집 분야",
+   "email": "ysmusic@yonsei.ac.kr",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "bodyExcerpt": "지원 자격 · 지원 기간 · 채용과 관련된 제반 일정은 본교 사정에 의해 변경될 수 있음",
+   "deadline": "2026-12-30",
+   "deadlineFrom": "raw",
+   "addr": "서울특별시 서대문구 연세로 50",
+   "lat": 37.567836,
+   "lng": 126.9393747,
+   "addrFrom": "geo",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "d4fdcb580debef4e",
+   "org": "제주교육청(채용·시험)",
+   "region": "제주",
+   "source": "jje.go.kr",
+   "title": "(제주시교육지원청 학교지원센터) 정시 특수학급(초등) 방과후학교 프로그램 개인위탁 외부강사 모집",
+   "nonMusic": null,
+   "url": "https://jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1490867",
+   "date": null,
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "bundleMusic": [
+    "음악",
+    "악기",
+    "타악",
+    "리코더"
+   ],
+   "channel": "g_edu_jje",
+   "layer": "B",
+   "contact": "064-754-1462",
+   "personnel": "25명 담당",
+   "bodyExcerpt": "30.(수) 11:00) 까지 제출하여야 하며, 마감 이후 게시글은 접수하지 않음 2. · 접수방법 : 제주시교육지원청 누리집을 통한 온라인 접수만 가능",
+   "deadline": "2026-12-30",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-23",
+   "applyFrom": "2026-12-30",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "교원자격증 소지자"
+  },
+  {
+   "id": "6047b915115f8ac7",
+   "org": "제주교육청(채용·시험)",
+   "region": "제주",
+   "source": "jje.go.kr",
+   "title": "(제주시교육지원청 학교지원센터) 정시 초등학교 방과후학교 프로그램 개인위탁 외부강사 모집",
+   "nonMusic": null,
+   "url": "https://jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1490863",
+   "date": null,
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "bundleMusic": [
+    "음악",
+    "피아노",
+    "바이올린"
+   ],
+   "channel": "g_edu_jje",
+   "layer": "B",
+   "contact": "064-754-1462",
+   "personnel": "267명 담당",
+   "bodyExcerpt": "30.(수) 11:00) 까지 제출하여야 하며, 마감 이후 게시글은 접수하지 않음 2. · 접수방법 : 제주시교육지원청 누리집을 통한 온라인 접수만 가능",
+   "deadline": "2026-12-30",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-23",
+   "applyFrom": "2026-12-30",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "교원자격증 소지자"
+  },
+  {
+   "id": "e92eabc4ada0f106",
+   "org": "제주교육청(채용·시험)",
+   "region": "제주",
+   "source": "jje.go.kr",
+   "title": "[동홍초] 교육특화 및 관악단 프로그램 위탁강사 모집",
+   "nonMusic": null,
+   "url": "https://jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1490820",
+   "date": null,
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "불필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "목관",
+   "instDetails": [
+    "관악"
+   ],
+   "channel": "g_edu_jje",
+   "layer": "B",
+   "contact": "064-730-7513",
+   "workPeriod": "2026.12.23~12.30",
+   "personnel": "8명",
+   "bodyExcerpt": "접수 방법 : 직접 방문 접수(우편 접수 불가)",
+   "deadline": "2026-12-30",
+   "deadlineFrom": "raw",
+   "duty": "색소폰, 타악기, 트럼펫, 유포늄·튜바, 호른, 클라리넷, 트롬본, 플루트",
+   "firstSeen": "2026-12-23",
+   "applyFrom": "2026-12-30",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "▸강좌 관련 과목 교원 자격증 소지자"
+  },
+  {
+   "id": "fc456a6554786c9f",
+   "org": "제주교육청(채용·시험)",
+   "region": "제주",
+   "source": "jje.go.kr",
+   "title": "[흥산초] 방과후학교 프로그램 개인위탁 외부강사 모집",
+   "nonMusic": null,
+   "url": "https://jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1490762",
+   "date": null,
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "목관",
+   "instDetails": [
+    "플루트",
+    "피아노"
+   ],
+   "bundleMusic": [
+    "플루트",
+    "피아노"
+   ],
+   "channel": "g_edu_jje",
+   "layer": "B",
+   "qualification": "해당 분야에 전문적인 능력을 가진 자 또는 자격증 소지자",
+   "contact": "064-730-2805",
+   "duty": "방과후학교 프로그램 개인위탁 외부강사 총 6명(플루트,컴퓨터,피아노,놀이영어,보드게임,창의미술)",
+   "pay": "시간당 47,000원",
+   "workPeriod": "2027.03.02 ~ 2028.02.23",
+   "personnel": "6명 담당",
+   "bodyExcerpt": "모집분야 및 인원: 방과후학교 프로그램 개인위탁 외부강사 총 6명(플루트,컴퓨터,피아노,놀이영어,보드게임,창의미술) 2. · 강사 모집 프로그램 및 운영 세부 내용: 첨부한 공고문 참조 4",
+   "deadline": "2026-12-29",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-23",
+   "applyFrom": "2026-12-29",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "교원자격증 소지자"
+  },
+  {
+   "id": "7eb110bd5bf5a80e",
+   "org": "한라초등학교",
+   "region": "제주",
+   "source": "jje.go.kr",
+   "title": "[한라초] 윈드오케스트라 지도강사 모집",
+   "nonMusic": null,
+   "url": "https://jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1490745",
+   "date": null,
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "불필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "목관",
+   "instDetails": [
+    "플루트",
+    "클라리넷",
+    "호른",
+    "트럼펫",
+    "트롬본",
+    "튜바",
+    "색소폰",
+    "타악"
+   ],
+   "channel": "g_edu_jje",
+   "layer": "B",
+   "qualification": "해당 분야에 전문적인 능력을 가진 자, 관련 자격증 소지자 · 직무수행의 결격사유(성격, 인성 등) 나 학생 지도 시 건강에 이상이 없는 자",
+   "contact": "064-740-9597",
+   "pay": "시간(시수) 당 40,000원",
+   "workPeriod": "2027.03.08 ~ 2028.01.31",
+   "workHours": "강좌별 주당 2회, 1회당 2시수(1시수 = 40분 단위 수업), 위 1항 참고",
+   "personnel": "8명 담당",
+   "duty": "클라리넷, 색소폰, 플루트, 트럼펫, 호른, 트롬본, 튜바, 타악기",
+   "bodyExcerpt": "해당 분야에 전문적인 능력을 가진 자, 관련 자격증 소지자",
+   "deadline": "2026-12-30",
+   "deadlineFrom": "raw",
+   "orgBoard": "제주교육청(채용·시험)",
+   "firstSeen": "2026-12-23",
+   "applyFrom": "2026-12-30",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "교내활동",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "기 준 비고 강사 자격 20 ▪ 현 오케스트라 소속단원(도립 교향악단 급) ▪ 전공 이수 여부(학력), 초․중등교사 자격증 소지자 ▪ 프로그램 관련 자격 및 면허 세부 기준에 의거 배점 차이 있"
+  },
+  {
+   "id": "e7727b51ca66dd99",
+   "org": "제주교육청(채용·시험)",
+   "region": "제주",
+   "source": "jje.go.kr",
+   "title": "[세화초] 방과후학교 프로그램 개인위탁 외부강사 모집",
+   "nonMusic": null,
+   "url": "https://jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1490734",
+   "date": null,
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "현악",
+   "instDetails": [
+    "바이올린"
+   ],
+   "bundleMusic": [
+    "바이올린"
+   ],
+   "channel": "g_edu_jje",
+   "layer": "B",
+   "qualification": "해당 분야 전공자 또는 관련 자격증 소지자 · 관련 프로그램 운영 경력자",
+   "contact": "064-766-6500",
+   "pay": "47,000원",
+   "workPeriod": "2027.03.03 ~ 2028.01.25",
+   "personnel": "총 11명",
+   "duty": "바이올린",
+   "deadline": "2026-12-29",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-23",
+   "applyFrom": "2026-12-29",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "교원자격증 소지자"
+  },
+  {
+   "id": "3bb54ed10ca0a270",
+   "org": "논산시 청소년청년재단",
+   "region": "충남",
+   "source": "nsyouth.or.kr",
+   "title": "논산시청소년방과후아카데미 상반기 주중프로그램 강사모집",
+   "nonMusic": null,
+   "url": "https://www.nsyouth.or.kr/kr/html/sub07/0702.html?mode=V&no=77fc4c4866b95ae1a9e798cb39e67722&GotoPage=1",
+   "date": "2026-12-23",
+   "kind": "강사",
+   "tier": "교육 — 교외",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "목관",
+   "instDetails": [
+    "플루트"
+   ],
+   "bundleMusic": [
+    "플룻",
+    "난타"
+   ],
+   "channel": "g_i_nsyouthorkr",
+   "layer": "B",
+   "contact": "041-730-6035",
+   "duty": "팬플룻, 난타, 디지털",
+   "pay": "1시간 50,000원",
+   "workPeriod": "채용일로부터 2027. 6. 30.까지",
+   "ageLimit": "공고일 현재 만 20세 이상 65세 이하인 사람",
+   "deadline": "2027-01-15",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "eb5d9ab2c60f67c5",
+   "org": "백석대학교",
+   "region": "서울",
+   "source": "hibrain.net",
+   "title": "[백석대학교] 교수 초빙 (2차)",
+   "nonMusic": null,
+   "url": "https://www.hibrain.net/recruitment/recruits/3610884",
+   "date": null,
+   "deadline": "2027-01-06",
+   "kind": "교수",
+   "tier": "교육 — 대학",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "personnel": null,
+   "subject": null,
+   "deadlineFrom": "hibrain",
+   "officialUrl": "https://www.bu.ac.kr/applicant/index..do",
+   "channel": "hibrain",
+   "layer": "B",
+   "musicUnverified": true,
+   "addr": "충청남도 천안시 동남구 문암로 1",
+   "lat": 36.8397504,
+   "lng": 127.1850643,
+   "addrFrom": "geo",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "869e89635a1b4ea7",
+   "org": "숭실사이버대학교",
+   "region": "서울",
+   "source": "hibrain.net",
+   "title": "[숭실사이버대학교] 비전임교원(강사) 초빙 (4차)",
+   "nonMusic": null,
+   "url": "https://www.hibrain.net/recruitment/recruits/3610706",
+   "date": "2026-12-23",
+   "deadline": "2026-12-29",
+   "kind": "교수",
+   "tier": "교육 — 대학",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "현악",
+   "instDetails": [
+    "비올라",
+    "트럼펫",
+    "목관"
+   ],
+   "deadlineFrom": "hibrain",
+   "officialUrl": "https://www.kcu.ac/bbs/detail?menuSeDe=20230331&menuSeq=9&tabSeDe=20240830&tabSeq=2&menuUsrDfnCd=OL&seDe=20261221&bbscttSeq=11727",
+   "channel": "hibrain",
+   "layer": "B",
+   "subjectFrom": "attach",
+   "qualification": "「 대학교원",
+   "contact": "02-708-7727",
+   "email": "striker23@mail.kcu.ac",
+   "workHours": "(10:00~17:00) 내에 진행하는 것을 원칙으로 합니다 . 7",
+   "addr": "서울특별시 구로구 공원로 75",
+   "bodyExcerpt": "상기 일정은 지원 인원 또는 본 대학의 사정에 따라 다소 변경될 수 있습니다",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "f096c5f6ef87ff8f",
+   "org": "가천대학교",
+   "region": "경기",
+   "source": "hibrain.net",
+   "title": "[가천대학교] 비전임교원 모집",
+   "nonMusic": null,
+   "url": "https://www.hibrain.net/recruitment/recruits/3610814",
+   "date": null,
+   "deadline": "2026-12-28",
+   "kind": "교수",
+   "tier": "교육 — 대학",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "personnel": null,
+   "subject": null,
+   "deadlineFrom": "hibrain",
+   "officialUrl": "https://www.gachon.ac.kr/kor/7962/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa29yJTJGMTE4MCUyRjEyODMyMiUyRmFydGNsVmlldy5kbyUzRnBhZ2UlM0QxJTI2c3JjaENvbHVtbiUzRCUyNnNyY2hXcmQlM0QlMjZiYnNDbFNlcSUzRCUyNmJic09wZW5XcmRTZXElM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2aXNWaWV3TWluZSUzRGZhbHNlJTI2cGFzc3dvcmQlM0QlMjY%3D",
+   "channel": "hibrain",
+   "layer": "B",
+   "musicUnverified": true,
+   "addr": "경기도 성남시 수정구 성남대로1416번길",
+   "lat": 37.452798,
+   "lng": 127.1337775,
+   "addrFrom": "geo",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "7f94bc18d808c2f0",
+   "org": "한양대학교",
+   "region": "서울",
+   "source": "hibrain.net",
+   "title": "[한양대학교] 강사 모집",
+   "nonMusic": null,
+   "url": "https://www.hibrain.net/recruitment/recruits/3610602",
+   "date": null,
+   "deadline": null,
+   "kind": "강사",
+   "tier": "교육 — 대학",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "personnel": null,
+   "subject": null,
+   "officialUrl": "https://portal.hanyang.ac.kr/huas/iycy/hycy.do?pageGb=gscy",
+   "channel": "hibrain",
+   "layer": "B",
+   "musicUnverified": true,
+   "addr": "서울특별시 성동구 왕십리로 222",
+   "lat": 37.5569876,
+   "lng": 127.0470893,
+   "addrFrom": "geo",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
   {
    "id": "7dfad0b169ce8730",
    "org": "국립심포니콘서트오케스트라",
@@ -5016,7 +6339,7 @@
    "degreeReq": "학사",
    "careerReq": "무관",
    "ageGroup": "성인",
-   "inst": "현악",
+   "inst": "전체",
    "instDetails": [
     "더블베이스",
     "바이올린",
@@ -5043,7 +6366,7 @@
    "email": "knco@knso.or.kr",
    "pay": "월급 2,540,000원",
    "workHours": "주3일",
-   "personnel": "계약직 60명",
+   "personnel": "60명 지원기 모집파트덥첵늄기타",
    "addr": "세종특별자치시 국립박물관로 21(나성동)",
    "regionBoard": "기타",
    "bodyExcerpt": "자격요건 - 만 39세이하 재외동포 포함 대한민국 국민으로, 국내외 대학 음악 관련 '학사' 학위 이상 취득자 · 자사 공식 채용 홈페이지를 통해 접수한 경우만 인정합니다. · 문의하기 입사 지원 완료 닫기 예술경영지원센터에서 직원 모집합니다. · 채용 공고에 입사 지원 했습니다",
@@ -5101,7 +6424,7 @@
    "certEvidence": null
   },
   {
-   "id": "a980ae07e79ad260",
+   "id": "6b00f54d51cf324c",
    "org": "서울대청초등학교",
    "region": "서울",
    "source": "work.sen.go.kr",
@@ -5124,7 +6447,7 @@
    "layer": "C",
    "contact": "02-459-2152",
    "email": "koasdfg@sen.go.kr",
-   "pay": "시급 40,000원",
+   "pay": "시간당 40,000원",
    "workPeriod": "2027.03.02 ~ 2027.12.24",
    "workHours": "연극 : 목요일 하루 6교시 학년별 1교시 09:00 ~ 14:30 / 창의 음악 ; 화요일 하루 6교시 학년별 1교시 09:00 ~ 14:30",
    "personnel": "2명",
@@ -5133,7 +6456,7 @@
    "deadline": "2026-12-28",
    "deadlineFrom": "raw",
    "orgAffil": "서울시교육청",
-   "firstSeen": "2026-12-22",
+   "firstSeen": "2026-12-23",
    "isNew": true,
    "extVer": 135,
    "schoolType": "교과",
@@ -5284,7 +6607,7 @@
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -5294,13 +6617,13 @@
    "email": "ujukim@korea.kr",
    "workPeriod": "2027.03.01 ~ 2027.08.16",
    "workHours": "28시간",
-   "personnel": "1명",
+   "personnel": "음악 1명",
    "addr": "경기 수원시 영통구 혜령로 12(이의동)",
+   "duty": "음악",
    "bodyExcerpt": "채용방법 및 일정 온라인접수 불가능 접수방법 이메일 및 방문 제출 제출서류 지원서 및 자기소개서 상세요강 1",
    "deadline": "2026-12-24",
    "deadlineFrom": "raw",
    "orgAffil": "경기교육청",
-   "duty": "음악",
    "firstSeen": "2026-12-22",
    "isNew": true,
    "extVer": 135,
@@ -5326,7 +6649,7 @@
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
-   "inst": "목관",
+   "inst": "전체",
    "instDetails": [
     "관악"
    ],
@@ -5521,11 +6844,11 @@
    "extVer": 135
   },
   {
-   "id": "ebe3fa9b29c2cb98",
+   "id": "2d3042b09e9a403e",
    "org": "홍주고등학교",
    "region": "충남",
    "source": "cne.go.kr",
-   "title": "[홍주고] (2명), 전문상담,음악, 정보컴퓨터,채용",
+   "title": "[홍주고] 전문상담,음악, 정보컴퓨터,채용",
    "nonMusic": null,
    "url": "https://www.cne.go.kr/apply/list.do?s=cne&m=032101#12664",
    "date": "2026-12-22",
@@ -5542,14 +6865,14 @@
    "channel": "edu_cne_apply",
    "layer": "C",
    "workPeriod": "2027.03.01 ~ 2028.02.29",
-   "personnel": "영어(2명), 화학,전문상담,음악,생명과학,정보컴퓨터,일본어(각1명)",
+   "personnel": "영어, 화학,전문상담,음악,생명과학,정보컴퓨터,일본어(각1명)",
    "deadline": "2027-01-03",
    "deadlineFrom": "raw",
    "addr": "충청남도 홍성군 홍장북로441번길",
    "lat": 36.5931695,
    "lng": 126.6634795,
    "addrFrom": "geo",
-   "firstSeen": "2026-12-22",
+   "firstSeen": "2026-12-23",
    "isNew": true,
    "extVer": 135,
    "schoolType": "교과",
@@ -5557,6 +6880,45 @@
    "titleRaw": null,
    "eduTags": null,
    "certEvidence": null
+  },
+  {
+   "id": "e780c02b05837197",
+   "org": "부광고등학교",
+   "region": "인천",
+   "source": "ice.go.kr",
+   "title": "[부광고] 한시적 기간제(음악) 교사 모집",
+   "nonMusic": null,
+   "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?nttSn=3393467&mi=10997&bbsId=1981",
+   "date": "2026-12-22",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_ice",
+   "layer": "C",
+   "orgBoard": "인천교육청(학교 채용)",
+   "qualification": "중등 1 급 /2 급 정교사 자격증 소지자, 교사 임용에 결격 사유가 없는 자",
+   "contact": "032-500-9111",
+   "email": "juj986@ice.go.kr",
+   "personnel": "3명",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "bodyExcerpt": "채용 방식 : 채용공고 및 인천광역시교육청 인력풀 등재된 대상자를 추천 3. · 지원 자격 : 중등 1 급 /2 급 정교사 자격증 소지자, 교사 임용에 결격 사유가 없는 자 4. · 채용심사 구분 일 · 고 서류심사 응시원서 접수 이후 채용 공고 및 인력풀 활용 면접심사 응시원서 접수 이후 채용심사위원회 면접 상황에 따라 변동 가능",
+   "deadline": "2026-12-29",
+   "deadlineFrom": "raw",
+   "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "중등 1 급 /2 급 정교사 자격증 소지자, 교사 임용에 결격 사유가 없는 자"
   },
   {
    "id": "c28f371114c4689b",
@@ -5710,8 +7072,6 @@
    "ageGroup": "성인",
    "inst": "전체",
    "instDetails": [],
-   "personnel": null,
-   "subject": null,
    "channel": "edu_jne",
    "layer": "C",
    "orgBoard": "산정초등학교병설유치원(전남교육청)",
@@ -5797,7 +7157,7 @@
    "extVer": 135
   },
   {
-   "id": "858e7c6b56da00a1",
+   "id": "d7de1d5c7ba0915a",
    "org": "부산교육청(학교인력채용)",
    "region": "부산",
    "source": "pen.go.kr",
@@ -5823,7 +7183,7 @@
    "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중.. · 채용 기간: 2027.3.1.~2028.2.29. · 접수 방법: 온라인(이메일)· 접수 장소: lhs003410@korea.kr",
    "deadline": "2026-12-27",
    "deadlineFrom": "raw",
-   "firstSeen": "2026-12-22",
+   "firstSeen": "2026-12-23",
    "isNew": true,
    "extVer": 135,
    "schoolType": "교과",
@@ -5857,6 +7217,14 @@
    ],
    "channel": "g_edu_jje",
    "layer": "B",
+   "firstSeen": "2026-12-22",
+   "applyFrom": "2026-12-29",
+   "isNew": true,
+   "schoolType": "교내활동",
+   "titleTag": "동아리",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "▪ 교사 자격증 소지 여부",
    "qualification": "해당 분야에 전문적인 능력을 가진 자, 관련 자격증 소지자 · 직무수행의 결격사유(성격, 인성 등) 나 학생 지도 시 건강에 이상이 없는 자",
    "contact": "064-780-3671",
    "pay": "86,000원",
@@ -5865,15 +7233,7 @@
    "duty": "바이올린(1명), 플루트(1명), 클라리넷(1명)",
    "deadline": "2026-12-29",
    "deadlineFrom": "raw",
-   "firstSeen": "2026-12-22",
-   "applyFrom": "2026-12-29",
-   "isNew": true,
-   "extVer": 135,
-   "schoolType": "교내활동",
-   "titleTag": "동아리",
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": "▪ 교사 자격증 소지 여부"
+   "extVer": 135
   },
   {
    "id": "270bcf3d8b51696d",
@@ -5897,16 +7257,94 @@
    ],
    "channel": "g_gumi",
    "layer": "B",
-   "contact": "054-480-4168",
    "email": "gumimind@naver.com",
+   "verifiedAt": "2026-12-22",
+   "firstSeen": "2026-12-22",
+   "isNew": true,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null,
+   "contact": "054-480-4168",
    "workPeriod": "2027. 1. ~ 12.(1년, 내부평가에 따라 재위촉 가능)",
    "duty": "합창단 정기연습 지도, 공연 및 합창대회 지휘, 단원의 정서적 회복 지원",
    "personnel": "합창단 지휘자 1명",
    "bodyExcerpt": "모집인원 : 합창단 지휘자 1명 2. · 업무내용 : 합창단 정기연습 지도, 공연 및 합창대회 지휘, 단원의 정서적 회복 지원 3. · 31.(목) 18:00 까지 5 접수방법 : 방문 및 이메일(gumimind@naver.com) 접수 * 메일 발송 시 제목에 '지휘자 응시'라고 반드시 기재",
    "deadline": "2026-12-31",
    "deadlineFrom": "raw",
-   "verifiedAt": "2026-12-22",
-   "firstSeen": "2026-12-22",
+   "extVer": 135
+  },
+  {
+   "id": "9799ea7959ac1f2c",
+   "org": "청강문화산업대학교",
+   "region": "경기",
+   "source": "hibrain.net",
+   "title": "[청강문화산업대학교] 강사 모집",
+   "nonMusic": null,
+   "url": "https://www.hibrain.net/recruitment/recruits/3610806",
+   "date": "2026-12-22",
+   "deadline": "2026-12-29",
+   "kind": "강사",
+   "tier": "교육 — 대학",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "deadlineFrom": "hibrain",
+   "officialUrl": "https://www.ck.ac.kr/archives/241631",
+   "channel": "hibrain",
+   "layer": "B",
+   "subjectFrom": "attach",
+   "qualification": "• 「대학교원",
+   "contact": "031-639-4493",
+   "email": "webmaster@ck.ac.kr",
+   "workPeriod": "2026. 12. 22.(화)~12. 29.(화)",
+   "addr": "경기도 이천시 마장면 청강가창로 389-94(해월리)",
+   "firstSeen": "2026-12-23",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "20de763d6d2aae8f",
+   "org": "호남신학대학교",
+   "region": "광주·전남",
+   "source": "hibrain.net",
+   "title": "[호남신학대학교] 객원교원 모집",
+   "nonMusic": null,
+   "url": "https://www.hibrain.net/recruitment/recruits/3610856",
+   "date": "2026-12-22",
+   "deadline": "2026-12-27",
+   "kind": "교수",
+   "tier": "교육 — 대학",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "박사",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "deadlineFrom": "hibrain",
+   "officialUrl": "https://www2.htus.ac.kr/board/board.php?b_id=028&page=1&w_id=1247",
+   "channel": "hibrain",
+   "layer": "B",
+   "subjectFrom": "attach",
+   "qualification": "① 교육공무원법을 비롯한 관계 법령에 명시된 결격사유가 없는 자로서 해당분야 박사학위소지자",
+   "contact": "062-650-1515",
+   "email": "htus_1@htus.ac.kr",
+   "addr": "전남광주통합특별시 남구 제중로 77",
+   "lat": 35.1395444,
+   "lng": 126.9122454,
+   "addrFrom": "geo",
+   "firstSeen": "2026-12-23",
    "isNew": true,
    "extVer": 135,
    "schoolType": null,
@@ -5932,7 +7370,7 @@
    "degreeReq": "무관",
    "careerReq": "미기재",
    "ageGroup": "성인",
-   "inst": "타악",
+   "inst": "전체",
    "instDetails": [
     "타악"
    ],
@@ -6078,41 +7516,6 @@
    "certEvidence": null
   },
   {
-   "id": "4f1f7aead8788d0e",
-   "org": "순천시립소년소녀합창단",
-   "region": "광주·전남",
-   "source": "eminwon.suncheon.go.kr",
-   "title": "순천시립소년소녀합창단 상임단원(단무장) 채용",
-   "nonMusic": null,
-   "url": "https://eminwon.suncheon.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=64911&homepage_pbs_yn=Y&subCheck=N",
-   "date": "2026-12-22",
-   "kind": "단원",
-   "tier": "연주",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "미성년",
-   "inst": "성악",
-   "instDetails": [],
-   "channel": "saeol",
-   "layer": "B",
-   "contract": "상임",
-   "qualification": "구분 내 용 일반요건 • 공고일 현재 18세 이상 ~ 58세 이하인 자 •",
-   "workHours": "주5일(화,수,금,토) 10:00~15:00 /(목) 16:00~21:00",
-   "deadline": "2026-12-30",
-   "deadlineFrom": "raw",
-   "orgBoard": "순천시청",
-   "firstSeen": "2026-12-22",
-   "isNew": true,
-   "extVer": 135,
-   "schoolType": null,
-   "titleTag": null,
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null
-  },
-  {
    "id": "0990839821dd0fe2",
    "org": "영도구 청소년오케스트라",
    "region": "부산",
@@ -6170,6 +7573,41 @@
    "deadline": "2027-01-04",
    "deadlineFrom": "raw",
    "orgBoard": "부산 영도구청",
+   "firstSeen": "2026-12-22",
+   "isNew": true,
+   "extVer": 135,
+   "schoolType": null,
+   "titleTag": null,
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "4f1f7aead8788d0e",
+   "org": "순천시립소년소녀합창단",
+   "region": "광주·전남",
+   "source": "eminwon.suncheon.go.kr",
+   "title": "순천시립소년소녀합창단 상임단원(단무장) 채용",
+   "nonMusic": null,
+   "url": "https://eminwon.suncheon.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=64911&homepage_pbs_yn=Y&subCheck=N",
+   "date": "2026-12-22",
+   "kind": "단원",
+   "tier": "연주",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "미성년",
+   "inst": "성악",
+   "instDetails": [],
+   "channel": "saeol",
+   "layer": "B",
+   "contract": "상임",
+   "qualification": "구분 내 용 일반요건 • 공고일 현재 18세 이상 ~ 58세 이하인 자 •",
+   "workHours": "주5일(화,수,금,토) 10:00~15:00 /(목) 16:00~21:00",
+   "deadline": "2026-12-30",
+   "deadlineFrom": "raw",
+   "orgBoard": "순천시청",
    "firstSeen": "2026-12-22",
    "isNew": true,
    "extVer": 135,
@@ -6320,7 +7758,7 @@
    "deadline": "2027-01-03",
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": null,
    "titleTag": null,
@@ -6362,7 +7800,7 @@
    "deadlineFrom": "raw",
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-12-22",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교내활동",
    "titleTag": "방과후",
@@ -6403,7 +7841,7 @@
    "deadlineFrom": "raw",
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
@@ -6444,7 +7882,7 @@
    "deadlineFrom": "raw",
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
@@ -6486,7 +7924,7 @@
    "deadlineFrom": "raw",
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
@@ -6531,7 +7969,7 @@
    "lng": 127.6311598,
    "addrFrom": "geo",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
@@ -6573,7 +8011,7 @@
    "deadlineFrom": "raw",
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
@@ -6605,25 +8043,25 @@
    ],
    "channel": "edu_goe",
    "layer": "C",
-   "contact": "070-4021-7078",
    "email": "codud31@korea.kr",
-   "pay": "강사료 40,000원",
-   "workPeriod": "2027.03 ~ 2027.12",
-   "workPlace": "경기도 평택시 매봉산 1길 5덕동초등학교",
-   "personnel": "3명",
    "addr": "경기 평택시 매봉산1길 5(비전동)",
-   "duty": "전자드럼, 리코더, 우쿨렐레",
-   "deadline": "2026-12-23",
-   "deadlineFrom": "raw",
    "orgAffil": "경기교육청",
    "firstSeen": "2026-12-21",
-   "isNew": true,
-   "extVer": 135,
+   "isNew": false,
    "schoolType": "교내활동",
    "titleTag": "교내활동",
    "titleRaw": null,
    "eduTags": null,
-   "certEvidence": null
+   "certEvidence": null,
+   "contact": "070-4021-7078",
+   "pay": "강사료 40,000원",
+   "workPeriod": "2027.03 ~ 2027.12",
+   "workPlace": "경기도 평택시 매봉산 1길 5덕동초등학교",
+   "personnel": "3명",
+   "duty": "전자드럼, 리코더, 우쿨렐레",
+   "deadline": "2026-12-23",
+   "deadlineFrom": "raw",
+   "extVer": 135
   },
   {
    "id": "c8e7795f91456056",
@@ -6649,7 +8087,7 @@
    "addr": "전북특별자치도 전주시 완산구 홍산로 80 1층 교무실",
    "email": "pureun2510@naver.com",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "schoolType": "교내활동",
    "titleTag": "방과후",
    "titleRaw": "전주푸른샘유치원 방과후 특성화프로그램(오감놀이,음악) 채용",
@@ -6689,7 +8127,7 @@
    "orgBoard": "대전교육청(학교 채용)",
    "email": "djsamyuk@korea.kr",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "schoolType": "교내활동",
    "titleTag": "방과후",
    "titleRaw": null,
@@ -6737,89 +8175,10 @@
    "lng": 126.7604034,
    "addrFrom": "geo",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null
-  },
-  {
-   "id": "62afed615c5eea22",
-   "org": "남동중학교",
-   "region": "인천",
-   "source": "ice.go.kr",
-   "title": "[남동중] 기간제교사 채용 공고(음악)",
-   "nonMusic": null,
-   "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?nttSn=3393211&mi=10997&bbsId=1981",
-   "date": "2026-12-21",
-   "kind": "교원",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "필요",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [],
-   "channel": "edu_ice",
-   "layer": "C",
-   "qualification": "해당과목 교원자격증 소지자 · 응시연령 : 교육공무원의 정년 만 62 세 미만인 자",
-   "contact": "032-629-7845",
-   "email": "fogbow@ice.go.kr",
-   "orgBoard": "인천교육청(학교 채용)",
-   "workPeriod": "2027.03.01 ~ 2028.02.29",
-   "ageLimit": "교육공무원의 정년 만 62세 미만인",
-   "personnel": "7명",
-   "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
-   "bodyExcerpt": "응시자격 · 응시자격 : 해당과목 교원자격증 소지자",
-   "deadline": "2026-12-24",
-   "deadlineFrom": "raw",
-   "firstSeen": "2026-12-22",
-   "isNew": true,
-   "extVer": 135,
-   "schoolType": "교과",
-   "titleTag": "교과",
-   "titleRaw": "[남동중] 기간제교사 채용 공고(음악, 전문상담)",
-   "eduTags": null,
-   "certEvidence": "해당과목 교원자격증 소지자"
-  },
-  {
-   "id": "47dde1eb23578b32",
-   "org": "인천신정초등학교",
-   "region": "인천",
-   "source": "ice.go.kr",
-   "title": "[인천신정초] 동아리(오케스트라) 강사 채용",
-   "nonMusic": null,
-   "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?nttSn=3393169&mi=10997&bbsId=1981",
-   "date": "2026-12-21",
-   "kind": "강사",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [],
-   "channel": "edu_ice",
-   "layer": "C",
-   "contact": "032-629-6952",
-   "email": "shinji515@ice.go.kr",
-   "orgBoard": "인천교육청(학교 채용)",
-   "workPeriod": "2027.3.1",
-   "personnel": "1명",
-   "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
-   "duty": "오케스트라",
-   "bodyExcerpt": "지원 조건 초등교육에 열의를 가지고 학생들의 특기 신장을 위해 성실히 강의에 임할 올바른 교육관을 가지고 있 으며 아래와 같은 자격을 충족하는 자 · 관련분야 국가자격기능 소지자 또는 관련분야 의 일정한 자격을 갖춘 기능보유자 · 관련분야 교원자격증 소지자 ․ 관련학과 전공자 우대 · 방법 : 인천신정초 5학년 2 반 방문 접수 또는 메일(shinji515@ice.go.kr) 접수",
-   "deadline": "2026-12-27",
-   "deadlineFrom": "raw",
-   "firstSeen": "2026-12-22",
-   "isNew": true,
-   "extVer": 135,
-   "schoolType": "교내활동",
-   "titleTag": "동아리",
    "titleRaw": null,
    "eduTags": null,
    "certEvidence": null
@@ -6871,10 +8230,49 @@
    "lng": 126.6911643,
    "addrFrom": "geo",
    "firstSeen": "2026-12-22",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교내활동",
    "titleTag": "교내활동",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "47dde1eb23578b32",
+   "org": "인천신정초등학교",
+   "region": "인천",
+   "source": "ice.go.kr",
+   "title": "[인천신정초] 동아리(오케스트라) 강사 채용",
+   "nonMusic": null,
+   "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?nttSn=3393169&mi=10997&bbsId=1981",
+   "date": "2026-12-21",
+   "kind": "강사",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_ice",
+   "layer": "C",
+   "contact": "032-629-6952",
+   "email": "shinji515@ice.go.kr",
+   "orgBoard": "인천교육청(학교 채용)",
+   "workPeriod": "2027.3.1",
+   "personnel": "1명",
+   "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
+   "duty": "오케스트라",
+   "bodyExcerpt": "지원 조건 초등교육에 열의를 가지고 학생들의 특기 신장을 위해 성실히 강의에 임할 올바른 교육관을 가지고 있 으며 아래와 같은 자격을 충족하는 자 · 관련분야 국가자격기능 소지자 또는 관련분야 의 일정한 자격을 갖춘 기능보유자 · 관련분야 교원자격증 소지자 ․ 관련학과 전공자 우대 · 방법 : 인천신정초 5학년 2 반 방문 접수 또는 메일(shinji515@ice.go.kr) 접수",
+   "deadline": "2026-12-27",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-22",
+   "isNew": false,
+   "extVer": 135,
+   "schoolType": "교내활동",
+   "titleTag": "동아리",
    "titleRaw": null,
    "eduTags": null,
    "certEvidence": null
@@ -6919,7 +8317,7 @@
    "deadline": "2026-12-27",
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-22",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
@@ -6957,13 +8355,53 @@
    "deadline": "2026-12-28",
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-22",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교내활동",
    "titleTag": "교내활동",
    "titleRaw": null,
    "eduTags": null,
    "certEvidence": null
+  },
+  {
+   "id": "62afed615c5eea22",
+   "org": "남동중학교",
+   "region": "인천",
+   "source": "ice.go.kr",
+   "title": "[남동중] 기간제교사 채용 공고(음악)",
+   "nonMusic": null,
+   "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?nttSn=3393211&mi=10997&bbsId=1981",
+   "date": "2026-12-21",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "필요",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_ice",
+   "layer": "C",
+   "email": "fogbow@ice.go.kr",
+   "orgBoard": "인천교육청(학교 채용)",
+   "firstSeen": "2026-12-22",
+   "isNew": false,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": "[남동중] 기간제교사 채용 공고(음악, 전문상담)",
+   "eduTags": null,
+   "certEvidence": "해당과목 교원자격증 소지자",
+   "qualification": "해당과목 교원자격증 소지자 · 응시연령 : 교육공무원의 정년 만 62 세 미만인 자",
+   "contact": "032-629-7845",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "ageLimit": "교육공무원의 정년 만 62세 미만인",
+   "personnel": "7명",
+   "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
+   "bodyExcerpt": "응시자격 · 응시자격 : 해당과목 교원자격증 소지자",
+   "deadline": "2026-12-24",
+   "deadlineFrom": "raw",
+   "extVer": 135
   },
   {
    "id": "5a7dfed453c0394a",
@@ -6991,7 +8429,7 @@
    "deadlineFrom": "raw",
    "email": "jh201800@hanmail.net",
    "firstSeen": "2026-12-22",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교내활동",
    "titleTag": "방과후",
@@ -7031,7 +8469,7 @@
    "workPeriod": "2027.03.01 ~ 2028.02.29",
    "bodyExcerpt": "지원 자격 해당 교과 교원자격증 소지자 6",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
@@ -7066,7 +8504,7 @@
    "deadline": "2026-12-28",
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교내활동",
    "titleTag": "방과후",
@@ -7103,7 +8541,7 @@
    "deadline": "2026-12-29",
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교내활동",
    "titleTag": "방과후",
@@ -7139,7 +8577,7 @@
    "deadline": "2026-12-24",
    "deadlineFrom": "raw",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": null,
    "titleTag": null,
@@ -7175,7 +8613,7 @@
    "workPeriod": "2027.03.01 ~ 2028.02.28",
    "personnel": "과목별 1명(총3명)",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
@@ -7214,7 +8652,7 @@
    "lng": 126.8669997,
    "addrFrom": "geo",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교내활동",
    "titleTag": "방과후",
@@ -7223,7 +8661,43 @@
    "certEvidence": null
   },
   {
-   "id": "54586376ac6b967f",
+   "id": "3f039fcfa9239603",
+   "org": "부산교육청(학교인력채용)",
+   "region": "부산",
+   "source": "pen.go.kr",
+   "title": "[부산진여고] 학년 계약제교원 채용(음악)",
+   "nonMusic": null,
+   "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1186967&mi=30367&bbsId=2364",
+   "date": "2026-12-21",
+   "kind": "교원",
+   "tier": "교육 — 학교",
+   "obri": false,
+   "certReq": "명시 없음",
+   "degreeReq": "무관",
+   "careerReq": "미기재",
+   "ageGroup": "성인",
+   "inst": "전체",
+   "instDetails": [],
+   "channel": "edu_pen",
+   "layer": "C",
+   "contact": "051-860-0643",
+   "email": "jing48@naver.com",
+   "workPeriod": "2027.03.01 ~ 2028.02.29(1년)",
+   "duty": "음악",
+   "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중",
+   "deadline": "2026-12-29",
+   "deadlineFrom": "raw",
+   "firstSeen": "2026-12-22",
+   "isNew": false,
+   "extVer": 135,
+   "schoolType": "교과",
+   "titleTag": "교과",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": null
+  },
+  {
+   "id": "8f52d9e4b60bd510",
    "org": "부산교육청(학교인력채용)",
    "region": "부산",
    "source": "pen.go.kr",
@@ -7250,8 +8724,8 @@
    "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중.. · 접수 방법: 전자메일 접수(busanarts4033@naver.com 메일제목에 “자유학기활동 프로그램 지원/프로그램명” 기재)· 선발방법: 1차 서류전형 점수와 2차 면접 평가 점수를 합산하여 최종 선발",
    "deadline": "2026-12-24",
    "deadlineFrom": "raw",
-   "firstSeen": "2026-12-22",
-   "isNew": true,
+   "firstSeen": "2026-12-23",
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교내활동",
    "titleTag": "교내활동",
@@ -7288,47 +8762,11 @@
    "deadlineFrom": "raw",
    "workPeriod": "2027.03.08 ~ 2027.07.31",
    "firstSeen": "2026-12-22",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
    "titleRaw": "[장대현중고] 정규교육과정 시간강사(수학과, 과학과, 음악) 채용 공고(1차)",
-   "eduTags": null,
-   "certEvidence": null
-  },
-  {
-   "id": "3f039fcfa9239603",
-   "org": "부산교육청(학교인력채용)",
-   "region": "부산",
-   "source": "pen.go.kr",
-   "title": "[부산진여고] 학년 계약제교원 채용(음악)",
-   "nonMusic": null,
-   "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1186967&mi=30367&bbsId=2364",
-   "date": "2026-12-21",
-   "kind": "교원",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [],
-   "channel": "edu_pen",
-   "layer": "C",
-   "contact": "051-860-0643",
-   "email": "jing48@naver.com",
-   "workPeriod": "2027.03.01 ~ 2028.02.29(1년)",
-   "duty": "음악",
-   "bodyExcerpt": "채용 채용/시험정보 학교인력채용 등록중",
-   "deadline": "2026-12-29",
-   "deadlineFrom": "raw",
-   "firstSeen": "2026-12-22",
-   "isNew": true,
-   "extVer": 135,
-   "schoolType": "교과",
-   "titleTag": "교과",
-   "titleRaw": null,
    "eduTags": null,
    "certEvidence": null
   },
@@ -7372,7 +8810,7 @@
    "orgBoard": "통영국제음악재단",
    "verifiedAt": "2026-12-22",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": null,
    "titleTag": null,
@@ -7405,23 +8843,23 @@
    ],
    "channel": "g_edu_jje",
    "layer": "B",
-   "contact": "064-713-5449",
    "email": "qor588@korea.kr",
+   "firstSeen": "2026-12-21",
+   "applyFrom": "2026-12-28",
+   "isNew": false,
+   "schoolType": "교내활동",
+   "titleTag": "방과후",
+   "titleRaw": null,
+   "eduTags": null,
+   "certEvidence": "졸업증명서(학위증) 및 자격증을 제출한 경우에만 인정 강좌 관련 교원 자격증 소지자 해당 분야 전공 대학교 졸업(예정)자 해당 분야 관련 자격증 소지자 10 해당 없음 7",
+   "contact": "064-713-5449",
    "pay": "시간당 43,000원",
    "workPeriod": "2027.03.02 ~ 2028.01.25",
    "personnel": "7명(뉴스포츠, 배드민턴, 첼로, 큐브, 마술, 로봇과학, 실용영어)",
    "duty": "첼로",
    "deadline": "2026-12-28",
    "deadlineFrom": "raw",
-   "firstSeen": "2026-12-21",
-   "applyFrom": "2026-12-28",
-   "isNew": true,
-   "extVer": 135,
-   "schoolType": "교내활동",
-   "titleTag": "방과후",
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": "졸업증명서(학위증) 및 자격증을 제출한 경우에만 인정 강좌 관련 교원 자격증 소지자 해당 분야 전공 대학교 졸업(예정)자 해당 분야 관련 자격증 소지자 10 해당 없음 7"
+   "extVer": 135
   },
   {
    "id": "0a77101b5519b11e",
@@ -7450,7 +8888,7 @@
    "layer": "B",
    "firstSeen": "2026-12-21",
    "applyFrom": "2026-12-28",
-   "isNew": true,
+   "isNew": false,
    "schoolType": "교내활동",
    "titleTag": "방과후",
    "titleRaw": null,
@@ -7498,7 +8936,7 @@
    "orgBoard": "제주교육청(채용·시험)",
    "firstSeen": "2026-12-21",
    "applyFrom": "2026-12-28",
-   "isNew": true,
+   "isNew": false,
    "schoolType": "교내활동",
    "titleTag": "교내활동",
    "titleRaw": null,
@@ -7546,7 +8984,7 @@
    "lng": 126.7600432,
    "addrFrom": "geo",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": null,
    "titleTag": null,
@@ -7586,7 +9024,7 @@
    "deadlineFrom": "raw",
    "orgBoard": "구미시청",
    "firstSeen": "2026-12-21",
-   "isNew": true,
+   "isNew": false,
    "extVer": 135,
    "schoolType": null,
    "titleTag": null,
@@ -7853,47 +9291,6 @@
    "titleRaw": null,
    "eduTags": null,
    "certEvidence": "채용응시자격 : 내국인으로서 채용 분야 교원자격증 소지자 2."
-  },
-  {
-   "id": "709a1a5b0574302c",
-   "org": "안산광덕초등학교",
-   "region": "경기",
-   "source": "goe.go.kr",
-   "title": "[안산광덕초] 수익자 방과후프로그램 개인위탁 강사 채용",
-   "nonMusic": null,
-   "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=69424",
-   "date": "2026-12-18",
-   "kind": "강사",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "현악",
-   "instDetails": [
-    "바이올린"
-   ],
-   "channel": "edu_goe",
-   "layer": "C",
-   "contact": "070-4021-7078",
-   "duty": "별 면접 시간이 조정될 수 있음 최종합격자 발표 합격자에 한하여 개별 통지 · 합격자에 한하여 개별 통지 학교운영위원회 심의 2027. 2 월 중",
-   "email": "hazel2727@korea.kr",
-   "workPeriod": "2027.03.02 ~ 2028.01.31",
-   "personnel": "1명",
-   "addr": "경기 안산시 상록구 안산천서로3길 6-7(월피동)",
-   "bodyExcerpt": "초 1~2 맞춤형 프로그램 : 책놀이 2. · 2 월 중 ▪ 학교운영위원회 심의 후 채용 · 해당 분야에 전문적인 능력을 가진 자 또는 자격증 소지자 · 민간자격정보서비스(www.pqi.or.kr) 를 통해 확인된 민간자격증만 제출 가능하며 참고용으로 활용 예정",
-   "deadline": "2026-12-22",
-   "deadlineFrom": "raw",
-   "orgAffil": "경기교육청",
-   "firstSeen": "2026-12-18",
-   "isNew": false,
-   "extVer": 135,
-   "schoolType": "교내활동",
-   "titleTag": "방과후",
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null
   },
   {
    "id": "bd29c8988e382020",
@@ -8236,39 +9633,6 @@
    "duty": "유아음악",
    "bodyExcerpt": "1.1.자 교육공무직원(교육정보관리사) 채용 공고 콘텐츠 만족도 조사 이 페이지에서 제공하는 정보에 대하여 어느 정도 만족하셨습니까?",
    "deadline": "2026-12-24",
-   "deadlineFrom": "raw",
-   "extVer": 135
-  },
-  {
-   "id": "9661650d45437973",
-   "org": "수완초등학교병설유치원",
-   "region": "광주·전남",
-   "source": "jge.go.kr",
-   "title": "[수완초] 병설유치원 특성화 프로그램 위탁강사 채용 공고 (음악)",
-   "nonMusic": null,
-   "url": "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5204802&mi=2102&bbsId=1103",
-   "date": "2026-12-18",
-   "kind": "강사",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [],
-   "channel": "edu_jne",
-   "layer": "C",
-   "orgBoard": "수완초등학교병설유치원(전남교육청)",
-   "firstSeen": "2026-12-19",
-   "isNew": false,
-   "schoolType": "교내활동",
-   "titleTag": "교내활동",
-   "titleRaw": "[수완초] 병설유치원 특성화 프로그램 위탁강사 채용 공고 (창의블럭, 음악)",
-   "eduTags": null,
-   "certEvidence": null,
-   "duty": "음악",
-   "deadline": "2026-12-22",
    "deadlineFrom": "raw",
    "extVer": 135
   },
@@ -8810,26 +10174,26 @@
    ],
    "channel": "edu_seoul",
    "layer": "C",
-   "contact": "02-423-4123",
    "email": "tjddms7281@sen.go.kr",
-   "workPeriod": "2027.03.01 ~ 2028.02.29",
-   "workHours": "전일제 근무",
-   "ageLimit": "62세(단, 계약 종료일은 교육공무원 정년일 이내)",
-   "personnel": "1명",
    "addr": "서울특별시 송파구 올림픽로4길 16",
-   "duty": "과학,기술·가정,미술,음악,체육,사회",
-   "bodyExcerpt": "가) 교원자격증 사본 또는 자격인정 조서 1부 · 채용과목: 과학,기술",
-   "deadline": "2026-12-31",
-   "deadlineFrom": "raw",
    "orgAffil": "서울시교육청",
    "firstSeen": "2026-12-17",
    "isNew": false,
-   "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
    "titleRaw": null,
    "eduTags": null,
-   "certEvidence": "자격: 해당 교과 교원 자격증 소지자"
+   "certEvidence": "자격: 해당 교과 교원 자격증 소지자",
+   "contact": "02-423-4123",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "workHours": "전일제 근무",
+   "ageLimit": "62세(단, 계약 종료일은 교육공무원 정년일 이내)",
+   "personnel": "1명",
+   "duty": "과학,기술·가정,미술,음악,체육,사회",
+   "bodyExcerpt": "가) 교원자격증 사본 또는 자격인정 조서 1부 · 채용과목: 과학,기술",
+   "deadline": "2026-12-31",
+   "deadlineFrom": "raw",
+   "extVer": 135
   },
   {
    "id": "1ea24b61acc9cad8",
@@ -8873,48 +10237,6 @@
    "deadline": "2026-12-23",
    "deadlineFrom": "raw",
    "extVer": 135
-  },
-  {
-   "id": "5483206075c39148",
-   "org": "한길학교",
-   "region": "경기",
-   "source": "goe.go.kr",
-   "title": "한길학교 교내방과후(음악)프로그램 강사 2차 모집",
-   "nonMusic": null,
-   "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=69290",
-   "date": "2026-12-17",
-   "kind": "강사",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [
-    "관악"
-   ],
-   "channel": "edu_goe",
-   "layer": "C",
-   "contact": "070-4021-7078",
-   "duty": "(역할)> <프로그램 강사><2027",
-   "email": "hansh0421@korea.kr",
-   "pay": "시간당 45,000원",
-   "workPeriod": "2027.03.16 ~ 2027.12.30",
-   "personnel": "1명",
-   "addr": "경기도 안성시 고삼면 행복길 25",
-   "bodyExcerpt": "접수기간: 2026.12.17.(목)~12.22.(화) 2. · 프로그램: 교내방과후 음악 / 총 1명 문의: 담당 교사 한수현 031-675-6666 자세한 사항은 붙임 문서를 확인해 주시기 바랍니다",
-   "deadline": "2026-12-22",
-   "deadlineFrom": "raw",
-   "orgAffil": "경기교육청",
-   "firstSeen": "2026-12-17",
-   "isNew": false,
-   "extVer": 135,
-   "schoolType": "교내활동",
-   "titleTag": "방과후",
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null
   },
   {
    "id": "75ed35243cc4f626",
@@ -9091,41 +10413,6 @@
    "hiringOrg": "인천광역시교육청대상명 : 인천광역시교육청(https://www.ice.go.kr)",
    "bodyExcerpt": "여름 및 겨울 방학 중 오케스트라 연습이 있으며 입학식, 축제, 등굣길 음악회 등 별도의 공연(리허설 포함) 이 있는 경우 필수 참석해야 합니다 . · 응시자격 1) 관련 분야 전공자 우선, 관련 자격증 소지자 우대 2) 유경험자 우대",
    "deadline": "2026-12-23",
-   "deadlineFrom": "raw",
-   "extVer": 135
-  },
-  {
-   "id": "66587ce09ee0bd33",
-   "org": "부산교육청(학교인력채용)",
-   "region": "부산",
-   "source": "pen.go.kr",
-   "title": "[대동중] 기간제교사 채용 공고[음악, (대체)]",
-   "nonMusic": null,
-   "url": "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1186747&mi=30367&bbsId=2364",
-   "date": "2026-12-17",
-   "kind": "교원",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [],
-   "channel": "edu_pen",
-   "layer": "C",
-   "email": "ddms5120@naver.com",
-   "firstSeen": "2026-12-18",
-   "isNew": false,
-   "schoolType": "교과",
-   "titleTag": "교과",
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null,
-   "contact": "051-860-0643",
-   "workPeriod": "2027.03.01 ~ 2028.02.29",
-   "bodyExcerpt": "영어 1명 · 국어 1명 · 수학 1명 · 음악 1명",
-   "deadline": "2026-12-22",
    "deadlineFrom": "raw",
    "extVer": 135
   },
@@ -9395,45 +10682,6 @@
    "certEvidence": null
   },
   {
-   "id": "42bd5cd58ed36c56",
-   "org": "울산대학교",
-   "region": "울산",
-   "source": "hibrain.net",
-   "title": "[울산대학교] 인문예술대학 예술학부 객원교수 모집",
-   "nonMusic": null,
-   "url": "https://www.hibrain.net/recruitment/recruits/3610232",
-   "date": null,
-   "deadline": "2026-12-22",
-   "kind": "교수",
-   "tier": "교육 — 대학",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [],
-   "personnel": null,
-   "subject": null,
-   "deadlineFrom": "hibrain",
-   "officialUrl": "https://recruit.ulsan.ac.kr/RCRU/A/RUA010_01.aspx",
-   "channel": "hibrain",
-   "layer": "B",
-   "musicUnverified": true,
-   "addr": "울산광역시 남구 대학로",
-   "lat": 35.5442371,
-   "lng": 129.2567134,
-   "addrFrom": "geo",
-   "firstSeen": "2026-12-17",
-   "isNew": false,
-   "schoolType": null,
-   "titleTag": null,
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null,
-   "extVer": 135
-  },
-  {
    "id": "ca2f046310bede17",
    "org": "무안군청",
    "region": "광주·전남",
@@ -9554,47 +10802,6 @@
    "certEvidence": null
   },
   {
-   "id": "2b143cb3db3a2111",
-   "org": "경기도수원교육지원청",
-   "region": "경기",
-   "source": "goe.go.kr",
-   "title": "[조원초] 돌봄교실 특기적성 프로그램 강사 채용 공고 (난타, 음악)",
-   "nonMusic": null,
-   "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=69074",
-   "date": "2026-12-16",
-   "kind": "강사",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "목관",
-   "instDetails": [
-    "관악"
-   ],
-   "channel": "edu_goe",
-   "layer": "C",
-   "contact": "070-4021-7078",
-   "email": "wlsgml0599@korea.kr",
-   "pay": "회당 40,000원",
-   "workPeriod": "2026.12.17 ~ 2026.12.22",
-   "workHours": "1시간",
-   "personnel": "3명",
-   "addr": "경기 수원시 장안구 금당로 53(조원동)",
-   "deadline": "2026-12-22",
-   "deadlineFrom": "raw",
-   "orgAffil": "경기교육청",
-   "firstSeen": "2026-12-16",
-   "isNew": false,
-   "extVer": 135,
-   "schoolType": "교내활동",
-   "titleTag": "돌봄",
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null
-  },
-  {
    "id": "960b86c21cb51799",
    "org": "마정초등학교",
    "region": "경기",
@@ -9636,45 +10843,6 @@
    "certEvidence": "교사발령대기자 , 초중등 교사 자격증 소지자 중 전공과 부합되는 특기 보유 및 전문 자격 증을 가진 희망자"
   },
   {
-   "id": "681dcfdbf787f799",
-   "org": "온양고등학교",
-   "region": "충남",
-   "source": "cne.go.kr",
-   "title": "[온양고] 음악(2명), (1명), (1명), (1명) 채용",
-   "nonMusic": null,
-   "url": "https://www.cne.go.kr/apply/list.do?s=cne&m=032101#12633",
-   "date": "2026-12-16",
-   "kind": "기타",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [],
-   "listLink": true,
-   "channel": "edu_cne_apply",
-   "layer": "C",
-   "addr": "충청남도 아산시 온천대로 1411",
-   "lat": 36.7846957,
-   "lng": 126.995519,
-   "addrFrom": "geo",
-   "firstSeen": "2026-12-15",
-   "isNew": false,
-   "schoolType": "교과",
-   "titleTag": "교과",
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null,
-   "workPeriod": "2027.03.01 ~ 2028.02.29",
-   "duty": "음악",
-   "bodyExcerpt": "원서 접수: 2026.12.16",
-   "deadline": "2026-12-22",
-   "deadlineFrom": "raw",
-   "extVer": 135
-  },
-  {
    "id": "0b1bca1989974580",
    "org": "부산교육청(학교인력채용)",
    "region": "부산",
@@ -9704,50 +10872,6 @@
    "contact": "051-860-0643",
    "bodyExcerpt": "수학, 1명 · 지리, 1명 · 공통사회, 1명 · 화학, 1명",
    "deadline": "2027-01-01",
-   "deadlineFrom": "raw",
-   "extVer": 135
-  },
-  {
-   "id": "15eb31b01f910e81",
-   "org": "제주교육청(채용·시험)",
-   "region": "제주",
-   "source": "jje.go.kr",
-   "title": "방과후학교 프로그램 개인위탁 외부강사 모집",
-   "nonMusic": null,
-   "url": "https://jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1489984",
-   "date": null,
-   "kind": "강사",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "필요",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [
-    "바이올린"
-   ],
-   "bundleMusic": [
-    "바이올린"
-   ],
-   "channel": "g_edu_jje",
-   "layer": "B",
-   "firstSeen": "2026-12-16",
-   "applyFrom": "2026-12-22",
-   "isNew": false,
-   "schoolType": "교내활동",
-   "titleTag": "방과후",
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": "교원자격증 소지자",
-   "qualification": "해당 분야에 전문적인 능력을 가진 자 또는 자격증 소지자",
-   "contact": "064-797-8700",
-   "pay": "시간당 43,000원",
-   "workPeriod": "2027.03.03 ~ 2028.01.31",
-   "personnel": "3명 담당",
-   "duty": "바이올린, 생활영어, 음악줄넘기(프로그램별 1명)",
-   "bodyExcerpt": "접수마감(2026. · 22.(화) 12:00) 기한 엄수, 기한 이후 도착한 서류는 접수하지 않음 4",
-   "deadline": "2026-12-22",
    "deadlineFrom": "raw",
    "extVer": 135
   },
@@ -9888,68 +11012,22 @@
    "listLink": true,
    "channel": "edu_cne_apply",
    "layer": "C",
-   "qualification": "중등정교사 자격증 소지자",
-   "workPeriod": "2027.03.01 ~ 2028.02.29",
-   "duty": "음악",
-   "bodyExcerpt": "응시자격: 중등정교사 자격증 소지자 4",
-   "deadline": "2026-12-23",
-   "deadlineFrom": "raw",
    "addr": "충청남도 당진시 송악로",
    "lat": 36.917306,
    "lng": 126.702527,
    "addrFrom": "geo",
    "firstSeen": "2026-12-15",
    "isNew": false,
-   "extVer": 135,
    "schoolType": "교과",
    "titleTag": "교과",
    "titleRaw": null,
    "eduTags": null,
-   "certEvidence": "중등정교사 자격증 소지자"
-  },
-  {
-   "id": "915d921ca86b809e",
-   "org": "제주교육청(채용·시험)",
-   "region": "제주",
-   "source": "jje.go.kr",
-   "title": "[풍천초] 방과후학교 개인위탁 외부강사 모집",
-   "nonMusic": null,
-   "url": "https://jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1489865",
-   "date": null,
-   "kind": "강사",
-   "tier": "교육 — 학교",
-   "obri": false,
-   "certReq": "필요",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "건반",
-   "instDetails": [
-    "피아노"
-   ],
-   "bundleMusic": [
-    "피아노",
-    "음악"
-   ],
-   "channel": "g_edu_jje",
-   "layer": "B",
-   "email": "lisa2999@korea.kr",
-   "firstSeen": "2026-12-15",
-   "applyFrom": "2026-12-22",
-   "isNew": false,
-   "schoolType": "교내활동",
-   "titleTag": "방과후",
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": "해당 분야 관련이 없으나 교사자격증 소지자",
-   "qualification": "지원연령: 제한 없음 · 응시자격 요건 - 해당분야의 전공자 또는 기술ㆍ기능 보유자, 관련 자격증 소지자",
-   "contact": "064-786-5605",
-   "pay": "47,000원",
-   "workPeriod": "2027.03.03 ~ 2028.01.06",
-   "ageLimit": "제한 없음",
-   "personnel": "4명 담당",
-   "duty": "피아노",
-   "deadline": "2026-12-22",
+   "certEvidence": "중등정교사 자격증 소지자",
+   "qualification": "중등정교사 자격증 소지자",
+   "workPeriod": "2027.03.01 ~ 2028.02.29",
+   "duty": "음악",
+   "bodyExcerpt": "응시자격: 중등정교사 자격증 소지자 4",
+   "deadline": "2026-12-23",
    "deadlineFrom": "raw",
    "extVer": 135
   },
@@ -10249,48 +11327,6 @@
    "eduTags": null,
    "certEvidence": null,
    "qualification": "4년제 대학 이상에서 음악 전공 학사 이상(또는 동등 자격) · 국내외 합창단 지휘 경력이 풍부한 자 · 주 1회(매주 화요일 17:30~20:00) 이상 음악지도 가능한 자 · 구 공연·행사 시 지휘 가능한 자"
-  },
-  {
-   "id": "c8cca14f7327bb26",
-   "org": "논산시 청소년청년재단",
-   "region": "충남",
-   "source": "nsyouth.or.kr",
-   "title": "논산시청소년방과후아카데미 상반기 주중프로그램 강사모집",
-   "nonMusic": null,
-   "url": "https://www.nsyouth.or.kr/kr/html/sub07/0702.html?mode=V&no=38568311f8c72c55b2d811fbb7606da6&GotoPage=1",
-   "date": "2026-12-14",
-   "kind": "강사",
-   "tier": "교육 — 교외",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "목관",
-   "instDetails": [
-    "플루트"
-   ],
-   "bundleMusic": [
-    "플룻",
-    "난타"
-   ],
-   "channel": "g_i_nsyouthorkr",
-   "layer": "B",
-   "contact": "041-730-6035",
-   "pay": "1시간 50,000원",
-   "workPeriod": "채용일로부터 2027. 6. 30.까지",
-   "ageLimit": "공고일 현재 만 20세 이상 65세 이하인 사람",
-   "duty": "팬플룻, 난타",
-   "deadline": "2027-01-15",
-   "deadlineFrom": "raw",
-   "firstSeen": "2026-12-14",
-   "isNew": false,
-   "extVer": 135,
-   "schoolType": null,
-   "titleTag": null,
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null
   },
   {
    "id": "70b7e5d570679918",
@@ -10740,19 +11776,19 @@
    "channel": "hibrain",
    "layer": "B",
    "musicUnverified": true,
-   "qualification": "취득요건 평생교육사 사회봉사 시간제학생 학적 시험 성적평가 학사경고 전공변경 졸업 학적변동 재입학 취업지원",
    "addr": "충청남도 아산시 호서로 20",
    "lat": 36.7352819,
    "lng": 127.0757053,
    "addrFrom": "geo",
    "firstSeen": "2026-12-09",
    "isNew": false,
-   "extVer": 135,
    "schoolType": null,
    "titleTag": null,
    "titleRaw": null,
    "eduTags": null,
-   "certEvidence": null
+   "certEvidence": null,
+   "qualification": "취득요건 평생교육사 사회봉사 시간제학생 학적 시험 성적평가 학사경고 전공변경 졸업 학적변동 재입학 취업지원",
+   "extVer": 135
   },
   {
    "title": "[도봉감리교회] 테너 솔리스트 모집",
@@ -10961,19 +11997,19 @@
    "channel": "hibrain",
    "layer": "B",
    "subjectFrom": "attach",
-   "qualification": "작편곡실무경력 10 년이상",
    "addr": "경기도 군포시 한세로 30",
    "lat": 37.344095,
    "lng": 126.953735,
    "addrFrom": "geo",
    "firstSeen": "2026-12-09",
    "isNew": false,
-   "extVer": 135,
    "schoolType": null,
    "titleTag": null,
    "titleRaw": null,
    "eduTags": null,
-   "certEvidence": null
+   "certEvidence": null,
+   "qualification": "작편곡실무경력 10 년이상",
+   "extVer": 135
   },
   {
    "id": "8f37df3bd661a4c7",
@@ -11007,12 +12043,12 @@
    "addrFrom": "geo",
    "firstSeen": "2026-12-09",
    "isNew": false,
-   "extVer": 135,
    "schoolType": null,
    "titleTag": null,
    "titleRaw": null,
    "eduTags": null,
-   "certEvidence": null
+   "certEvidence": null,
+   "extVer": 135
   },
   {
    "id": "c66b76d8b949aa33",
@@ -11258,42 +12294,6 @@
    "contact": "063-642-2211",
    "pay": "시간당 43,000원 / 주",
    "personnel": "총 3명(주강사 3명)",
-   "extVer": 135
-  },
-  {
-   "id": "07b8025c148292e1",
-   "org": "소주청소년문화의집 청소년문화예술단",
-   "region": "경남",
-   "source": "eminwon.yangsan.go.kr",
-   "title": "소주청소년문화의집 청소년문화예술단 지도강사 모집",
-   "nonMusic": null,
-   "url": "http://eminwon.yangsan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=80700&homepage_pbs_yn=Y&subCheck=N",
-   "date": "2026-12-03",
-   "kind": "강사",
-   "tier": "교육 — 교외",
-   "obri": false,
-   "certReq": "명시 없음",
-   "degreeReq": "무관",
-   "careerReq": "미기재",
-   "ageGroup": "성인",
-   "inst": "전체",
-   "instDetails": [],
-   "channel": "saeol",
-   "layer": "B",
-   "email": "onetwolove@korea.kr",
-   "orgBoard": "양산시청",
-   "firstSeen": "2026-12-08",
-   "isNew": false,
-   "schoolType": null,
-   "titleTag": null,
-   "titleRaw": null,
-   "eduTags": null,
-   "certEvidence": null,
-   "qualification": "해당 과정 전공자 또는 자격증 소지자로 1년 이상 강의 경력이 있는 자 · 아동ㆍ",
-   "workPeriod": "계약일로부터 2027. 12. 31.(금) 까지",
-   "bodyExcerpt": "면접일시: 2026.12.29.(화) 예정",
-   "deadline": "2026-12-22",
-   "deadlineFrom": "raw",
    "extVer": 135
   },
   {
