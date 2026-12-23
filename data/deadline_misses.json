@@ -1,12 +1,4 @@
 {
- "http://www.klid.or.kr": {
-  "firstSeen": "2026-12-23",
-  "tries": 1,
-  "reported": false,
-  "lastTry": "2026-12-23",
-  "title": "꿈의 예술단 운영진 채용",
-  "org": "예천문화관광재단"
- },
  "https://portal.hanyang.ac.kr/huas/iycy/hycy.do?pageGb=gscy": {
   "firstSeen": "2026-12-23",
   "tries": 1,
@@ -45,7 +37,7 @@
   "reported": true,
   "lastTry": "2026-12-23",
   "title": "목포부설오케스트라 강사 채용",
-  "org": "광주교육대학교",
+  "org": "광주교육대학교 목포부설초등학교",
   "lastReported": "2026-12-21"
  },
  "https://premiermusic.kr/home/partner_recruit.php": {
