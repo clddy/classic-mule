@@ -236,6 +236,14 @@ def _window_deadline(window, ref_year):
         c = _mk(m.group(4) or m.group(1), m.group(5), m.group(6))
         if c:
             return c
+    # 2.2) 끝을 일만 적은 범위 — '2026.12.10.(목) ~ 14.(월) 18:00 까지' (의정부시립소년소녀합창단, 2026-12-23).
+    #      끝 날짜 뒤에 요일 괄호가 있을 때만 받는다 — '~ 12. 23'(월·일)과 헷갈리지 않게.
+    m = re.search(r"(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})\s*\.?\s*(?:\(\s*[월화수목금토일]\s*\))?\s*[~∼～]\s*"
+                  r"(\d{1,2})\s*\.?\s*\(\s*[월화수목금토일]\s*\)", window)
+    if m and int(m.group(4)) >= int(m.group(3)):
+        c = _mk(m.group(1), m.group(2), m.group(4))
+        if c:
+            return c
     # 2) 2자리 연도 기간 ("25.6.11 ~ 6.25")
     m = YY_RANGE.search(window)
     if m:
@@ -447,6 +455,9 @@ def _is_doc_item(text, pos):
 
 _AFTER_PASS = re.compile(r"합격\s*자\s*(?:제출\s*)?서류\s*[(（]?\s*$")
 
+_NEXT_STAGE = re.compile(r"(?:서류|면접|실기|필기|\d\s*차)\s*(?:전형|심사|시험)(?!\s*(?:접수|원서|응시))|합격자\s*발표|면접\s*(?:일시|일정)")
+
+
 def priority_deadlines(text, ref_year=None):
     """확정 어휘(원서접수·접수기간·남은기간…) 윈도에서 찾은 마감일 후보 **전부**.
 
@@ -468,7 +479,14 @@ def priority_deadlines(text, ref_year=None):
         # 있어도 건너뛰게 했더니 표 머리 '합격자 발표 | 원서접수 …'의 진짜 접수기간까지 잃었다(A/B: 동광초·계명대).
         if _AFTER_PASS.search(text[max(0, kw.start() - 20):kw.start()]):
             continue
-        c = _window_deadline(_LIST_SEP.split(text[kw.start(): kw.start() + 300], 1)[0], ref_year)
+        w = _LIST_SEP.split(text[kw.start(): kw.start() + 300], 1)[0]
+        # 창이 다음 일정 줄·번호 항목까지 넘어간다 — '서류접수 마감시간 이후에는 접수되지 않음 서류전형 2027. 1. 15.'
+        # (부산시립합창단), '16:00까지 • 1차 서류 전형 … 2차 심사 2027. 01. 13'(덕신고)의 전형일이 후보에 들어
+        # 원문 재추출이 가장 늦은 후보를 마감으로 골랐다 (2026-12-23). 그 줄에서 끊는다.
+        _ns = _NEXT_STAGE.search(w, len(kw.group(0))) or _SECTION_NEXT.search(w, len(kw.group(0)))
+        if _ns:
+            w = w[:_ns.start()]
+        c = _window_deadline(w, ref_year)
         if c and c not in out:
             out.append(c)
     return sorted(out)
@@ -1204,6 +1222,10 @@ _OUT_PLACE = re.compile(
     # 청소년재단 이름은 가운데 낱말이 붙는다 — 청소년청년재단(성남·수원·시흥·논산)·청소년미래재단·청소년육성재단 (2026-12-09)
     r"|청소년 ?(?:청년|미래|육성|복지|교육진흥) ?재단|여성 ?(?:가족 ?)?청소년 ?재단"
     r"|평생 ?교육|꿈의 ?오케|지역 ?아동 ?센터|문화의 ?집|도서관|음악 ?교실|교습소|공부방")
+# 청소년 오케스트라의 지휘자·강사 — 단원(학생) 지도가 일의 큰 몫이라 교외로 둔다. 교외에 청소년센터를 넣은 기준과 같다
+# (영도구 청소년오케스트라 지휘자 L4#145, 2026-12-23 사용자 결정 — docs/scope-decisions.md).
+# 단원 모집('시립교향악단 및 청소년교향악단 신규단원')은 연주 그대로다 — 기관 이름에 넣었더니 단원 공고까지 옮겨 갔다(A/B).
+_YOUTH_ORCH = re.compile(r"청소년 ?(?:윈드 ?)?(?:오케스트라|관현악단|교향악단)")
 # 그 밖의 교외 교육 어휘 — 고용 주체는 말하지 않지만 가르치는 자리임은 분명한 것.
 # '기간제'는 학교 계약제 교원 어휘로 넣은 것 — 합창단·예술단의 '기간제 (비상임) 단원'을
 # 물면 연주직이 교육으로 둔갑한다 (울산시립합창단, 2026-08-19 L4 검출)
@@ -1294,6 +1316,9 @@ def classify_tier(title, org=""):
     # 교육청 게시판의 강사·교사 채용 — 학교 이름이 제목에 없어도 학교 인력이다 ('음악 전일제 강사 채용')
     if re.search(r"교육청|교육지원청", org or "") and re.search(r"강사|교[사원]", title or "")             and not _PLAY.search(title or ""):
         return T_SCHOOL
+    if _YOUTH_ORCH.search(t) and re.search(r"지휘|강사|지도", title or "") \
+            and not re.search(r"단원|오디션|객원|참가자|청강", title or ""):
+        return T_OUT
     if _OUT_PLACE.search(ts) or _EDU_OTHER.search(ts):
         return T_OUT
     if _PLAY.search(t):
@@ -1375,7 +1400,9 @@ _CERT_ALT = re.compile(
     r"^[^.\n]{0,12}?(?:또는|혹은|이나|이거나)\s*(?![^.\n]{0,20}(?:교원|교사|취득\s*예정))[^.\n]{0,40}?"
     # '…또는 초·중등교육법상 강사 자격 기준에 해당하는 자'(서일문화예고)도 다른 길이다
     r"(?:전공자|졸업자|경력자|자격증|자격\s*소지자|유경험자|지도자|자격\s*기준|해당하는\s*(?:자|분))"
-    r"|중\s*\d\s*(?:가지|개)")
+    r"|중\s*\d\s*(?:가지|개)"
+    # 괄호로 다른 길을 연다 — '예·체능 실기교사 자격증 소지자(관련 학과 졸업자 포함)' (인천신정초 L4#140, 2026-12-23)
+    r"|^\s*자?\s*\(\s*[^()]{0,20}?(?:졸업자|전공자|이수자|경력자)\s*(?:도\s*)?(?:포함|가능|인정)")
 _CERT_ALT_BEFORE = re.compile(r"(?:전공자|졸업자|경력자|자격증\s*소지자|경험자)\s*(?:,|또는|혹은)\s*[^.\n]{0,10}$")
 # 법령 정의문 — '교원자격증 소지자를 한시적으로 활용하는 교원을 말함'. 공고 지침 첨부에 딸려 오는
 # 일반 문장이라 이 공고의 요건이 아니다.
@@ -1383,7 +1410,19 @@ _CERT_DEFN = re.compile(r"^[^.\n]{0,20}?(?:활용하는|중에서\s*기간을\s*
 # '*' 글머리표와 포털 화면 부속물('참고파일 미리보기 다운로드 시간표.hwpx 근무지역 주소 …')도 조항 경계다 —
 # 근거가 '11.(금)/ 1~4교시 * 지도 시간 … 자격: 초등교사자격증 소지자 참고파일 미리보기 … 주소 서울…'로
 # 통째로 실렸다 (서울잠실초, L4#110 2026-12-09).
+# 다음 번호 항목의 머리 — '중등교원자격증 소지자 6 심사방법 …'(인천예고 L4#142), '교원자격증 소지자 2. 심사 일정'
+# (안양부흥중 L4#150), '전일제(8:40~16:40) 5 지원 자격 요건'(L4#141), '1년을 원칙으로 함 ② 재임용 사항'(L4#144).
+# 번호 뒤에 항목 이름 낱말이 올 때만 끊는다 — '주 2 회'·'1 명'·날짜 같은 정상 숫자는 건드리지 않는다 (2026-12-23).
+_SECTION_HEADS = r"(?:지원|응시|심사|선발|채용|접수|제출|문의|기타|전형|일정|보수|유의|모집|서류|면접|합격|재임용|우대|자격|복무|신청|선정|참고|붙임|처우|급여)"
+# 점·괄호 없는 맨 번호('5 지원 자격')는 항목 이름 꼴일 때만 — '사례 1 합격 합격 2027.03.01.~'(고려대 표)의 '1 합격'은 표 칸이다
+_SECTION_NAMED = (r"(?:지원\s*(?:자격|방법|서류|조건)|응시\s*(?:자격|원서|방법)|심사\s*(?:방법|기준|일정|절차)|선발\s*(?:기준|방법|인원)"
+                  r"|전형\s*(?:방법|일정|절차)|제출\s*서류|문의|기타\s*사항|유의\s*사항|접수\s*(?:방법|기간|일정|처)"
+                  r"|채용\s*(?:일정|절차|방법)|근무\s*조건|보수|처우|급여)")
+# 날짜 안의 숫자('2028. 2. 29. 지원교과')는 번호가 아니다 — 앞이 '숫자.'이면 끊지 않는다 (대평고 A/B)
+_SECTION_NEXT = re.compile(r"(?<!\d\.)\s(?:\d{1,2}\s*[.)]|[①-⑳])\s*(?=" + _SECTION_HEADS + r")"
+                           r"|(?<!\d\.)\s\d{1,2}\s*(?=" + _SECTION_NAMED + r")")
 _CLAUSE_CUT = re.compile(r"\n|(?<=[.。])\s|\s[-※◦○▶■□●•·*]\s?|\s\d\)\s|\s[가-하]\.\s|\s[①-⑩]\s?"
+                         r"|(?<!\d\.)\s\d{1,2}\s*\.(?=\s+[가-힣])|\s\d{1,2}\s+(?=" + _SECTION_NAMED + r")"
                          r"|\s(?:참고\s*파일|첨부\s*파일|미리\s*보기|다운\s*로드|근무\s*지역|상세\s*요강)")
 
 
@@ -1404,7 +1443,22 @@ def _cert_clause(text, m):
 def _cert_ev(s):
     """근거 문장 정리 — 공백을 줄이고 hwp 표 꺾쇠('<중등학교 교사>')를 걷어 낸다."""
     s = re.sub(r"\s+", " ", re.sub(r"[<>]", " ", s)).strip(" ,·")
-    return re.sub(r"\s*자세한\s*(?:내용|사항)은?\s*$", "", s)[:140]   # '첨부파일' 경계에서 잘린 꼬리
+    s = re.sub(r"\s*자세한\s*(?:내용|사항)은?\s*$", "", s)   # '첨부파일' 경계에서 잘린 꼬리
+    return re.sub(r"(?<!\d\.)\s+\d{1,2}\s*\.?$", "", s)[:140]      # 다음 번호 항목의 번호만 남은 꼬리('… 소지자 2.')
+
+
+_QUAL_HEAD = re.compile(r"(?:지원|응시|채용)\s*(?:자격|조건)(?:\s*요건)?|자격\s*요건")
+
+
+def _qual_clause(text):
+    """지원 자격 조항의 첫 항목 — '4. 자격 요건 가. 해당 분야에 전문적인 능력을 가진 자, 관련 자격증 소지자'."""
+    for m in _QUAL_HEAD.finditer(text):
+        rest = re.sub(r"^[\s:：]*(?:[가①1]\s*[.)]\s*)?", "", text[m.end():m.end() + 220])
+        c = _CLAUSE_CUT.search(rest)
+        q = re.split(r"\s[가-하]\s*\.(?:\s|$)", rest[:c.start()] if c else rest)[0].strip(" ,·:")
+        if 6 <= len(q) <= 120 and re.search(r"자\b|자$|소지|능력|가능", q):
+            return q
+    return None
 
 
 def cert_required(*texts):
@@ -1419,7 +1473,7 @@ def cert_required(*texts):
         if m:
             l, mid, r = _cert_clause(text, m)
             return CERT_NO, _cert_ev(l + mid + r)
-        alt_ev = None
+        alt_ev, score_only = None, True
         for m in _CERT_HOLD.finditer(text):
             l, mid, r = _cert_clause(text, m)
             ev = _cert_ev(l + mid + r)
@@ -1435,9 +1489,18 @@ def cert_required(*texts):
                 alt_ev = alt_ev or ev
                 continue
             if _CERT_ALT.search(r) or _CERT_ALT_BEFORE.search(l):
-                alt_ev = alt_ev or ev     # 다른 길이 있다 → 자격증 없이도 지원 가능
+                alt_ev = ev if score_only else (alt_ev or ev)   # 다른 길이 있다 → 자격증 없이도 지원 가능
+                score_only = False
                 continue
             return CERT_YES, ev
+        if alt_ev and score_only:
+            # 배점표 칸은 '자격증이 점수를 더 받는다'는 말일 뿐, 근거로 보여 줄 문장이 아니다 —
+            # 지원 자격 조항에서 근거를 다시 찾는다. 그 조항이 교원자격증을 요구하지 않으면 불필요,
+            # 조항을 못 찾으면 비운다 (대흘초·하귀초·한라초 L4#143·147·152, 2026-12-23 워크오더 §4).
+            q = _qual_clause(text)
+            if q and not re.search(r"교원|교사\s*자격|정\s*교사", q):
+                return CERT_NO, _cert_ev(q)
+            continue
         if alt_ev:
             return CERT_NO, alt_ev
     return CERT_NONE, None
@@ -1996,6 +2059,11 @@ def tidy_personnel(v):
     if not v:
         return v
     t = re.sub(r"\s+", " ", str(v)).strip(" .,·-–▢□○●")
+    # 포털 표가 단위를 한 번 더 붙이고 다음 칸 이름 앞 글자까지 딸려 온다 — '9명(파트별 1명) 명 담당' (제주동중 L4#137)
+    t = re.sub(r"(?<=[명)])\s+명(?:\s+[가-힣]{1,4})?$", "", t)
+    # '모집인원 0' — 공고문 본문은 '◯ 명'(미정)이다. '0명'은 '안 뽑는다'로 읽히므로 비운다 (인천예고 L4#146)
+    if re.fullmatch(r"0+\s*명?", t):
+        return None
     # 꼬리에 붙은 고용형태는 인원이 아니다 — '보컬 1명, 기악 1명, 시간제'
     t = re.sub(r"[,·]\s*(?:시간제|전일제|기간제|계약직|정규직)\s*$", "", t).strip(" ,·")
     if re.fullmatch(r"\d{1,3}", t):     # 표에서 단위가 다음 칸으로 밀린 경우
@@ -2379,11 +2447,14 @@ _META_LAB = (r"기관명|채용\s*여부|주\s*소|전화\s*번호|팩스|담당
              # 전북교육청 칸 (2026-09-24) — 함열여고는 게시판 제목이 '명, 명, 정보컴퓨터
              # 1명, 명, 명, 음악 1명.' 으로 깨져 '정규교사'라는 낱말이 아예 없었다.
              # 표의 '채용구분 정규 교원' 이 유일하게 남은 신호다.
-             r"|채용\s*구분")
+             r"|채용\s*구분"
+             # 인천교육청 칸 (2026-12-23) — '모집종료일 2027/01/05'. 이 칸을 몰라 원문 재추출이 일정표 후보 중 가장 늦은
+             # 날짜(2차 심사일 01-13, 주소 '용현 1, 4 동'의 1월 4일)를 마감으로 골랐다 (덕신고·정석항공과학고)
+             r"|모집\s*시작일|모집\s*종료일|채용\s*시작일|채용\s*종료일|기관\s*위치|채용\s*방법")
 _META_ROW = re.compile(rf"({_META_LAB})\s*[:：]?\s*(.*?)(?=\s*(?:{_META_LAB})\s*[:：]?\s|$)")
 _META_KEY = {"기관명": "org", "채용여부": "status", "주소": "addr", "전화번호": "contact",
              "담당자": "manager", "이메일": "email", "연락처": "contact",
-             "마감일자": "deadline", "마감일": "deadline", "학교/기관": "org",
+             "마감일자": "deadline", "마감일": "deadline", "모집종료일": "deadline", "학교/기관": "org",
              "학교(기관)명": "org", "담당업무": "duty", "근무시간": "workHours",
              "채용인원": "personnel", "채용기간": "workPeriod", "채용구분": "hireType"}
 # 표 칸이 값 대신 '공고문 참조'라고만 적는 일이 잦다 — 그건 값이 아니다 (2026-09-08)
@@ -2432,7 +2503,8 @@ def parse_meta_table(text):
         # 표 칸이 늘 얌전하지는 않다 — 창을 넘어 본문이 딸려 오면 값이 아니다.
         # 인원은 수, 기간은 날짜 꼴이어야 한다 (2026-09-08 A/B: 미산초 인원 칸에
         # '활동방법 음악 오르프 1명 주1회 40분 …' 본문이 통째로 들어왔다).
-        if key == "personnel" and not re.fullmatch(r"[\d,]{1,4}\s*명?", val.strip()):
+        if key == "personnel" and (not re.fullmatch(r"[\d,]{1,4}\s*명?", val.strip())
+                                   or re.fullmatch(r"0+\s*명?", val.strip())):
             continue
         if key == "workPeriod":
             # 표 칸 뒤에 라벨 아닌 낱말이 붙어 온다('… ~2027-02-28 지원서') — 날짜 범위까지만
@@ -2454,11 +2526,18 @@ def parse_meta_table(text):
                         r"|전[북남]|경[북남]|제주)[가-힣]{0,8}\s", out["addr"]):
             out.pop("addr")
     if out.get("deadline"):
-        md = re.match(r"(\d{4})[-.](\d{1,2})[-.](\d{1,2})", out["deadline"])   # '2026-8-27-15:00'
+        md = re.match(r"(\d{4})[-./](\d{1,2})[-./](\d{1,2})", out["deadline"])   # '2026-8-27-15:00'
         out["deadline"] = f"{md.group(1)}-{int(md.group(2)):02d}-{int(md.group(3)):02d}" if md else None
     if out.get("org"):
         mo = _ORG_SHAPE.search(out["org"])
-        out["org"] = mo.group(0) if mo else None   # 이름꼴이 없으면 표를 잘못 읽은 것이다
+        _org = mo.group(0) if mo else None   # 이름꼴이 없으면 표를 잘못 읽은 것이다
+        # 대학 부설 학교 — '광주교육대학교 목포부설초등학교'의 앞 덩어리만 남겨 대학 공고로 분류됐다 (L4#134, 2026-12-23)
+        if mo:
+            ma = re.match(r"\s+[가-힣]{0,10}(?:부설|병설)\s*[가-힣]{0,10}(?:초등학교|중학교|고등학교|유치원)",
+                          out["org"][mo.end():])
+            if ma:
+                _org += ma.group(0)
+        out["org"] = _org
     return {k: v for k, v in out.items() if v}
 
 
@@ -2626,9 +2705,40 @@ _TWP_RANGE = re.compile(
     r"(?:20\d{2}\s*[.\-/]\s*)?\d{1,2}\s*[.\-/]\s*\d{1,2}\s*\.?(?:\s*\([월화수목금토일]\))?")
 
 
+# 일정 표의 머리 줄 — '온라인 접수 최종합격자 발표 임용기간' 다음 줄에 값이 칸 순서대로 온다(청강문화산업대 L4#156).
+# 라벨 바로 뒤의 날짜는 첫 칸(접수기간)이다. 라벨 앞에 숫자 없이 일정 칸 이름이 둘 이상 있으면 머리 줄로 본다.
+_HDR_CELL = re.compile(r"(?:접수|발표|면접|심사|전형|시험)(?:\s*(?:기간|일정|일시|일))?")
+_HDR_DATE = re.compile(r"20\d{2}\s*\.\s*\d{1,2}\s*\.\s*\d{1,2}\s*\.?(?:\s*\([월화수목금토일]\))?(?:\s*\d{1,2}:\d{2})?"
+                       r"(?:\s*[~∼～]\s*(?:20\d{2}\s*\.\s*)?\d{1,2}\s*\.\s*\d{1,2}\s*\.?(?:\s*\([월화수목금토일]\))?"
+                       r"(?:\s*\d{1,2}:\d{2})?(?:\s*까지)?)?")
+
+
+def _header_row(t, start):
+    """라벨이 일정 표 머리 줄의 한 칸이면 그 칸 번호(0부터), 아니면 None."""
+    seg = re.split(r"[\d:：.)\]]", t[max(0, start - 50):start])[-1]
+    n = len(_HDR_CELL.findall(seg))
+    return n if n >= 2 else None
+
+
+def _header_row_value(t, m):
+    """머리 줄 라벨의 값 — 다음 줄 날짜 칸들 중 같은 순번. 못 맞추면 None."""
+    idx = _header_row(t, m.start())
+    if idx is None:
+        return None
+    cells = list(_HDR_DATE.finditer(t[m.end():m.end() + 160]))
+    if idx < len(cells) and re.search(r"[~∼～]", cells[idx].group(0)):
+        return re.sub(r"\s*\d{1,2}:\d{2}|\s*까지", "", cells[idx].group(0)).strip()
+    return None
+
+
 def table_work_period(text):
     t = re.sub(r"\s+", " ", text or "")
     for m in _TWP_HEAD.finditer(t):
+        if _header_row(t, m.start()) is not None:
+            hv = _header_row_value(t, m)
+            if hv:
+                return hv
+            continue
         win = t[m.end():m.end() + 90]
         r = _TWP_RANGE.search(win)
         if not r:
@@ -3010,6 +3120,13 @@ def _candidates(t, pat, loose=False, bullets=True):
         # (2026-08-17). 그럴듯해서 더 위험한 값이라 후보 단계에서 버린다.
         if _PAGE_FOOTER.search(t[max(0, m.start() - 120):m.end() + 160]):
             continue
+        # 직원·사무실의 근무시간은 공고 직무의 근무시간이 아니다 — '접수 시간 : 본교 직원 근무시간 (08:30~16:30)' (덕동초 A/B, 2026-12-23)
+        if re.search(r"근무\s*시간", m.group(0)) and re.search(
+                r"(?:직원|공무원|민원|사무실|교무실|행정실|접수\s*시간\s*[:：]?)[^.]{0,12}$", t[max(0, m.start() - 30):m.start()]):
+            continue
+        # 일정 표 머리 줄의 칸 이름 — 바로 뒤 값은 다른 칸(첫 칸) 것이다 (청강문화산업대 L4#156)
+        if loose and not re.search(r"[:：]", m.group(0)) and _header_row(t, m.start()) is not None:
+            continue
         seg = t[m.end():m.end() + 160]
         if re.search(r"[•⦁∙▪●]\s*$", m.group(0)):
             # 글머리표 값은 다음 '라벨 •' 앞에서 끝난다 — 줄바꿈은 이미 공백으로 펴져 있다
@@ -3110,6 +3227,12 @@ def _clean_field(key, raw):
     # 읽혀 값 전체가 지워졌다 (종로구립, 2026-08-18). 맨 앞 것만 떼고 안쪽은 그대로 둔다.
     raw = raw.lstrip("[ •▪◦○●■□▶▷◇◆※")
     val = _cut_at_next_label(_FIELD_STOP.split(raw, 1)[0], key)
+    # 다음 번호 항목이 딸려 온다 — '전일제(8:40~16:40) 5 지원 자격'·'원칙으로 함 ② 재임용 사항' (L4#141·144, 2026-12-23)
+    val = _SECTION_NEXT.split(val, 1)[0]
+    # 다음 칸 이름에서 먼저 잘려 번호와 첫 낱말만 남은 꼬리 — '… 16:40) 5 지원'(자격 요건에서 잘림)
+    val = re.sub(r"(?<!\d\.)\s\d{1,2}\s*[.)]?\s*" + _SECTION_HEADS + r"\s*$", "", val)
+    # 문장 끝 뒤의 고아 번호 — '…진행하는 것을 원칙으로 합니다 . 7' (숭실사이버대 L4#153)
+    val = re.sub(r"(?<=[가-힣])\s*\.\s+\d{1,2}\s*\.?\s*$", ".", val)
     # 폭 없는 공백과 그 뒤의 한글 자모 글머리('ㅇ 근로시간')는 다음 항목 표시다 (에피파니모먼츠, 2026-12-19)
     val = re.sub(r"[\u200b-\u200d\u2060\ufeff]", "", val)
     val = re.sub(r"\s+[ㅇㅁ]\s*$", "", val)
@@ -3119,6 +3242,17 @@ def _clean_field(key, raw):
     # (영도구 청소년오케스트라, 2026-12-22). 표 머리에서 끊는다.
     if key == "duty":
         val = re.split(r"\s+업무\s*구분\s+(?:담당\s*)?(?:업무|내용)", val)[0]
+    # 과목마다 시간을 적은 근무시간 — '연극 : 목요일 … / 창의 음악 ; 화요일 …' (서울대청초 L4#155, 2026-12-23).
+    # 음악 과목 줄이 있고 다른 과목 줄이 섞여 있으면 음악 줄만 남긴다.
+    if key == "workHours" and "/" in val:
+        segs = [s.strip() for s in re.split(r"\s+/\s+", val) if s.strip()]
+        lab = [re.match(r"^-?\s*([가-힣 ]{1,10}?)\s*[:;：]", s) for s in segs]
+        if len(segs) >= 2 and all(lab):
+            mus = [s for s, m in zip(segs, lab) if _RT_MUSIC.search(m.group(1))]
+            if mus and len(mus) < len(segs) and all(
+                    _RT_MUSIC.search(m.group(1)) or _ITEM_NONMUSIC.search(m.group(1)) or re.search(r"연극|미술|체육|무용", m.group(1))
+                    for m in lab):
+                val = " / ".join(mus)
     if "[" not in val:
         val = val.replace("]", " ")      # 여는 짝을 위에서 뗐으니 닫는 짝만 남으면 지운다
     # hwp·OCR 추출이 숫자와 단위를 벌려 놓는다 — '2,299,000 원', '만 34 세', '4 대보험'
@@ -3140,7 +3274,8 @@ def _clean_field(key, raw):
     # 숫자 바로 뒤에 라벨이 띄어쓰기 없이 붙는다 — '2027-02-28지원서' (2026-08-12 전라중)
     val = re.sub(r"(?<=\d)(?:지원서|접수|제출|서류|첨부|공고)[가-힣]*$", "", val)
     # hwp 번호 매김 꼬리 — '…단축될 수 있음)2)' 의 2) 는 다음 항목 번호다 (한솔중)
-    val = re.sub(r"\s*\d{1,2}\)\s*$", "", val).strip(" .,·-–")
+    # 시각의 분 자리는 번호가 아니다 — '전일제(8:40~16:40)'의 '40)'을 떼어 '전일제'만 남았다 (인천예고 L4#141, 2026-12-23)
+    val = re.sub(r"\s*(?<![\d:])\d{1,2}\)\s*$", "", val).strip(" .,·-–")
     # 닫는 괄호 직후의 고아 숫자 — '…음악 문학의 이해)4' 의 4 는 표에서 딸려 온 다음 항목
     # 번호다 (강원사대부설고, 워크오더 08-16 §4)
     val = re.sub(r"(?<=[)\]])\s*\d{1,2}$", "", val).strip(" .,·-–")
@@ -3258,6 +3393,10 @@ def _clean_field(key, raw):
             m_w = re.match(r"^\s*(?:[월화수목금토일](?=[\s,·/]|$)\s*[,·/]?\s*)+", head)
             days = m_w.group(0).strip(" ,·/") if m_w else ""
             val = (f"{days} " if days else "") + val[m_h.start():].strip(" .,·-–")
+    # 화면 한도(90자)를 넘으면 끝의 괄호 덧말을 뗀다 — '…시간 내 운영(1차시 13:00~13:40, 2차시 …)'가 통째로
+    # 버려져 빈칸이 됐다 (전주새뜰유치원, 2026-12-23 A/B: 시각 괄호를 지키게 고치자 값이 길어졌다)
+    if key in ("workHours", "workPeriod") and len(val) > 90:
+        val = re.sub(r"\s*\([^()]*\)\s*$", "", val).strip(" .,·-–")
     # 여는 괄호만 있고 닫히지 않은 값 — 다음 라벨에서 잘린 흔적이다.
     # '09:00~18:00(수요일' → '09:00~18:00' (워크오더 08-17 §4)
     if val.count("(") > val.count(")"):

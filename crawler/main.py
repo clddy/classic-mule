@@ -66,10 +66,16 @@ def norm_title(s):
 # '개척교회'는 기관 이름이 아니라 분류어다 — 서로 다른 교회 14건이 한 장으로 묶여 있었다
 # (2026-08-16 소급 점검). 이름이 같아도 다른 기관이므로 병합하지 않는다.
 GENERIC_ORG = re.compile(r"기독정보넷|아트인포|아트모아|교육청 ?포털|^개척교회$")
+# 게시판 이름이 기관 자리에 있는 공고('인천교육청(학교 채용)') — 상세 메타표를 아직 안 읽은 회차엔 기관이 게시판 이름,
+# 마감이 목록의 채용 종료일(2028-02-29)이라 부광고·신정초·정석항공고가 org|마감 키로 한 장에 접혀 둘이 사라졌다
+# (2026-12-23). 이런 공고는 제목이 같을 때만 접는다 — 같은 공고가 id 만 바뀌어 두 번 잡힌 것은 그대로 합쳐진다.
+BOARD_ORG = re.compile(r"교육청\s*\(")
 
 def dedup_key(it):
     if GENERIC_ORG.search(it.get("org", "")):
         return it["id"]  # 병합하지 않음
+    if BOARD_ORG.search(it.get("org", "")):
+        return f"{norm_org(it['org'])}|{norm_title(it['title'])}"
     insts = it.get("instDetails") or []
     # 악기가 특정되면 마감일 유무와 무관하게 org|악기로 병합
     # (집계 포털판이 마감을 못 얻어도 원천 공고와 합쳐지도록 — KBS artmore vs kbssymphony)
@@ -207,7 +213,7 @@ def dedup(items):
     # (KBS '비올라·오보에' 원공고 → '비올라·오보에·타악기' 추가 재공고가 둘 다 남는 문제)
     by_org = {}
     for it in out:
-        if it.get("deadline") and not GENERIC_ORG.search(it.get("org", "")):
+        if it.get("deadline") and not GENERIC_ORG.search(it.get("org", "")) and not BOARD_ORG.search(it.get("org", "")):
             by_org.setdefault((norm_org(it["org"]), it["deadline"]), []).append(it)
     drop = set()
     for group in by_org.values():
@@ -431,7 +437,7 @@ def find_attachments(soup, base_url):
                     cands.append((full, el.get_text(" ", strip=True)))
     return cands[:4]
 
-EXT_VER = 135         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
+EXT_VER = 137         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
                      # v32(2026-08-02): 모집분야 구획 악기 추출(insts_from_recruit_text) + 원문 보관층
                      # 24: work.sen 등록일(게시일) 추출 추가 — date=None이던 승계분을 다시 뽑게
                      # 25: body_text 도입 — 본문을 <header>에 넣는 사이트(대전교육청)의 마감일을
@@ -2017,20 +2023,29 @@ def _refill_from_raw(items, today):
             # EXT_VER 를 올려 승계값이 초기화될 때마다 다시 틀어지는 잠복 버그였다 (2026-09-15).
             # 그때는 **첫 확정 어휘 윈도**(공고문이 먼저 밝힌 접수기간)를 쓰되, 후보 안에
             # 있는 값일 때만 받는다 — 첨부 공고문을 먼저 보는 것은 _raw_deadlines 와 같다.
-            if _c and _span_days(min(_c), max(_c)) > 30:
+            # 후보가 30일 안에 모여 있어도 max 는 믿지 않는다 — 접수 줄 다음의 면접·전형·발표일이 후보에 섞여
+            # 서울한서초(접수 ~12.18, 1차 발표 12.23)·정신여중(~12.23, 12.31)·능동중(~12.21, 면접 12.29)이 이미 마감된
+            # 공고인데 게시돼 있었다 (2026-12-23). 첨부 → 본문 순으로 첫 확정 어휘 윈도가 밝힌 값이 후보 안에 있으면 그걸 쓴다.
+            if _c and len(_c) > 1:
                 _ry = _ref_year(it)
-                _first = (extract_deadline(rawstore.attach_text(it["id"]), ref_year=_ry)
-                          or extract_deadline(rawstore.all_text(it["id"]), ref_year=_ry))
-                # 첫 값이 게시일보다 이르면 지난해 공고문을 그대로 첨부한 것이다 — 자곡초는 첨부가
-                # 2025-12-19 공고문이라 그 날짜가 뽑혔고, 게시 관문에서 버려져 마감이 통째로 빈칸이 됐다
-                # (2026-12-14). 그때는 게시일 이후 후보 중 가장 이른 것을 쓴다(max 는 계약 종료일을 문다).
                 _p = _posted_date(it)
-                if _first and _p and _first < _p:
-                    _later = [c for c in _c if c >= _p]
-                    if _later:
-                        _first = min(_later)
-                if _first in _c:
-                    dl = _first
+                for _txt in (rawstore.attach_text(it["id"]), rawstore.all_text(it["id"])):
+                    _first = extract_deadline(_txt, ref_year=_ry) if _txt else None
+                    # 첫 값이 게시일보다 이르면 지난해 공고문을 그대로 첨부한 것이다 — 자곡초는 첨부가
+                    # 2025-12-19 공고문이라 그 날짜가 뽑혔고, 게시 관문에서 버려져 마감이 통째로 빈칸이 됐다
+                    # (2026-12-14). 그때는 게시일 이후 후보 중 가장 이른 것을 쓴다(max 는 계약 종료일을 문다).
+                    if _first and _p and _first < _p:
+                        _later = [c for c in _c if c >= _p]
+                        if _later:
+                            _first = min(_later)
+                    # 공고문 머리의 공고일('…공고합니다. 2026년 12월 22일')은 마감이 아니다 (김제교육지원청 A/B)
+                    if _first and _txt and any(
+                            f"{int(y):04d}-{int(mo):02d}-{int(dd):02d}" == _first for y, mo, dd in re.findall(
+                                r"공고합니다\.?\s*(20\d\d)\s*[년.]\s*(\d{1,2})\s*[월.]\s*(\d{1,2})", re.sub(r"\s+", " ", _txt))):
+                        continue
+                    if _first in _c:
+                        dl = _first
+                        break
             # 제목에만 마감이 적힌 공고('…모집(~8/14)')는 본문 규칙으로 안 잡힌다.
             # 수집 때는 deadline_from_title 이 봤지만 재추출 경로엔 그 단계가 없었다.
             if not dl:
