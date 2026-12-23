@@ -635,8 +635,7 @@ def notify(text):
     sys.path.insert(0, str(Path(__file__).resolve().parent))  # 번들 crawler/notify.py
     try:
         from notify import send
-        send(text)
-        return True
+        return send(text)
     except Exception as e:
         print(f"[warn] 텔레그램 전송 실패: {e}", file=sys.stderr)
         return False
@@ -955,8 +954,8 @@ def main():
     write_log(text)
     save_history(hist)
 
-    if rep.alerting:
-        notify(text)
+    if rep.alerting and not notify(text):
+        return 4   # 알림이 안 갔다 — 러너가 실패로 잡아 워치독이 대신 알린다
     return 1 if rep.by_sev("HIGH") else 0
 
 

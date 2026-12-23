@@ -26,8 +26,8 @@ if (-not $PY) {
 & $PY crawler\health_check.py --site
 $code = $LASTEXITCODE
 
-# 0=이상없음(또는 경미), 1=HIGH 발견, 2=official.json 없음, 그 외=헬스체크 자체가 죽음
-if ($code -gt 2) {
+# 0=이상없음(또는 경미), 1=HIGH 발견, 2=official.json 없음, 4=텔레그램 전송 실패(워치독이 알림), 그 외=헬스체크 자체가 죽음
+if ($code -gt 2 -and $code -ne 4) {
     try {
         & $PY C:\ohai\telegram-notify\notify.py "포디엄 헬스체크 자체가 실패했다 (종료코드 $code) — 점검 필요"
     } catch { }
