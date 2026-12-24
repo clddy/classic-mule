@@ -601,6 +601,12 @@ def parse_gojobs(s):
             if not title or not MUSIC_PAT.search(title):
                 continue
             dates = [c for c in cells if re.match(r"20\d\d-\d\d-\d\d$", c)]
+            # 나라일터 서버 네 대 중 한 대(gojobs21)만 2021년 공고까지 내주고 나머지는 최근 몇 달치만 준다.
+            # 어느 서버에 붙느냐에 따라 원본 수가 28↔5로 흔들려 '파서 -82%'가 떴다 (2026-12-24 실측).
+            # 마감이 반년 넘게 지난 줄은 어차피 싣지 않으니 처음부터 세지 않는다.
+            from datetime import date as _gd, timedelta as _gt
+            if len(dates) >= 2 and dates[-1] < (_gd.today() - _gt(days=180)).isoformat():
+                continue
             # 기관 셀: '○○교육청 ○○지원청 ○○학교' 경로 → 말단 기관명. 공고명/숫자 셀 제외.
             org_c = next((c for c in cells
                           if c != title and not re.match(r"20\d\d|^\d+$", c)
@@ -812,7 +818,9 @@ def _make_nantt_parser(cfg):
                 # 새 글 딱지 <span class="new" title="새글">N</span> 는 제목이 아니다. 게시 첫날만 붙어서
                 # id(주소+제목 해시)가 이튿날 바뀌었고, 같은 공고가 두 장으로 실렸다 — 인천 '[도림고]
                 # 기간제교원(음악)'(2026-12-17~18), 부산 '[해동중] 시간강사(음악)' 등 (2026-12-19).
-                for _nb in a.select(".new, [title='새글']"):
+                # 부산은 '<i class="xi-new new_cont"></i><em class="hid">새글</em>' 꼴이라 위 선택자를 비켜 가, 9월부터
+                # 부산 공고 38건 중 25건이 첫날·이튿날 id 가 달랐다(해연중·자유학기제, 2026-12-24 발견).
+                for _nb in a.select(".new, [title='새글'], .xi-new, .new_cont, em.hid"):
                     _nb.decompose()
                 title = a.get_text(" ", strip=True)
                 col_org = ""

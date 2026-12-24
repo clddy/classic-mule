@@ -1946,14 +1946,14 @@ def summarize_recruit(parts):
 # ★★★ 악기 종류(바이올린·칼림바·우쿨렐레·플루트 등)는 절대 지우지 않는다 — 반드시 표기돼야 함(사용자 강조). ★★★
 # (_OTHER_SUBJECT 목록에 악기명은 넣지 말 것. 앞뒤 한글 경계로 부분매칭 방지: '외국어'의 '국어' 오제거 방지)
 _OTHER_SUBJECT = re.compile(
-    r"(?<![가-힣])(?:영어|수학|국어|일반사회|사회|과학|생명과학|생물|지구과학|지학|물리|화학|한국사|국사|세계사|역사|지리|도덕|윤리|한문|중국어|일본어|스페인어|프랑스어|독일어|베트남어"
+    r"(?<![가-힣])(?:영어|수학|국어|일반사회|사회|공통과학|과학|생명과학|생물|지구과학|지학|물리학|물리|화학|한국사|국사|세계사|역사|지리|도덕|윤리|한문|중국어|일본어|스페인어|프랑스어|독일어|베트남어"
     r"|상업|공업|농업|수산|가사|회계|무역|관광|조경|토목|건축|전기|전자|기계|자동차|미용|이용|축산"
     r"|정보|컴퓨터|코딩|소프트웨어|로봇|드론|바둑|장기|체스|주산|한자|속독|논술|독서|글쓰기|웅변|스피치|토론|리더십"
     r"|미술|서예|캘리그라피|공예|도예|만들기|그리기|웹툰|애니메이션|카툰|디자인|사진|영상|미디어"
     r"|체육|축구|농구|배구|야구|탁구|배드민턴|테니스|줄넘기|태권도|검도|유도|합기도|스포츠|요가|필라테스|수영"
     r"|무용|댄스|발레|치어리딩|방송댄스|스트릿댄스"
-    r"|조리|요리|제빵|베이킹|바리스타|플로리스트|원예|텃밭|보드게임|마술|연극|연기|진로|상담|심리|과학실험|생태|환경|숲해설"
-    r"|실과|기술가정|기가|가정|기술|보건|간호|유아|특수교육|특수"   # 기가 = 기술·가정 약칭(정신여중, 2026-12-19)
+    r"|조리|요리|제빵|베이킹|바리스타|플로리스트|원예|텃밭|보드게임|마술|연극영화|연극|연기|진로|상담|심리|과학실험|생태|환경|숲해설"
+    r"|실과|기술가정|기가|가정|기술|정컴|종교|보건|간호|유아|특수교육|특수"   # 기가 = 기술·가정 약칭(정신여중, 2026-12-19)
     # 초등 통합교과(즐거운생활 등) — '(과학12, 즐생8, 음악2)'식 시수 표기에서 등장
     r"|즐거운 ?생활|즐생|바른 ?생활|슬기로운 ?생활|통합교과)(?![가-힣])")
 # 과목명에 주당 시수가 붙은 표기('과학12') — 과목만 지우면 숫자가 고아로 남는다
@@ -2061,6 +2061,12 @@ def tidy_personnel(v):
     t = re.sub(r"\s+", " ", str(v)).strip(" .,·-–▢□○●")
     # 포털 표가 단위를 한 번 더 붙이고 다음 칸 이름 앞 글자까지 딸려 온다 — '9명(파트별 1명) 명 담당' (제주동중 L4#137)
     t = re.sub(r"(?<=[명)])\s+명(?:\s+[가-힣]{1,4})?$", "", t)
+    # 'N 명' 다음 칸 이름·판독 잡음이 딸려 온다 — '267 명 담당'(제주 포털 '담당과목(업무)' 칸),
+    # '60 명 지원기 모집파트덥첵늄기타'(KNCO 공고 그림 판독). 인원 뒤에 붙어 뜻이 있는 말
+    # ('이내'·'내외'·괄호 설명)만 남기고 나머지 꼬리는 뗀다 (2026-12-24 L4#154)
+    _pm = re.match(r"^((?:총\s*)?\d{1,3})\s*명\s+(.+)$", t)
+    if _pm and not re.match(r"(?:이내|내외|정도|안팎|가량|미만|이하|내|씩|[(（])", _pm.group(2)):
+        t = _pm.group(1) + "명"
     # '모집인원 0' — 공고문 본문은 '◯ 명'(미정)이다. '0명'은 '안 뽑는다'로 읽히므로 비운다 (인천예고 L4#146)
     if re.fullmatch(r"0+\s*명?", t):
         return None
@@ -2096,6 +2102,122 @@ def tidy_personnel(v):
         m = re.search(r"[가-힣]{2,12}\s*\d{1,3}\s*명", t)
         return m.group(0) if m else t
     return t
+
+
+# ---- 여러 과목을 한 공고로 뽑을 때 음악 몫 (2026-12-24 L4#139 해성국제컨벤션고) ----
+# 채용 포털의 '채용인원'은 전 과목 합계다 — '연극영화 2명, 음악 2명, 무용 2명, 체육 1명'에 7명,
+# 창현고 12과목 22명. 음악 자리를 찾는 사람에게 7명은 틀린 정보다. 과목별 인원을 다 더한 값이
+# 전체 인원과 **정확히 같을 때만** 음악 몫으로 바꾼다 — 합이 맞으면 그 목록이 인원 내역이라는 뜻이다.
+_SEG_MUSIC = re.compile(r"음악|합창|오케스트라|관현악|관악|성악|기악|밴드|반주|지휘|" + _INST_WORD[3:-1])
+# 경계 없이 찾는다 — '놀이체육'·'역사놀이'·'창의미술'처럼 과목명이 다른 말에 붙어 온다
+_SEG_OTHER = re.compile(_OTHER_SUBJECT.pattern.replace("(?<![가-힣])", "").replace("(?![가-힣])", ""))
+
+
+def subject_segments(s):
+    """'연극영화 2명, 음악 2명' · '도덕,사회,음악 각1명' · '영어1, 음악1' · '4명(영어 2명, 음악 1명)'
+    → [(과목, 인원|None)]. 과목 목록 꼴이 아니면 []."""
+    if not s:
+        return []
+    s = re.sub(r"\s+", " ", str(s)).strip(" .")
+    each = re.search(r"\s*각\s*(\d{1,3})\s*명?\s*$", s)
+    if each:
+        s = s[:each.start()]
+    m = re.fullmatch(r"[^()（）]*[(（](.+)[)）]", s)
+    if m and re.search(r"[,，]", m.group(1)):
+        s = m.group(1)
+    parts = [p.strip() for p in re.split(r"\s*[,，/、]\s*", s) if p.strip()]
+    if len(parts) < 2:
+        return []
+    out = []
+    for p in parts:
+        pm = re.fullmatch(r"([가-힣A-Za-z&ㆍ·+\s]{1,24}?)\s*\(?\s*(\d{1,3})?\s*(?:명)?\s*\)?", p)
+        if not pm or not pm.group(1).strip():
+            return []
+        n = pm.group(2)
+        out.append((pm.group(1).strip(), int(n) if n else (int(each.group(1)) if each else None)))
+    return out
+
+
+def music_share(segs):
+    """과목 목록에서 음악 항목만. 음악이 없거나, 음악 아닌 항목이 타 교과로 확인 안 되면 None
+    ('지휘자 1명, 반주자 1명'은 둘 다 음악 자리다)."""
+    if not segs:
+        return None
+    mus = [x for x in segs if _SEG_MUSIC.search(x[0])]
+    rest = [x for x in segs if not _SEG_MUSIC.search(x[0])]
+    if not mus or not rest or not all(_SEG_OTHER.search(x[0]) for x in rest):
+        return None
+    return mus
+
+
+def _count_total(segs):
+    if not segs or any(n is None for _, n in segs):
+        return None
+    return sum(n for _, n in segs)
+
+
+def music_seats_from_tables(text, total):
+    """첨부 표를 편 글에서 과목별 인원 줄을 찾아 음악 몫을 돌려준다(합이 total 과 같을 때만).
+    ① '국어 3명 수학 4명 … 음악 1명 … 보건 1명'(창현고) ② '<6><음악><59>' hwp 표 칸(제주 학교지원센터)."""
+    if not text or not total:
+        return None
+    found = set()
+    for run in re.finditer(r"(?:[가-힣ㆍ·]{1,8}\s*\d{1,3}\s*명\s*[,]?\s*){3,}", text):
+        segs = [(a, int(b)) for a, b in re.findall(r"([가-힣ㆍ·]{1,8})\s*(\d{1,3})\s*명", run.group(0))]
+        mus = music_share(segs)
+        if mus and sum(n for _, n in segs) == total:
+            found.add(tuple(mus))
+    cells = re.findall(r"<\d{1,2}><([가-힣ㆍ·\s]{1,12})><(\d{1,3})>", text)
+    if len(cells) >= 3:
+        segs = [(a.strip(), int(b)) for a, b in cells]
+        mus = music_share(segs)
+        if mus and sum(n for _, n in segs) == total:
+            found.add(tuple(mus))
+    # ③ 표 줄 사이에 날짜 칸이 끼어 ①이 끊기는 꼴 — '국어 3명 2027.03.01. - 2028.02.29. 창현고등학교
+    #    수학 4명 … 보건 1명 계 22 명'. 합계 칸('계 22 명') 앞에서 거꾸로 과목 인원을 더해 합계에 닿으면 그 목록이다.
+    for m in re.finditer(r"(?:합\s*계|총\s*계|계)\s*(\d{1,3})\s*명", text):
+        if int(m.group(1)) != total:
+            continue
+        pairs = re.findall(r"(?<![가-힣])([가-힣ㆍ·]{1,8})\s*(\d{1,3})\s*명", text[max(0, m.start() - 600):m.start()])
+        segs, acc = [], 0
+        for a, b in reversed(pairs):
+            if not (_SEG_MUSIC.search(a) or _SEG_OTHER.search(a)):
+                break
+            segs.insert(0, (a, int(b)))
+            acc += int(b)
+            if acc >= total:
+                break
+        mus = music_share(segs)
+        if mus and acc == total:
+            found.add(tuple(mus))
+    # ④ '명' 없이 인원 칸 다음에 기간 칸이 오는 표 — '교과 인원 기간 … 음악 1 2027.3.1.~ … 지구과학 1 2027.3.1.~'(대평고)
+    pairs = [(a, int(b)) for a, b in re.findall(r"(?<![가-힣])([가-힣ㆍ·]{1,8})\s+(\d{1,2})\s+20\d{2}\s*\.", text)]
+    # 본문과 첨부에 같은 표가 두 번 실린다 — 과목 이름으로 접는다. 같은 과목에 인원이 다르면 쓰지 않는다.
+    _by = {}
+    for a, b in pairs:
+        if _by.setdefault(a, b) != b:
+            _by = {}
+            break
+    pairs = list(_by.items())
+    mus = music_share(pairs)
+    if mus and len(pairs) >= 2 and sum(n for _, n in pairs) == total:
+        found.add(tuple(mus))
+    # ⑤ 과목 줄마다 직종·기간 칸이 끼는 표 — '수학 2 명 기간제교사 2027.3.01.~… 음악 1명 기간제교사 …'(세일고).
+    #    글 전체의 '과목 N명'을 과목 이름으로 접어 더한 값이 전체 인원과 같을 때만.
+    if not found:
+        _by5 = {}
+        for a, b in re.findall(r"(?<![가-힣])([가-힣ㆍ·]{1,8})\s*(\d{1,2})\s*명", text):
+            if not (_SEG_MUSIC.search(a) or _SEG_OTHER.search(a)):
+                continue
+            if _by5.setdefault(a, int(b)) != int(b):
+                _by5 = None
+                break
+        if _by5:
+            pairs = list(_by5.items())
+            mus = music_share(pairs)
+            if mus and len(pairs) >= 3 and sum(n for _, n in pairs) == total:
+                found.add(tuple(mus))
+    return list(next(iter(found))) if len(found) == 1 else None
 
 
 # 제목 앞머리의 사업·프로젝트 브랜드명 — '악기뱅크2.0 울림프로젝트 밴드부 강사 채용'

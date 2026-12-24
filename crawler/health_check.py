@@ -694,7 +694,7 @@ _PAY_AMOUNT = re.compile(r"[\d,]{2,}\s*(?:만\s*)?원|시급|일당|월급|협�
 # 지원자가 채울 서식(응시원서·이력서·경력증명서)의 흔적. 앞은 서식 이름, 뒤는 hwp 표 머리로
 # 글자마다 벌어진 칸 이름이다 — '자격증'처럼 붙여 쓴 낱말은 지원자격 산문에도 흔해서
 # 붙은 꼴까지 받으면 멀쩡한 미추출(악기뱅크 담당업무)까지 덮는다 (2026-08-20).
-_FORM_CTX = re.compile(r"응시\s?원서|이력서|경력\s?증명서|재직\s?증명서|자기\s?소개서|별지|서식"
+_FORM_CTX = re.compile(r"응시\s?원서|이력서|임용\s?지원서|□\s?특임|경력\s?증명서|재직\s?증명서|자기\s?소개서|별지|서식"
                        r"|경\s력\s사\s항|자\s격\s증|근\s무\s기\s간|직\s장\s명|학\s력\s사\s항")
 
 
@@ -772,9 +772,29 @@ def _really_missing(t, pat, field):
         if field == "workPeriod" and (re.match(r"\s*\d+\s*(?:년|개월)\s*(?:미\s*충족|미만|이상|초과|이내)", _after)
                                       or re.match(r"중(?:은|에|이|\s)", _after)):
             continue
+        # 값이 '다른 문서를 보라'뿐인 칸 — '채용기간 모집 공고문 및 학교별 모집 현황 참조'(제주 학교지원센터,
+        # 학교마다 기간이 달라 공고 하나에 적을 값이 없다, 2026-12-24)
+        if re.match(r"\s*[:：]?\s*[^0-9]{0,30}?(?:공고문|붙임|첨부|현황|파일|요강)\s*(?:을|를)?\s*참[조고]",
+                    t[m.end():m.end() + 50]):
+            continue
         if field == "duty" and re.match(r"\s*(?:관계자|담당자|처리자)", _after):
             continue
         val = _value_after(t, m.end())
+        # 학교가 '채용기간' 칸에 접수기간을 그대로 적은 자리 — 크롤러가 일부러 버린 값이다
+        # ('채용기간 2026.12.23~12.30.' + '접수 기간 : 2026.12.23.(수) ~', 동홍초, main._drop_apply_window_period)
+        if field == "workPeriod":
+            _d = re.match(r"(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})\.?\s*(?:\([^)]*\))?\s*(?:\d{1,2}:\d{2})?\s*[~∼～\-–]\s*"
+                          r"(?:(20\d{2})\s*[.\-/]\s*)?(\d{1,2})\s*[.\-/]\s*(\d{1,2})", val)
+            if _d:
+                try:
+                    import datetime as _dt
+                    _a = _dt.date(int(_d.group(1)), int(_d.group(2)), int(_d.group(3)))
+                    _b = _dt.date(int(_d.group(4) or _d.group(1)), int(_d.group(5)), int(_d.group(6)))
+                    _st = rf"{_a.year}\s*[.\-/년]\s*0?{_a.month}\s*[.\-/월]\s*0?{_a.day}(?!\d)"
+                    if 0 <= (_b - _a).days <= 31 and re.search(rf"(?:접수|공고|모집|원서)\s*기간\s*[:：]?\s*{_st}", t):
+                        continue
+                except ValueError:
+                    pass
         if len(val) < 2 or _PLACEHOLDER_VAL.match(val) or _FORM_BLANK.match(val):
             continue                      # 라벨만 있거나 칸 이름·서식 빈칸뿐인 자리
         if field == "pay" and re.fullmatch(r"(?:월\s?급|연\s?봉|시\s?급|일\s?급|일당|호봉)", val):

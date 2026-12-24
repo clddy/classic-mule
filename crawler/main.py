@@ -18,6 +18,7 @@ from common import (new_session, get, relevant, extract_deadline, priority_deadl
 from sources import SOURCES, BOARD_STATS
 from institutions import INSTITUTIONS
 from common import item_id
+from common import subject_segments, music_share, _count_total, music_seats_from_tables
 import attach
 import rawstore
 
@@ -435,6 +436,16 @@ def find_attachments(soup, base_url):
                 if full not in seen:
                     seen.add(full)
                     cands.append((full, el.get_text(" ", strip=True)))
+    # 첨부 목록을 스크립트로만 그리는 게시판 — wFileUpload.fileAttachAddTxt("파일명", "/upload/…/doc_….hwpx", "크기").
+    # 화면의 첨부 칸에는 '미리보기' 버튼(fileView('키'))뿐이라 위 경로들이 하나도 못 잡았다. 전남광주교육청 통합
+    # 채용정보의 학교 공고는 마감이 공고문(hwp·hwpx)에만 있어 문태중·순천효산고·목포부설이 '마감 미확인'으로 실렸다가
+    # 게시판 목록에서 밀리자 사라졌다 (2026-12-24). 저장 경로를 그대로 GET 하면 파일이 온다.
+    if len(cands) < 4:
+        for nm, path in re.findall(r"""fileAttachAddTxt\(\s*["']([^"']+)["']\s*,\s*["'](/[^"']+)["']""", str(soup)[:400_000]):
+            full = urljoin(base_url, path)
+            if full not in seen and re.search(r"\.(pdf|hwpx?|xlsx?|docx?|zip|png|jpe?g)$", path, re.I):
+                seen.add(full)
+                cands.append((full, nm))
     return cands[:4]
 
 EXT_VER = 137         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
@@ -2129,6 +2140,15 @@ def _fix_org_from_title(items):
         if not m:
             continue
         name, org = m.group(1), (it.get("org") or "")
+        # 고유명 없는 단체 낱말은 기관이 아니다 — '[한라초] 윈드오케스트라 지도강사'의 '윈드오케스트라'
+        # (한라초 org 가 '윈드오케스트라'로, 2026-12-24). 제목 앞 [딱지]가 지금 기관을 가리키면 그대로 둔다.
+        if re.fullmatch(r"(?:윈드|관악|현악|학생|청소년|어린이)?\s*(?:오케스트라|관현악단|관악단|합창단|밴드|앙상블|중창단)", name):
+            continue
+        _tag = re.match(r"^\[([^\]]{1,14})\]", it.get("title") or "")
+        if _tag:
+            _stem = re.sub(r"(?:초|중|고|여중|여고|유치원|학교)$", "", _tag.group(1).strip())
+            if len(_stem) >= 2 and _stem in org:
+                continue
         # 앞 두 글자만 견주면 지역명이 같다는 이유로 다른 기관을 같다고 본다
         # ('대전교육청' vs '대전선암초등학교'). 이름 전체의 포함 관계로만 같다고 인정한다.
         if not org or name in org or org in name:
@@ -2294,11 +2314,97 @@ def _qc_fields(items):
             _paren = re.search(r"[(（]([^()（）]*)각\s*\d", it.get("title") or "")
             _multi = bool(_paren and re.search(r"[,·/]\s*\S", _paren.group(1).strip(" ,·/")))
             it["personnel"] = (f"각 {_each.group(1)}명" if _multi else f"{_each.group(1)}명")
+        _music_share_fix(it)
+        _drop_apply_window_period(it)
     if hits:
         log(f"수상한 값 {len(hits)}건 제거:")
         for f, why, title, v in hits[:8]:
             log(f"   [{f}] {why} — {title} · {v}")
     return hits
+
+
+def _music_share_fix(it):
+    """여러 과목을 한 공고로 뽑을 때 인원·분야를 음악 몫으로 (2026-12-24 L4#139 해성국제컨벤션고).
+
+    채용 포털의 '채용인원'은 전 과목 합계다('연극영화 2명, 음악 2명, 무용 2명, 체육 1명' → 7명).
+    과목별 인원의 합이 전체 인원과 정확히 같을 때만 음악 몫으로 바꾼다. 분야가 과목 목록이면
+    음악 항목만 남긴다 — 타 교과 이름은 음악 자리를 찾는 사람에게 소음이다.
+    """
+    pers = it.get("personnel") or ""
+    # '과목별 1명(총3명)' — 과목마다 같은 수다(문태중 도덕/정보/음악, 2026-12-24)
+    _each_subj = re.match(r"\s*(?:과목|교과|분야)\s*별\s*(\d{1,2})\s*명", pers)
+    if _each_subj:
+        it["personnel"] = f"{_each_subj.group(1)}명"
+        return
+    # 전체 인원 — '명'이 붙은 숫자만 사람 수다. '초등(과학12, 즐생8, 음악2)'의 숫자는 주당 시수다(연천초).
+    _pn = [int(k) for k in re.findall(r"(\d{1,3})\s*명", pers)]
+    total = _pn[0] if len(_pn) == 1 else (sum(_pn) if len(_pn) >= 2 and _count_total(subject_segments(pers)) == sum(_pn) else None)
+    if total is None and len(_pn) >= 3 and _pn[0] == sum(_pn[1:]):     # '4명(영어 2명, 수학 1명, 음악 1명)'
+        total = _pn[0]
+    title_paren = " ".join(re.findall(r"[(（]([^()（）]+)[)）]", it.get("title") or ""))
+    mus = None
+    for src in (pers, it.get("duty") or "", title_paren):
+        segs = subject_segments(src)
+        m = music_share(segs)
+        if m and total and _count_total(segs) == total:
+            mus = m
+            break
+    if not mus and total:
+        mus = music_seats_from_tables(rawstore.all_text(it.get("id")) or "", total)
+    if mus and all(n is not None for _, n in mus):
+        n = sum(n for _, n in mus)
+        if total and n < total:
+            it["personnel"] = f"{n}명"
+    # 과목 줄의 기간 칸 — '음악 1명 기간제교사 2027 .3.01. ~2028 .2.29 .'(세일고). 근무기간이 비었고 음악 줄에서만.
+    if mus and not it.get("workPeriod"):
+        _raw = rawstore.all_text(it.get("id")) or ""
+        _d = r"20\d{2}\s*\.\s*\d{1,2}\s*\.\s*\d{1,2}\s*\.?"
+        _wp = {re.sub(r"\s+", "", f"{a}~{b}").rstrip(".")
+               for a, b in re.findall(rf"(?:{'|'.join(re.escape(x) for x, _ in mus)})\s*\d{{1,2}}\s*명[^~0-9]{{0,20}}({_d})\s*~\s*({_d})", _raw)}
+        if len(_wp) == 1:
+            it["workPeriod"] = _wp.pop()
+    # 분야: 과목 목록이면 음악 항목만. 비었으면 위에서 찾은 음악 항목 이름으로 채운다.
+    dm = music_share(subject_segments(it.get("duty") or ""))
+    if dm:
+        it["duty"] = ", ".join(a for a, _ in dm)
+    elif not it.get("duty") and mus:
+        it["duty"] = ", ".join(a for a, _ in mus)
+    elif not it.get("duty"):
+        # 채용 포털의 '과목' 칸 — '채용인원 2명 과목 음악, 지구과학 채용기간'(경기 교육청 포털, 대평고)
+        _pm = re.search(r"채용인원\s*\d{1,3}\s*명\s*과목\s*(?:\(담당업무\)\s*)?(.{2,80}?)\s+채용기간",
+                        rawstore.all_text(it.get("id")) or "")
+        _dm = music_share(subject_segments(_pm.group(1))) if _pm else None
+        if _dm:
+            it["duty"] = ", ".join(a for a, _ in _dm)
+
+
+def _drop_apply_window_period(it):
+    """근무기간 칸에 접수기간이 들어온 값을 뺀다 — 제주 학교 공고의 '채용기간 2026.12.23~12.30.'은
+    공고·접수 기간이다(동홍초·서귀포, 2026-12-24). 마감일에 끝나는 한 달 이내 기간은 근무기간일 수 없다."""
+    wp, dl = it.get("workPeriod") or "", it.get("deadline") or ""
+    # 시각이 붙은 꼴도 같다 — '2026. 12. 23.(수)16:00 ~ 2026. 12. 30.(수) 11:00'(서귀포, 크롤 중간 값)
+    m = re.match(r"\s*(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})\.?\s*(?:\([^)]*\))?\s*(?:\d{1,2}:\d{2})?\s*[~∼～\-–]\s*"
+                 r"(?:(20\d{2})\s*[.\-/]\s*)?(\d{1,2})\s*[.\-/]\s*(\d{1,2})\.?\s*(?:\([^)]*\))?\s*(?:\d{1,2}:\d{2})?\s*(?:까지)?\s*$", wp)
+    if not m or not re.match(r"20\d{2}-\d{2}-\d{2}$", dl):
+        return
+    try:
+        a = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        b = date(int(m.group(4) or m.group(1)), int(m.group(5)), int(m.group(6)))
+        d = date.fromisoformat(dl)
+    except ValueError:
+        return
+    # 마감일에 끝나고, 원문이 같은 날 시작하는 접수·공고 기간을 적고 있을 때만 — 단기 대체 시간강사는
+    # 근무기간이 정말 며칠이다('(26.8.26.~9.3)' 금옥중, 서울홍제초 하루 수업). 그런 값은 건드리지 않는다.
+    if not (a <= b == d and (b - a).days <= 31):
+        return
+    _st = rf"{a.year}\s*[.\-/년]\s*0?{a.month}\s*[.\-/월]\s*0?{a.day}(?!\d)"
+    _raw = rawstore.all_text(it.get("id")) or ""
+    if re.search(rf"(?:접수|공고|모집|원서)\s*기간\s*[:：]?\s*{_st}", _raw):
+        it.pop("workPeriod", None)
+        # 표 칸에 진짜 근무기간이 있으면 그걸 쓴다 — 서울강빛초 '<협력강사><1명><2026. 10. 21.(수) ~ …>'
+        _tw = table_work_period(_raw)
+        if _tw and not re.search(rf"^\s*{_st}", _tw):     # 같은 접수기간을 또 물면 버린다
+            it["workPeriod"] = _tw
 
 
 def _attach_coords(items):
@@ -3308,6 +3414,19 @@ def run(force_all=False):
                 it["channel"] = src["id"]
                 it["layer"] = src["layer"]
                 kept.append(it)
+            # 마감을 아직 못 찾은 공고가 목록에서 밀려나면 아래 '목록 회전 승계'(마감이 남은 것만)에 못 들어
+            # 그대로 사라졌다 — 전남광주교육청의 문태중·순천효산고·목포부설(마감이 첨부 공고문에만 있었다, 2026-12-24).
+            # 게시 2주 안쪽이면 이번 회차의 상세·첨부 읽기에 다시 태운다. 그래도 못 찾으면 '마감 미확인'으로 남는다.
+            _have0 = {i["id"] for i in kept}
+            _have0_url = {i.get("url") for i in kept if i.get("url")}
+            _recent0 = (today - timedelta(days=14)).isoformat()
+            for _p in prev_items:
+                if (_p.get("channel") == src["id"] and _p["id"] not in _have0 and _p.get("url") not in _have0_url
+                        and not _p.get("deadline") and not _p.get("deadlineNote") and not _p.get("obri")
+                        and (_p.get("date") or _p.get("firstSeen") or "") >= _recent0):
+                    _p = dict(_p)
+                    _p.pop("extVer", None)
+                    kept.append(_p)
             global _renders_used, _ocr_used
             _renders_used = 0
             _ocr_used = 0
@@ -3601,7 +3720,18 @@ def run(force_all=False):
     def _norm_u(u):
         # 'www.' 유무도 같은 주소다 — 아트모아 카드의 원문 'https://timf.org/…' 와 timf 직접 수집
         # 'https://www.timf.org/…' 가 갈려 통영 공고 3건이 두 장씩 떴다 (2026-12-07)
-        return re.sub(r"^https?://(?:www\.)?", "", (u or "").strip().rstrip("/"))
+        u = re.sub(r"^https?://(?:www\.)?", "", (u or "").strip().rstrip("/"))
+        # 목록에서 들어온 꼬리(쪽 번호·검색어·빈 값)는 글을 가리키지 않는다 — 아트모아 카드의 원문
+        # 'knso…/view.do?pageIndex=1&cateId=&atcId=AT001266&searchType=title&searchKeyword=' 와
+        # 직접 수집 'knso…/view.do?atcId=AT001266'이 갈려 KNCO 단원 모집이 두 장 떴다 (2026-12-24)
+        if "?" in u:
+            base, q = u.split("?", 1)
+            kept = sorted(kv for kv in q.split("&")
+                          if "=" in kv and kv.split("=", 1)[1]
+                          and not re.match(r"(?:pageIndex|pageNo|page|cPage|searchType|searchKeyword|searchWrd"
+                                           r"|searchCnd|searchCondition|sort|orderBy)=", kv))
+            u = base + ("?" + "&".join(kept) if kept else "")
+        return u
     # 같은 원문(officialUrl)을 가리키는 카드가 여럿이면 그것도 같은 공고다 —
     # 필드가 많이 찬 쪽을 남긴다 (아트인포·나라일터가 같은 학교 공고를 각자 미러링하는 꼴).
     _by_official = {}
@@ -3622,6 +3752,13 @@ def run(force_all=False):
     _relay = [i for i in final
               if i.get("officialUrl") and _norm_u(i["officialUrl"]) in _by_url
               and _by_url[_norm_u(i["officialUrl"])] is not i]
+    # 보통은 직접 소스가 더 차 있지만, 직접 수집 쪽이 사이트 메뉴를 물어 더 빈약할 때가 있다 —
+    # KNCO 직접 카드는 메뉴의 '지휘자 워크숍'으로 악기 '지휘', 꼬리말 주소로 지역 '서울'이었고 아트모아
+    # 카드는 급여·근무지(세종)·파트를 다 갖췄다 (2026-12-24). 필드가 확연히(3개 이상) 더 찬 쪽을 남긴다.
+    def _nf(x):
+        return sum(1 for v in x.values() if v)
+    _swap = [i for i in _relay if _nf(i) >= _nf(_by_url[_norm_u(i["officialUrl"])]) + 3]
+    _relay = [i for i in _relay if i not in _swap] + [_by_url[_norm_u(i["officialUrl"])] for i in _swap]
     if _relay:
         final = [i for i in final if i not in _relay]
         log(f"연계 중복 접기 {len(_relay)}건 — "
@@ -3847,6 +3984,13 @@ def run(force_all=False):
     if n_unclass:
         log(f"미분류 큐: {n_unclass}건 — {'; '.join(it['title'][:24] for it in final if it['tier'] == '미분류')}")
     _merge_posts(final, prev_items, today)
+    # 다과목 음악 몫·접수기간 복사는 _qc_fields 에서 한 번 보지만, 그 뒤 단계(재추출·포털 표)가 인원 '9명'과
+    # 근무기간을 다시 채웠다(세일고·서귀포, 2026-12-24 검증 크롤). 사람이 고정한 값을 얹기 직전에 한 번 더 본다.
+    for it in final:
+        if it.get("personnel"):
+            it["personnel"] = tidy_personnel(it["personnel"])
+        _music_share_fix(it)
+        _drop_apply_window_period(it)
     _apply_overrides(final, verbose=True)
     final.sort(key=lambda x: (x.get("date") or x["firstSeen"]), reverse=True)
 
