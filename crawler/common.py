@@ -1,5 +1,6 @@
 # 공통 유틸: 세션, 날짜/분류 추출
 import os, re, hashlib, time
+from urllib.parse import urlsplit
 import requests
 import urllib3
 from bs4 import BeautifulSoup
@@ -11,8 +12,28 @@ UA = {
     "Accept-Language": "ko-KR,ko;q=0.9",
 }
 
+# GitHub Actions(해외 IP)에서는 접속 자체를 막는 국내 기관이 많다. 같은 호스트에 요청할 때마다
+# 20초씩 기다리다 백업 크롤이 시간 제한에 잘렸다(2026-12). 접속 시간 초과가 두 번 난 호스트는
+# 그 회차 동안 바로 실패시킨다 — 그러면 크롤 루프가 이전 수집분을 승계한다. 국내 PC 크롤은 그대로다.
+ON_ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
+_CONNECT_FAILS = {}
+
+def host_blocked(url):
+    return ON_ACTIONS and _CONNECT_FAILS.get(urlsplit(url or "").netloc, 0) >= 2
+
+class _ActionsSession(requests.Session):
+    def request(self, method, url, *args, **kw):
+        if host_blocked(url):
+            raise requests.ConnectTimeout(f"접속 차단 호스트 — 이번 회차 생략: {urlsplit(url).netloc}")
+        try:
+            return super().request(method, url, *args, **kw)
+        except requests.ConnectTimeout:
+            host = urlsplit(url).netloc
+            _CONNECT_FAILS[host] = _CONNECT_FAILS.get(host, 0) + 1
+            raise
+
 def new_session():
-    s = requests.Session()
+    s = _ActionsSession() if ON_ACTIONS else requests.Session()
     s.headers.update(UA)
     return s
 
@@ -91,6 +112,8 @@ def get(s, url, encoding=None, retries=2, **kw):
             return r
         except (requests.Timeout, requests.ConnectionError, requests.HTTPError) as e:
             last = e
+            if host_blocked(url):
+                break
             if attempt < retries:
                 time.sleep(2 * (attempt + 1))   # 2초 → 4초 백오프
     raise last
