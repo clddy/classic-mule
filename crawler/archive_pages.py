@@ -19,6 +19,7 @@ import rawstore                                    # noqa: E402
 import staticgen as SG                             # noqa: E402
 import common as C                                # noqa: E402
 from common import classify_insts, extract_fields, region_from  # noqa: E402
+import slug as SLUG                                # noqa: E402
 from slug import build as build_slug               # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -66,8 +67,10 @@ def in_scope(v):
         return False
     title = v.get("title") or ""
     t = v.get("titleRaw") or title
+    # 제목은 '기간제근로자 채용'인데 담당 업무가 하프인 공고(부천필) — 게시해 놓고 마감 때 내리지 않는다.
+    plays = any(i in (v.get("duty") or "") for i in v.get("instDetails") or [])
     return (C.relevant(t)
-            and C.musician_relevant(t, v.get("kind", "기타"), v.get("org", ""))
+            and (plays or C.musician_relevant(t, v.get("kind", "기타"), v.get("org", "")))
             and not C.EXCLUDE.search(title)
             and not C.self_promo(title))
 
@@ -82,19 +85,26 @@ def _same_post_key(v):
 
 
 def superseded_ids(arc):
+    return set(superseded(arc))
+
+
+def superseded(arc):
     """같은 글의 옛 사본 id — 주소·제목이 같은데 id 가 여럿인 아카이브 항목. 전북교육청은 목록 쪽 번호(startPage)가
     글 주소에 섞여 공고가 밀릴 때마다 id 가 새로 생겼고(dataSid 39개 중 25개), 7~8월 수집분에도 같은 글이 여러 id 로
     남아 있었다(예울마루 연수단원 14개). '마감된 공고' 페이지가 같은 글로 여러 장 나갔다(2026-12-15).
-    가장 늦게 본 것 하나만 남긴다."""
+    가장 늦게 본 것 하나만 남긴다. → {옛 사본 id: 남긴 id}"""
     groups = {}
     for iid, v in arc.items():
         if v.get("url"):
             groups.setdefault(_same_post_key(v), []).append((v.get("lastSeen") or "", v.get("firstSeen") or "", iid))
-    out = set()
+    out = {}
     for g in groups.values():
         if len(g) > 1:
             g.sort(reverse=True)
-            out |= {x[-1] for x in g[1:]}
+            out.update({x[-1]: g[0][-1] for x in g[1:]})
+    # 주소는 옛 사본에만 나갔고 남은 사본은 처음이면, 그 주소를 물려받는다.
+    for old, kept in out.items():
+        SLUG.inherit(kept, old)
     return out
 
 
@@ -107,9 +117,12 @@ def out_of_scope_ids(base=BASE):
 
 
 def is_publishable(v):
-    """범위 안이고, 설명이 알맹이를 갖췄는가 — 제목만 되풀이하거나 너무 짧으면 제외."""
+    """범위 안이고, 설명이 알맹이를 갖췄는가 — 제목만 되풀이하거나 너무 짧으면 제외.
+    접수 중일 때 이미 주소가 나간 공고는 짧아도 남긴다 — 마감됐다고 주소가 끊기면 안 된다 (2026-12-30)."""
     if not in_scope(v):
         return False
+    if v.get("id") in SLUG.registry():
+        return True
     d = SG.build_description(v)
     t = (v.get("title") or "").strip()
     if len(d) < MIN_DESC:
@@ -207,24 +220,29 @@ def generate(base=BASE, limit=None, verbose=True):
     pdir = os.path.join(base, "p")
     os.makedirs(pdir, exist_ok=True)
     made = skipped = moved = 0
+    pages = {}          # 공고 id → (공고, 실제 페이지 주소)
+    aliases = []        # (옛 주소, 넘겨 줄 공고 id)
+    for j in live:
+        pages[j["id"]] = (j, build_slug(j))
     urls = []
-    dup = superseded_ids(arc)
+    dup = superseded(arc)
     last_crawl = max((x.get("lastSeen") or "" for x in arc.values()), default="")
     for iid, v in arc.items():
         if iid in live_ids:            # 아직 살아 있는 공고는 staticgen 이 만든다
             continue
         if iid in dup:                 # 같은 글의 옛 사본
             skipped += 1
+            aliases += [(s, dup[iid]) for s in SLUG.registry().get(iid, [])]
             continue
         v = enrich(iid, dict(v, id=iid))
         if not is_publishable(v):
             skipped += 1
             continue
-        sl = build_slug(v)
+        sl = SLUG.remember(v)
         twin = _live_twin(v, live, _today)
         if twin:                       # 게시 중인 공고의 옛 사본 — 그 공고로 넘긴다(사이트맵에도 안 싣는다)
-            with open(os.path.join(pdir, sl + ".html"), "w", encoding="utf-8") as f:
-                f.write(SG._stub_page(twin, build_slug(twin)))
+            aliases += [(s, twin["id"]) for s in SLUG.registry()[iid]]
+            pages[iid] = (twin, build_slug(twin))      # 이 사본을 가리키던 더 옛 사본도 함께 넘어가게
             moved += 1
             continue
         maybe_open = _maybe_open(v, _today, last_crawl)
@@ -241,10 +259,21 @@ def generate(base=BASE, limit=None, verbose=True):
             html = html[:j_] + _banner(v, live_by_org, live_by_kind, maybe_open) + html[j_:]
         with open(os.path.join(pdir, sl + ".html"), "w", encoding="utf-8") as f:
             f.write(html)
+        pages[iid] = (v, sl)
+        aliases += [(s, iid) for s in SLUG.old_slugs(iid)]
         urls.append(f"{SG.SITE}/p/{sl}.html")
         made += 1
         if limit and made >= limit:
             break
+    # 옛 주소 → 지금 페이지. 넘겨 줄 페이지가 없으면(범위 밖이라 내린 것) 만들지 않는다.
+    # 2026-08-20 이전의 해시형 주소(p/<id>.html)도 다른 옛 주소를 거치지 않고 바로 넘긴다.
+    aliases += [(i, dup.get(i, i)) for i in arc if os.path.exists(os.path.join(pdir, i + ".html"))]
+    real = {s for _, s in pages.values()}
+    for s, iid in aliases:
+        if iid in pages and s not in real:
+            with open(os.path.join(pdir, s + ".html"), "w", encoding="utf-8") as f:
+                f.write(SG._stub_page(*pages[iid]))
+    SLUG.save()
     if verbose:
         print(f"[archive-pages] 생성 {made}건 · 게시 중 공고로 넘김 {moved}건 · 품질 미달 제외 {skipped}건")
     return urls

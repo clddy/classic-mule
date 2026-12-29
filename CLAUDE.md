@@ -522,6 +522,10 @@ Worker(`dispatchPublish`)가 게재·내림·수정·삭제 때 GitHub `reposito
 
 공고 상세 URL은 `/p/{지역}-{악기·전공}-{기관}-{id8}.html` (crawler/slug.py).
 
+- **★ 한 번 나간 주소는 바뀌지 않는다 (2026-12-30).** `data/slugs.json` 이 주소 대장이다
+  (`{공고 id: [지금 주소, 옛 주소…]}`). 아래 규칙을 고쳐도 **새 공고에만** 적용된다. 대장을 지우거나
+  새로 만들지 말 것 — 없으면 생성이 일부러 멈추니 git 에서 되살린다.
+
 - **기관 이름은 그 기관이 스스로 쓰는 영문명을 쓴다.** 발음 표기가 아니라 이름이다 —
   서운중학교는 간판에 `Seoun Middle School`이라 적으므로 `seoun-ms`이지 `seounjunghakgyo`가
   아니다. 알려진 영문명은 `slug._ORG_ALIAS`에 등재하고, 반복해서 들어오는 기관은

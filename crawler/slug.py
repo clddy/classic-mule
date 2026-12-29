@@ -6,6 +6,7 @@
 # 사전 우선순위는 **유량(flow) 분포**를 따른다 — 아카이브 전체 분포를 쓰면 8월 소급수집분
 # (cjob 692건)이 상위를 점령해 '피아노·반주' 중심 사전이 만들어진다. 실제 유입은
 # 학교·교육청 강사가 최상위다 (flowstats.py 참고).
+import json
 import re
 import sys
 import os
@@ -106,8 +107,56 @@ def org_short(org):
     return _REGION_HEAD.sub("", t) or t, ""
 
 
+# ── 주소 대장 (2026-12-30) ─────────────────────────────────────────────────
+# 슬러그는 지역·악기·기관에서 짓기 때문에 추출이 고쳐지거나 마감 페이지가 원문을 다시 읽으면
+# 같은 공고의 주소가 바뀌었다 — 공고는 그대로인데 끊긴 주소가 295개였다. 그래서 **처음 내보낸
+# 주소를 적어 두고 평생 쓴다**. data/slugs.json: {공고 id: [지금 주소, 옛 주소…]}
+REGISTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "slugs.json")
+_reg = None
+
+
+def registry():
+    """대장. 깨져 있으면 일부러 터진다 — 빈 대장으로 넘어가면 전 공고의 주소가 다시 바뀐다."""
+    global _reg
+    if _reg is None:
+        try:
+            with open(REGISTRY, encoding="utf-8") as f:
+                _reg = json.load(f)
+        except FileNotFoundError:
+            raise RuntimeError("data/slugs.json 이 없다 — git checkout data/slugs.json 으로 되살릴 것")
+    return _reg
+
+
+def remember(item):
+    """이 공고의 주소. 처음 보는 공고면 지금 지은 주소를 대장에 올린다(save 로 저장)."""
+    return registry().setdefault(item["id"], [_compose(item)])[0]
+
+
+def inherit(iid, old):
+    """같은 글이 새 id 로 바뀌었을 때 — 아직 주소가 없으면 옛 id 의 주소를 이어 쓴다."""
+    if old in registry():
+        registry().setdefault(iid, list(registry()[old]))
+
+
+def old_slugs(iid):
+    return registry().get(iid, [])[1:]
+
+
+def save():
+    tmp = REGISTRY + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(registry(), f, ensure_ascii=False, indent=0, sort_keys=True)
+    os.replace(tmp, REGISTRY)
+
+
 def build(item):
-    """공고 → 슬러그 파일명(확장자 제외)."""
+    """공고 → 슬러그 파일명(확장자 제외). 이미 내보낸 공고는 대장의 주소 그대로."""
+    kept = registry().get(item.get("id"))
+    return kept[0] if kept else _compose(item)
+
+
+def _compose(item):
+    """지금 필드로 주소를 새로 짓는다 — 처음 내보낼 때만 쓴다."""
     region = REGION.get(item.get("region") or "", slugify(item.get("region"), 12))
     insts = item.get("instDetails") or []
     what = ""

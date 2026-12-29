@@ -74,9 +74,18 @@ def notify(verbose=True):
     # 내릴 것: 전에 올렸는데 이제 없는 것
     gone = sorted(u for u, st in seen.items() if st == "up" and u not in live)
 
+    # 마감돼도 페이지는 같은 주소에 남는다(archive_pages) — '삭제됨'이 아니라 '바뀜'으로 알려야 한다.
+    # 전에는 남아 있는 페이지까지 지웠다고 통보하고 있었다 (2026-12-30).
+    def _kept(u):
+        try:
+            with open(os.path.join(BASE, "p", u.rsplit("/", 1)[-1]), encoding="utf-8") as f:
+                return "podium:redirect-stub" not in f.read(400)
+        except FileNotFoundError:
+            return False
+
     budget = DAILY_QUOTA - MARGIN
     # 내리는 쪽을 먼저 태운다 — 끝난 공고가 검색에 남는 게 새 공고가 늦는 것보다 해롭다
-    plan = [(u, "URL_DELETED") for u in gone] + [(u, "URL_UPDATED") for u in up]
+    plan = [(u, "URL_UPDATED" if _kept(u) else "URL_DELETED") for u in gone] + [(u, "URL_UPDATED") for u in up]
     if len(plan) > budget:
         if verbose:
             print(f"[gindex] 한도 초과 — {len(plan)}건 중 {budget}건만 보냄 "
@@ -94,7 +103,7 @@ def notify(verbose=True):
             print(f"[gindex] 실패 {type(e).__name__} {url}")
             continue
         if r.status_code == 200:
-            seen[url] = "up" if typ == "URL_UPDATED" else "del"
+            seen[url] = "del" if typ == "URL_DELETED" else "up" if url in live else "closed"
             ok += 1
         elif r.status_code == 403:
             # 소유자 등록이 빠졌거나 풀렸다는 뜻 — 계속 두드려 봐야 소용없다

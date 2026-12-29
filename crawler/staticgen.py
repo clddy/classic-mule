@@ -19,6 +19,7 @@ import sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import slug as SLUG  # noqa: E402
 from slug import build as build_slug  # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # podium/
@@ -550,7 +551,7 @@ def generate(base=BASE):
     # 1) 상세 페이지 — 사람이 읽을 수 있는 슬러그로 (작업 B, 2026-08-20)
     pdir = os.path.join(base, "p")
     os.makedirs(pdir, exist_ok=True)
-    slugs = {j["id"]: build_slug(j) for j in items}
+    slugs = {j["id"]: SLUG.remember(j) for j in items}   # 처음 나가는 주소는 여기서 굳는다
     keep = {sl + ".html" for sl in slugs.values()}
     # 아카이브 페이지(마감분)도 보존 대상이다 — 여기 없으면 매 실행 지워졌다 다시 생기며
     # 검색엔진에는 URL 이 사라졌다 살아나는 것으로 보인다 (작업 D, 2026-08-20).
@@ -578,9 +579,10 @@ def generate(base=BASE):
     for j in items:
         with open(os.path.join(pdir, slugs[j["id"]] + ".html"), "w", encoding="utf-8") as f:
             f.write(_detail_page(j, today))
-        if j["id"] + ".html" not in keep:
-            with open(os.path.join(pdir, j["id"] + ".html"), "w", encoding="utf-8") as f:
-                f.write(_stub_page(j, slugs[j["id"]]))
+        for old in [j["id"]] + SLUG.old_slugs(j["id"]):
+            if old + ".html" not in keep:
+                with open(os.path.join(pdir, old + ".html"), "w", encoding="utf-8") as f:
+                    f.write(_stub_page(j, slugs[j["id"]]))
 
     # 2) 목록 정적 삽입 — 카드는 정적 상세 페이지로 링크 (검색 봇의 착지 경로)
     _inject(os.path.join(base, "jobs.html"), "LIST",
@@ -600,6 +602,7 @@ def generate(base=BASE):
         urls += archive_pages.generate(base, verbose=False)
     except Exception as e:
         print(f"[warn] 아카이브 페이지 생성 건너뜀: {type(e).__name__}: {e}")
+    SLUG.save()
     _write_sitemaps(base, urls, lastmod)
     with open(os.path.join(base, "robots.txt"), "w", encoding="utf-8") as f:
         # admin.html 은 열쇠로 막혀 있지만 검색결과에 뜰 이유가 없다 (sitemap 목록에도 없다).
