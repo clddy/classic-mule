@@ -446,6 +446,15 @@ def find_attachments(soup, base_url):
             if full not in seen and re.search(r"\.(pdf|hwpx?|xlsx?|docx?|zip|png|jpe?g)$", path, re.I):
                 seen.add(full)
                 cands.append((full, nm))
+    # 같은 꼴의 다른 업로더 — RAONKUPLOAD.AddUploadedFile('1', '파일명', '/upload/…/etc_….hwp', '크기', …).
+    # 부산교육청 학교인력채용 게시판이 이걸로 첨부를 그려서, 마감이 공고문에만 있는 예술영재교육원 강사 공고가
+    # '마감 미확인'으로 실렸다 (2026-12-29). 저장 경로를 그대로 GET 하면 파일이 온다.
+    if len(cands) < 4:
+        for nm, path in re.findall(r"""AddUploadedFile\(\s*["'][^"']*["']\s*,\s*["']([^"']+)["']\s*,\s*["'](/[^"']+)["']""", str(soup)[:400_000]):
+            full = urljoin(base_url, path)
+            if full not in seen and re.search(r"\.(pdf|hwpx?|xlsx?|docx?|zip|png|jpe?g)$", path, re.I):
+                seen.add(full)
+                cands.append((full, nm))
     return cands[:4]
 
 EXT_VER = 137         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
@@ -2330,6 +2339,9 @@ def _music_share_fix(it):
     과목별 인원의 합이 전체 인원과 정확히 같을 때만 음악 몫으로 바꾼다. 분야가 과목 목록이면
     음악 항목만 남긴다 — 타 교과 이름은 음악 자리를 찾는 사람에게 소음이다.
     """
+    # 첨부 뒤에 붙은 서식의 제목이 분야로 들어온다 — '개인정보의 수집ㆍ이용ㆍ제공 동의서'(선예학교·각화초, 2026-12-29)
+    if re.search(r"(?:동의서|응시\s*원서|지원서|자기\s*소개서|서약서|확인서|증명서|신청서)\s*$", it.get("duty") or ""):
+        it.pop("duty", None)
     pers = it.get("personnel") or ""
     # '과목별 1명(총3명)' — 과목마다 같은 수다(문태중 도덕/정보/음악, 2026-12-24)
     _each_subj = re.match(r"\s*(?:과목|교과|분야)\s*별\s*(\d{1,2})\s*명", pers)
@@ -2341,6 +2353,12 @@ def _music_share_fix(it):
     total = _pn[0] if len(_pn) == 1 else (sum(_pn) if len(_pn) >= 2 and _count_total(subject_segments(pers)) == sum(_pn) else None)
     if total is None and len(_pn) >= 3 and _pn[0] == sum(_pn[1:]):     # '4명(영어 2명, 수학 1명, 음악 1명)'
         total = _pn[0]
+    # 인원 칸이 비었으면 원문의 '채용인원 : 10명'을 전체로 본다 — 첨부 표가 인원 칸을 물었다가 검수에서
+    # 지워져 해연중(10과목, 음악 1명)의 인원·분야가 함께 비었다 (2026-12-29). 합계 일치 조건은 아래에서 그대로 건다.
+    if total is None and not pers:
+        _tm = re.findall(r"채용\s*인원\s*[:：]?\s*(\d{1,3})\s*명", rawstore.all_text(it.get("id")) or "")
+        if len(set(_tm)) == 1:
+            total = int(_tm[0])
     title_paren = " ".join(re.findall(r"[(（]([^()（）]+)[)）]", it.get("title") or ""))
     mus = None
     for src in (pers, it.get("duty") or "", title_paren):
@@ -2353,7 +2371,7 @@ def _music_share_fix(it):
         mus = music_seats_from_tables(rawstore.all_text(it.get("id")) or "", total)
     if mus and all(n is not None for _, n in mus):
         n = sum(n for _, n in mus)
-        if total and n < total:
+        if total and (n < total or not pers):
             it["personnel"] = f"{n}명"
     # 과목 줄의 기간 칸 — '음악 1명 기간제교사 2027 .3.01. ~2028 .2.29 .'(세일고). 근무기간이 비었고 음악 줄에서만.
     if mus and not it.get("workPeriod"):

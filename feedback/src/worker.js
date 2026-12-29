@@ -207,9 +207,10 @@ async function fbDelete(req, url, env, origin) {
 // 공개 사이트에 두고 **데이터만** 열쇠로 여기서 받아 간다. 피드백 수신함과 같은 구조다.
 //
 // PC 가 매일(crawler/dash_upload.py) 올리고, 브라우저가 열쇠로 받아 간다.
-// KV 값 1MB 제한이 있어 traffic+search 합본만 둔다 — 지금 30KB 남짓이라 여유가 크다.
+// traffic+search 합본 하나만 둔다. 날마다 약 12KB씩 쌓여 2026-12-29에 900KB 상한을 넘었다(업로드 413).
+// KV 값 상한은 25MiB라 1MB로 묶을 이유가 없었다 — 8MB로 넓힌다(약 1년 반치 여유).
 const DASH_KEY = "dash:latest";
-const DASH_MAX = 900 * 1024;
+const DASH_MAX = 8 * 1024 * 1024;
 
 async function dashPut(req, url, env, origin) {
   if (!keyOk(adminKey(req, url), env.ADMIN_KEY)) {

@@ -21,7 +21,7 @@ RAW_DIR = os.path.join(BASE, "data", "raw")
 MAX_SECTION = 120_000   # 섹션당 텍스트 상한 (OCR 폭주·거대 xlsx 방어)
 MAX_ATTACH = 8
 RETRY_DAYS = 7          # 첨부 실패 후 재시도 간격
-ATTACH_FIXED = "2026-12-09"   # 첨부 찾기를 고친 날 — 이 날까지의 실패 기록은 재시도 대기에서 뺀다(tried_recently)
+ATTACH_FIXED = "2026-12-29"   # 첨부 찾기를 고친 날(12-29 부산 RAONK 업로더) — 이 날까지의 실패 기록은 재시도 대기에서 뺀다(tried_recently)
 
 _buf = {}               # id → {"url","title","page","attach":[...]} (크롤 중 메모리 버퍼)
 

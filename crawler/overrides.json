@@ -161,5 +161,111 @@
   "deadline": "2026-12-30",
   "verifiedAt": "2026-12-24",
   "internalNote": "공고문 '접수 기간 : 2026. 12. 23.(수) ~ 2026. 12. 27.(수) 16:00' — 12-27은 일요일이고 요일 (수)는 12-30이다. 제주교육청 포털 접수기간도 '2026-12-23 부터 2026-12-30 까지'. 공고문 날짜 오타로 보고 12-30 (2026-12-24)"
+ },
+ "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205589&mi=2102&bbsId=1103": {
+  "duty": "1인1악기(바이올린부)",
+  "personnel": "1명",
+  "pay": "시간당 35,000원",
+  "workHours": "월~금 9:00~12:30",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "해남서초 공고문 모집 표 4번 '1인 1악기(바이올린부) … 월~금 9:00~12:30 … 35,000 … 1'. 표의 운영기간(2026.3.3~2026.12.31)은 작년 값을 고치지 않은 것이라 근무기간은 '아. 계약 기간: 2027년 3월 2일∼2028년 2월 25일'을 따른다 (2026-12-29)"
+ },
+ "https://jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1491160": {
+  "org": "의귀초등학교",
+  "duty": "오카리나, 바이올린, 우쿨렐레",
+  "personnel": "3명",
+  "workHours": "오카리나 목 09:50~11:30 · 바이올린·우쿨렐레 금 09:00~10:30",
+  "workPeriod": "바이올린 2027.3.12~11.19 · 우쿨렐레 2027.3.9~11.19 · 오카리나 2027.4.22~11.19",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "공고문 '1. 모집 분야 및 인원 (5개 분야, 총 5명)' 중 연극·놀이체육을 뺀 음악 3분야(각 1명), '2. 프로그램별 운영 기간'. 접수처가 의귀초 교무실 (2026-12-29)"
+ },
+ "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=70062": {
+  "duty": "바이올린 (방과후 프로그램)",
+  "personnel": "1명",
+  "workPeriod": "2027년 3월 2일 ~ 2027년 12월 24일",
+  "workHours": "월·화·목·금 13:50~15:00, 15:10~16:20 / 수 13:00~14:10, 14:30~15:40",
+  "pay": "주 1회(70분) 1인 기준 강사료 23,810원(수익자 부담, 월 수업료 25,000원)",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "공고문 모집 표 4번 '바이올린 방과후 프로그램 … 1명', '바. 계약기간 1) 방과후 프로그램: 2027년 3월 2일 ~ 2027년 12월 24일', 채용 계획 표 강사료 23,810원 (2026-12-29)"
+ },
+ "https://www.gcart.or.kr/kr/commu/recruitView.do?bbsIdx=1968&pageIndex=1&searchCondition=&searchKeyword=": {
+  "duty": "여성합창단 비상임 지휘자 1명 · 소년소녀합창단 상임 지휘자 1명 (합창단 운영 총괄, 연습·공연 지휘)",
+  "personnel": "2명",
+  "workHours": "여성합창단 주 12시간(월·화·목 09:30~13:30) · 소년소녀합창단 주 15시간(화·목 14:00~19:00, 수·토 09:30~14:30 격주)",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "공고문 '1. 채용 분야 및 조건' 표와 'm 근무조건 - 근무시간'. 분야 칸에 서류 안내문('등을 구체적으로 기재 · 발급기관의 관인…')이 들어와 있었다 (L4#160, 2026-12-29)"
+ },
+ "https://www.timf.org/kr/sub/timf/notice.asp?mode=view&bid=1&s_type=&s_keyword=&s_cate=&idx=3886&page=1": {
+  "duty": "교육강사(바이올린) 1명 · 교육강사(트럼펫) 1명 — 담당 악기 파트 교육 및 합주·앙상블 지도",
+  "personnel": "2명",
+  "workHours": "주 2회(월·목) 16:30~20:00, 일 3시간(휴식시간 30분 공제)",
+  "workPeriod": "2027년 1월 18일(월) ~ 12월 31일(금)",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "공고문 '가. 모집분야 및 인원' 표와 '다. 근로조건' 표(구분 근무일 근무시간 비고 / 교육강사 주2회(월,목) 16:30~20:00 일 3시간, 휴식시간 30분 공제). 표 머리 낱말이 근무시간·분야 칸에 섞였다 (L4#162, 2026-12-29)"
+ },
+ "https://www.jbe.go.kr/board/view.jbe?boardId=BBS_0000130&menuCd=DOM_000000103004006000&searchOperation=AND&dataSid=1231572": {
+  "certEvidence": "교원자격증 소지자: 중등교원자격증 소지자",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "근거 문장에 공고 양식의 '보건교사자격증 소지자'(다른 직무)와 연령·인력풀 문구가 섞였다. 음악 기간제교원 자격은 중등교원자격증 (L4#158, 2026-12-29)"
+ },
+ "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205708&mi=2102&bbsId=1103": {
+  "personnel": "2명",
+  "workPeriod": "2027. 3. 1. ~ 2028. 2. 29. (육아휴직 대체)",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "공고문 '1. 채용 교과 및 인원' 표: 총 16명 중 '수학(1명), 음악(2명) / 2027. 3. 1. ~ 2028. 2. 29. / 육아휴직 대체' (2026-12-29)"
+ },
+ "https://jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE DESC&paging=ok&startPage=1&dataSid=1491149": {
+  "duty": "오케스트라교실 클라리넷, 플루트, 색소폰, 트롬본, 유포늄·튜바, 타악, 오보에·바순 (파트별 1명)",
+  "personnel": "7명",
+  "workHours": "아침 08:00~08:40(주 2회) + 토요일 11:00~13:20",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "공고문 '방과후학교 프로그램 & 토요프로그램[오케스트라교실]' 표 7개 파트 각 1명. 앞 표(배드민턴·바둑·칼라클레이·방송댄스)는 음악이 아니다 (2026-12-29)"
+ },
+ "https://www.cjob.co.kr/bbs/board.php?bo_table=offerIG&wr_id=7849&c_jikjong=2&page=1": {
+  "pay": "면접 후 결정",
+  "personnel": "1명",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "본문 '사례비 : 면접 후'. 인원 칸에 '반주자'(모시는 분)가 들어와 있었다 (2026-12-29)"
+ },
+ "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1187591&mi=30367&bbsId=2364": {
+  "certEvidence": "3)음악 : 음악 중등교원자격증 소지자",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "공고문 '5. 응모 자격 가. 응시 자격' 중 음악 줄. 첫 줄(상업·컴퓨터)이 근거로 잡혀 있었다 (2026-12-29)"
+ },
+ "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1187670&mi=30367&bbsId=2364": {
+  "workHours": "주 2시수 (음악과)",
+  "pay": "시간당 35,000원",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "공고문 '3. 근무조건 1. 근무시간 : 주당 시수 배정' 표 '수학과 과학과 사회과 음악과 / 8~12시수 3시수 3시수 2시수', '2. 보수: 시간당 35,000원' (2026-12-29)"
+ },
+ "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5204976&mi=2102&bbsId=1103": {
+  "duty": "유아음악",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "게시판 과목 칸 '유아체육, 유아음악, 유아오감' 중 음악. 새로 받은 첨부의 서식 제목('개인정보의 수집ㆍ이용ㆍ제공 동의서')이 분야로 들어왔다 (2026-12-29)"
+ },
+ "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1187222&mi=30367&bbsId=2364": {
+  "duty": "음악",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "제목 '기간제교사(음악) 채용'. 새로 받은 첨부의 경력 서식 칸('* 퇴직사유 2022.3.1 · 2023.2.28.(12개월)…')이 분야로 들어왔다 (2026-12-29)"
+ },
+ "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=70258": {
+  "personnel": "1명",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "'음악과(1명)' — 과목 이름이 인원 칸에 붙었다 (2026-12-29)"
+ },
+ "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117321": {
+  "deadline": "2027-01-04",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "포털 접수기간 '2026.12.29 14:49~2027.01.04 23:59', 공고문 일정표 '2026. 12. 29(화) ~ 2027. 1. 4.(월) 채용 공고 및 원서 접수'. 크롤러가 다음 줄 '2027. 1. 5.(화) 서류 심사 합격자 발표'를 마감으로 물었다 (2026-12-29)"
+ },
+ "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205471&mi=2102&bbsId=1103": {
+  "duty": "유아음악",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "제목 '(유아음악)'·게시판 과목 칸. 첨부 서식 제목('개인정보의 수집ㆍ이용ㆍ제공 동의서')이 분야로 들어왔었다 (2026-12-29)"
+ },
+ "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205264&mi=2102&bbsId=1103": {
+  "duty": "음악(악기, 오감), 음악(악기)",
+  "verifiedAt": "2026-12-29",
+  "internalNote": "제목 '(음악(악기, 오감),음악(악기),다문화)' 중 음악 두 자리. 첨부 서식 제목이 분야로 들어왔었다 (2026-12-29)"
  }
 }
