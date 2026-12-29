@@ -1,17 +1,49 @@
 {
+ "https://www.bscc.or.kr/intro/": {
+  "firstSeen": "2026-12-29",
+  "tries": 1,
+  "reported": false,
+  "lastTry": "2026-12-29",
+  "title": "부산시립합창단 예술감독 채용",
+  "org": "부산시립합창단",
+  "hint": [
+   "(회사 내규에 따름) 10:00 ~ 17:00 주5일 퇴직연금 전형방법 접수마감일 전형방법 접수방법 제출서류 준비물 ~ 2027-01-05 서류 면접 기타 (ht",
+   "사 내규에 따름) 10:00 ~ 17:00 주5일 퇴직연금 전형방법 접수마감일 전형방법 접수방법 제출서류 준비물 ~ 2027-01-05 서류 면접 기타 (http"
+  ]
+ },
+ "http://www.pen.go.kr/main/na/ntt/selectNttInfo.do?nttSn=1187980&mi=30367&bbsId=2364": {
+  "firstSeen": "2026-12-29",
+  "tries": 1,
+  "reported": false,
+  "lastTry": "2026-12-29",
+  "title": "부산광역시교육청예술영재교육원 음악영역 강사 모집",
+  "org": "부산교육청(학교인력채용)",
+  "hint": [
+   "악영역 강사 모집 작성자 학** 등록일 2026.12.29 조회수 89 접수기간 ~ 장애인우선채용 장애인우선채용 2027학년도 부산광역시교육청예술영재교육원 음악영"
+  ]
+ },
+ "https://www.nationalopera.org/cpage/board/notice?boardSeq=16735": {
+  "firstSeen": "2026-12-29",
+  "tries": 1,
+  "reported": false,
+  "lastTry": "2026-12-29",
+  "title": "국립오페라단 솔리스트 선발 오디션 모집",
+  "org": "국립오페라단"
+ },
  "https://portal.hanyang.ac.kr/huas/iycy/hycy.do?pageGb=gscy": {
   "firstSeen": "2026-12-23",
-  "tries": 2,
-  "reported": false,
-  "lastTry": "2026-12-24",
+  "tries": 3,
+  "reported": true,
+  "lastTry": "2026-12-29",
   "title": "[한양대학교] 강사 모집",
-  "org": "한양대학교"
+  "org": "한양대학교",
+  "lastReported": "2026-12-29"
  },
  "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205080&mi=2102&bbsId=1103": {
   "firstSeen": "2026-12-24",
-  "tries": 1,
+  "tries": 2,
   "reported": false,
-  "lastTry": "2026-12-24",
+  "lastTry": "2026-12-29",
   "title": "[순천효산고] 기간제교원 채용 사전 공고 (음악)",
   "org": "순천효산고등학교",
   "hint": [
@@ -20,12 +52,12 @@
  },
  "https://premiermusic.kr/home/partner_recruit.php": {
   "firstSeen": "2026-12-09",
-  "tries": 16,
+  "tries": 17,
   "reported": true,
-  "lastTry": "2026-12-24",
+  "lastTry": "2026-12-29",
   "title": "프리미어뮤직 방문레슨 전문교사 모집 (피아노·현악기·관악기·성악)",
   "org": "프리미어뮤직",
-  "lastReported": "2026-12-18",
+  "lastReported": "2026-12-29",
   "lastDeep": "2026-12-23"
  }
 }
