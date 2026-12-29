@@ -117,7 +117,37 @@ def is_publishable(v):
     return not (t and d.startswith(t[:12]) and len(d) <= len(t) + 6)
 
 
-def _banner(v, live_by_org, live_by_kind):
+def _live_twin(v, live, today):
+    """같은 공고가 다른 id 로 지금 게시 중이면 그 공고 — 옛 사본을 '마감'이라 내보내지 않게 한다.
+
+    제목이 고쳐지거나 수집처가 바뀌면 id 가 새로 생기고 옛 id 는 아카이브에만 남는다. 부산시립합창단
+    예술감독은 접수 중인데 옛 사본이 '마감된 공고입니다'로 나가고 있었다 (2026-12-30).
+    마감이 확실히 지난 것은 지난 회차 공고라 찾지 않는다(통영시민오케스트라 8월분과 1월분).
+    """
+    dl = v.get("deadline")
+    if dl and dl < today:
+        return None
+    from main import BOARD_ORG, GENERIC_ORG, norm_title
+    org, url, title = v.get("org") or "", _same_post_key(v)[0], norm_title(v.get("title"))
+    named = not (GENERIC_ORG.search(org) or BOARD_ORG.search(org))
+    for o in live:
+        same_dl = bool(dl) and o.get("deadline") == dl
+        same_org = named and o.get("org") == org
+        same_title = bool(title) and norm_title(o.get("title")) == title
+        if ((url and _same_post_key(o)[0] == url) or (same_title and (same_org or same_dl))
+                or (same_org and same_dl)):
+            return o
+    return None
+
+
+def _maybe_open(v, today, last_crawl):
+    """끝났다고 말할 수 없는 공고인가 — 마감일이 안 지났거나, 마감일을 모르는데 마지막 수집에도 있었다.
+    원출처를 못 찾아 게시를 보류한 공고(main 의 _hold)가 여기 든다."""
+    dl = v.get("deadline")
+    return dl >= today if dl else (v.get("lastSeen") or "") >= last_crawl
+
+
+def _banner(v, live_by_org, live_by_kind, maybe_open=False):
     """상단 마감 배너 + 유도 링크. 링크는 0건이면 아예 만들지 않는다."""
     dl = v.get("deadline")
     when = f" ({dl} 마감)" if dl and dl.count("-") == 2 else ""
@@ -133,8 +163,9 @@ def _banner(v, live_by_org, live_by_kind):
     tail = (" · ".join(links)) if links else ""
     return ('<div style="background:#f3efe7;border:1px solid #ddd3c4;border-radius:8px;'
             'padding:12px 16px;margin:0 0 18px">'
-            '<b>마감된 공고입니다{}</b>{}</div>'
-            .format(SG.esc(when), (" · " + tail) if tail else ""))
+            '<b>{}</b>{}</div>'
+            .format("접수가 끝났는지 확인되지 않은 공고입니다" if maybe_open else "마감된 공고입니다" + SG.esc(when),
+                    (" · " + tail) if tail else ""))
 
 
 def expected_files(base=BASE, live_ids=frozenset()):
@@ -175,9 +206,10 @@ def generate(base=BASE, limit=None, verbose=True):
     today = date.today()
     pdir = os.path.join(base, "p")
     os.makedirs(pdir, exist_ok=True)
-    made = skipped = 0
+    made = skipped = moved = 0
     urls = []
     dup = superseded_ids(arc)
+    last_crawl = max((x.get("lastSeen") or "" for x in arc.values()), default="")
     for iid, v in arc.items():
         if iid in live_ids:            # 아직 살아 있는 공고는 staticgen 이 만든다
             continue
@@ -188,15 +220,25 @@ def generate(base=BASE, limit=None, verbose=True):
         if not is_publishable(v):
             skipped += 1
             continue
-        v["title"] = "[마감] " + (v.get("title") or "")
         sl = build_slug(v)
-        html = SG._detail_page(v, today)
+        twin = _live_twin(v, live, _today)
+        if twin:                       # 게시 중인 공고의 옛 사본 — 그 공고로 넘긴다(사이트맵에도 안 싣는다)
+            with open(os.path.join(pdir, sl + ".html"), "w", encoding="utf-8") as f:
+                f.write(SG._stub_page(twin, build_slug(twin)))
+            moved += 1
+            continue
+        maybe_open = _maybe_open(v, _today, last_crawl)
+        if maybe_open:
+            v.pop("deadline", None)    # 잘못 읽은 날짜(근무 종료일)일 수 있어 단정하지 않는다
+        else:
+            v["title"] = "[마감] " + (v.get("title") or "")
+        html = SG._detail_page(v, today, "공고 확인" if maybe_open else "마감")
         # 마감 배너를 본문 맨 위에 끼운다 (레이아웃은 그대로 — 배너 한 줄만 추가)
         anchor = '<main class="container"'
         i = html.find(anchor)
         j_ = html.find('>', i) + 1 if i >= 0 else -1
         if j_ > 0:
-            html = html[:j_] + _banner(v, live_by_org, live_by_kind) + html[j_:]
+            html = html[:j_] + _banner(v, live_by_org, live_by_kind, maybe_open) + html[j_:]
         with open(os.path.join(pdir, sl + ".html"), "w", encoding="utf-8") as f:
             f.write(html)
         urls.append(f"{SG.SITE}/p/{sl}.html")
@@ -204,7 +246,7 @@ def generate(base=BASE, limit=None, verbose=True):
         if limit and made >= limit:
             break
     if verbose:
-        print(f"[archive-pages] 생성 {made}건 · 품질 미달 제외 {skipped}건")
+        print(f"[archive-pages] 생성 {made}건 · 게시 중 공고로 넘김 {moved}건 · 품질 미달 제외 {skipped}건")
     return urls
 
 

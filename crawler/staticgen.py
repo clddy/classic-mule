@@ -145,13 +145,15 @@ def _inject(path, marker, content):
 _QUAL_BOILER = re.compile(r"^(?:[^가-힣]*(?:결격|병역|성범죄|아동학대|신원조회|국가공무원법|채용 ?제한)[^·]*[·,]?\s*)+$")
 
 
-def _detail_rows(j):
+def _detail_rows(j, off_list=False):
     rows = [("기관", j.get("org")), ("지역", j.get("region"))]
     # 연장 접수: 마감 칸은 본접수, 바로 아래 연장 접수 (2026-12-09) — js/jobs.js metaRows 와 같은 규칙
     if j.get("deadlineExt") and j.get("deadlineMain"):
         rows += [("마감", f"{j['deadlineMain']} (본접수)"), ("연장 접수", f"~{j['deadlineExt']}")]
     elif j.get("deadlineExt"):
         rows.append(("마감", f"{j['deadlineExt']} (연장 접수)"))
+    elif off_list and not j.get("deadline"):
+        pass    # 목록에서 내려간 공고 — 모르는 마감일을 '접수중'·'기한 미정'으로 적으면 배너와 어긋난다
     else:
         rows.append(("마감", "접수중" if j.get("deadlineNote") == "상시"
                      else (j.get("deadline") or ("접수중" if j.get("obri") else "기한 미정"))))
@@ -412,8 +414,11 @@ def _stub_page(j, new_slug):
                              title=esc(j["title"]))
 
 
-def _detail_page(j, today):
-    st, cls = _status(j, today)
+def _detail_page(j, today, off_list=None):
+    """off_list: 목록에서 내려간 공고(archive_pages)의 상태 딱지. 채용 구조화 데이터는 지원할 수
+    있는 공고에만 싣는다 — 구글은 끝난 공고에 남은 JobPosting 을 제재 사유로 든다 (2026-12-30)."""
+    st, cls = (off_list, "dd-closed") if off_list else _status(j, today)
+    ld = "" if off_list else f'\n  <script type="application/ld+json">{_jsonld(j)}</script>'
     label, href = _apply(j)
     # 계측: 검색 유입이 처음 닿는 페이지가 여기다 — 원문 이동 클릭(data-ev)이
     # '포디엄을 보고 지원했다'의 유일한 증거가 된다 (js/analytics.js 위임 클릭)
@@ -437,7 +442,7 @@ def _detail_page(j, today):
     act = (f'<a class="btn-primary" style="text-decoration:none" href="{esc(href)}" target="_blank" rel="noopener" '
            f'data-ev="{_ev}" data-evp="{esc(json.dumps(_p, ensure_ascii=False))}">{esc(label)}</a>'
            if href and label else "")   # 지원 경로가 없으면 버튼 자체를 만들지 않는다
-    rows = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in _detail_rows(j))
+    rows = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in _detail_rows(j, bool(off_list)))
     desc = esc(build_description(j))
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -460,8 +465,7 @@ def _detail_page(j, today):
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=21">
-  <script src="../js/analytics.js?v=8" defer></script>
-  <script type="application/ld+json">{_jsonld(j)}</script>
+  <script src="../js/analytics.js?v=8" defer></script>{ld}
 </head>
 <body>
 <header class="site-header"><div class="container">
