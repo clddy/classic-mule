@@ -17,9 +17,11 @@
 #
 #   python crawler/gsc.py            # 최근 30일 갱신
 #   python crawler/gsc.py --days 90
+import hashlib
 import json
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from urllib.parse import quote
 
@@ -39,13 +41,14 @@ LOOKBACK = 30      # 이 구간은 매 실행 다시 당긴다 (구글이 뒤늦
 
 # 노출·클릭이 0인 이유가 '순위가 낮아서'인지 '아예 색인이 안 돼서'인지는 이걸로만 갈린다.
 #
-# 하루 한도(2000건)는 넉넉하지만 **한 건에 7.5초**가 걸린다(2026-08-20 실측). 사이트맵이
-# 34개인 지금도 4분이고, 공고 상세가 수백 개로 늘면 매일 크롤이 그만큼 지연된다.
-# 그래서 전량이 아니라 **회전 표본**으로 본다: 주요 페이지는 매일, 공고 상세는 하루 N개씩
+# 하루 한도(2000건)는 넉넉하지만 **한 건에 7.5초**가 걸린다(2026-08-20 실측). 공고 상세가
+# 천 개를 넘어 전량을 보면 매일 크롤이 그만큼 지연된다. 그래서 8개씩 동시에 묻되(2026-12-30),
+# 전량이 아니라 **회전 표본**으로 본다: 주요 페이지는 매일, 공고 상세는 하루 N개씩
 # 돌아가며. 지난 결과와 병합하므로 표는 늘 전체가 채워져 있고, 각 줄에 '언제 확인했는지'가 붙는다.
 INSPECT = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
 SITEMAP = os.path.join(BASE, "sitemap.xml")
-DETAIL_PER_RUN = 8         # 회차당 볼 공고 상세 수 (주요 페이지는 언제나 전량)
+DETAIL_PER_RUN = 40        # 회차당 볼 공고 상세 수 (주요 페이지는 언제나 전량)
+INSPECT_WORKERS = 8        # 동시에 물어볼 수
 
 
 def _session():
@@ -71,13 +74,28 @@ def _pack(rows, ndims):
 
 
 def _sitemap_urls():
-    """sitemap.xml 의 <loc> 전부. 사이트맵이 곧 '구글에 보이길 원하는 주소' 목록이다."""
+    """사이트맵의 페이지 주소 전부. 사이트맵이 곧 '구글에 보이길 원하는 주소' 목록이다.
+
+    주소가 많아지면 sitemap.xml 은 조각(sitemap-N.xml) 목록이 된다(staticgen._write_sitemaps).
+    그때는 조각을 열어야 한다 — 2026-11-06 분할 뒤 조각 파일 주소 2개만 검사하고 있었다.
+    """
     import re
+
+    def locs(path):
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        return "<sitemapindex" in text, re.findall(r"<loc>(.*?)</loc>", text)
+
     try:
-        with open(SITEMAP, encoding="utf-8") as f:
-            return re.findall(r"<loc>(.*?)</loc>", f.read())
+        is_index, urls = locs(SITEMAP)
     except FileNotFoundError:
         return []
+    if not is_index:
+        return urls
+    out = []
+    for u in urls:
+        out += locs(os.path.join(os.path.dirname(SITEMAP), u.rsplit("/", 1)[-1]))[1]
+    return out
 
 
 def _pick(urls, prev):
@@ -85,24 +103,29 @@ def _pick(urls, prev):
     main = [u for u in urls if "/p/" not in u]
     detail = [u for u in urls if "/p/" in u]
     seen = {r[0]: (r[4] if len(r) > 4 else "") for r in prev}   # 주소 → 마지막 확인일
-    detail.sort(key=lambda u: (seen.get(u, ""), u))             # 확인 안 한 것이 맨 앞
+    # 확인 안 한 것이 맨 앞. 같은 날짜끼리는 해시 순 — 주소 순이면 표본이 busan-… 에 쏠린다.
+    detail.sort(key=lambda u: (seen.get(u, ""), hashlib.md5(u.encode("utf-8")).hexdigest()))
     return main + detail[:DETAIL_PER_RUN]
 
 
 def inspect_all(s, urls, prev, today):
     """URL 별 색인 상태 → [주소, 판정, 상태문구, 마지막크롤, 확인일]. 지난 결과와 병합한다."""
     merged = {r[0]: list(r) for r in prev}
-    for u in _pick(urls, prev):
+
+    def one(u):
         try:
             r = s.post(INSPECT, json={"inspectionUrl": u, "siteUrl": SITE}, timeout=30)
             if not r.ok:
-                merged[u] = [u, "ERROR", "HTTP %s" % r.status_code, "", today]
-                continue
+                return [u, "ERROR", "HTTP %s" % r.status_code, "", today]
             ix = (r.json().get("inspectionResult") or {}).get("indexStatusResult") or {}
-            merged[u] = [u, ix.get("verdict") or "?", ix.get("coverageState") or "?",
-                         (ix.get("lastCrawlTime") or "")[:10], today]
+            return [u, ix.get("verdict") or "?", ix.get("coverageState") or "?",
+                    (ix.get("lastCrawlTime") or "")[:10], today]
         except Exception as e:
-            merged[u] = [u, "ERROR", type(e).__name__, "", today]
+            return [u, "ERROR", type(e).__name__, "", today]
+
+    with ThreadPoolExecutor(INSPECT_WORKERS) as ex:
+        for row in ex.map(one, _pick(urls, prev)):
+            merged[row[0]] = row
     # 사이트맵에서 빠진 주소(마감돼 사라진 공고)는 표에서도 지운다
     live = set(urls)
     return [v for k, v in merged.items() if k in live]

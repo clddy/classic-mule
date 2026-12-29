@@ -521,6 +521,66 @@ function trend(mode) {
   return out;
 }
 
+// 유입 경로 묶음 — GA4 는 같은 곳을 여러 이름으로 준다(네이버 검색만 셋).
+function srcGroup(s) {
+  if (s === "(direct)") return "직접 방문";
+  if (/^chatgpt|openai/.test(s)) return "챗GPT";
+  if (/^(gemini|perplexity|claude|copilot)/.test(s)) return "다른 AI";
+  if (/blog\.naver\.com$/.test(s)) return "네이버 블로그";
+  if (s === "naver" || /search\.naver\.com$/.test(s)) return "네이버 검색";
+  if (s === "google") return "구글 검색";
+  return "그 외";
+}
+// 주별 참여 세션을 경로별로 — "이번 주 왜 줄었나"에 바로 답하려고 둔다.
+// 이레가 다 찬 주만 쓴다. 덜 찬 주를 비교하면 늘 줄어든 것으로 보인다.
+function sourceWeeks(limit) {
+  var W = {};
+  Object.keys(DAYS).sort().forEach(function (d) {
+    var dt = new Date(d + "T00:00:00Z");
+    dt.setUTCDate(dt.getUTCDate() - (dt.getUTCDay() + 6) % 7);
+    var key = dt.toISOString().slice(0, 10);
+    var w = W[key] || (W[key] = { key: key, days: 0, total: 0, by: {} });
+    w.days++;
+    ((DAYS[d] || {}).sources || []).forEach(function (row) {
+      var g = srcGroup(row[0]), e = row[(row.length >= 8 ? 3 : 2) + 2] || 0;
+      w.by[g] = (w.by[g] || 0) + e;
+      w.total += e;
+    });
+  });
+  return Object.keys(W).sort().map(function (k) { return W[k]; })
+    .filter(function (w) { return w.days === 7; }).slice(-limit);
+}
+function sourceWeekCard() {
+  var ws = sourceWeeks(4);
+  if (ws.length < 2) return "";
+  var cur = ws[ws.length - 1], prev = ws[ws.length - 2], names = {};
+  ws.forEach(function (w) { Object.keys(w.by).forEach(function (g) { names[g] = 1; }); });
+  function diff(c, p) {
+    var d = c - p;
+    return '<td class="num"' + (d < 0 ? ' style="color:var(--claret)"' : "") + ">" +
+      (d > 0 ? "+" : d < 0 ? "−" : "") + n(Math.abs(d)) + '</td><td class="num">' +
+      (p ? (d > 0 ? "+" : d < 0 ? "−" : "") + Math.round(Math.abs(d) / p * 100) + "%" : "—") + "</td>";
+  }
+  function line(name, get) {
+    return '<td style="white-space:nowrap">' + name + "</td>" + ws.map(function (w) {
+      return '<td class="num">' + n(get(w)) + "</td>";
+    }).join("") + diff(get(cur), get(prev));
+  }
+  var rows = Object.keys(names).sort(function (x, y) {
+    return (cur.by[y] || 0) - (cur.by[x] || 0) || (prev.by[y] || 0) - (prev.by[x] || 0);
+  }).map(function (g) {
+    return "<tr>" + line(g, function (w) { return w.by[g] || 0; }) + "</tr>";
+  });
+  rows.unshift('<tr style="font-weight:600">' + line("전체", function (w) { return w.total; }) + "</tr>");
+  var head = [["경로", 0]].concat(ws.map(function (w) {
+    return [+w.key.slice(5, 7) + "/" + +w.key.slice(8) + " 주", 1];
+  }), [["전주 대비", 1], ["비율", 1]]);
+  return card("유입 경로 주별 증감", "참여 세션 · 이레가 다 찬 최근 " + ws.length + "주 · 위 기간 선택과 무관",
+    table(head, rows, "", "srcweek", 10) +
+    '<p class="note">직접 방문에는 즐겨찾기·주소 입력 말고도 앱 안에서 연 링크처럼 ' +
+    "출처가 지워진 방문이 섞입니다.</p>");
+}
+
 // ── 집계 ──────────────────────────────────────────────────────────────────
 // '지휘|교수'와 '교수|지휘'는 같은 필터다 — 고른 순서까지 다른 조합으로 세면 표가 쪼개진다.
 function comboKey(row) {
@@ -655,6 +715,7 @@ function render() {
       (TREND === "day" ? "" : " · 위 기간 선택과 무관하게 전체 기간 · 흐린 막대는 아직 덜 찬 " +
                               (TREND === "week" ? "주" : "달")),
     bars(TREND === "day" ? a.daily : trend(TREND), { h: 110 })));
+  H.push(sourceWeekCard());
 
   // ── 검색 노출 (Search Console) ───────────────────────────────────────────
   // GA4 와 보는 시점이 다르다: 여기는 '들어오기 전'(검색결과에 뜬 순간)이다.
@@ -699,7 +760,7 @@ function render() {
                 " · 검색결과에 뜬 횟수(노출)와 순위", G.join("")));
 
     // 색인 상태 — 노출이 0인 이유가 '순위가 낮아서'인지 '구글이 페이지를 아예 모르는지'는
-    // 이것으로만 갈린다. 사이트맵에 올린 주소 전부를 URL 검사 API로 매일 확인한다.
+    // 이것으로만 갈린다. 사이트맵 주소를 URL 검사 API로 돌아가며 확인한다.
     var ix = SEARCH.index || [];
     if (ix.length) {
       var okN = ix.filter(function (r) { return r[1] === "PASS"; }).length;
@@ -728,7 +789,7 @@ function render() {
         '<p class="note">"URL is unknown to Google"은 색인 실패가 아니라 ' +
         '<b>구글이 그 주소를 한 번도 방문한 적 없음</b>을 뜻합니다. ' +
         '사이트맵은 2026-08-19에 제출했으니 그 뒤 변화를 여기서 추적합니다. ' +
-        '한 건 확인에 7.5초가 걸려 공고 상세는 회차당 8개씩 돌아가며 봅니다 — ' +
+        '확인이 느려서 공고 상세는 하루 40개씩 돌아가며 봅니다 — ' +
         '<b>위 비율은 확인한 표본 기준이지 사이트 전체가 아닙니다.</b> ' +
         '확인일이 오래된 줄은 그만큼 옛 상태입니다.</p>'));
     }
