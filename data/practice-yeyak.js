@@ -1,5 +1,5 @@
 window.YEYAK_ROOMS = {
- "fetched": "2026-12-29",
+ "fetched": "2026-12-30",
  "items": [
   {
    "name": "중랑생활문화센터 다목적연습실",
@@ -62,21 +62,6 @@ window.YEYAK_ROOMS = {
    "src": "yeyak.seoul.go.kr"
   },
   {
-   "name": "[수시대관 평일]모둠연습실2",
-   "category": "public",
-   "region": "서울",
-   "addr": "",
-   "price": "무료",
-   "selection": "선착순",
-   "apply_method": "인터넷",
-   "apply_timing": "2026.12.01 09:00 2026.12.30 23:00",
-   "eligibility": "",
-   "hours": "2026.12.01 2026.12.31",
-   "phone": "성동구",
-   "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260728090854199233",
-   "src": "yeyak.seoul.go.kr"
-  },
-  {
    "name": "[정기대관 주말]개인연습실2",
    "category": "public",
    "region": "서울",
@@ -104,6 +89,36 @@ window.YEYAK_ROOMS = {
    "hours": "2027.01.01 2027.01.31",
    "phone": "성동문화재단",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260828091426147835",
+   "src": "yeyak.seoul.go.kr"
+  },
+  {
+   "name": "[정기대관 평일]개인연습실2",
+   "category": "public",
+   "region": "서울",
+   "addr": "",
+   "price": "무료",
+   "selection": "심사",
+   "apply_method": "인터넷",
+   "apply_timing": "2026.12.01 09:00 2026.12.31 14:00",
+   "eligibility": "",
+   "hours": "2027.01.01 2027.01.31",
+   "phone": "성동문화재단",
+   "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260828090531556129",
+   "src": "yeyak.seoul.go.kr"
+  },
+  {
+   "name": "[정기대관 평일]개인연습실1",
+   "category": "public",
+   "region": "서울",
+   "addr": "",
+   "price": "무료",
+   "selection": "심사",
+   "apply_method": "인터넷",
+   "apply_timing": "2026.12.01 09:00 2026.12.31 14:00",
+   "eligibility": "",
+   "hours": "2027.01.01 2027.01.31",
+   "phone": "성동문화재단",
+   "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260828085751810592",
    "src": "yeyak.seoul.go.kr"
   },
   {
@@ -182,36 +197,6 @@ window.YEYAK_ROOMS = {
    "src": "yeyak.seoul.go.kr"
   },
   {
-   "name": "[정기대관 평일]개인연습실1",
-   "category": "public",
-   "region": "서울",
-   "addr": "",
-   "price": "무료",
-   "selection": "심사",
-   "apply_method": "인터넷",
-   "apply_timing": "2026.12.01 09:00 2026.12.31 14:00",
-   "eligibility": "",
-   "hours": "2027.01.01 2027.01.31",
-   "phone": "성동문화재단",
-   "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260828085751810592",
-   "src": "yeyak.seoul.go.kr"
-  },
-  {
-   "name": "[정기대관 평일]개인연습실2",
-   "category": "public",
-   "region": "서울",
-   "addr": "",
-   "price": "무료",
-   "selection": "심사",
-   "apply_method": "인터넷",
-   "apply_timing": "2026.12.01 09:00 2026.12.31 14:00",
-   "eligibility": "",
-   "hours": "2027.01.01 2027.01.31",
-   "phone": "성동문화재단",
-   "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260828090531556129",
-   "src": "yeyak.seoul.go.kr"
-  },
-  {
    "name": "[수시대관 주말]모둠연습실2",
    "category": "public",
    "region": "서울",
@@ -239,6 +224,21 @@ window.YEYAK_ROOMS = {
    "hours": "2026.12.01 2026.12.31",
    "phone": "성동구",
    "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260806095830949546",
+   "src": "yeyak.seoul.go.kr"
+  },
+  {
+   "name": "[수시대관 평일]모둠연습실2",
+   "category": "public",
+   "region": "서울",
+   "addr": "",
+   "price": "무료",
+   "selection": "선착순",
+   "apply_method": "인터넷",
+   "apply_timing": "2026.12.01 09:00 2026.12.30 23:00",
+   "eligibility": "",
+   "hours": "2026.12.01 2026.12.31",
+   "phone": "성동구",
+   "booking_url": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S260728090854199233",
    "src": "yeyak.seoul.go.kr"
   },
   {
