@@ -133,6 +133,10 @@ def source_health(sources, today_stats, hist, today):
         # 공연 공지 겸용 게시판(sources 의 mixed)은 채용 글 0개가 평상시 — 글 링크가 0일 때만 본다
         _cnt = "links" if s.get("mixed") else "posts"
         if len(boards) >= 3 and all(b.get(_cnt, 0) == 0 for b in boards[-3:]):   # 3회 연속일 때만
+            if boards[-1].get("none"):
+                # 게시판이 '등록된 글이 없습니다'라고 직접 밝혔다 — 주소는 맞고 글이 없을 뿐이다 (청도, 2027-01-01)
+                out[sid] = ("정상", "게시판에 등록된 글 없음(게시판 표시) — 주소는 맞음")
+                continue
             out[sid] = ("빈 게시판", f"목록에 모집·채용 글 0개 (링크 {boards[-1].get('links', 0)}개) — 게시판 주소 확인 필요")
             continue
         raws = [e.get("raw", 0) for e in obs if e.get("ok")]

@@ -1222,7 +1222,8 @@ TIERS = ("연주", T_UNIV, T_SCHOOL, T_OUT, T_PRIV, "그 외")
 LEGACY_TIER = {"교육 — 취미·입문": T_OUT, "교육 — 입시·전공": None}
 
 # 대학 교원 역할 — 대학(_EDU_UNIV_PLACE)과 함께면 '교육 — 대학'. 대학 공고는 보통 '강사'로만 표기됨.
-_EDU_UNIV = re.compile(r"교수|전임 ?교원|시간 ?강사|겸임 ?교원|초빙 ?교원|조교수|부교수|비전임 ?교원|산학 ?교원|초빙 ?교수|강사|교원|초빙")
+# '조교'(학과 조교) — 대학이 고용한다. '음악과 조교 모집'(전북대)이 미분류로 떴다 (L4#175, 2027-01-01)
+_EDU_UNIV = re.compile(r"교수|전임 ?교원|시간 ?강사|겸임 ?교원|초빙 ?교원|조교수|부교수|비전임 ?교원|산학 ?교원|초빙 ?교수|강사|교원|초빙|조교")
 _EDU_UNIV_PLACE = re.compile(r"대학교|대학원|음악대학|음대(?!\w)|대학\b")
 _ARTS_SCHOOL = re.compile(r"예중|예고|예술 ?중(?:학교)?|예술 ?고(?:등학교)?")
 # 입시 태그 — 옛 '입시·전공' 카테고리의 판정 어휘를 그대로 태그로 옮겼다.
@@ -1490,6 +1491,31 @@ def _qual_clause(text):
     return None
 
 
+_CERT_OTHER_SUBJ = re.compile(r"(?<![가-힣])(?:국어|영어|수학|과학|물리|화학|생물|지구\s*과학|사회|도덕|윤리|역사|지리|한문|체육|미술|공예|디자인"
+                              r"|보건|기술|가정|정보|컴퓨터|중국어|일본어|상담|사서|영양|특수|진로|조리|상업|공업|농업|미용|경영|금융|회계"
+                              r"|간호|전기|전자|기계|건축|관광|보육|유아)(?:과|교사|교육|\s|[,·:：()（）<>’'‘“”\"]|$)")
+
+
+_CERT_MUSIC_SUBJ = re.compile(r"음악|성악|기악|관현악|피아노|합창|오케스트라|작곡")
+
+
+def _cert_other_subject(l, mid, r):
+    """근거 조항이 다른 과목 줄의 요건인가. 여러 과목을 한 표로 뽑는 공고는 줄마다 '과목 N명 해당과목 교원자격증 소지자'가
+    되풀이된다 — 조항 앞머리에서 **가장 가까운 과목 이름**이 그 줄의 과목이다(음악이면 받고, 다른 과목이면 건너뛴다).
+    앞머리에 과목이 없으면 '교원자격증 소지자: 중등학교 정교사 한문'처럼 콜론 뒤 첫 값을 본다(고창고).
+    뒤쪽에 덧붙은 과목('중등교원자격증 소지자, 보건교사자격증 소지자', 글로벌학산고)은 보지 않는다."""
+    mus = [m.end() for m in _CERT_MUSIC_SUBJ.finditer(l)]
+    if mus and max(mus) >= len(l) - 30:          # 바로 옆에 음악이 있다 — '중등 (음악 또는 과학) 정교사'(문창초)
+        return False
+    hits = [(e, "m") for e in mus] + [(m.end(), "o") for m in _CERT_OTHER_SUBJ.finditer(l)]
+    if hits:
+        return max(hits)[1] == "o"
+    if re.match(r"\s*[^\s]{0,3}\s*[:：]", r):   # 콜론 뒤 값 — '정교사 한문'(고창고)은 건너뛰고 '정교사 국어, 음악'(양현고)은 받는다
+        first = re.split(r"[,，]", r, 1)[0]      # 첫 값만 과목 칸이다 — 뒤에 덧붙은 '보건교사자격증'(글로벌학산고)은 아니다
+        return bool(_CERT_OTHER_SUBJ.search(first)) and not _CERT_MUSIC_SUBJ.search(r)
+    return False
+
+
 def cert_required(*texts):
     """교원자격증 요건과 근거 문장: (필요|불필요|명시 없음, 근거 또는 None).
 
@@ -1507,6 +1533,15 @@ def cert_required(*texts):
             l, mid, r = _cert_clause(text, m)
             ev = _cert_ev(l + mid + r)
             if _CERT_DEFN.search(r):
+                continue
+            # 여러 과목을 한 공고로 뽑을 때 다른 과목 줄의 자격 요건 — '공예(미술·디자인) 1명 ‘공예’또는 ‘미술’, ‘디자인’
+            # 교원자격증 소지자'(남원제일고), '국어 1 과목과 일치하는 교원자격증'(순천매산중), '※ 보건 : 보건교사 2급'(서울동산고).
+            # 음악 낱말이 없는 조항은 음악 자리의 근거가 아니다 (L4#166·167·170, 2027-01-01)
+            if _cert_other_subject(l, mid, r):
+                continue
+            # 서류 안내('복수전공 교원자격증 소지자는 사본 반드시 추가 제출')·수의계약 안내('… 교원자격증 소지자와 수의계약을
+            # 체결할 수 있음')는 지원 요건이 아니다 (서울동산고·고창고, 2027-01-01)
+            if re.match(r"\S{0,3}\s*(?:는|은)?\s*(?:사본|원본)|\S{0,2}와\s*수의\s*계약", r):
                 continue
             if _CERT_PREF.search(l) or _CERT_PREF.search(r):
                 continue                  # 우대 조건 — 필요하다는 말이 아니다
@@ -2904,6 +2939,21 @@ def _header_row_value(t, m):
     return None
 
 
+def _span_days(val):
+    """'2026/12/30~2027/01/04'·'2027. 1. 4. ~ 1. 8.' 꼴 범위의 날수. 못 읽으면 None."""
+    import datetime as _dt
+    m = re.match(r"(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})\.?\s*(?:\([^)]*\))?\s*(?:\d{1,2}:\d{2})?\s*[~∼～\-–]\s*"
+                 r"(?:(20\d{2})\s*[.\-/]\s*)?(\d{1,2})\s*[.\-/]\s*(\d{1,2})", val or "")
+    if not m:
+        return None
+    try:
+        a = _dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        b = _dt.date(int(m.group(4) or m.group(1)), int(m.group(5)), int(m.group(6)))
+    except ValueError:
+        return None
+    return (b - a).days
+
+
 def table_work_period(text):
     t = re.sub(r"\s+", " ", text or "")
     for m in _TWP_HEAD.finditer(t):
@@ -2917,7 +2967,22 @@ def table_work_period(text):
         if not r:
             continue
         gap, val = win[:r.start()], r.group(0).strip()
-        if re.search(r"접수|서류|면접|발표|공고|제출|전형|마감|시험|모집|신청|기간", gap):
+        # 괄호 속 설명은 일정 칸이 아니다 — '계약 기간 (1년 범위 내 기간을 정하여 계약) ◦ 국어과, 수학과, 음악과 : 2027.3.1.~'
+        # 의 '기간' 때문에 칠보중 근무기간을 버렸다 (2027-01-01)
+        if re.search(r"접수|서류|면접|발표|공고|제출|전형|마감|시험|모집|신청|기간", re.sub(r"\([^()]{0,40}\)", "", gap)):
+            continue
+        # 같은 날짜로 시작하는 접수·공고 기간이 원문에 있으면 그건 접수 창이다 — 교육청 구인 메타표가 '채용기간' 칸에
+        # 접수기간을 그대로 적는다(분당영덕여고 '채용기간 2026/12/30~2027/01/04 접수기간 2026/12/30~'). 다음 후보를 본다.
+        # 응시원서 경력 칸·작성 예시 — '경 력 사 항 근무처 직위 전공 근무 기간 (총기간 기재) 비고 00교향악단 수석 …'(부산교문),
+        # '(예시) ○○초등학교 근무기간 2018.03.01.∼'. 괄호를 걷어내면서 드러났다 (2027-01-01)
+        if (re.search(r"경\s*력\s*사\s*항|\(\s*예\s*시\s*\)|(?:작\s*성|기\s*재)\s*예\s*시|견\s*본|이\s*력\s*서", t[max(0, m.start() - 60):m.start()])
+                or re.search(r"(?:^|\s)(?:00|○○|ㅇㅇ)\s*[가-힣]", gap)):
+            continue
+        _d0 = re.match(r"(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})", val)
+        # 접수 창으로 보는 건 짧은 범위(31일 이하)일 때만 — 범박중은 메타표가 거꾸로 접수기간 칸에 근무기간(3/1~8/16)을
+        # 베껴 적었다. 긴 범위는 근무기간이다(main._drop_apply_window_period 와 같은 기준).
+        if _d0 and _span_days(val) is not None and _span_days(val) <= 31 and re.search(rf"(?:접수|공고|모집|원서)\s*기간\s*[:：]?\s*{_d0.group(1)}\s*[.\-/년]\s*0?{int(_d0.group(2))}"
+                             rf"\s*[.\-/월]\s*0?{int(_d0.group(3))}(?!\d)", t):
             continue
         # 응시원서 경력 칸의 견본('ㅇㅇ합창단 2000.00.00.')·빈칸 — 날짜가 아니다
         if re.search(r"(?:^|\D)0{1,2}\s*[.\-/]\s*0{1,2}(?:\D|$)|ㅇㅇ|○○", f"{gap} {val}"):
@@ -2930,6 +2995,10 @@ def table_work_period(text):
         if _ITEM_NONMUSIC.search(gap) and not _RT_MUSIC.search(gap):
             tail = t[m.end() + r.end():m.end() + r.end() + 200]
             mm = _RT_MUSIC.search(tail)
+            if not mm:
+                # hwp 표를 편 글은 글자 사이가 벌어진다('음 악 2') — 한글 사이 공백을 붙여 다시 본다(날짜는 그대로다).
+                tail = re.sub(r"(?<=[가-힣])\s(?=[가-힣])", "", tail)
+                mm = _RT_MUSIC.search(tail)
             if not mm:
                 continue
             r2 = _TWP_RANGE.search(tail[mm.end():mm.end() + 90])   # 음악 줄의 시수 괄호 뒤까지 본다(부평동초)
@@ -3399,6 +3468,9 @@ def _clean_field(key, raw):
     # 글머리표도 마찬가지다 — '모집인원 ○ 유급단원(지도단원) 1인'의 ○ 가 다음 항목 표시로
     # 읽혀 값 전체가 지워졌다 (종로구립, 2026-08-18). 맨 앞 것만 떼고 안쪽은 그대로 둔다.
     raw = raw.lstrip("[ •▪◦○●■□▶▷◇◆※")
+    # hwp 표의 요약 설명('… 표입니다.')은 표가 시작되는 자리다 — 값이 그 뒤 표 칸까지 딸려 왔다
+    # ('근무시간: 시간제 음악 전담강사, 주당 16시간 표입니다. 1학년 2학년 … 8816', 화랑초 L4#178, 2027-01-01)
+    raw = re.split(r"\s*(?:※[^※]{0,40}?)?\S*표입니다\.?", raw, 1)[0]
     val = _cut_at_next_label(_FIELD_STOP.split(raw, 1)[0], key)
     # 다음 번호 항목이 딸려 온다 — '전일제(8:40~16:40) 5 지원 자격'·'원칙으로 함 ② 재임용 사항' (L4#141·144, 2026-12-23)
     val = _SECTION_NEXT.split(val, 1)[0]

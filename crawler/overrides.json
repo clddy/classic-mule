@@ -1,4 +1,14 @@
 {
+ "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117457": {
+  "deadline": "2027-01-08",
+  "verifiedAt": "2027-01-01",
+  "internalNote": "서울교육일자리포털 메타표 '접수기간 2026.12.31 09:00~2027.01.08 13:00'. 일정표의 '원서 접수' 다음 줄 서류심사(01-11)가 후보로 잡혀 max 로 이김 — 기존 마감 규칙 버그(EXT_VER 138 리셋에 드러남), 규칙 수정 전 보정"
+ },
+ "https://www.artmore.kr/sub/recruit/search_view.do?rec_idx=96296": {
+  "deadline": "2027-01-05",
+  "verifiedAt": "2027-01-01",
+  "internalNote": "아트모아 상세 전형방법 표 td[data-tit=접수마감일] '~ 2027-01-05'. 목록 첫 쪽에서 밀려 승계 중이라 파서 수정(_artmore_deadline)이 닿지 않아 보정"
+ },
  "_설명": "사람이 직접 확인한 사실을 크롤 결과 위에 덮어쓰는 파일. URL을 키로 매칭(제목이 바뀌어도 안정). 크롤이 돌 때마다 최종 단계에서 병합되므로 재크롤에도 살아남는다. 공고가 목록에서 사라지면 자동으로 무시됨.",
  "https://www.artinfokorea.com/jobs/467": {
   "deadlineNote": "상시",

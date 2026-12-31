@@ -391,8 +391,24 @@ def parse_artmore(s):
         origin = _resolve_origin(s, it["url"], "artmore.kr")
         if origin:
             it["officialUrl"] = origin
+        # 상세의 전형방법 표가 마감을 칸 이름표와 함께 준다: <td data-tit="접수마감일"><p> ~ 2027-01-05</p></td>.
+        # 본문으로 펴면 머리줄('접수마감일 전형방법 접수방법 제출서류 준비물')과 값('~ 2027-01-05')이 갈라져 일반 추출기가
+        # 못 이었다 — 부산시립합창단 예술감독 공고가 '기한 미정'으로 떴다 (2027-01-01). 전역 마감 규칙은 건드리지 않는다.
+        dl = _artmore_deadline(s, it["url"])
+        if dl:
+            # 출처 표시가 없으면(None) EXT_VER 리셋(main._reset_stale)이 '추출 유래'로 보고 지운다 — 소스가 준 값이다
+            it["deadline"], it["deadlineFrom"] = dl, "artmore-표"
         items.append(it)
     return items
+
+
+def _artmore_deadline(s, detail_url):
+    try:
+        td = _soup(get(s, detail_url)).select_one('td[data-tit="접수마감일"]')
+    except Exception:
+        return None
+    m = re.search(r"(20\d{2})-(\d{2})-(\d{2})", td.get_text(" ", strip=True)) if td else None
+    return m.group(0) if m else None
 
 # ---------- 22. 아트인포코리아 (클래식 전문 채용 포털) ----------
 # 집계 사이트라 상세 페이지의 "채용 사이트 바로가기" 링크로 원본 기관 공고를 해석
@@ -987,6 +1003,55 @@ def parse_jfac(s):
     return items
 
 
+# 아산시청소년재단 채용정보 (2027-01-01) — 누리집을 새로 만들며(Vue SPA) 옛 /main/index.php?m_cd=16 게시판이 껍데기가 됐다
+# (헤드리스 브라우저엔 403, 일반 요청엔 2.9KB 빈 틀 → '빈 게시판' 경보). 화면(/sub/news/recruit)이 실제로 부르는
+# POST /nodeapi/web/homepage/post-list {boardId:11} 를 쓴다 — 목록에 본문(postContent)이 같이 오고, 첨부 목록은
+# /nodeapi/web/homepage/post/{번호}, 내려받기는 /nodeapi/web/homepage/post/{번호}/attach/{파일번호}(화면 번들의 주소 그대로).
+# ※ 짐작한 주소는 두드리지 말 것(제주처럼 방화벽이 막을 수 있다). 고정글(fixList)도 같이 본다.
+# 제목에 음악이 없는 강사 모집은 범용 파서처럼 musicCheck 로 넘겨 main 이 본문·첨부로 가른다 (작업 C).
+_ASY = "https://www.asyouth.or.kr"
+
+
+def parse_asyouth(s):
+    h = {"Referer": _ASY + "/sub/news/recruit", "Origin": _ASY}
+    r = s.post(_ASY + "/nodeapi/web/homepage/post-list", headers=h, timeout=25,
+               json={"boardId": 11, "boardCategoryNo": None, "searchText": None,
+                     "orderBy": [{"column": "createdAt", "order": "desc"}],
+                     "pagination": {"perPage": 20, "currentPage": 1}})
+    r.raise_for_status()
+    d = r.json() or {}
+    rows, seen = [], set()
+    for x in (d.get("fixList") or []) + (d.get("data") or []):
+        if x.get("postNo") in seen or x.get("openYn", "Y") != "Y" or x.get("secretYn") == "Y":
+            continue
+        seen.add(x.get("postNo"))
+        rows.append(x)
+    posts = [x for x in rows if _GENERIC_PAT.search(x.get("postTitle") or "")]
+    BOARD_STATS["asyouth"] = {"links": len(rows), "posts": len(posts),
+                              "newest": max((x.get("createdAt") or "")[:10] for x in rows) if rows else None}
+    items = []
+    for x in posts:
+        title = re.sub(r"\s+", " ", x.get("postTitle") or "").strip()
+        music = bool(MUSIC_PAT.search(title))
+        if not music and not music_bundle_candidate(title):
+            continue
+        no = x["postNo"]
+        att = ""
+        try:
+            pd = (s.get(f"{_ASY}/nodeapi/web/homepage/post/{no}", headers=h, timeout=20).json() or {}).get("data") or {}
+            att = "".join(f'<a href="{_ASY}/nodeapi/web/homepage/post/{no}/attach/{a["fileNo"]}">{a.get("fileOriginNm") or ""}</a>'
+                          for a in (pd.get("attachList") or []) if a.get("fileNo"))
+        except Exception:
+            pass
+        it = make_item("아산시청소년재단", "충남", "asyouth.or.kr", title, f"{_ASY}/sub/news/recruit/post/{no}",
+                       date=(x.get("createdAt") or "")[:10] or None)
+        it["detailHtml"] = f"<html><body><h1>{title}</h1>{x.get('postContent') or ''}{att}</body></html>"
+        if not music:
+            it["musicCheck"] = True
+        items.append(it)
+    return items
+
+
 # 다음 카페 게시판 (2026-12-08 사용자 지시 "카페까지 수집해") — 꿈의 오케스트라 영주 거점(영주예총)은 공지를 카페에만 올린다.
 # PC 목록(/_c21_/bbs_list, robots 허용)은 글 목록을 스크립트의 articles.push({...}) 로 싣는다. 글 주소는
 # 서버가 본문·첨부를 그려 주는 모바일 주소(m.cafe.daum.net/<카페>/<게시판>/<글번호>)로 — PC 글 주소는 iframe 껍데기다.
@@ -1069,9 +1134,25 @@ def _vue_titles(html):
     return []
 
 
+# 봇 차단 화면 — 사람 브라우저엔 정상인데 수집기에만 뜬다. **우회하지 않는다**(사용자 원칙). 다만 그대로 두면 글 0개라
+# '빈 게시판 — 게시판 주소 확인 필요'로 경보가 나가 원인을 잘못 가리킨다 → 실패로 올려 이유를 적는다.
+# 롯데콘서트홀이 2026-12-19 부터 Imperva 'Pardon Our Interruption' 화면을 줬다 (2027-01-01 발견).
+_BOT_WALL = [(re.compile(r"Pardon Our Interruption", re.I), "Imperva"),
+             (re.compile(r"<title>\s*Just a moment\.\.\.\s*</title>|/cdn-cgi/challenge-platform/", re.I), "Cloudflare")]
+
+
+def _bot_wall(html):
+    head = (html or "")[:20000]
+    for pat, who in _BOT_WALL:
+        if pat.search(head):
+            raise RuntimeError(f"봇 차단 화면({who}) — 사람 브라우저엔 정상, 우회하지 않음")
+
+
 def _make_vue_board(sid, org, region, src, list_url):
     def parse(s):
-        rows = _vue_titles(get(s, list_url).text)
+        html = get(s, list_url).text
+        _bot_wall(html)
+        rows = _vue_titles(html)
         # 공지 게시판이라 티켓 오픈·앙코르곡·대관 안내가 대부분 — 범용 파서와 같은 두 겹 거름
         # (모집·채용 어휘 → 음악 어휘). posts 는 '빈 게시판' 판정용으로 모집·채용 글만 센다.
         BOARD_STATS[sid] = {"links": len(rows),
@@ -1250,6 +1331,7 @@ SOURCES.append(S("edu_cne_apply", "충남교육청(계약제 교원 채용 지�
 SOURCES.append(S("sfac", "서울문화재단(채용공고)", parse_sfac, "sfac.or.kr", "B", "daily"))
 SOURCES.append(S("uctf", "울산문화관광재단(채용)", parse_uctf, "uctf.or.kr", "B", "daily"))
 SOURCES.append(S("jfac", "제주문화예술재단(채용공고)", parse_jfac, "jfac.kr", "B", "daily"))
+SOURCES.append(S("asyouth", "아산시청소년재단", parse_asyouth, "asyouth.or.kr", "B", "daily"))
 SOURCES.append(S("premiermusic", "프리미어뮤직(교사 지원)", parse_premiermusic, "premiermusic.kr", "B", "daily"))
 SOURCES.append(S("cafe_artyj", "영주예총(다음 카페 — 꿈의 오케스트라 영주)",
                  _make_daum_cafe("cafe_artyj", "꿈의 오케스트라 영주(영주예총)", "경북", "artyj", "1I05e", ("Lw1c", "LvUl")),
@@ -1266,6 +1348,10 @@ for _nb in NA_NTT_BOARDS:
 
 # ---------- 자동 발견 소스 (discovery.py 산출물) ----------
 _GENERIC_PAT = re.compile(r"모집|채용|공고|초빙|오디션|강사")
+# 게시판이 스스로 '글이 없다'고 적은 문구 — 모집·채용 글 0개라도 주소는 맞고 게시판은 살아 있다는 증거다.
+# 청도우리정신문화재단은 옛 글을 모두 내려 '등록된 채용공고의 내용이 없습니다'(총 0건)인데 '빈 게시판'으로 경보가 났다 (2027-01-01).
+_EMPTY_BOARD = re.compile(r"(?:등록된|작성된|게시된)\s*(?:\S+\s*){0,2}?(?:게시물|게시글|글|자료|내용|공고)[이가은는]?\s*없습니다"
+                          r"|(?:게시물|게시글)[이가]\s*(?:존재하지\s*않습니다|없습니다)")
 # 자동 발견 소스는 음악 관련 글만 수집 (재단 사서·안내원·레지던시 등 잡음 차단)
 MUSIC_PAT = re.compile(
     CLASSIC_PAT.pattern + r"|찬양대|성가대|음악|연주|악단|악장|수석|예술강사")
@@ -1332,6 +1418,7 @@ def _make_generic_parser(entry):
             html = render(board_url, wait_ms=2500)
         else:
             html = get(s, board_url).text
+        _bot_wall(html)
         soup = BeautifulSoup(html, "lxml")
         items, seen = [], set()
         n_links = n_posts = 0
@@ -1455,6 +1542,8 @@ def _make_generic_parser(entry):
                 it["musicCheck"] = True
             items.append(it)
         BOARD_STATS["g_" + entry["id"]] = {"links": n_links, "posts": n_posts, "newest": _board_newest(soup.get_text(" "))}
+        if not n_posts and _EMPTY_BOARD.search(soup.get_text(" ")):
+            BOARD_STATS["g_" + entry["id"]]["none"] = True       # 게시판이 스스로 '글 없음'이라 적었다 — 살아 있다
         return items
     return parse
 

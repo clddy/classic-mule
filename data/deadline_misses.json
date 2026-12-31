@@ -1,31 +1,18 @@
 {
- "https://www.bscc.or.kr/intro/": {
-  "firstSeen": "2026-12-29",
-  "tries": 3,
-  "reported": true,
-  "lastTry": "2026-12-31",
-  "title": "부산시립합창단 예술감독 채용",
-  "org": "부산시립합창단",
-  "hint": [
-   "(회사 내규에 따름) 10:00 ~ 17:00 주5일 퇴직연금 전형방법 접수마감일 전형방법 접수방법 제출서류 준비물 ~ 2027-01-05 서류 면접 기타 (ht",
-   "사 내규에 따름) 10:00 ~ 17:00 주5일 퇴직연금 전형방법 접수마감일 전형방법 접수방법 제출서류 준비물 ~ 2027-01-05 서류 면접 기타 (http"
-  ],
-  "lastReported": "2026-12-31"
- },
  "https://www.nationalopera.org/cpage/board/notice?boardSeq=16735": {
   "firstSeen": "2026-12-29",
-  "tries": 3,
+  "tries": 4,
   "reported": true,
-  "lastTry": "2026-12-31",
+  "lastTry": "2027-01-01",
   "title": "국립오페라단 솔리스트 선발 오디션 모집",
   "org": "국립오페라단",
   "lastReported": "2026-12-31"
  },
  "https://portal.hanyang.ac.kr/huas/iycy/hycy.do?pageGb=gscy": {
   "firstSeen": "2026-12-23",
-  "tries": 5,
+  "tries": 6,
   "reported": true,
-  "lastTry": "2026-12-31",
+  "lastTry": "2027-01-01",
   "title": "[한양대학교] 강사 모집",
   "org": "한양대학교",
   "lastReported": "2026-12-29",
@@ -33,9 +20,9 @@
  },
  "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?nttSn=5205080&mi=2102&bbsId=1103": {
   "firstSeen": "2026-12-24",
-  "tries": 4,
+  "tries": 5,
   "reported": true,
-  "lastTry": "2026-12-31",
+  "lastTry": "2027-01-01",
   "title": "[순천효산고] 기간제교원 채용 사전 공고 (음악)",
   "org": "순천효산고등학교",
   "hint": [
@@ -46,9 +33,9 @@
  },
  "https://premiermusic.kr/home/partner_recruit.php": {
   "firstSeen": "2026-12-09",
-  "tries": 19,
+  "tries": 20,
   "reported": true,
-  "lastTry": "2026-12-31",
+  "lastTry": "2027-01-01",
   "title": "프리미어뮤직 방문레슨 전문교사 모집 (피아노·현악기·관악기·성악)",
   "org": "프리미어뮤직",
   "lastReported": "2026-12-29",

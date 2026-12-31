@@ -457,7 +457,7 @@ def find_attachments(soup, base_url):
                 cands.append((full, nm))
     return cands[:4]
 
-EXT_VER = 137         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
+EXT_VER = 138         # 마감일 추출기 버전 — 올리면 이전 수집의 마감일·전공 승계가 무효화됨
                      # v32(2026-08-02): 모집분야 구획 악기 추출(insts_from_recruit_text) + 원문 보관층
                      # 24: work.sen 등록일(게시일) 추출 추가 — date=None이던 승계분을 다시 뽑게
                      # 25: body_text 도입 — 본문을 <header>에 넣는 사이트(대전교육청)의 마감일을
@@ -1692,18 +1692,23 @@ def _bundle_cache():
 
 def _read_bundle(s, item):
     """공고 본문 + 첨부(최대 6개) 텍스트. 못 열면 None. 읽은 것은 원문 보관층에도 넣는다(악기 추출이 그 위에서 돈다)."""
-    try:
-        r = get(s, item["url"])
-        if r.status_code != 200:
+    # API 로 본문을 받은 손파서(아산청소년·울산·제주)는 글 주소가 화면 껍데기라 열어 봐야 빈 틀이다 — 받은 HTML 로 읽는다
+    if item.get("detailHtml"):
+        html, base = item["detailHtml"], item["url"]
+    else:
+        try:
+            r = get(s, item["url"])
+            if r.status_code != 200:
+                return None
+        except Exception:
             return None
-    except Exception:
-        return None
-    soup = BeautifulSoup(r.text, "lxml")
+        html, base = r.text, r.url
+    soup = BeautifulSoup(html, "lxml")
     strip_navi(soup)
-    page = body_text(r.text)
+    page = body_text(html)
     rawstore.stash(item.get("id"), "page", page, url=item.get("url"), title=item.get("title"))
     texts, seen = [], set()
-    for furl, fname in find_attachments(soup, r.url):
+    for furl, fname in find_attachments(soup, base):
         if furl in seen:
             continue
         seen.add(furl)
@@ -2589,11 +2594,17 @@ def _drop_reposts(items):
         t = re.sub(r"[(（]\s*[~∼]\s*[\d./]+\s*[)）]", "", t or "")
         return re.sub(r"\s+", "", t)
 
+    # 같은 자리를 원천 게시판과 집계 포털이 둘 다 실었으면 원천을 남긴다 — 게시일만 보면 포털 사본(늦게 옮겨 실음)이 이겨
+    # 원천이 지워지고, 지원 경로가 없는 포털 사본마저 '지원경로 없음'으로 빠져 카드가 통째로 사라졌다
+    # (부산시립합창단 예술감독: 부산문화회관 vs 아트모아, 2027-01-01).
+    def _rank(it):
+        return (it.get("source") not in AGGREGATORS, it.get("date") or "")
+
     best = {}
     for it in items:
         k = ((it.get("org") or "").strip(), _key_title(it.get("title")))
         cur = best.get(k)
-        if cur is None or (it.get("date") or "") > (cur.get("date") or ""):
+        if cur is None or _rank(it) > _rank(cur):
             best[k] = it
     keep = set(id(v) for v in best.values())
     dropped = [i for i in items if id(i) not in keep]
