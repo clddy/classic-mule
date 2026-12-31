@@ -21,6 +21,11 @@
 # 헬스체크도 데이터센터 스캐너도 참여세션이 0이라, '참여세션' 하나로 자동으로 갈린다.
 # 목록을 손으로 관리하는 방식은 새 봇이 올 때마다 조용히 뚫린다.
 #
+# **예외 하나(v6, 2026-12-31)**: 매시간 구인구직 페이지를 열어 30초쯤 머무는 자동 확인은 참여세션으로
+# 잡힌다(하루 10~20). 리눅스 + 1364x1024 화면 + 재방문이라는 특징으로 모든 조회에서 빼고,
+# 뺀 몫은 rec["auto"] = [세션, 참여세션, PV, 사용자] 에 따로 남긴다. 같은 화면이라도 처음 온
+# 접속은 사람일 수 있어 빼지 않는다.
+#
 # ── 설정 (없으면 조용히 스킵 — run_daily 에 물려도 무해) ─────────────────────────
 #  crawler/.env 에 두 줄:
 #    GA4_PROPERTY_ID=123456789            ← GA4 관리 → 속성 설정 → 속성 ID (G- 아님!)
@@ -59,11 +64,13 @@ ENV = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
 # 이 앞은 아무리 당겨도 0이라 백필 대상이 아니다.
 FIRST_DAY = "2026-08-06"
 
-SCHEMA = 5          # 이 값이 오르면 옛 형식으로 저장된 날짜는 다시 당긴다
+SCHEMA = 6          # 이 값이 오르면 옛 형식으로 저장된 날짜는 다시 당긴다
 # v5 (2026-10-24): 필터·공고 축을 그 값을 싣는 이벤트로만 한정. 이전엔 이벤트를 거르지
 # 않아 session_start 까지 같이 셌다 — 열어 둔 탭에서 30분 뒤 필터를 누르면 GA4 가 새 세션을
 # 열면서 session_start 에 그 첫 이벤트의 파라미터를 그대로 복사한다. 지휘 필터 '56회' 중
 # 19회가 그 복사본이었다(실제 filter_use 34회, 사용자 6명).
+# v6 (2026-12-31): 되풀이 자동 확인(AUTO)을 빼고 auto 에 따로 담는다.
+AUTO = {"operatingSystem": "Linux", "screenResolution": "1364x1024"}   # + 첫 방문(new)이 아닌 것
 FILTER_EVENTS = ["filter_use", "filter_empty"]
 JOB_EVENTS = ["job_view", "job_outbound"]
 
@@ -98,11 +105,22 @@ def _query(start, end):
     """[start, end] 구간을 묻는 run/counts/rows 세 함수. events 를 주면 그 이벤트만 센다."""
     from google.analytics.data_v1beta import BetaAnalyticsDataClient
     from google.analytics.data_v1beta.types import (DateRange, Dimension, Filter,
-                                                    FilterExpression, Metric, RunReportRequest)
+                                                    FilterExpression, FilterExpressionList,
+                                                    Metric, RunReportRequest)
     prop = "properties/%s" % os.environ["GA4_PROPERTY_ID"]
     client = BetaAnalyticsDataClient()
 
-    def run(dims, mets, limit=5000, events=None):
+    def eq(dim, value):
+        return FilterExpression(filter=Filter(
+            field_name=dim, string_filter=Filter.StringFilter(value=value)))
+
+    def every(exprs):
+        return FilterExpression(and_group=FilterExpressionList(expressions=exprs))
+
+    is_auto = every([eq(k, v) for k, v in AUTO.items()] +
+                    [FilterExpression(not_expression=eq("newVsReturning", "new"))])
+
+    def run(dims, mets, limit=5000, events=None, auto=False):
         req = RunReportRequest(
             property=prop,
             date_ranges=[DateRange(start_date=start, end_date=end)],
@@ -110,10 +128,16 @@ def _query(start, end):
             metrics=[Metric(name=m) for m in mets],
             limit=limit,
         )
+        # GA4 는 한 질문에 차원을 9개까지만 받는다(거르는 데 쓴 것 포함). 필터 조합 조회는 이미 7개라
+        # AUTO 의 셋을 더하면 거절된다 — 그 조회만 거르지 않는다(자동 확인은 필터를 쓰지 않는다).
+        used = len(dims) + (1 if events else 0) + len(AUTO) + 1
+        conds = [is_auto] if auto else [FilterExpression(not_expression=is_auto)] if used <= 9 else []
         if events:
-            req.dimension_filter = FilterExpression(filter=Filter(
+            conds.append(FilterExpression(filter=Filter(
                 field_name="eventName",
-                in_list_filter=Filter.InListFilter(values=list(events))))
+                in_list_filter=Filter.InListFilter(values=list(events)))))
+        if conds:
+            req.dimension_filter = every(conds)
         r = client.run_report(req)
         return [([v.value for v in row.dimension_values],
                  [v.value for v in row.metric_values]) for row in r.rows]
@@ -160,6 +184,9 @@ def pull(day):
     tot = rows([], ["sessions", "totalUsers", "newUsers", "engagedSessions",
                     "userEngagementDuration", "screenPageViews"])
     rec["totals"] = dict(zip(keys, tot[0][-6:])) if tot else dict.fromkeys(keys, 0)
+
+    au = run([], ["sessions", "engagedSessions", "screenPageViews", "totalUsers"], auto=True)
+    rec["auto"] = [int(x) for x in au[0][1]] if au else [0, 0, 0, 0]
 
     rec["events"] = counts("eventName")
     rec["pages"] = {d[0]: [int(m[0]), int(float(m[1]))]

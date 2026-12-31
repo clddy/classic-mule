@@ -614,12 +614,14 @@ function aggregate() {
     kind: {}, tier: {}, inst: {}, jregion: {}, cert: {}, career: {}, dday: {}, dest: {},
     src: {}, aud: {}, daily: [], land: {}, ref: {},
     combos: {},        // 필터 조합 → [결과건수, 횟수]
+    auto: [0, 0],      // traffic.py 가 뺀 자동 확인 [세션, 참여세션] — 위 숫자에는 없다
     visits: []         // 최근 방문: {date, hours:[시각…], engaged}
   };
   keys().forEach(function (d) {
     var r = DAYS[d] || {}, t = r.totals || {};
     a.sessions += t.sessions || 0; a.users += t.users || 0; a.newUsers += t.newUsers || 0;
     a.engaged += t.engaged || 0; a.sec += t.engagementSec || 0; a.pv += t.pv || 0;
+    a.auto[0] += (r.auto || [])[0] || 0; a.auto[1] += (r.auto || [])[1] || 0;
     a.daily.push({ date: d, bg: t.sessions || 0, fg: t.engaged || 0, label: d.slice(8) + "일",
                    tip: d });
     addInto(a.events, r.events);
@@ -705,6 +707,11 @@ function render() {
     ["재방문 세션", n(ret), "전체 세션의 " + pct(ret, a.sessions), 0],
     ["평균 참여시간", dur(a.engaged ? a.sec / a.engaged : 0), "참여 세션당", 0]
   ]));
+  if (a.auto[0]) {
+    H.push('<p class="note" style="margin:12px 0 14px"><b>자동 확인 ' + n(a.auto[0]) + "회는 뺐습니다</b> · " +
+      "사람처럼 머물러 참여로 잡히던 " + n(a.auto[1]) + "회 포함. 시간마다 되풀이해 들어오는 " +
+      "같은 환경(리눅스 · 1364×1024 화면 · 재방문)의 접속이며, 이 화면의 방문 수와 표에는 들어 있지 않습니다.</p>");
+  }
 
   var TL = { day: "일별", week: "주별", month: "월별" };
   H.push(card(TL[TREND] + ' <span class="seg">' + ["day", "week", "month"].map(function (m) {
