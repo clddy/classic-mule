@@ -1,8 +1,8 @@
 {
- "collectedAt": "2027-01-01 02:12",
+ "collectedAt": "2027-01-01 18:26",
  "heldNoOrigin": 1,
  "sourceCount": 282,
- "okCount": 280,
+ "okCount": 279,
  "instTotal": 75,
  "sources": [
   {
@@ -651,7 +651,7 @@
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-31"
+    "newest": "2027-01-01"
    }
   },
   {
@@ -660,10 +660,11 @@
    "layer": "C",
    "poll": "daily",
    "ok": true,
-   "raw": 9,
+   "raw": 10,
    "kept": 12,
    "carried": 6,
    "drop": {
+    "비음악": 1,
     "무관": 3,
     "오래됨": 1,
     "만료": 0
@@ -671,7 +672,7 @@
    "board": {
     "links": 10,
     "posts": 10,
-    "newest": "2026-12-31"
+    "newest": "2027-01-01"
    }
   },
   {
@@ -1105,7 +1106,7 @@
    "board": {
     "links": 72,
     "posts": 37,
-    "newest": "2026-12-31"
+    "newest": "2027-01-01"
    }
   },
   {
@@ -2301,18 +2302,9 @@
    "name": "금정문화재단",
    "layer": "B",
    "poll": "daily",
-   "ok": true,
-   "raw": 0,
+   "ok": false,
    "kept": 0,
-   "drop": {
-    "만료": 0,
-    "오래됨": 0
-   },
-   "board": {
-    "links": 15,
-    "posts": 10,
-    "newest": "2026-12-18"
-   }
+   "error": "ReadTimeout: HTTPSConnectionPool(host='www.gjfac.org', port=443): Read timed out. (read timeout=20)"
   },
   {
    "id": "g_i_gcforkr",
@@ -3357,9 +3349,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 85,
+    "links": 83,
     "posts": 3,
-    "newest": "2026-12-31"
+    "newest": "2027-01-01"
    }
   },
   {
@@ -3539,7 +3531,7 @@
    "board": {
     "links": 29,
     "posts": 12,
-    "newest": "2026-12-18"
+    "newest": "2026-12-31"
    }
   },
   {
@@ -4713,9 +4705,9 @@
     "오래됨": 0
    },
    "board": {
-    "links": 106,
-    "posts": 20,
-    "newest": "2026-12-30"
+    "links": 83,
+    "posts": 0,
+    "newest": null
    }
   },
   {
@@ -4991,8 +4983,8 @@
    "layer": "B",
    "poll": "daily",
    "ok": true,
-   "raw": 15,
-   "kept": 16,
+   "raw": 17,
+   "kept": 18,
    "carried": 7,
    "drop": {
     "무관": 4,
